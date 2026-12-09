@@ -1,0 +1,2680 @@
+package ai
+
+import (
+	"fmt"
+	"math"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+
+	"bbcf-ai/internal/bbs"
+	"bbcf-ai/internal/bbtools"
+	"bbcf-ai/internal/jonbin"
+)
+
+// MoveKind classifies a BBCF action directly from its binary AttackDefaults_* & Move_Condition opcodes.
+type MoveKind int
+
+const (
+	KindUnknown MoveKind = iota
+	KindGroundNormal
+	KindAirNormal
+	KindGroundSpecial
+	KindAirSpecial
+	KindGroundSuper
+	KindAirSuper
+	KindThrow
+	KindAstral
+)
+
+func (k MoveKind) IsAir() bool {
+	return k == KindAirNormal || k == KindAirSpecial || k == KindAirSuper
+}
+
+func (k MoveKind) IsNormal() bool {
+	return k == KindGroundNormal || k == KindAirNormal
+}
+
+func (k MoveKind) IsSpecial() bool {
+	return k == KindGroundSpecial || k == KindAirSpecial
+}
+
+func (k MoveKind) IsSuper() bool {
+	return k == KindGroundSuper || k == KindAirSuper
+}
+
+// HitSpec represents a single damaging hit extracted directly from BBCF bytecode.
+type HitSpec struct {
+	Damage          int
+	AttackP1        int  // Initial proration % (default 100)
+	AttackP2        int  // Forced/combo proration % (default 100)
+	MinDmgPct       int  // Minimum damage floor % (10 normal, 15 special, 20 super, 25 OD super)
+	SMP             int  // Same-move proration % (default 85)
+	SingleProration bool // Multi-hit move prorates once instead of per hit
+}
+
+// GameMove holds complete move & combat properties extracted purely from BBCF scr_XX.bin + scr_XXea.bin + .jonbin.
+type GameMove struct {
+	SkillName string
+	StateName string // Actual @State name (may differ via CallState)
+	Kind      MoveKind
+
+	// Resource & availability flags from MatchInit Move_Register
+	InputCode       int
+	RawInputs       []string
+	ExecMotion      string // Executable C++ motion: "N", "236", "214", "623", "421", "22", "41236", "63214", "236236", "214214", "632146", "2363214"
+	ExecDir         int    // Relative numpad dir 1..9 for ExecMotion == "N"
+	ExecBtn         int    // Button mask: 16=A, 32=B, 64=C, 128=D
+	IsChargeMove    bool
+	HasValidExec    bool
+	HeatCost        int // 0, 25, 50, or 100
+	RequiresOD      bool
+	IsODVariant     bool
+	FollowupOnly    bool
+	NeutralOnly     bool
+	HitstunOnly     bool
+	DisallowSame    bool
+	MaxChain        int
+	SharedGatling   string
+	ConditionFlags  map[string]bool
+	HasSpecialCond  bool // Character-specific stock/stance/slot condition that might fail mid-combo
+	IsStoryOrDebug  bool
+	IsCPUDisabled   bool
+
+	// Direct damage & proration extracted from @State (+ spawned projectiles / follow-up states)
+	Hits           []HitSpec
+	TotalRawDamage int
+	AttackLevel    int
+	StarterRating  int
+
+	// Timing & reach from Sprite timeline + .jonbin
+	StartupFrames  int
+	ActiveFrames   int
+	RecoveryFrames int
+	TotalFrames    int
+	ReachMaxX      int
+	ReachMinX      int
+	HasHitbox      bool
+
+	// Hit physics / juggle / stun properties
+	Hitstun             int
+	AirUntechable       int
+	AirPushbackX        int
+	AirPushbackY        int
+	GroundedHitReaction int
+	AirHitReaction      int
+	Wallbounce          bool
+	Groundbounce        bool
+	FreezeTime          int
+	Stagger             int
+	Crumple             int
+	HardKnockdown       bool
+	Restand             bool
+	IsLow               bool
+	IsOverhead          bool
+	IsInvuln            bool
+	IsLauncher          bool
+	AllowsJugglePickup  bool
+
+	// Exact BBScript cancel permissions
+	HitOrBlockCancels []string
+	HitCancels        []string
+	WhiffCancels      []string
+	CanJumpCancel     bool
+	CanSpecialCancel  bool
+	CanSuperCancel    bool
+}
+
+// MoveDB holds all combat moves and cancel/juggle metadata parsed directly from one character's BBCF binary data.
+type MoveDB struct {
+	Code           string
+	ComboRate      int
+	JumpYVel       int
+	SuperJumpYVel  int
+	Moves          map[string]*GameMove
+	MoveOrder      []string
+	StylishCancels map[string][]string // fromSkill -> []toSkill from MatchInit StylishModeCancels
+}
+
+// ComboStep is one node in a generated combo route.
+type ComboStep struct {
+	Skill      string // Skill name or movement bridge ("FHighJump", "FJump", "OD")
+	EdgeKind   string // "start", "chain", "special", "super", "hjc", "jc", "juggle", "stylish", "od"
+	StepDamage int    // Simulated BBCF scaled damage contributed by this step
+	HeatSpent  int    // Heat spent on this step (0, 25, 50)
+}
+
+// ComboRoute is a fully validated, simulated BBCF combo route synthesized purely from game data.
+type ComboRoute struct {
+	Starter      string
+	Steps        []ComboStep
+	TotalDamage  int
+	TotalHits    int
+	HeatCost     int
+	UsesOD       bool
+	EndsHKD      bool
+	HasAirRoute  bool
+	Score        float64
+}
+
+// Notation renders a readable route string like "NmlAtk5B > NmlAtk5C > NmlAtk2C > FHighJump > ...".
+func (r *ComboRoute) Notation() string {
+	if r == nil || len(r.Steps) == 0 {
+		return "(none)"
+	}
+	parts := make([]string, len(r.Steps))
+	for i, s := range r.Steps {
+		parts[i] = s.Skill
+	}
+	return strings.Join(parts, " > ")
+}
+
+// CharComboPlan summarizes all game-data generated combos and BBScript edges for one character.
+type CharComboPlan struct {
+	Code             string
+	DB               *MoveDB
+	BestMeterless    *ComboRoute
+	BestMeter50      *ComboRoute
+	BestMeterOD      *ComboRoute
+	StarterMeterless map[string]*ComboRoute
+	StarterMetered   map[string]*ComboRoute
+	BestLauncher     string
+	BestODCancelFrom string
+	TempEdges        []bbs.TempPriority
+}
+
+type rawState struct {
+	Name  string
+	Insns []bbtools.Instruction
+}
+
+func indexBinStates(bin *bbtools.BinScript) map[string]*rawState {
+	out := make(map[string]*rawState)
+	if bin == nil {
+		return out
+	}
+	var cur *rawState
+	for _, ins := range bin.Instructions {
+		switch ins.Opcode {
+		case bbtools.OpStartState:
+			if name, ok := ins.PayloadStr32(0); ok && name != "" {
+				cur = &rawState{Name: name}
+				out[name] = cur
+			}
+		case bbtools.OpEndState:
+			cur = nil
+		default:
+			if cur != nil {
+				cur.Insns = append(cur.Insns, ins)
+			}
+		}
+	}
+	return out
+}
+
+func indexBinSubroutines(bin *bbtools.BinScript) map[string]*rawState {
+	out := make(map[string]*rawState)
+	if bin == nil {
+		return out
+	}
+	var cur *rawState
+	for _, ins := range bin.Instructions {
+		switch ins.Opcode {
+		case bbtools.OpStartSubroutine:
+			if name, ok := ins.PayloadStr32(0); ok && name != "" && name != "MatchInit" && name != "PreInit" {
+				cur = &rawState{Name: name}
+				out[name] = cur
+			}
+		case bbtools.OpEndSubroutine:
+			cur = nil
+		default:
+			if cur != nil {
+				cur.Insns = append(cur.Insns, ins)
+			}
+		}
+	}
+	return out
+}
+
+// ExtractMoveDB parses scr_XX.bin + scr_XXea.bin + .jonbin directly into a complete combat MoveDB.
+func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScript, hbs map[string]jonbin.Envelope) *MoveDB {
+	db := &MoveDB{
+		Code:           code,
+		ComboRate:      60,
+		JumpYVel:       34000,
+		SuperJumpYVel:  41000,
+		Moves:          make(map[string]*GameMove),
+		StylishCancels: make(map[string][]string),
+	}
+	if scrBin == nil {
+		return db
+	}
+
+	mainStates := indexBinStates(scrBin)
+	mainSubs := indexBinSubroutines(scrBin)
+	eaStates := indexBinStates(eaBin)
+
+	// 1. Parse MatchInit skills, ComboRate, and StylishModeCancels
+	inMatchInit := false
+	conditionalDepth := 0
+	var cur *GameMove
+	for _, ins := range scrBin.Instructions {
+		switch ins.Opcode {
+		case bbtools.OpStartSubroutine:
+			if name, ok := ins.PayloadStr32(0); ok && name == "MatchInit" {
+				inMatchInit = true
+			}
+			continue
+		case bbtools.OpEndSubroutine:
+			if inMatchInit {
+				inMatchInit = false
+				cur = nil
+			}
+			continue
+		}
+		if !inMatchInit {
+			continue
+		}
+
+		if cur == nil {
+			switch ins.Opcode {
+			case bbtools.OpComboRate:
+				if v, ok := ins.PayloadI32(0); ok && v > 0 {
+					db.ComboRate = v
+				}
+			case bbtools.OpMoveRegister:
+				conditionalDepth = 0
+				name, _ := ins.PayloadStr32(0)
+				codeVal, _ := ins.PayloadI32(8)
+				cur = &GameMove{
+					SkillName:      name,
+					StateName:      name,
+					InputCode:      codeVal,
+					ConditionFlags: make(map[string]bool),
+				}
+				low := strings.ToLower(name)
+				if strings.HasPrefix(name, "DS_") || strings.HasPrefix(name, "BurstDD") ||
+					name == "NmlAtkExcite" || name == "NmlAtkDeadAngle" || name == "NmlAtkGuardCrush" ||
+					strings.Contains(low, "easy") || strings.Contains(low, "story") || strings.Contains(low, "debug") ||
+					strings.Contains(low, "atemi") || strings.Contains(low, "counter") || strings.Contains(low, "parry") {
+					cur.IsStoryOrDebug = true
+				}
+				if strings.HasPrefix(name, "Wolf_") || strings.Contains(name, "NoRod") ||
+					strings.HasPrefix(name, "Kakusei_") || strings.Contains(name, "Harisen") ||
+					strings.HasSuffix(name, "_Cat") || strings.HasSuffix(name, "_Bat") ||
+					strings.HasSuffix(name, "_Hammer") || strings.HasSuffix(name, "_Bomb") ||
+					strings.HasSuffix(name, "_Missile") || strings.HasSuffix(name, "_FryingPan") {
+					cur.HasSpecialCond = true
+				}
+				if strings.HasSuffix(name, "_OD") || strings.HasSuffix(name, "OD") || strings.Contains(name, "OverDrive") {
+					cur.IsODVariant = true
+					cur.RequiresOD = true
+				}
+			case bbtools.OpStylishModeCancels:
+				from, ok1 := ins.PayloadStr32(0)
+				to, ok2 := ins.PayloadStr32(32)
+				if ok1 && ok2 && from != "" && to != "" && from != to {
+					db.StylishCancels[from] = appendUniqueStr(db.StylishCancels[from], to)
+				}
+			}
+			continue
+		}
+
+		switch ins.Opcode {
+		case bbtools.OpIf, bbtools.OpIfNot, bbtools.OpElse:
+			conditionalDepth++
+		case bbtools.OpEndIf, bbtools.OpEndIfNot, bbtools.OpEndElse:
+			if conditionalDepth > 0 {
+				conditionalDepth--
+			}
+		case bbtools.OpMoveEndRegister:
+			decodeExecInput(cur)
+			if _, exists := db.Moves[cur.SkillName]; !exists {
+				db.Moves[cur.SkillName] = cur
+				db.MoveOrder = append(db.MoveOrder, cur.SkillName)
+			}
+			cur = nil
+		case bbtools.OpMoveInput:
+			if v, ok := ins.PayloadI32(0); ok {
+				iname := scrBin.DB.MoveInputs[v]
+				if iname != "" {
+					cur.RawInputs = append(cur.RawInputs, iname)
+				}
+			}
+		case bbtools.OpCallState:
+			// Story-only actions (e.g. NanDato) aren't the normal match state.
+			if st, ok := ins.PayloadStr32(0); ok && st != "" && conditionalDepth == 0 {
+				cur.StateName = st
+			}
+		case bbtools.OpSharedGatling:
+			if g, ok := ins.PayloadStr32(0); ok && g != "" {
+				cur.SharedGatling = g
+			}
+		case bbtools.OpNeutralOnly:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 {
+				cur.NeutralOnly = true
+			}
+		case bbtools.OpSkillChainOnly:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 {
+				cur.FollowupOnly = true
+			}
+		case bbtools.OpMoveDisallowSame:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 {
+				cur.DisallowSame = true
+			}
+		case bbtools.OpMoveMaxChain:
+			if v, ok := ins.PayloadI32(0); ok && v > 0 {
+				cur.MaxChain = v
+			}
+		case bbtools.OpMoveConditionFunc:
+			if fn, ok := ins.PayloadStr32(0); ok && fn != "" {
+				// Only flag stance/mode-locked condition functions on non-Super moves
+				// (Distortion Drives use functions like IsDRILLReady / Func_Mugen_DD to check ready state).
+				lowFn := strings.ToLower(fn)
+				isSuperName := strings.Contains(cur.SkillName, "Ultimate") || strings.HasPrefix(cur.SkillName, "DD") ||
+					strings.Contains(cur.SkillName, "Super") || strings.Contains(cur.SkillName, "Shin")
+				if !isSuperName && !strings.Contains(lowFn, "overdrive") && !strings.Contains(lowFn, "normal") &&
+					!strings.Contains(lowFn, "dd") && !strings.Contains(lowFn, "drill") {
+					cur.HasSpecialCond = true
+				}
+			}
+		case bbtools.OpHitstunCancelOnly:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 {
+				cur.HitstunOnly = true
+			}
+		case bbtools.OpCPUUsable:
+			if v, ok := ins.PayloadI32(0); ok && v == 0 {
+				cur.IsCPUDisabled = true
+			}
+		case bbtools.OpMoveCondition:
+			if v, ok := ins.PayloadI32(0); ok {
+				cname := scrBin.DB.MoveConds[v]
+				if cname == "" {
+					cname = fmt.Sprintf("COND_%d", v)
+				}
+				cur.ConditionFlags[cname] = true
+				switch cname {
+				case "HEAT_25":
+					if cur.HeatCost < 25 {
+						cur.HeatCost = 25
+					}
+				case "HEAT_50":
+					if cur.HeatCost < 50 {
+						cur.HeatCost = 50
+					}
+				case "HEAT_100":
+					cur.HeatCost = 100
+				case "OVERDRIVE":
+					cur.RequiresOD = true
+					cur.IsODVariant = true
+				case "ASTRAL", "UNLIMITED", "STORY_FLAG_ON", "CD_DEBUG_SKILL":
+					cur.IsStoryOrDebug = true
+				case "AIR_ONLY":
+					if cur.Kind == KindUnknown {
+						cur.Kind = KindAirSpecial
+					}
+				case "MAGATAMA_4":
+					// Hakumen's 4-Magatama Distortion Drives act as his 50-meter Supers
+					if cur.HeatCost < 50 {
+						cur.HeatCost = 50
+					}
+				case "TOUCH_WALL", "TOUCH_SCREENEDGE", "KNOCKED_DOWN1", "KNOCKED_DOWN2",
+					"SLOT_4", "SLOT_5", "SLOT_6", "SLOT_7", "SLOT_8", "SLOT_9", "SLOT_10", "SLOT_11",
+					"SLOT_4_IS_1", "SLOT_31", "SLOT_32", "SLOT_33", "SLOT_34":
+					cur.HasSpecialCond = true
+				}
+				// PreSkillCheckID0 is default stance (e.g. Litchi Staff Held); ID1+ are alternate stances
+				if strings.HasPrefix(cname, "PreSkillCheckID") && cname != "PreSkillCheckID0" {
+					cur.HasSpecialCond = true
+				}
+				if v == 12412 {
+					cur.IsStoryOrDebug = true
+				}
+			}
+		}
+	}
+
+	// 2. Analyze every registered skill's @State (+ spawned objects + enterState follow-ups)
+	for _, name := range db.MoveOrder {
+		m := db.Moves[name]
+		if m.IsStoryOrDebug {
+			continue
+		}
+		st := mainStates[m.StateName]
+		if st == nil {
+			st = mainStates[m.SkillName]
+			m.StateName = m.SkillName
+		}
+		if st == nil {
+			continue
+		}
+		analyzeMoveState(m, st, mainStates, mainSubs, eaStates, hbs)
+	}
+
+	// 3. Resolve SharedGatling inheritance
+	for _, name := range db.MoveOrder {
+		m := db.Moves[name]
+		if m.SharedGatling != "" {
+			if base, ok := db.Moves[m.SharedGatling]; ok {
+				for _, c := range base.HitOrBlockCancels {
+					m.HitOrBlockCancels = appendUniqueStr(m.HitOrBlockCancels, c)
+				}
+				for _, c := range base.HitCancels {
+					m.HitCancels = appendUniqueStr(m.HitCancels, c)
+				}
+				if base.CanJumpCancel {
+					m.CanJumpCancel = true
+				}
+				if base.CanSpecialCancel {
+					m.CanSpecialCancel = true
+				}
+				if base.CanSuperCancel {
+					m.CanSuperCancel = true
+				}
+			}
+		}
+	}
+
+	return db
+}
+
+type parsedStateMetrics struct {
+	Kind              MoveKind
+	Hits              []HitSpec
+	AttackLevel       int
+	StarterRating     int
+	HeatCost          int
+	StartupFrames     int
+	ActiveFrames      int
+	RecoveryFrames    int
+	TotalFrames       int
+	ReachMaxX         int
+	ReachMinX         int
+	HasHitbox         bool
+	Hitstun           int
+	AirUntechable     int
+	AirPushbackX      int
+	AirPushbackY      int
+	GroundHitReaction int
+	AirHitReaction    int
+	Wallbounce        bool
+	Groundbounce      bool
+	FreezeTime        int
+	Stagger           int
+	Crumple           int
+	HardKnockdown     bool
+	Restand           bool
+	IsLow             bool
+	IsOverhead        bool
+	IsInvuln          bool
+	HitOrBlockCancels []string
+	HitCancels        []string
+	WhiffCancels      []string
+	CanJumpCancel     bool
+	SpecialCancelSet  bool
+	CanSpecialCancel  bool
+	CanSuperCancel    bool
+}
+
+func defaultMinDmgForKind(k MoveKind, isOD bool) int {
+	switch k {
+	case KindGroundSuper, KindAirSuper:
+		if isOD {
+			return 25
+		}
+		return 20
+	case KindGroundSpecial, KindAirSpecial:
+		return 15
+	default:
+		return 10
+	}
+}
+
+func analyzeMoveState(
+	m *GameMove,
+	st *rawState,
+	mainStates map[string]*rawState,
+	mainSubs map[string]*rawState,
+	eaStates map[string]*rawState,
+	hbs map[string]jonbin.Envelope,
+) {
+	visited := make(map[string]bool)
+	pm := parseStateRecursive(st, mainStates, mainSubs, eaStates, hbs, m.IsODVariant, 0, visited)
+
+	// Fallback kind classification from skill name/conditions if AttackDefaults_* wasn't explicit
+	if pm.Kind == KindUnknown {
+		isAir := m.ConditionFlags["AIR_ONLY"] || strings.HasPrefix(m.SkillName, "NmlAtkAIR") || strings.HasPrefix(m.SkillName, "Air")
+		switch {
+		case strings.Contains(m.SkillName, "Throw"):
+			pm.Kind = KindThrow
+		case strings.Contains(m.SkillName, "Astral"):
+			pm.Kind = KindAstral
+		case m.HeatCost >= 50 || pm.HeatCost >= 50 || strings.Contains(m.SkillName, "Ultimate") || strings.HasPrefix(m.SkillName, "DD"):
+			if isAir {
+				pm.Kind = KindAirSuper
+			} else {
+				pm.Kind = KindGroundSuper
+			}
+		case strings.HasPrefix(m.SkillName, "NmlAtk"):
+			if isAir {
+				pm.Kind = KindAirNormal
+			} else {
+				pm.Kind = KindGroundNormal
+			}
+		default:
+			if isAir {
+				pm.Kind = KindAirSpecial
+			} else {
+				pm.Kind = KindGroundSpecial
+			}
+		}
+	}
+
+	if m.ConditionFlags["AIR_ONLY"] && !pm.Kind.IsAir() {
+		switch pm.Kind {
+		case KindGroundNormal:
+			pm.Kind = KindAirNormal
+		case KindGroundSpecial:
+			pm.Kind = KindAirSpecial
+		case KindGroundSuper:
+			pm.Kind = KindAirSuper
+		}
+	}
+
+	m.Kind = pm.Kind
+	if pm.HeatCost > m.HeatCost {
+		m.HeatCost = pm.HeatCost
+	}
+	if m.Kind == KindAstral || m.HeatCost >= 100 {
+		m.IsStoryOrDebug = true
+		return
+	}
+	if m.Kind.IsSuper() && m.HeatCost == 0 {
+		m.HeatCost = 50
+	}
+
+	// Normalize MinDmgPct on each hit
+	minDef := defaultMinDmgForKind(m.Kind, m.IsODVariant)
+	rawTotal := 0
+	for i := range pm.Hits {
+		if pm.Hits[i].MinDmgPct <= 0 {
+			pm.Hits[i].MinDmgPct = minDef
+		}
+		if pm.Hits[i].AttackP1 <= 0 {
+			pm.Hits[i].AttackP1 = 100
+		}
+		if pm.Hits[i].AttackP2 <= 0 {
+			pm.Hits[i].AttackP2 = 100
+		}
+		if pm.Hits[i].SMP <= 0 {
+			pm.Hits[i].SMP = 85
+		}
+		rawTotal += pm.Hits[i].Damage
+	}
+
+	m.Hits = pm.Hits
+	m.TotalRawDamage = rawTotal
+	m.AttackLevel = pm.AttackLevel
+	m.StarterRating = pm.StarterRating
+	m.StartupFrames = pm.StartupFrames
+	if m.StartupFrames <= 0 {
+		if m.Kind.IsNormal() {
+			m.StartupFrames = 8
+		} else {
+			m.StartupFrames = 13
+		}
+	}
+	m.ActiveFrames = pm.ActiveFrames
+	m.RecoveryFrames = pm.RecoveryFrames
+	m.TotalFrames = pm.TotalFrames
+	m.ReachMaxX = pm.ReachMaxX
+	m.ReachMinX = pm.ReachMinX
+	m.HasHitbox = pm.HasHitbox
+
+	// Default Hitstun / AirUntechable from BBCF AttackLevel table if not explicitly overridden
+	m.Hitstun = pm.Hitstun
+	if m.Hitstun <= 0 {
+		lvlStun := []int{12, 14, 16, 19, 22, 25}
+		lvl := m.AttackLevel
+		if lvl < 0 {
+			lvl = 1
+		}
+		if lvl >= len(lvlStun) {
+			lvl = len(lvlStun) - 1
+		}
+		m.Hitstun = lvlStun[lvl]
+	}
+	m.AirUntechable = pm.AirUntechable
+	if m.AirUntechable <= 0 {
+		m.AirUntechable = 16 + m.AttackLevel*4
+	}
+	m.AirPushbackX = pm.AirPushbackX
+	m.AirPushbackY = pm.AirPushbackY
+	m.GroundedHitReaction = pm.GroundHitReaction
+	m.AirHitReaction = pm.AirHitReaction
+	m.Wallbounce = pm.Wallbounce
+	m.Groundbounce = pm.Groundbounce
+	m.FreezeTime = pm.FreezeTime
+	m.Stagger = pm.Stagger
+	m.Crumple = pm.Crumple
+	m.HardKnockdown = pm.HardKnockdown
+	m.Restand = pm.Restand
+	m.IsLow = pm.IsLow
+	m.IsOverhead = pm.IsOverhead
+	m.IsInvuln = pm.IsInvuln
+
+	m.HitOrBlockCancels = pm.HitOrBlockCancels
+	m.HitCancels = pm.HitCancels
+	m.WhiffCancels = pm.WhiffCancels
+	m.CanJumpCancel = pm.CanJumpCancel
+
+	// Default Special/Super cancel rules in BBCF
+	if pm.SpecialCancelSet {
+		m.CanSpecialCancel = pm.CanSpecialCancel
+	} else {
+		m.CanSpecialCancel = m.Kind.IsNormal()
+	}
+	m.CanSuperCancel = pm.CanSuperCancel || m.Kind.IsNormal() || m.Kind.IsSpecial()
+
+	// Launcher detection strictly from BBCF physics + cancel flags!
+	// Reactions 4..11 in BBCF are launch/tumble/blowback/knockdown states; AirPushbackY >= 14000 lifts opponent cleanly.
+	if !m.Kind.IsAir() && !m.HardKnockdown {
+		if (m.CanJumpCancel && (m.AirPushbackY >= 12000 || m.GroundHitReactionIsLaunch() || strings.HasSuffix(m.SkillName, "2C") || strings.HasSuffix(m.SkillName, "6A"))) ||
+			(m.AirPushbackY >= 16000 && m.AirUntechable >= 22) ||
+			m.Groundbounce || m.Wallbounce {
+			m.IsLauncher = true
+		}
+	}
+
+	// Juggle/pickup continuation window strictly from REAL BBCF engine properties:
+	// Freeze (Jin Ice!), Wallbounce, Groundbounce, Stagger >= 22, Crumple >= 20, or Restand!
+	if !m.HardKnockdown && !m.Kind.IsSuper() && m.TotalRawDamage > 0 {
+		if m.FreezeTime >= 22 || m.Wallbounce || m.Groundbounce || m.Stagger >= 22 || m.Crumple >= 20 || m.Restand {
+			m.AllowsJugglePickup = true
+		}
+	}
+}
+
+func (m *GameMove) GroundHitReactionIsLaunch() bool {
+	return m.GroundedHitReaction >= 4 && m.GroundedHitReaction <= 11
+}
+
+// parseStateRecursive extracts hits, physics, cancels, spawned projectiles (scr_XXea.bin),
+// and chained enterState follow-ups directly from raw BBCF bytecode.
+func parseStateRecursive(
+	st *rawState,
+	mainStates map[string]*rawState,
+	mainSubs map[string]*rawState,
+	eaStates map[string]*rawState,
+	hbs map[string]jonbin.Envelope,
+	allowODBranch bool,
+	depth int,
+	visited map[string]bool,
+) parsedStateMetrics {
+	var pm parsedStateMetrics
+	if st == nil || depth > 3 || visited[st.Name] {
+		return pm
+	}
+	visited[st.Name] = true
+	defer delete(visited, st.Name)
+
+	curDmg := 0
+	curDmgMult := 100
+	curP1 := 100
+	curP2 := 100
+	curMinDmg := 0
+	curSMP := 85
+	curSinglePro := false
+	noAttackAction := false
+	attackOff := false
+	noAttackThisSprite := false
+	inRecovery := false
+	seenActive := false
+	seenRefresh := false
+	hitConsumed := false
+
+	// Exact BBScript control-flow tracking:
+	//   If(t, v) ... endIf() [Else() ... endElse()]
+	//   ifNot(t, v) ... endIfNot() [Else() ... endElse()]
+	// Track slots holding Overdrive flag via StoreValue(2, dst, 2, 110) so Ragna Shot() picks
+	// 408_dog (normal) vs 408_dogD (OD), NEVER both!
+	odAliasSlots := map[int]bool{110: true}
+	type branchFrame struct {
+		isElse bool
+		skip   bool
+	}
+	branchStack := make([]branchFrame, 0, 8)
+	lastEndedIfWasTaken := false
+	skipDepth := 0
+	uponStack := make([]int, 0, 8)
+	inEventUpon := func() bool {
+		for _, u := range uponStack {
+			if u != 0 {
+				return true
+			}
+		}
+		return false
+	}
+
+	// Track secondary hit damage inside upon(3) for multi-hit projectile loops (e.g., Jin UltimateSlashShotObj)
+	secondaryUponDmg := 0
+	loopHitLimit := 0
+	hasHitLoop := false
+	createdObjects := make([]string, 0, 4)
+	enteredStates := make([]string, 0, 4)
+	firstSpriteSeen := false
+	seenConditionalBranch := false
+
+	recordHit := func() {
+		if noAttackAction || attackOff || curDmg <= 0 {
+			return
+		}
+		effDmg := curDmg
+		if curDmgMult > 0 && curDmgMult != 100 {
+			effDmg = (effDmg * curDmgMult) / 100
+		}
+		if effDmg <= 0 {
+			return
+		}
+		if len(pm.Hits) >= 12 {
+			return
+		}
+		pm.Hits = append(pm.Hits, HitSpec{
+			Damage:          effDmg,
+			AttackP1:        curP1,
+			AttackP2:        curP2,
+			MinDmgPct:       curMinDmg,
+			SMP:             curSMP,
+			SingleProration: curSinglePro,
+		})
+	}
+
+	for _, ins := range st.Insns {
+		// Track StoreValue(2, dst, 2, 110) copying IsInOverdrive into a local slot
+		if ins.Opcode == bbtools.OpStoreValue && skipDepth == 0 {
+			a0, _ := ins.PayloadI32(0)
+			a1, _ := ins.PayloadI32(1)
+			a2, _ := ins.PayloadI32(2)
+			a3, _ := ins.PayloadI32(3)
+			if a0 == 2 && a2 == 2 && odAliasSlots[a3] {
+				odAliasSlots[a1] = true
+			}
+		}
+
+		// Track If / EndIf / IfNot / EndIfNot / Else / EndElse
+		if ins.Opcode == bbtools.OpIf {
+			v0, _ := ins.PayloadI32(0)
+			v1, _ := ins.PayloadI32(1)
+			skip := false
+			if v0 == 2 && odAliasSlots[v1] {
+				skip = !allowODBranch
+			} else if v0 == 2 && (v1 == 116 || v1 == 137) {
+				// 116 = Boss/Unlimited, 137 = Stylish scaling check
+				skip = true
+			} else if len(branchStack) > 0 && seenConditionalBranch {
+				// Inside multi-way conditional variant checks (charge/direction), avoid stacking duplicate variants
+				skip = true
+			}
+			branchStack = append(branchStack, branchFrame{isElse: false, skip: skip})
+			if skip {
+				skipDepth++
+			}
+			continue
+		}
+		if ins.Opcode == bbtools.OpIfNot {
+			v0, _ := ins.PayloadI32(0)
+			v1, _ := ins.PayloadI32(1)
+			skip := false
+			if v0 == 2 && odAliasSlots[v1] {
+				skip = allowODBranch
+			}
+			branchStack = append(branchStack, branchFrame{isElse: false, skip: skip})
+			if skip {
+				skipDepth++
+			}
+			continue
+		}
+		if ins.Opcode == bbtools.OpEndIf || ins.Opcode == bbtools.OpEndIfNot {
+			if len(branchStack) > 0 {
+				top := branchStack[len(branchStack)-1]
+				branchStack = branchStack[:len(branchStack)-1]
+				if top.skip {
+					skipDepth--
+					lastEndedIfWasTaken = false
+				} else {
+					lastEndedIfWasTaken = true
+				}
+			}
+			continue
+		}
+		if ins.Opcode == bbtools.OpElse {
+			// Else executes ONLY when the immediately preceding If/IfNot was NOT taken!
+			skip := lastEndedIfWasTaken
+			branchStack = append(branchStack, branchFrame{isElse: true, skip: skip})
+			if skip {
+				skipDepth++
+			}
+			continue
+		}
+		if ins.Opcode == bbtools.OpEndElse {
+			if len(branchStack) > 0 {
+				top := branchStack[len(branchStack)-1]
+				branchStack = branchStack[:len(branchStack)-1]
+				if top.skip {
+					skipDepth--
+				}
+			}
+			lastEndedIfWasTaken = false
+			continue
+		}
+
+		// Track upon / endUpon
+		if ins.Opcode == bbtools.OpUpon {
+			u, _ := ins.PayloadI32(0)
+			uponStack = append(uponStack, u)
+			continue
+		}
+		if ins.Opcode == bbtools.OpEndUpon {
+			if len(uponStack) > 0 {
+				uponStack = uponStack[:len(uponStack)-1]
+			}
+			continue
+		}
+
+		if skipDepth > 0 {
+			continue
+		}
+
+		// Event upon handlers (e.g., upon(3) damage override on hit 2+, upon(12) hit limit counter)
+		if inEventUpon() {
+			topUpon := uponStack[len(uponStack)-1]
+			switch ins.Opcode {
+			case bbtools.OpDamage:
+				if d, ok := ins.PayloadI32(0); ok && d > 0 && (topUpon == 3 || topUpon == 11 || topUpon == 12) {
+					secondaryUponDmg = d
+				}
+			case bbtools.OpOperateTwoOperands:
+				// Pattern: OperateTwoOperands(12, 2, var, 0, N) -> compare hit count == N -> EndAttack/SendToLabel
+				opType, _ := ins.PayloadI32(0)
+				val, _ := ins.PayloadI32(4)
+				if opType >= 9 && opType <= 14 && val >= 2 && val <= 16 && (topUpon == 10 || topUpon == 11 || topUpon == 12) {
+					loopHitLimit = val
+				}
+			case bbtools.OpEnterState:
+				// Follow-up state on hit/throw (upon 10/11/12/32/etc.)
+				if target, ok := ins.PayloadStr32(0); ok && target != "" && target != st.Name {
+					if topUpon == 10 || topUpon == 11 || topUpon == 12 || topUpon == 32 {
+						enteredStates = appendUniqueStr(enteredStates, target)
+					}
+				}
+			}
+			continue
+		}
+
+		switch ins.Opcode {
+		case bbtools.OpAtkDefStandNormal, bbtools.OpAtkDefCrouchNormal, bbtools.OpAtkDefSweep:
+			if pm.Kind == KindUnknown {
+				pm.Kind = KindGroundNormal
+			}
+			if ins.Opcode == bbtools.OpAtkDefSweep {
+				pm.IsLow = true
+			}
+		case bbtools.OpAtkDefAirNormal:
+			if pm.Kind == KindUnknown {
+				pm.Kind = KindAirNormal
+			}
+		case bbtools.OpAtkDefStandSpecial, bbtools.OpAtkDefSpecProj:
+			if pm.Kind == KindUnknown {
+				pm.Kind = KindGroundSpecial
+			}
+		case bbtools.OpAtkDefAirSpecial:
+			if pm.Kind == KindUnknown {
+				pm.Kind = KindAirSpecial
+			}
+		case bbtools.OpAtkDefStandSuper, bbtools.OpAtkDefSuperProj:
+			pm.Kind = KindGroundSuper
+		case bbtools.OpAtkDefAirSuper:
+			pm.Kind = KindAirSuper
+		case bbtools.OpAtkDefGroundThrow, bbtools.OpAtkDefAirThrow, bbtools.OpAtkDefGrab, bbtools.OpAtkDefThrow:
+			if pm.Kind == KindUnknown {
+				pm.Kind = KindThrow
+			}
+		case bbtools.OpAtkDefAstral, bbtools.OpAtkDefAirAstral, bbtools.OpAtkDefAstralProj:
+			pm.Kind = KindAstral
+
+		case bbtools.OpAttackLevel:
+			if v, ok := ins.PayloadI32(0); ok && v > pm.AttackLevel {
+				pm.AttackLevel = v
+			}
+		case bbtools.OpDamage:
+			if v, ok := ins.PayloadI32(0); ok {
+				curDmg = v
+			}
+		case bbtools.OpResetDamage:
+			curDmg = 0
+		case bbtools.OpDamageMultiplier:
+			if v, ok := ins.PayloadI32(0); ok && v > 0 {
+				curDmgMult = v
+			}
+		case bbtools.OpAttackP1:
+			if v, ok := ins.PayloadI32(0); ok && v > 0 {
+				curP1 = v
+			}
+		case bbtools.OpAttackP2:
+			if v, ok := ins.PayloadI32(0); ok && v > 0 {
+				curP2 = v
+			}
+		case bbtools.OpMinimumDamage:
+			if v, ok := ins.PayloadI32(0); ok && v > 0 {
+				curMinDmg = v
+			}
+		case bbtools.OpSameMoveProration:
+			if v, ok := ins.PayloadI32(0); ok && v > 0 {
+				curSMP = v
+			}
+		case bbtools.OpSingleProration:
+			if v, ok := ins.PayloadI32(0); ok {
+				curSinglePro = (v != 0)
+			}
+		case bbtools.OpStarterRating:
+			if v, ok := ins.PayloadI32(0); ok {
+				pm.StarterRating = v
+			}
+		case bbtools.OpNoAttackDuringAction:
+			if v, ok := ins.PayloadI32(0); ok {
+				noAttackAction = (v != 0)
+			}
+		case bbtools.OpNoAttackDuringSprite:
+			noAttackThisSprite = true
+		case bbtools.OpRecovery:
+			inRecovery = true
+		case bbtools.OpMaxObjectHits:
+			if v, ok := ins.PayloadI32(0); ok && v >= 1 && v <= 12 {
+				loopHitLimit = v
+			}
+		case bbtools.OpGotoLabel, bbtools.OpGotoLabelIf:
+			hasHitLoop = true
+		case bbtools.OpRefreshHit:
+			// In BBCF engine, RefreshHit() clears the "already hit" lock and re-enables hitbox so the
+			// NEXT active sprite deals damage using any Damage()/AttackP2() set after RefreshHit()!
+			attackOff = false
+			hitConsumed = false
+			seenRefresh = true
+		case bbtools.OpHeatChange:
+			if v, ok := ins.PayloadI32(0); ok && v < 0 {
+				cost := (-v) / 100
+				if cost > pm.HeatCost {
+					pm.HeatCost = cost
+				}
+			}
+		case bbtools.OpHitstun:
+			if v, ok := ins.PayloadI32(0); ok && v > pm.Hitstun {
+				pm.Hitstun = v
+			}
+		case bbtools.OpAirUntechableTime:
+			if v, ok := ins.PayloadI32(0); ok && v > pm.AirUntechable {
+				pm.AirUntechable = v
+			}
+		case bbtools.OpAirPushbackX:
+			if v, ok := ins.PayloadI32(0); ok {
+				pm.AirPushbackX = v
+			}
+		case bbtools.OpAirPushbackY:
+			if v, ok := ins.PayloadI32(0); ok && v > pm.AirPushbackY {
+				pm.AirPushbackY = v
+			}
+		case bbtools.OpGroundedHitReaction:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 {
+				pm.GroundHitReaction = v
+			}
+		case bbtools.OpAirHitReaction:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 {
+				pm.AirHitReaction = v
+			}
+		case bbtools.OpWallbounce:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 {
+				pm.Wallbounce = true
+			}
+		case bbtools.OpGroundbounce:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 {
+				pm.Groundbounce = true
+			}
+		case bbtools.OpFreezeTime:
+			if v, ok := ins.PayloadI32(0); ok && v > pm.FreezeTime {
+				pm.FreezeTime = v
+			}
+		case bbtools.OpStagger:
+			if v, ok := ins.PayloadI32(0); ok && v > pm.Stagger {
+				pm.Stagger = v
+			}
+		case bbtools.OpCrumple:
+			if v, ok := ins.PayloadI32(0); ok && v > pm.Crumple {
+				pm.Crumple = v
+			}
+		case bbtools.OpHardKnockdown:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 {
+				pm.HardKnockdown = true
+			}
+		case bbtools.OpRestand:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 {
+				pm.Restand = true
+			}
+		case bbtools.OpAttackLowAttr:
+			if v, ok := ins.PayloadI32(0); ok && v > 0 {
+				pm.IsLow = true
+			}
+		case bbtools.OpAttackHighAttr:
+			if v, ok := ins.PayloadI32(0); ok && v > 0 {
+				pm.IsOverhead = true
+			}
+		case bbtools.OpInvincibility:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 && !seenActive {
+				pm.IsInvuln = true
+			}
+		case bbtools.OpAddChain:
+			if target, ok := ins.PayloadStr32(0); ok && target != "" {
+				pm.HitOrBlockCancels = appendUniqueStr(pm.HitOrBlockCancels, target)
+			}
+		case bbtools.OpHitCancel:
+			if target, ok := ins.PayloadStr32(0); ok && target != "" {
+				pm.HitCancels = appendUniqueStr(pm.HitCancels, target)
+			}
+		case bbtools.OpAddFlexChain:
+			if target, ok := ins.PayloadStr32(0); ok && target != "" {
+				pm.WhiffCancels = appendUniqueStr(pm.WhiffCancels, target)
+			}
+		case bbtools.OpHitOrBlockJumpCancel, bbtools.OpHitJumpCancel:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 {
+				pm.CanJumpCancel = true
+			}
+		case bbtools.OpHitOrBlockSpecCancel, bbtools.OpHitSpecialCancel, bbtools.OpGroundSpecCancel, bbtools.OpGroundHitSpecCancel:
+			if v, ok := ins.PayloadI32(0); ok {
+				pm.SpecialCancelSet = true
+				pm.CanSpecialCancel = (v != 0)
+			}
+		case bbtools.OpAttackOff:
+			attackOff = true
+		case bbtools.OpCallSubroutine:
+			if subName, ok := ins.PayloadStr32(0); ok && subName != "" && depth < 2 {
+				lowSub := strings.ToLower(subName)
+				if !allowODBranch && strings.Contains(lowSub, "overdrive") {
+					continue
+				}
+				if subSt := mainSubs[subName]; subSt != nil {
+					sub := parseStateRecursive(subSt, mainStates, mainSubs, eaStates, hbs, allowODBranch, depth+1, visited)
+					for _, c := range sub.HitOrBlockCancels {
+						pm.HitOrBlockCancels = appendUniqueStr(pm.HitOrBlockCancels, c)
+					}
+					for _, c := range sub.HitCancels {
+						pm.HitCancels = appendUniqueStr(pm.HitCancels, c)
+					}
+					for _, c := range sub.WhiffCancels {
+						pm.WhiffCancels = appendUniqueStr(pm.WhiffCancels, c)
+					}
+					if sub.CanJumpCancel {
+						pm.CanJumpCancel = true
+					}
+					if sub.SpecialCancelSet {
+						pm.SpecialCancelSet = true
+						pm.CanSpecialCancel = sub.CanSpecialCancel
+					}
+					if sub.FreezeTime > pm.FreezeTime {
+						pm.FreezeTime = sub.FreezeTime
+					}
+					if sub.Wallbounce {
+						pm.Wallbounce = true
+					}
+					if sub.Groundbounce {
+						pm.Groundbounce = true
+					}
+					if sub.HardKnockdown {
+						pm.HardKnockdown = true
+					}
+				}
+			}
+		case bbtools.OpCreateObject:
+			if obj, ok := ins.PayloadStr32(0); ok && obj != "" {
+				if len(branchStack) > 0 {
+					seenConditionalBranch = true
+				}
+				createdObjects = append(createdObjects, obj)
+			}
+		case bbtools.OpEnterState:
+			if target, ok := ins.PayloadStr32(0); ok && target != "" && target != st.Name {
+				if len(branchStack) > 0 {
+					seenConditionalBranch = true
+				}
+				enteredStates = appendUniqueStr(enteredStates, target)
+			}
+		case bbtools.OpEnterStateIfThrow:
+			if target, ok := ins.PayloadStr32(0); ok && target != "" && target != st.Name {
+				enteredStates = appendUniqueStr(enteredStates, target)
+			}
+		case bbtools.OpSprite:
+			spName, _ := ins.PayloadStr32(0)
+			dur, _ := ins.PayloadI32(8) // 32 bytes string + int32 duration
+			if dur < 0 {
+				dur = 0
+			}
+			if dur > 60 {
+				dur = 60
+			}
+			firstSpriteSeen = true
+			pm.TotalFrames += dur
+			if inRecovery {
+				pm.RecoveryFrames += dur
+			} else {
+				hasHB := false
+				if !noAttackAction && !noAttackThisSprite && hbs != nil {
+					if env, ok := hbs[spName]; ok {
+						hasHB = true
+						pm.HasHitbox = true
+						fwdFar := int(math.Round(-env.MinX*1000.0/10000.0)) * 10000
+						fwdNear := int(math.Round(-env.MaxX*1000.0/10000.0)) * 10000
+						if fwdFar > pm.ReachMaxX {
+							pm.ReachMaxX = fwdFar
+						}
+						if pm.ReachMinX == 0 || fwdNear < pm.ReachMinX {
+							pm.ReachMinX = fwdNear
+						}
+					}
+				}
+				if hasHB || (pm.Kind.IsSuper() && seenRefresh && !hitConsumed && !attackOff && !noAttackAction && curDmg > 0) {
+					if !seenActive {
+						seenActive = true
+					}
+					pm.ActiveFrames += dur
+					if !hitConsumed && curDmg > 0 {
+						recordHit()
+						hitConsumed = true
+					}
+				} else if !seenActive {
+					pm.StartupFrames += dur
+				}
+			}
+			noAttackThisSprite = false
+		}
+	}
+
+	// If Damage() was set on an attacking state without matching a .jonbin sprite key (e.g., EA projectile or throw),
+	// still record its primary hit(s)!
+	if !hitConsumed && !noAttackAction && curDmg > 0 && (firstSpriteSeen || depth > 0) {
+		recordHit()
+		hitConsumed = true
+	}
+
+	// Handle bounded multi-hit projectile loops (e.g., Jin UltimateSlashShotObj: hit 1 = 1600, hits 2..5 = 400!)
+	if hasHitLoop && loopHitLimit > 1 && len(pm.Hits) > 0 {
+		baseHit := pm.Hits[0]
+		subDmg := baseHit.Damage
+		if secondaryUponDmg > 0 {
+			subDmg = secondaryUponDmg
+		}
+		targetHits := loopHitLimit
+		if targetHits > 10 {
+			targetHits = 10
+		}
+		pm.Hits = pm.Hits[:1]
+		for len(pm.Hits) < targetHits {
+			h := baseHit
+			h.Damage = subDmg
+			pm.Hits = append(pm.Hits, h)
+		}
+	}
+
+	// Resolve spawned attack objects (scr_XXea.bin -> e.g. projectiles, Nu swords, Distortion beams)
+	if depth < 2 && len(createdObjects) > 0 {
+		seenObjCount := make(map[string]int)
+		distinctAttackObjs := 0
+		maxDistinct := 1
+		if pm.Kind.IsSuper() {
+			maxDistinct = 2
+		}
+		for _, objName := range createdObjects {
+			// Cap duplicate spawns of the same object in one state (e.g., 3x UltimateShotOverDrive)
+			maxDup := 1
+			if pm.Kind.IsSuper() {
+				maxDup = 3
+			}
+			if seenObjCount[objName] >= maxDup {
+				continue
+			}
+			objState := eaStates[objName]
+			if objState == nil {
+				objState = mainStates[objName]
+			}
+			if objState == nil {
+				continue
+			}
+			sub := parseStateRecursive(objState, mainStates, mainSubs, eaStates, hbs, allowODBranch, depth+1, visited)
+			if len(sub.Hits) == 0 {
+				continue // Ignore VFX/particle/sound-only helper objects
+			}
+			if seenObjCount[objName] == 0 {
+				if distinctAttackObjs >= maxDistinct {
+					continue
+				}
+				distinctAttackObjs++
+			}
+			seenObjCount[objName]++
+			pm.Hits = append(pm.Hits, sub.Hits...)
+			if sub.AttackLevel > pm.AttackLevel {
+				pm.AttackLevel = sub.AttackLevel
+			}
+			if sub.FreezeTime > pm.FreezeTime {
+				pm.FreezeTime = sub.FreezeTime
+			}
+			if sub.AirUntechable > pm.AirUntechable {
+				pm.AirUntechable = sub.AirUntechable
+			}
+			if sub.AirPushbackY > pm.AirPushbackY {
+				pm.AirPushbackY = sub.AirPushbackY
+			}
+			if sub.Wallbounce {
+				pm.Wallbounce = true
+			}
+			if sub.Groundbounce {
+				pm.Groundbounce = true
+			}
+			if sub.HardKnockdown {
+				pm.HardKnockdown = true
+			}
+			if sub.Stagger > pm.Stagger {
+				pm.Stagger = sub.Stagger
+			}
+			if sub.Crumple > pm.Crumple {
+				pm.Crumple = sub.Crumple
+			}
+			if sub.Restand {
+				pm.Restand = true
+			}
+		}
+	}
+
+	// Resolve enterState follow-ups (e.g., hit-confirm cinematic Distortion followups, command grab slams)
+	if depth < 2 && len(enteredStates) > 0 {
+		mergedEnter := false
+		for _, nextName := range enteredStates {
+			// Avoid recursing into common neutral/landing/recovery states
+			if strings.HasPrefix(nextName, "CmnAct") || strings.Contains(nextName, "End") || strings.Contains(nextName, "Landing") {
+				continue
+			}
+			nextSt := mainStates[nextName]
+			if nextSt == nil {
+				continue
+			}
+			// Only merge at most 1 follow-up attack state per move (prevents summing mutually exclusive branches!)
+			sub := parseStateRecursive(nextSt, mainStates, mainSubs, eaStates, hbs, allowODBranch, depth+1, visited)
+			if !mergedEnter && len(sub.Hits) > 0 && (len(pm.Hits) == 0 || pm.Kind.IsSuper() || pm.Kind == KindThrow) {
+				mergedEnter = true
+				pm.Hits = append(pm.Hits, sub.Hits...)
+				if sub.HardKnockdown {
+					pm.HardKnockdown = true
+				}
+				if sub.Wallbounce {
+					pm.Wallbounce = true
+				}
+				if sub.Groundbounce {
+					pm.Groundbounce = true
+				}
+				if sub.FreezeTime > pm.FreezeTime {
+					pm.FreezeTime = sub.FreezeTime
+				}
+				if sub.AirUntechable > pm.AirUntechable {
+					pm.AirUntechable = sub.AirUntechable
+				}
+				if sub.AirPushbackY > pm.AirPushbackY {
+					pm.AirPushbackY = sub.AirPushbackY
+				}
+			}
+			for _, c := range sub.HitOrBlockCancels {
+				pm.HitOrBlockCancels = appendUniqueStr(pm.HitOrBlockCancels, c)
+			}
+			for _, c := range sub.HitCancels {
+				pm.HitCancels = appendUniqueStr(pm.HitCancels, c)
+			}
+		}
+	}
+
+	if len(pm.Hits) > 16 {
+		pm.Hits = pm.Hits[:16]
+	}
+	return pm
+}
+
+// bbcfHitStepScale is a conservative BBCF combo-step proration curve matching real BBCF scaling.
+var bbcfHitStepScale = []float64{
+	1.00, // Step 0 (hit 1)
+	0.92, // Step 1
+	0.84, // Step 2
+	0.76, // Step 3
+	0.68, // Step 4
+	0.61, // Step 5
+	0.54, // Step 6
+	0.48, // Step 7
+	0.42, // Step 8
+	0.37, // Step 9
+	0.32, // Step 10
+	0.28, // Step 11
+	0.24, // Step 12
+	0.20, // Step 13
+	0.17, // Step 14
+}
+
+func stepProration(step int) float64 {
+	if step < 0 {
+		return 1.0
+	}
+	if step < len(bbcfHitStepScale) {
+		return bbcfHitStepScale[step]
+	}
+	return 0.15
+}
+
+// SimulateCombo runs a faithful BBCF hit-by-hit damage & proration simulation over a move sequence.
+func SimulateCombo(db *MoveDB, steps []ComboStep) *ComboRoute {
+	if db == nil || len(steps) == 0 {
+		return nil
+	}
+	out := &ComboRoute{
+		Starter: steps[0].Skill,
+		Steps:   make([]ComboStep, len(steps)),
+	}
+	copy(out.Steps, steps)
+
+	hitCount := 0
+	proStep := 0
+	initP1 := 1.0
+	cumP2 := 1.0
+	cumSMP := 1.0
+	odActive := false
+	usedCount := make(map[string]int)
+
+	for i := range out.Steps {
+		s := &out.Steps[i]
+		s.StepDamage = 0
+		s.HeatSpent = 0
+
+		if s.Skill == "OD" {
+			odActive = true
+			out.UsesOD = true
+			continue
+		}
+		if s.Skill == "FHighJump" || s.Skill == "FJump" || s.Skill == "AirFDash" || s.Skill == "FDash" {
+			if s.Skill == "FHighJump" || s.Skill == "FJump" || s.Skill == "AirFDash" {
+				out.HasAirRoute = true
+			}
+			continue
+		}
+
+		mv := db.Moves[s.Skill]
+		if mv == nil {
+			continue
+		}
+		if mv.Kind.IsAir() {
+			out.HasAirRoute = true
+		}
+		if mv.IsODVariant {
+			odActive = true
+			out.UsesOD = true
+		}
+		s.HeatSpent = mv.HeatCost
+		out.HeatCost += mv.HeatCost
+
+		isRepeat := usedCount[s.Skill] > 0
+		usedCount[s.Skill]++
+
+		if isRepeat && len(mv.Hits) > 0 {
+			smp := float64(mv.Hits[0].SMP) / 100.0
+			if smp <= 0 || smp > 1.0 {
+				smp = 0.85
+			}
+			cumSMP *= smp
+		}
+
+		moveDmg := 0
+		singlePro := len(mv.Hits) > 0 && mv.Hits[0].SingleProration
+		for hi, h := range mv.Hits {
+			hitCount++
+			var scale float64
+			if hitCount == 1 {
+				scale = 1.0
+				initP1 = float64(h.AttackP1) / 100.0
+				if initP1 <= 0 || initP1 > 1.2 {
+					initP1 = 1.0
+				}
+			} else {
+				scale = initP1 * cumP2 * cumSMP * stepProration(proStep)
+				floorPct := float64(h.MinDmgPct) / 100.0
+				if odActive && mv.Kind.IsSuper() && floorPct < 0.25 {
+					floorPct = 0.25
+				}
+				if scale < floorPct {
+					scale = floorPct
+				}
+			}
+			if odActive {
+				scale *= 1.20
+			}
+			dmg := int(math.Floor(float64(h.Damage) * scale))
+			if dmg < 1 && h.Damage > 0 {
+				dmg = 1
+			}
+			moveDmg += dmg
+
+			if !singlePro || hi == len(mv.Hits)-1 {
+				if h.AttackP2 > 0 && h.AttackP2 < 100 {
+					cumP2 *= float64(h.AttackP2) / 100.0
+				}
+				proStep++
+			}
+		}
+
+		s.StepDamage = moveDmg
+		out.TotalDamage += moveDmg
+		if mv.HardKnockdown {
+			out.EndsHKD = true
+		}
+	}
+	out.TotalHits = hitCount
+	return out
+}
+
+type searchEdge struct {
+	To       string
+	EdgeKind string
+	Bridge   string // Optional intermediate movement node: "FHighJump", "FJump", "OD"
+	Bonus    float64
+}
+
+func decodeExecInput(m *GameMove) {
+	if m == nil {
+		return
+	}
+	// 1. Check standard normal InputCode (btnByte << 8 | dirByte)
+	// dirByte: 0..8 -> ground 1..9; 9..17 -> air j.1..j.9
+	if m.InputCode >= 256 && m.InputCode < 1500 {
+		btnByte := (m.InputCode >> 8) & 0xFF
+		dirByte := m.InputCode & 0xFF
+		btnMask := 0
+		switch btnByte {
+		case 1:
+			btnMask = 16
+		case 2:
+			btnMask = 32
+		case 3:
+			btnMask = 64
+		case 4:
+			btnMask = 128
+		}
+		if btnMask != 0 && dirByte >= 0 && dirByte <= 17 {
+			d := (dirByte % 9) + 1
+			m.ExecMotion = "N"
+			m.ExecDir = d
+			m.ExecBtn = btnMask
+			m.HasValidExec = true
+			return
+		}
+	}
+
+	// 2. Decode Move_Input sequence for specials, rekkas, and Distortion Drives
+	motion := ""
+	btnMask := 0
+	dirHold := 5
+	for _, inp := range m.RawInputs {
+		switch inp {
+		case "INPUT_4HOLD6", "INPUT_45f_4HOLD6", "INPUT_4HOLD646":
+			m.IsChargeMove = true
+			motion = "46"
+		case "INPUT_2HOLD8", "INPUT_45f_2HOLD8", "INPUT_5f_8HOLD2", "INPUT_20f_8HOLD2":
+			m.IsChargeMove = true
+			motion = "28"
+		case "INPUT_4HOLD128":
+			m.IsChargeMove = true
+			motion = "428"
+		case "INPUT_4HOLD1236":
+			motion = "41236"
+		case "INPUT_236", "INPUT_LENIENT_236", "INPUT_STRICT_236":
+			motion = "236"
+		case "INPUT_214", "INPUT_LENIENT_214", "INPUT_STRICT_214":
+			motion = "214"
+		case "INPUT_623", "INPUT_LENIENT_623":
+			motion = "623"
+		case "INPUT_421", "INPUT_LENIENT_421":
+			motion = "421"
+		case "INPUT_22", "INPUT_LENIENT_22", "INPUT_STRICT_22":
+			motion = "22"
+		case "INPUT_41236", "INPUT_LENIENT_41236":
+			motion = "41236"
+		case "INPUT_63214", "INPUT_LENIENT_63214":
+			motion = "63214"
+		case "INPUT_236236", "INPUT_STRICT_236236":
+			motion = "236236"
+		case "INPUT_214214":
+			motion = "214214"
+		case "INPUT_632146", "INPUT_632146or632143", "INPUT_1632143":
+			motion = "632146"
+		case "INPUT_2363214":
+			motion = "2363214"
+		case "INPUT_2141236", "INPUT_641236":
+			motion = "2141236"
+		case "INPUT_421421":
+			motion = "214214"
+		case "INPUT_46", "INPUT_46_2":
+			motion = "46"
+		case "INPUT_28":
+			motion = "28"
+		case "INPUT_66", "INPUT_STRICT_66":
+			motion = "66"
+		case "INPUT_CIRCLE":
+			motion = "360"
+		case "INPUT_2xCIRCLE":
+			motion = "720"
+		case "PRESS_A", "LENIENT_PRESS_A", "HOLD_A", "INPUT_MASH_A":
+			btnMask = 16
+		case "PRESS_B", "LENIENT_PRESS_B", "HOLD_B", "INPUT_MASH_B":
+			btnMask = 32
+		case "PRESS_C", "LENIENT_PRESS_C", "HOLD_C", "INPUT_MASH_C":
+			btnMask = 64
+		case "PRESS_D", "LENIENT_PRESS_D", "HOLD_D", "INPUT_MASH_D":
+			btnMask = 128
+		case "HOLD_2", "HOLD_2or1or3", "PRESS_2", "PRESS_2or1or3":
+			dirHold = 2
+		case "HOLD_3", "HOLD_3or2or6", "PRESS_3", "PRESS_3or2or6":
+			dirHold = 3
+		case "HOLD_4", "HOLD_4or1or7", "PRESS_4", "PRESS_4or1or7":
+			dirHold = 4
+		case "HOLD_6", "HOLD_6or3or9", "PRESS_6", "PRESS_6or3or9":
+			dirHold = 6
+		case "HOLD_8", "HOLD_8or7or9", "PRESS_8", "PRESS_8or7or9":
+			dirHold = 8
+		}
+	}
+
+	if btnMask != 0 {
+		if motion != "" {
+			m.ExecMotion = motion
+			m.ExecDir = 5
+			m.ExecBtn = btnMask
+			m.HasValidExec = true
+			return
+		}
+		// Simple directional button followup (e.g. Jin 214B~C, Celica 5DD, Mai com4_2nd)
+		m.ExecMotion = "N"
+		m.ExecDir = dirHold
+		m.ExecBtn = btnMask
+		m.HasValidExec = true
+		return
+	}
+
+	// 3. Fallback: parse NmlAtk5A / NmlAtkAIR5C naming directly
+	if strings.HasPrefix(m.SkillName, "NmlAtkAIR") {
+		rest := strings.TrimPrefix(m.SkillName, "NmlAtkAIR")
+		if len(rest) == 2 && rest[0] >= '1' && rest[0] <= '9' {
+			if b := btnLetterToMask(rest[1]); b != 0 {
+				m.ExecMotion = "N"
+				m.ExecDir = int(rest[0] - '0')
+				m.ExecBtn = b
+				m.HasValidExec = true
+				return
+			}
+		}
+	} else if strings.HasPrefix(m.SkillName, "NmlAtk") {
+		rest := strings.TrimPrefix(m.SkillName, "NmlAtk")
+		if len(rest) == 2 && rest[0] >= '1' && rest[0] <= '9' {
+			if b := btnLetterToMask(rest[1]); b != 0 {
+				m.ExecMotion = "N"
+				m.ExecDir = int(rest[0] - '0')
+				m.ExecBtn = b
+				m.HasValidExec = true
+				return
+			}
+		}
+	}
+}
+
+func btnLetterToMask(ch byte) int {
+	switch ch {
+	case 'A':
+		return 16
+	case 'B':
+		return 32
+	case 'C':
+		return 64
+	case 'D':
+		return 128
+	}
+	return 0
+}
+
+func isUsableComboMove(m *GameMove, allowMeter int, allowOD bool, allowCharge bool) bool {
+	if m == nil || m.IsStoryOrDebug || m.IsCPUDisabled || m.HasSpecialCond {
+		return false
+	}
+	if !m.HasValidExec || (m.IsChargeMove && !allowCharge) {
+		return false
+	}
+	if m.Kind == KindAstral || m.Kind == KindThrow || m.Kind == KindUnknown {
+		return false
+	}
+	if m.TotalRawDamage <= 0 || len(m.Hits) == 0 {
+		return false
+	}
+	if m.HeatCost > allowMeter {
+		return false
+	}
+	if m.RequiresOD && !allowOD {
+		return false
+	}
+	return true
+}
+
+// buildCancelNeighbors computes all game-data validated next moves from current move `cur`.
+func buildCancelNeighbors(
+	db *MoveDB,
+	cur *GameMove,
+	inAir bool,
+	usedGroundJump bool,
+	usedAirJump bool,
+	usedJugglePickups int,
+	allowJuggle bool,
+	allowCharge bool,
+	usedOD bool,
+	remHeat int,
+	allowOD bool,
+) []searchEdge {
+	if cur == nil {
+		return nil
+	}
+	var edges []searchEdge
+	seen := make(map[string]bool)
+	add := func(to, kind, bridge string, bonus float64) {
+		k := bridge + "|" + to
+		if seen[k] {
+			return
+		}
+		mv := db.Moves[to]
+		if !isUsableComboMove(mv, remHeat, allowOD && (usedOD || bridge == "OD"), allowCharge) {
+			return
+		}
+		// Never cancel into NeutralOnly moves mid-combo
+		if mv.NeutralOnly {
+			return
+		}
+		seen[k] = true
+		edges = append(edges, searchEdge{To: to, EdgeKind: kind, Bridge: bridge, Bonus: bonus})
+	}
+
+	// 1. Direct BBScript chain / hit / whiff cancels
+	for _, t := range cur.HitOrBlockCancels {
+		if mv := db.Moves[t]; mv != nil && mv.Kind.IsAir() == inAir {
+			add(t, "chain", "", 120)
+		}
+	}
+	for _, t := range cur.HitCancels {
+		if mv := db.Moves[t]; mv != nil && mv.Kind.IsAir() == inAir {
+			add(t, "chain", "", 130)
+		}
+	}
+	for _, t := range cur.WhiffCancels {
+		if mv := db.Moves[t]; mv != nil && mv.Kind.IsAir() == inAir {
+			add(t, "chain", "", 140)
+		}
+	}
+
+	// 2. ArcSys StylishModeCancels from MatchInit (real in-game cancel/link transitions!)
+	for _, t := range db.StylishCancels[cur.SkillName] {
+		if t == "FHighJump" || t == "FJump" {
+			if !inAir && !usedGroundJump {
+				for _, candName := range db.MoveOrder {
+					cm := db.Moves[candName]
+					if cm != nil && cm.Kind == KindAirNormal && !cm.FollowupOnly && cm.StartupFrames <= 14 {
+						add(candName, "hjc", t, 110)
+					}
+				}
+			} else if inAir && !usedAirJump {
+				for _, candName := range db.MoveOrder {
+					cm := db.Moves[candName]
+					if cm != nil && cm.Kind == KindAirNormal && !cm.FollowupOnly && cm.StartupFrames <= 13 {
+						add(candName, "jc", "FJump", 100)
+					}
+				}
+			}
+			continue
+		}
+		if mv := db.Moves[t]; mv != nil {
+			if mv.Kind.IsAir() == inAir {
+				add(t, "stylish", "", 115)
+			} else if !inAir && mv.Kind.IsAir() && !usedGroundJump && cur.CanJumpCancel {
+				bridge := "FJump"
+				if cur.IsLauncher {
+					bridge = "FHighJump"
+				}
+				add(t, "hjc", bridge, 115)
+			}
+		}
+	}
+
+	// 3. Jump Cancel (Ground -> FHighJump/FJump -> AirNormal; Air -> FJump -> AirNormal)
+	if cur.CanJumpCancel {
+		if !inAir && !usedGroundJump {
+			bridge := "FJump"
+			if cur.IsLauncher || cur.AirPushbackY >= 12000 || strings.HasSuffix(cur.SkillName, "2C") || strings.HasSuffix(cur.SkillName, "6A") {
+				bridge = "FHighJump"
+			}
+			for _, candName := range db.MoveOrder {
+				cm := db.Moves[candName]
+				if cm != nil && cm.Kind == KindAirNormal && !cm.FollowupOnly && cm.StartupFrames <= 14 {
+					add(candName, "hjc", bridge, 105)
+				}
+			}
+		} else if inAir && !usedAirJump {
+			for _, candName := range db.MoveOrder {
+				cm := db.Moves[candName]
+				if cm != nil && cm.Kind == KindAirNormal && !cm.FollowupOnly && cm.StartupFrames <= 13 {
+					add(candName, "jc", "FJump", 95)
+				}
+			}
+		}
+	}
+
+	// 4. Special Cancel (Normals -> Specials in matching ground/air plane)
+	if cur.CanSpecialCancel {
+		for _, candName := range db.MoveOrder {
+			cm := db.Moves[candName]
+			if cm == nil || !cm.Kind.IsSpecial() || cm.FollowupOnly || cm.NeutralOnly {
+				continue
+			}
+			if cm.Kind.IsAir() != inAir {
+				continue
+			}
+			if cm.StartupFrames > 26 {
+				continue
+			}
+			bonus := 80.0
+			if cm.HardKnockdown {
+				bonus += 90
+			}
+			if cm.HeatCost > 0 {
+				bonus += 60
+			}
+			add(candName, "special", "", bonus)
+		}
+	}
+
+	// 5. Super Cancel (Normals & Specials -> Distortion Drives in matching ground/air plane)
+	// Superflash freezes the opponent, so raw cinematic sprite frames never prevent comboing!
+	if cur.CanSuperCancel && remHeat >= 50 {
+		for _, candName := range db.MoveOrder {
+			cm := db.Moves[candName]
+			if cm == nil || !cm.Kind.IsSuper() || cm.FollowupOnly || cm.NeutralOnly {
+				continue
+			}
+			if cm.Kind.IsAir() != inAir {
+				continue
+			}
+			bonus := 160.0
+			if cm.IsODVariant {
+				bonus += 120
+			}
+			add(candName, "super", "", bonus)
+		}
+	}
+
+	// 6. Overdrive Cancel (Ground heavy normal -> OD -> ground heavy normal / OD Super!)
+	if allowOD && !usedOD && !inAir && cur.Kind == KindGroundNormal && !cur.HardKnockdown &&
+		(cur.AttackLevel >= 3 || cur.TotalRawDamage >= 700) {
+		for _, candName := range db.MoveOrder {
+			cm := db.Moves[candName]
+			if cm == nil || cm.Kind.IsAir() || cm.FollowupOnly || cm.NeutralOnly {
+				continue
+			}
+			if (cm.Kind == KindGroundNormal && cm.AttackLevel >= 2 && cm.StartupFrames <= 14) ||
+				(cm.Kind == KindGroundSuper && cm.HeatCost <= remHeat) {
+				add(candName, "od", "OD", 150)
+			}
+		}
+	}
+
+	// 7. Validated Freeze / Wallbounce / Groundbounce / Restand Pickup (ONLY when allowJuggle is enabled!)
+	if allowJuggle && cur.AllowsJugglePickup && usedJugglePickups < 1 {
+		for _, candName := range db.MoveOrder {
+			cm := db.Moves[candName]
+			if cm == nil || cm.FollowupOnly || cm.NeutralOnly {
+				continue
+			}
+			// Ground pickup after freeze/bounce/stagger/crumple/restand
+			if cm.Kind == KindGroundNormal && cm.StartupFrames <= 13 && cm.TotalRawDamage >= 450 {
+				add(candName, "juggle", "", 70)
+			}
+			// Direct ground Super cash-out on frozen/wallbounced/staggered opponent
+			if cm.Kind == KindGroundSuper && remHeat >= cm.HeatCost {
+				add(candName, "juggle", "", 120)
+			}
+		}
+	}
+
+	return edges
+}
+
+type beamState struct {
+	Steps             []ComboStep
+	LastMove          string
+	InAir             bool
+	UsedGroundJump    bool
+	UsedAirJump       bool
+	UsedJugglePickups int
+	UsedOD            bool
+	UsedMoves         map[string]int
+	UsedInString      map[string]bool // Prevents circular normal loops (5C->2C->5C) within one string; resets on jump/juggle/OD!
+	HeatSpent         int
+	AttackMoves       int
+	UntechBudget      int
+	Route             *ComboRoute
+}
+
+func runBeamSearch(
+	db *MoveDB,
+	starter string,
+	maxHeat int,
+	allowOD bool,
+	allowJuggle bool,
+	allowCharge bool,
+	targetDmg int,
+) *ComboRoute {
+	stMove := db.Moves[starter]
+	if !isUsableComboMove(stMove, maxHeat, allowOD, allowCharge) || stMove.Kind.IsAir() || stMove.FollowupOnly {
+		return nil
+	}
+
+	initStep := []ComboStep{{Skill: starter, EdgeKind: "start"}}
+	initRoute := SimulateCombo(db, initStep)
+	if initRoute == nil {
+		return nil
+	}
+
+	beam := []beamState{{
+		Steps:        initStep,
+		LastMove:     starter,
+		InAir:        false,
+		UsedMoves:    map[string]int{starter: 1},
+		UsedInString: map[string]bool{starter: true},
+		HeatSpent:    stMove.HeatCost,
+		AttackMoves:  1,
+		UntechBudget: 105, // Realistic BBCF hitstun-decay budget (~6-9 attack moves)
+		Route:        initRoute,
+	}}
+
+	var best *ComboRoute
+	if maxHeat == 0 {
+		best = initRoute
+	}
+	const maxDepth = 8
+	const beamWidth = 80
+
+	for depth := 0; depth < maxDepth; depth++ {
+		nextBeam := make([]beamState, 0, beamWidth*3)
+		for _, bs := range beam {
+			curMove := db.Moves[bs.LastMove]
+			if curMove == nil {
+				continue
+			}
+			// Stop extending after a HardKnockdown or Super (unless Super can chain into a followup)
+			if curMove.HardKnockdown || (curMove.Kind.IsSuper() && len(curMove.HitOrBlockCancels) == 0 && len(curMove.HitCancels) == 0) {
+				continue
+			}
+			if bs.UntechBudget <= 8 {
+				continue
+			}
+
+			remHeat := maxHeat - bs.HeatSpent
+			neighbors := buildCancelNeighbors(
+				db, curMove, bs.InAir, bs.UsedGroundJump, bs.UsedAirJump,
+				bs.UsedJugglePickups, allowJuggle, allowCharge, bs.UsedOD, remHeat, allowOD,
+			)
+
+			for _, e := range neighbors {
+				nm := db.Moves[e.To]
+				if nm == nil {
+					continue
+				}
+				resetsString := e.Bridge != "" || e.EdgeKind == "juggle"
+				// Never repeat the same normal inside one continuous string (unless MaxChain > 1 on self-chain like 5A>5A)
+				if !resetsString && bs.UsedInString[e.To] {
+					if !(nm.MaxChain > 1 && bs.LastMove == e.To && bs.UsedMoves[e.To] < 2) {
+						continue
+					}
+				}
+				// Global cap: max 2 uses of any normal across entire combo, max 1 of any special/super
+				maxUses := 2
+				if nm.DisallowSame || nm.Kind.IsSpecial() || nm.Kind.IsSuper() {
+					maxUses = 1
+				}
+				if bs.UsedMoves[e.To] >= maxUses {
+					continue
+				}
+				if bs.HeatSpent+nm.HeatCost > maxHeat {
+					continue
+				}
+
+				newSteps := make([]ComboStep, len(bs.Steps), len(bs.Steps)+2)
+				copy(newSteps, bs.Steps)
+				newInAir := bs.InAir
+				newGroundJump := bs.UsedGroundJump
+				newAirJump := bs.UsedAirJump
+				newJuggles := bs.UsedJugglePickups
+				newOD := bs.UsedOD
+				budgetCost := 13
+
+				if e.Bridge != "" {
+					newSteps = append(newSteps, ComboStep{Skill: e.Bridge, EdgeKind: e.EdgeKind})
+					switch e.Bridge {
+					case "FHighJump":
+						newInAir = true
+						newGroundJump = true
+						budgetCost += 4
+					case "FJump":
+						if !bs.InAir {
+							newInAir = true
+							newGroundJump = true
+						} else {
+							newAirJump = true
+						}
+						budgetCost += 4
+					case "OD":
+						newOD = true
+						budgetCost -= 10 // OD Cancel freezes combo decay & grants bonus hitstun!
+					}
+				}
+				if e.EdgeKind == "juggle" {
+					newInAir = nm.Kind.IsAir()
+					newJuggles++
+					budgetCost += 12
+				} else if nm.Kind.IsAir() {
+					newInAir = true
+				}
+				if nm.Kind.IsSuper() {
+					budgetCost += 8
+				}
+
+				newSteps = append(newSteps, ComboStep{Skill: e.To, EdgeKind: e.EdgeKind})
+				sim := SimulateCombo(db, newSteps)
+				if sim == nil {
+					continue
+				}
+
+				// Score route: primarily real BBCF scaled damage, with reliability bonuses for
+				// direct cancels, Hard Knockdown enders, reaching target damage cleanly, and penalizing needless bloat.
+				score := float64(sim.TotalDamage) + e.Bonus
+				if sim.EndsHKD {
+					score += 180
+				}
+				if sim.TotalDamage >= targetDmg {
+					score += 250
+				}
+				if maxHeat > 0 && sim.HeatCost > 0 {
+					score += 260 // Encourage real meter cash-out routes in metered search
+				}
+				if e.EdgeKind == "juggle" {
+					score -= 120 // Prefer guaranteed direct cancels over tight bounce/freeze pickups when damage is close
+				}
+				score -= float64(bs.AttackMoves) * 32.0 // Favor tighter, higher-damage-per-hit routes
+				sim.Score = score
+
+				// For metered search, require actually spending meter (HeatCost > 0) for best selection if possible!
+				qualifies := (maxHeat == 0) || (sim.HeatCost > 0)
+				if qualifies && (best == nil || sim.TotalDamage > best.TotalDamage ||
+					(sim.TotalDamage == best.TotalDamage && sim.Score > best.Score)) {
+					best = sim
+				}
+
+				usedCopy := make(map[string]int, len(bs.UsedMoves)+1)
+				for k, v := range bs.UsedMoves {
+					usedCopy[k] = v
+				}
+				usedCopy[e.To]++
+
+				strCopy := make(map[string]bool, len(bs.UsedInString)+1)
+				if !resetsString {
+					for k, v := range bs.UsedInString {
+						strCopy[k] = v
+					}
+				}
+				strCopy[e.To] = true
+
+				nextBeam = append(nextBeam, beamState{
+					Steps:             newSteps,
+					LastMove:          e.To,
+					InAir:             newInAir,
+					UsedGroundJump:    newGroundJump,
+					UsedAirJump:       newAirJump,
+					UsedJugglePickups: newJuggles,
+					UsedOD:            newOD,
+					UsedMoves:         usedCopy,
+					UsedInString:      strCopy,
+					HeatSpent:         bs.HeatSpent + nm.HeatCost,
+					AttackMoves:       bs.AttackMoves + 1,
+					UntechBudget:      bs.UntechBudget - budgetCost,
+					Route:             sim,
+				})
+			}
+		}
+
+		if len(nextBeam) == 0 {
+			break
+		}
+		sort.Slice(nextBeam, func(i, j int) bool {
+			return nextBeam[i].Route.Score > nextBeam[j].Route.Score
+		})
+		if len(nextBeam) > beamWidth {
+			nextBeam = nextBeam[:beamWidth]
+		}
+		beam = nextBeam
+	}
+
+	if best == nil {
+		return initRoute
+	}
+	return best
+}
+
+// GenerateCombos synthesizes optimal meterless (>=3k target) and meter-spent (4k-5k+ target)
+// routes for one character directly from BBCF binary game data (ZERO Dustloop wiki combo dependency).
+func GenerateCombos(db *MoveDB) *CharComboPlan {
+	plan := &CharComboPlan{
+		Code:             db.Code,
+		DB:               db,
+		StarterMeterless: make(map[string]*ComboRoute),
+		StarterMetered:   make(map[string]*ComboRoute),
+	}
+
+	// Select practical grounded starters present in this character's MoveDB
+	preferredStarters := []string{
+		"NmlAtk5B", "NmlAtk2B", "NmlAtk5C", "NmlAtk2C", "NmlAtk6A",
+		"NmlAtk5A", "NmlAtk2A", "NmlAtk3C", "NmlAtk5D", "NmlAtk6C",
+	}
+	var starters []string
+	seenStarter := make(map[string]bool)
+	for _, s := range preferredStarters {
+		if mv := db.Moves[s]; isUsableComboMove(mv, 0, false, false) && !mv.Kind.IsAir() && !mv.FollowupOnly && !mv.NeutralOnly {
+			starters = append(starters, s)
+			seenStarter[s] = true
+		}
+	}
+	// Fallback: any fast ground normal if a character has unusual skill names
+	if len(starters) < 3 {
+		for _, name := range db.MoveOrder {
+			if seenStarter[name] {
+				continue
+			}
+			mv := db.Moves[name]
+			if isUsableComboMove(mv, 0, false, false) && mv.Kind == KindGroundNormal && !mv.FollowupOnly && mv.StartupFrames <= 15 {
+				starters = append(starters, name)
+				seenStarter[name] = true
+				if len(starters) >= 8 {
+					break
+				}
+			}
+		}
+	}
+
+	for _, st := range starters {
+		// Strictly prefer 100% PURE DIRECT-CANCEL non-charge executable routes FIRST (zero timing drops!).
+		// Only permit Freeze/Bounce pickup or charge special fallback if pure direct cancels fall short!
+		r0 := runBeamSearch(db, st, 0, false, false, false, 3000)
+		if r0 == nil || r0.TotalDamage < 3000 {
+			if r0j := runBeamSearch(db, st, 0, false, true, true, 3000); r0j != nil && (r0 == nil || r0j.TotalDamage > r0.TotalDamage) {
+				r0 = r0j
+			}
+		}
+		if r0 != nil {
+			plan.StarterMeterless[st] = r0
+			if plan.BestMeterless == nil || r0.TotalDamage > plan.BestMeterless.TotalDamage {
+				plan.BestMeterless = r0
+			}
+		}
+
+		r50 := runBeamSearch(db, st, 50, false, false, false, 4200)
+		if r50 == nil || r50.TotalDamage < 4000 {
+			if r50j := runBeamSearch(db, st, 50, false, true, true, 4200); r50j != nil && (r50 == nil || r50j.TotalDamage > r50.TotalDamage) {
+				r50 = r50j
+			}
+		}
+		if r50 != nil {
+			plan.StarterMetered[st] = r50
+			if plan.BestMeter50 == nil || r50.TotalDamage > plan.BestMeter50.TotalDamage {
+				plan.BestMeter50 = r50
+			}
+		}
+
+		rOD := runBeamSearch(db, st, 50, true, false, false, 4800)
+		if rOD == nil || rOD.TotalDamage < 4500 {
+			if rODj := runBeamSearch(db, st, 50, true, true, true, 4800); rODj != nil && (rOD == nil || rODj.TotalDamage > rOD.TotalDamage) {
+				rOD = rODj
+			}
+		}
+		if rOD != nil {
+			if plan.BestMeterOD == nil || rOD.TotalDamage > plan.BestMeterOD.TotalDamage {
+				plan.BestMeterOD = rOD
+			}
+		}
+	}
+
+	// Detect best launcher & best OD-cancel heavy normal directly from game-data routes
+	plan.BestLauncher = detectBestLauncher(db, plan)
+	plan.BestODCancelFrom = detectBestODCancelFrom(db, plan)
+
+	// Synthesize BBScript SkillEstExTempPriority edges from the discovered game-data optimal routes!
+	plan.TempEdges = buildTempEdgesFromPlan(db, plan)
+	return plan
+}
+
+func detectBestLauncher(db *MoveDB, plan *CharComboPlan) string {
+	// Prefer a move that actually precedes FHighJump in our optimal routes
+	for _, r := range []*ComboRoute{plan.BestMeterless, plan.BestMeter50, plan.BestMeterOD} {
+		if r == nil {
+			continue
+		}
+		for i := 0; i < len(r.Steps)-1; i++ {
+			if r.Steps[i+1].Skill == "FHighJump" || r.Steps[i+1].Skill == "FJump" {
+				if mv := db.Moves[r.Steps[i].Skill]; mv != nil && !mv.Kind.IsAir() {
+					return r.Steps[i].Skill
+				}
+			}
+		}
+	}
+	// Otherwise pick highest-launch ground normal with jump cancel
+	best := ""
+	bestY := -1
+	for _, name := range db.MoveOrder {
+		mv := db.Moves[name]
+		if mv != nil && mv.Kind == KindGroundNormal && mv.CanJumpCancel && mv.IsLauncher {
+			if mv.AirPushbackY > bestY {
+				bestY = mv.AirPushbackY
+				best = name
+			}
+		}
+	}
+	if best == "" {
+		if _, ok := db.Moves["NmlAtk2C"]; ok {
+			return "NmlAtk2C"
+		}
+	}
+	return best
+}
+
+func detectBestODCancelFrom(db *MoveDB, plan *CharComboPlan) string {
+	if plan.BestMeterOD != nil {
+		for i := 0; i < len(plan.BestMeterOD.Steps)-1; i++ {
+			if plan.BestMeterOD.Steps[i+1].Skill == "OD" {
+				return plan.BestMeterOD.Steps[i].Skill
+			}
+		}
+	}
+	for _, cand := range []string{"NmlAtk5C", "NmlAtk3C", "NmlAtk6C", "NmlAtk5D", "NmlAtk2C"} {
+		if mv := db.Moves[cand]; mv != nil && mv.Kind == KindGroundNormal && mv.TotalRawDamage >= 650 {
+			return cand
+		}
+	}
+	return "NmlAtk5C"
+}
+
+// buildTempEdgesFromPlan converts the game-data optimal meterless (>=3k) and metered (4k-5k+)
+// routes into ranked BBScript SkillEstExTempPriority edges so BBCF's native 1-frame CPU thinker
+// executes metered cash-outs when Tension >= 25/50 and falls through cleanly to >=3k meterless BnBs.
+func buildTempEdgesFromPlan(db *MoveDB, plan *CharComboPlan) []bbs.TempPriority {
+	edgePri := make(map[string]int)
+	edgeOrder := make([]string, 0, 48)
+	record := func(from, to string, pri int) {
+		if from == "" || to == "" || from == to || from == "OD" || to == "OD" {
+			return
+		}
+		key := from + "->" + to
+		if cur, exists := edgePri[key]; exists {
+			if pri > cur {
+				edgePri[key] = pri
+			}
+			return
+		}
+		edgePri[key] = pri
+		edgeOrder = append(edgeOrder, key)
+	}
+
+	emitRoute := func(r *ComboRoute, basePri int) {
+		if r == nil || len(r.Steps) < 2 {
+			return
+		}
+		for i := 0; i < len(r.Steps)-1; i++ {
+			a := r.Steps[i].Skill
+			b := r.Steps[i+1].Skill
+			if a == "OD" {
+				continue
+			}
+			if b == "OD" {
+				// Skip virtual OD marker; link pre-OD normal to post-OD move (e.g., OD Super!)
+				if i+2 < len(r.Steps) {
+					b = r.Steps[i+2].Skill
+				} else {
+					continue
+				}
+			}
+			pri := basePri
+			if mvB := db.Moves[b]; mvB != nil {
+				if mvB.Kind.IsSuper() || mvB.HeatCost >= 50 {
+					pri += 3500000 // Super cash-out wins whenever 50+ Heat is available
+				} else if mvB.HeatCost >= 25 {
+					pri += 2200000 // EX extender wins whenever 25+ Heat is available
+				} else if mvB.FollowupOnly {
+					pri += 2800000 // Always finish rekka/followup chains!
+				}
+			}
+			if b == "FHighJump" {
+				pri += 2500000 // Strongly prefer High Jump on launchers!
+			}
+			record(a, b, pri)
+
+			// If jumping from a ground launcher -> FHighJump -> j.X, also ensure FJump fallback exists below FHighJump
+			if b == "FHighJump" {
+				record(a, "FJump", pri-3500000)
+			}
+		}
+	}
+
+	// Emit highest-priority best routes first, then per-starter routes for full coverage
+	emitRoute(plan.BestMeterOD, 17800000)
+	emitRoute(plan.BestMeter50, 17200000)
+	emitRoute(plan.BestMeterless, 16000000)
+
+	// Deterministic starter iteration
+	starterKeys := make([]string, 0, len(plan.StarterMeterless))
+	for k := range plan.StarterMeterless {
+		starterKeys = append(starterKeys, k)
+	}
+	sort.Strings(starterKeys)
+	for _, k := range starterKeys {
+		emitRoute(plan.StarterMetered[k], 16200000)
+		emitRoute(plan.StarterMeterless[k], 15000000)
+	}
+
+	// Ensure fast light starters (5A/2A) cleanly feed into the best mid starter (5B/2B/5C) via legal HitOrBlockCancel!
+	if plan.BestMeterless != nil && len(plan.BestMeterless.Steps) > 0 {
+		bestStarter := plan.BestMeterless.Starter
+		for _, light := range []string{"NmlAtk5A", "NmlAtk2A"} {
+			lm := db.Moves[light]
+			if lm == nil {
+				continue
+			}
+			for _, c := range lm.HitOrBlockCancels {
+				if c == bestStarter {
+					record(light, c, 15200000)
+				} else if c == "NmlAtk5B" || c == "NmlAtk2B" || c == "NmlAtk5C" {
+					record(light, c, 14200000)
+				}
+			}
+		}
+	}
+
+	out := make([]bbs.TempPriority, 0, len(edgeOrder))
+	for _, key := range edgeOrder {
+		parts := strings.SplitN(key, "->", 2)
+		out = append(out, bbs.TempPriority{
+			From:     parts[0],
+			To:       parts[1],
+			Priority: edgePri[key],
+		})
+	}
+	return out
+}
+
+func appendUniqueStr(slice []string, val string) []string {
+	for _, s := range slice {
+		if s == val {
+			return slice
+		}
+	}
+	return append(slice, val)
+}
+
+// ExecRule is one deterministic frame-accurate rule exported to dist/char_combos_exec.tsv
+// and executed directly by bbcf_cpu_ai_loader.dll (bypassing BBCF's native sub_5c5f80 roulette!).
+// Mode:
+//   0 = Meterless >=3k combo cancel (enemyHitstun > 0)
+//   1 = Metered 25/50-Heat 4k-5k+ combo cancel (enemyHitstun > 0 && selfHeat >= heatReq*100)
+//   2 = Overdrive + 50-Heat 5k+ combo cancel (enemyHitstun > 0 && (selfODActive || selfOD==100%))
+//   3 = Safe On-Block pressure cancel (enemyBlockstun > 0, strictly onBlock >= -4!)
+//   4 = Fast Safe Neutral Poke (enemyHitstun==0 && enemyBlockstun==0, strictly <=10F & safe & in 80% hitbox!)
+type ExecRule struct {
+	Abbr        string
+	Mode        int
+	AirPhase    int    // 0 = ground or 1st air string, 1 = post-double-jump air string (for Mode 4: maxReachX!)
+	FromAct     string // Current CharData action name (or "FHighJump"/"FJump" while jumping, "NEUTRAL" for Mode 4)
+	ToAct       string // Expected next action name
+	Motion      string // "N", "HJ", "J", "OD", "236", "214", "623", "421", "22", "41236", "63214", "236236", "214214", "632146", "2363214"
+	Dir         int    // Relative numpad dir 1..9
+	Btn         int    // 16=A, 32=B, 64=C, 128=D, 0=movement
+	MinFrame    int    // Earliest action frame to fire cancel (StartupFrames or jump rise frame)
+	HeatReq     int    // 0, 25, or 50
+	Priority    int    // Higher = preferred when multiple rules share (Mode, AirPhase, FromAct)
+}
+
+// BuildExecRules compiles a character's game-data optimal combos, safe blockstrings, and fast
+// neutral pokes into deterministic C++ DLL execution rules (zero reliance on vanilla sub_5c5f80!).
+func BuildExecRules(
+	code string,
+	plan *CharComboPlan,
+	isSafeOnBlock func(skillName string) bool,
+	isFastSafeNeutral func(skillName string) (ok bool, reachMaxX int, startup int),
+) []ExecRule {
+	if plan == nil || plan.DB == nil {
+		return nil
+	}
+	db := plan.DB
+	var rules []ExecRule
+	seen := make(map[string]int) // key -> index in rules
+
+	addRule := func(r ExecRule) {
+		if r.FromAct == "" || r.ToAct == "" || r.Motion == "" {
+			return
+		}
+		key := fmt.Sprintf("%d|%d|%s|%s", r.Mode, r.AirPhase, r.FromAct, r.ToAct)
+		if r.Mode <= 3 {
+			// For deterministic state machine modes 0..3, keep highest priority rule per (Mode, AirPhase, FromAct)
+			key = fmt.Sprintf("%d|%d|%s", r.Mode, r.AirPhase, r.FromAct)
+		}
+		if idx, exists := seen[key]; exists {
+			if r.Priority > rules[idx].Priority {
+				rules[idx] = r
+			}
+			return
+		}
+		seen[key] = len(rules)
+		rules = append(rules, r)
+	}
+
+	stepToExec := func(skill string) (motion string, dir int, btn int, heatReq int, ok bool) {
+		switch skill {
+		case "FHighJump":
+			return "HJ", 9, 0, 0, true
+		case "FJump":
+			return "J", 9, 0, 0, true
+		case "OD":
+			return "OD", 5, 0, 0, true
+		}
+		mv := db.Moves[skill]
+		if mv == nil || !mv.HasValidExec {
+			return "", 0, 0, 0, false
+		}
+		return mv.ExecMotion, mv.ExecDir, mv.ExecBtn, mv.HeatCost, true
+	}
+
+	minCancelFor := func(fromSkill string) int {
+		if fromSkill == "FHighJump" || fromSkill == "FJump" {
+			return 4
+		}
+		if fromSkill == "OD" {
+			return 2
+		}
+		mv := db.Moves[fromSkill]
+		if mv == nil {
+			return 7
+		}
+		mf := mv.StartupFrames
+		if mf < 4 {
+			mf = 4
+		}
+		if mf > 18 {
+			mf = 18
+		}
+		return mf
+	}
+
+	emitRouteRules := func(mode int, r *ComboRoute, priBase int) {
+		if r == nil || len(r.Steps) < 2 {
+			return
+		}
+		airPhase := 0
+		inAir := false
+		for i := 0; i < len(r.Steps)-1; i++ {
+			from := r.Steps[i].Skill
+			to := r.Steps[i+1].Skill
+
+			if from == "FHighJump" {
+				inAir = true
+			} else if from == "FJump" {
+				if inAir {
+					airPhase = 1
+				} else {
+					inAir = true
+				}
+			} else if mv := db.Moves[from]; mv != nil && !mv.Kind.IsAir() && from != "OD" {
+				inAir = false
+				airPhase = 0
+			}
+
+			// Skip virtual OD step as FromAct (after OD completes, self returns to idle and fires next normal/super!)
+			if from == "OD" {
+				continue
+			}
+
+			motion, dir, btn, heatReq, ok := stepToExec(to)
+			if !ok {
+				continue
+			}
+			// If `to` is OD, require 50 Heat on the rule so we only Cancel-OD when we can cash out 5k+!
+			if to == "OD" && heatReq < 50 {
+				heatReq = 50
+			}
+			// If this step leads into a Super later in mode 1/2, gate the branch entry on heat!
+			routeHeat := heatReq
+			if mode >= 1 && r.HeatCost > 0 && routeHeat == 0 {
+				// Look ahead: if the next 1..2 steps spend heat, gate this branch on that heat
+				for k := i + 1; k < len(r.Steps) && k <= i+2; k++ {
+					if nm := db.Moves[r.Steps[k].Skill]; nm != nil && nm.HeatCost > routeHeat {
+						routeHeat = nm.HeatCost
+					}
+				}
+			}
+
+			addRule(ExecRule{
+				Abbr:     code,
+				Mode:     mode,
+				AirPhase: airPhase,
+				FromAct:  from,
+				ToAct:    to,
+				Motion:   motion,
+				Dir:      dir,
+				Btn:      btn,
+				MinFrame: minCancelFor(from),
+				HeatReq:  routeHeat,
+				Priority: priBase + (len(r.Steps) - i),
+			})
+		}
+	}
+
+	// Mode 0: Primary >=3k Meterless Route + all per-starter meterless routes!
+	emitRouteRules(0, plan.BestMeterless, 1000)
+	starterKeys := make([]string, 0, len(plan.StarterMeterless))
+	for k := range plan.StarterMeterless {
+		starterKeys = append(starterKeys, k)
+	}
+	sort.Strings(starterKeys)
+	for _, k := range starterKeys {
+		emitRouteRules(0, plan.StarterMeterless[k], 700)
+	}
+	// Ensure 5A/2A/2B/5B/5C ALWAYS bridge smoothly into the best starter if not already covered!
+	if plan.BestMeterless != nil && len(plan.BestMeterless.Steps) > 0 {
+		for _, stName := range []string{"NmlAtk5A", "NmlAtk2A", "NmlAtk2B", "NmlAtk5B", "NmlAtk5C"} {
+			sm := db.Moves[stName]
+			if sm == nil {
+				continue
+			}
+			for _, target := range []string{plan.BestMeterless.Starter, "NmlAtk5B", "NmlAtk5C", "NmlAtk2C", "NmlAtk3C"} {
+				if target == stName {
+					continue
+				}
+				canChain := false
+				for _, c := range sm.HitOrBlockCancels {
+					if c == target {
+						canChain = true
+						break
+					}
+				}
+				if canChain {
+					if mot, d, b, h, ok := stepToExec(target); ok && h == 0 {
+						addRule(ExecRule{
+							Abbr: code, Mode: 0, AirPhase: 0,
+							FromAct: stName, ToAct: target,
+							Motion: mot, Dir: d, Btn: b,
+							MinFrame: minCancelFor(stName), HeatReq: 0, Priority: 500,
+						})
+						break
+					}
+				}
+			}
+		}
+	}
+
+	// Mode 1: Primary 4k-5k+ 50-Heat Cash-Out Route + per-starter metered routes
+	emitRouteRules(1, plan.BestMeter50, 1000)
+	for _, k := range starterKeys {
+		emitRouteRules(1, plan.StarterMetered[k], 700)
+	}
+
+	// Mode 2: Primary OD + 50-Heat 5k+ Cash-Out Route
+	emitRouteRules(2, plan.BestMeterOD, 1000)
+
+	// Mode 3: 100% Safe On-Block Pressure Chain (ONLY OnBlock >= -4 & HitOrBlockCancel legal!)
+	safeStarts := []string{"NmlAtk5A", "NmlAtk2A", "NmlAtk5B", "NmlAtk2B", "NmlAtk5C", "NmlAtk6B", "NmlAtk6A"}
+	for _, fromName := range safeStarts {
+		fm := db.Moves[fromName]
+		if fm == nil || fm.Kind != KindGroundNormal {
+			continue
+		}
+		bestTarget := ""
+		bestScore := -1
+		for _, cand := range fm.HitOrBlockCancels {
+			if cand == fromName {
+				continue
+			}
+			cm := db.Moves[cand]
+			if cm == nil || cm.Kind != KindGroundNormal || cm.HeatCost > 0 || !cm.HasValidExec {
+				continue
+			}
+			if isSafeOnBlock != nil && !isSafeOnBlock(cand) {
+				continue
+			}
+			if cm.StartupFrames > 14 {
+				continue
+			}
+			sc := 100 - cm.StartupFrames*3 + cm.AttackLevel*15
+			// Prefer natural escalation A -> B -> C/6B/6A
+			if (fromName == "NmlAtk5A" || fromName == "NmlAtk2A") && (cand == "NmlAtk5B" || cand == "NmlAtk2B") {
+				sc += 60
+			}
+			if (fromName == "NmlAtk5B" || fromName == "NmlAtk2B") && (cand == "NmlAtk5C" || cand == "NmlAtk6B" || cand == "NmlAtk6A") {
+				sc += 50
+			}
+			if sc > bestScore {
+				bestScore = sc
+				bestTarget = cand
+			}
+		}
+		if bestTarget != "" {
+			if mot, d, b, _, ok := stepToExec(bestTarget); ok {
+				addRule(ExecRule{
+					Abbr: code, Mode: 3, AirPhase: 0,
+					FromAct: fromName, ToAct: bestTarget,
+					Motion: mot, Dir: d, Btn: b,
+					MinFrame: minCancelFor(fromName), HeatReq: 0, Priority: 800,
+				})
+			}
+		}
+	}
+
+	// Mode 4: Verified Fast, Safe Neutral Pokes (<= 10F startup, safe on block, strict 82% .jonbin reach!)
+	type pokeCand struct {
+		name    string
+		reach   int
+		startup int
+		dir     int
+		btn     int
+	}
+	var pokes []pokeCand
+	for _, name := range db.MoveOrder {
+		mv := db.Moves[name]
+		if _, _, ok := normalInput(mv); !ok {
+			continue
+		}
+		if isFastSafeNeutral != nil {
+			ok, rMax, st := isFastSafeNeutral(name)
+			if !ok {
+				continue
+			}
+			pokes = append(pokes, pokeCand{name: name, reach: rMax, startup: st, dir: mv.ExecDir, btn: mv.ExecBtn})
+		}
+	}
+	sort.SliceStable(pokes, func(i, j int) bool {
+		if pokes[i].startup != pokes[j].startup {
+			return pokes[i].startup < pokes[j].startup
+		}
+		return pokes[i].reach > pokes[j].reach
+	})
+	if len(pokes) > 4 {
+		// Keep a long-range option alongside the fastest buttons.
+		for i := 4; i < len(pokes); i++ {
+			if pokes[i].reach > pokes[3].reach {
+				pokes[3] = pokes[i]
+			}
+		}
+		pokes = pokes[:4]
+	}
+	for i, pk := range pokes {
+		addRule(ExecRule{
+			Abbr: code, Mode: 4, AirPhase: pk.reach, // AirPhase carries exact 82% guaranteed reachMaxX for Mode 4!
+			FromAct: "NEUTRAL", ToAct: pk.name,
+			Motion: "N", Dir: pk.dir, Btn: pk.btn,
+			MinFrame: pk.startup, HeatReq: 0, Priority: 100 - i*10,
+		})
+	}
+
+	return rules
+}
+
+// WriteExecCombosTSV writes all 36 characters' deterministic DLL combo, safe blockstring, and neutral poke rules.
+func WriteExecCombosTSV(allRules []ExecRule, outPath string) error {
+	sort.Slice(allRules, func(i, j int) bool {
+		if allRules[i].Abbr != allRules[j].Abbr {
+			return allRules[i].Abbr < allRules[j].Abbr
+		}
+		if allRules[i].Mode != allRules[j].Mode {
+			return allRules[i].Mode < allRules[j].Mode
+		}
+		if allRules[i].AirPhase != allRules[j].AirPhase {
+			return allRules[i].AirPhase < allRules[j].AirPhase
+		}
+		return allRules[i].FromAct < allRules[j].FromAct
+	})
+	var b strings.Builder
+	b.WriteString("# abbr\tmode\tairPhaseOrReach\tfromAct\ttoAct\tmotion\tdir\tbtn\tminFrame\theatReq\n")
+	for _, r := range allRules {
+		fmt.Fprintf(&b, "%s\t%d\t%d\t%s\t%s\t%s\t%d\t%d\t%d\t%d\n",
+			r.Abbr, r.Mode, r.AirPhase, r.FromAct, r.ToAct, r.Motion, r.Dir, r.Btn, r.MinFrame, r.HeatReq)
+	}
+	return writeRosterTSV(outPath, b.String())
+}
+
+func writeFileEnsuringDir(outPath string, data []byte) error {
+	if err := os.MkdirAll(filepath.Dir(outPath), 0o755); err != nil {
+		return err
+	}
+	f, err := os.CreateTemp(filepath.Dir(outPath), ".ai-*")
+	if err != nil { return err }
+	defer os.Remove(f.Name())
+	_, err = f.Write(data)
+	closeErr := f.Close()
+	if err != nil { return err }
+	if closeErr != nil { return closeErr }
+	return os.Rename(f.Name(), outPath)
+}
+

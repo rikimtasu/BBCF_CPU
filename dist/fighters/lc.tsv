@@ -1,0 +1,23 @@
+# M state startup lastActive lastFrame onBlock dir button reach damage reachY cancels... (B: block or hit, H: hit only)
+# T sample starter hitCredit target(0:standing,1:crouching,2:airborne) initialHeat hitObjectives packedInput:frames...
+M	NmlAtk5A	6	8	17	0	5	16	152000	300	296000	standing-only	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk4D	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk6A	25	0	0	999	6	16	208000	700	208000	B:NmlAtk4B
+M	NmlAtk2A	7	9	18	0	2	16	144000	300	136000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk4D	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk5B	11	0	0	999	5	32	192000	650	240000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk4D	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk6B	17	0	0	999	6	32	384000	850	248000	B:NmlAtk6C
+M	NmlAtk4B	16	0	0	999	4	32	48000	750	376000	B:NmlAtk6B
+M	NmlAtk2B	17	0	0	999	2	32	352000	600	32000	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk4D	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk5C	28	0	0	999	5	64	560000	0	0	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5D	B:NmlAtk6D
+M	NmlAtk6C	23	0	0	999	6	64	584000	1750	184000	B:NmlAtk2D	B:NmlAtk5D
+M	NmlAtk2C	14	0	0	999	2	64	248000	800	232000	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk3C	20	0	0	999	3	64	568000	800	16000	B:NmlAtk2D	B:NmlAtk5D
+M	NmlAtk5D	28	0	0	999	5	128	640000	0	0
+M	NmlAtk4D	22	0	0	999	4	128	216000	800	168000
+M	NmlAtk6D	15	0	0	999	6	128	176000	1200	272000
+M	NmlAtk2D	24	0	0	999	2	128	640000	0	0
+M	NmlAtkThrow	7	9	32	999	0	0	224000	0	336000
+M	UltimateRush	69	0	0	-14	0	0	208000	1000	224000
+M	UltimateRush_OD	69	0	0	-14	0	0	208000	1000	224000
+T	ClgSam06_00_00.bin	NmlAtk5B	NmlAtk5B	0	0	3	37:3	5:15	66:3	5:15	134:3	5:1
+T	ClgSam06_10_00.bin	NmlAtk5B	NmlAtk5B	0	0	8	37:3	5:15	66:3	5:15	134:3	5:35	2:3	1:3	36:3	5:35	2:3	3:3	22:3	5:8	2:3	3:3	38:3	5:3	6:3	3:3	2:3	1:3	20:3	5:33	37:3	5:45	70:3	5:1
+T	ClgSam06_07_00.bin	NmlAtk4B	NmlAtk4B	2	0	6	36:3	5:20	38:30	5:12	37:3	5:18	9:7	37:3	5:12	69:3	5:25	9:8	37:3	5:15	133:3	5:1

@@ -1,0 +1,36 @@
+# M state startup lastActive lastFrame onBlock dir button reach damage reachY cancels... (B: block or hit, H: hit only)
+# T sample starter hitCredit target(0:standing,1:crouching,2:airborne) initialHeat hitObjectives packedInput:frames...
+M	NmlAtk5A	5	7	16	0	5	16	168000	300	296000	standing-only	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk6A	9	11	35	-10	6	16	208000	550	384000	standing-only	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk2A	7	8	18	0	2	16	168000	300	152000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk5B	8	10	22	2	5	32	176000	500	256000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk6B	24	26	38	3	6	32	224000	650	248000	H:NmlAtk6C	H:NmlAtk6D
+M	NmlAtk2B	9	11	30	-8	2	32	224000	480	56000	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk5C	11	25	0	-2	5	64	176000	980	392000	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5D	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk6C	13	46	77	-14	6	64	312000	1950	304000
+M	NmlAtk2C	13	16	41	-12	2	64	296000	720	160000	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk3C	10	11	41	-13	3	64	192000	700	72000	B:NmlAtk2D	B:NmlAtk4D	B:NmlAtk5D	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk5D	13	0	0	-3	5	128	400000	620	240000	B:NmlAtk2D	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk6D	18	20	44	-8	6	128	248000	350	256000
+M	NmlAtk2D	40	0	0	5	2	128	520000	680	0
+M	NmlAtk4D	10	0	0	-8	4	128	128000	600	256000
+M	NmlAtkThrow	7	9	32	999	0	0	216000	0	328000
+M	Oiuchi	11	62	87	999	0	0	192000	1500	272000
+M	Assault	16	18	0	-4	0	0	152000	520	232000
+M	CommandThrow	25	27	70	999	0	0	232000	0	232000
+M	MidAssault	19	21	39	-4	0	0	144000	800	280000
+M	UltimateAntiAir	22	0	0	-35	0	0	216000	5100	384000
+M	UltimateAntiAir_OD	20	0	0	-35	0	0	216000	6000	384000
+M	UltimateAssault	25	0	0	-4	0	0	128000	2400	224000
+M	UltimateAssault_OD	25	0	0	-4	0	0	128000	3000	224000
+M	UltimateRushLow	63	0	0	-13	0	0	192000	4800	152000
+M	UltimateRushLow_OD	63	0	0	-13	0	0	192000	5500	152000
+M	UltimateRushMid	63	0	0	-1	0	0	208000	5100	336000
+M	UltimateRushMid_OD	63	0	0	-1	0	0	208000	5500	336000
+M	UltimateLock	57	0	0	-17	0	0	280000	2400	360000
+M	UltimateLock_OD	57	0	0	-17	0	0	280000	2400	360000
+T	ClgSam25_00_00.bin	NmlAtk5B	NmlAtk5B	0	0	3	37:5	5:8	67:5	5:10	2:3	3:3	134:5	5:1
+T	ClgSam25_10_00.bin	NmlAtk5B	NmlAtk5B	0	0	9	37:5	5:7	67:5	5:13	2:3	5:3	66:5	5:10	69:4	5:3	69:4	5:3	69:4	5:3	69:4	5:75	2:3	3:3	134:5	5:23	18:5	5:8	37:5	5:13	22:5	5:12	2:2	5:3	9:9	69:5	5:26	9:3	73:5	5:26	130:5	5:1
+T	ClgSam25_02_00.bin	NmlAtk5D	NmlAtk5D	0	50	3	133:5	5:6	2:3	3:3	134:5	5:64	6:3	2:3	35:5	5:1
+T	ClgSam25_12_00.bin	NmlAtk5D	NmlAtk5D	0	50	10	133:5	5:11	70:5	5:64	117:5	5:4	69:5	5:43	2:3	5:3	66:5	5:17	69:3	5:3	69:3	5:3	69:3	5:3	69:3	5:3	69:3	5:60	2:3	3:3	134:5	5:23	21:5	5:10	132:5	5:9	2:3	5:3	9:9	41:5	5:5	69:5	5:28	8:3	72:5	5:25	130:5	5:1
+T	ClgSam25_07_00.bin	NmlAtk6A	NmlAtk6A	2	0	5	22:5	5:13	9:7	69:5	5:25	9:4	73:5	5:7	133:5	5:16	130:5	5:1

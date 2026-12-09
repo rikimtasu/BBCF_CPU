@@ -1,0 +1,25 @@
+# M state startup lastActive lastFrame onBlock dir button reach damage reachY cancels... (B: block or hit, H: hit only)
+# T sample starter hitCredit target(0:standing,1:crouching,2:airborne) initialHeat hitObjectives packedInput:frames...
+M	NmlAtk5A	6	8	18	-1	5	16	168000	300	272000	standing-only	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk6A	24	26	45	-3	6	16	184000	750	176000	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5D	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk2A	6	8	18	-1	2	16	152000	300	112000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk5B	10	12	27	-1	5	32	272000	550	232000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk6B	12	14	35	-7	6	32	176000	650	384000	B:NmlAtk2D	B:NmlAtk5D	B:NmlAtk6D
+M	NmlAtk2B	9	13	31	-6	2	32	240000	520	88000	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk5C	16	0	0	-1	5	64	184000	800	208000	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5D	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk6C	22	27	0	-9	6	64	120000	1200	280000
+M	NmlAtk2C	14	28	44	-2	2	64	192000	1100	88000	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5D	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk3C	21	23	44	-7	3	64	192000	860	128000	B:NmlAtk2D	B:NmlAtk5D	B:NmlAtk6D
+M	NmlAtk5D	72	0	0	999	5	128	600000	0	0
+M	NmlAtk6D	52	0	0	999	6	128	280000	0	0
+M	NmlAtk2D	52	0	0	999	2	128	280000	0	0
+M	NmlAtkThrow	7	9	32	999	0	0	256000	0	360000
+M	InterrUpThrow	14	15	53	-23	0	0	184000	400	248000
+M	AntiAirThrowLand	13	16	0	999	0	0	160000	0	400000
+M	AntiAirThrowCancel	13	16	0	999	0	0	232000	0	464000
+M	CommandThrow	10	12	46	999	0	0	232000	0	304000
+M	UltimateAssault	76	0	0	-15	0	0	232000	7600	464000
+M	UltimateAssaultOD	76	0	0	-15	0	0	232000	7600	464000
+T	ClgSam21_00_00.bin	NmlAtk2B	NmlAtk2B	0	0	4	34:3	5:15	37:3	5:15	69:3	5:18	66:3	5:35	2:3	1:3	132:3	5:1
+T	ClgSam21_10_00.bin	NmlAtk2B	NmlAtk2B	0	0	7	34:3	5:15	37:3	5:15	38:3	5:22	2:3	9:5	69:3	5:15	133:3	5:70	4:3	1:3	2:3	3:3	70:3	5:80	66:3	5:30	2:3	1:3	132:3	5:1
+T	ClgSam21_07_00.bin	NmlAtk6B	NmlAtk6B	2	0	5	38:3	5:18	9:5	69:3	5:20	9:3	69:3	5:15	133:3	5:79	6:3	2:3	35:3	5:1

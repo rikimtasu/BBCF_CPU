@@ -1,0 +1,3 @@
+LIBRARY bbcf_cpu_ai_loader
+EXPORTS
+    DirectInput8Create

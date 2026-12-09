@@ -1,0 +1,19 @@
+# M state startup lastActive lastFrame onBlock dir button reach damage reachY cancels... (B: block or hit, H: hit only)
+# T sample starter hitCredit target(0:standing,1:crouching,2:airborne) initialHeat hitObjectives packedInput:frames...
+M	NmlAtk5A	6	8	18	-1	5	16	136000	300	200000	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk6A	11	14	38	-11	6	16	112000	600	328000
+M	NmlAtk2A	7	9	19	-1	2	16	160000	300	88000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk5B	9	10	26	-1	5	32	240000	520	208000	B:NmlAtk2B	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B
+M	NmlAtk6B	17	20	36	-3	6	32	264000	650	88000	B:NmlAtk2C	B:NmlAtk6A
+M	NmlAtk2B	9	12	28	-3	2	32	232000	480	88000	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B
+M	NmlAtk5C	13	15	35	-6	5	64	376000	780	176000	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk6C	24	29	45	-5	6	64	192000	800	208000
+M	NmlAtk2C	14	16	40	-8	2	64	120000	760	264000
+M	NmlAtk3C	14	23	43	-13	3	64	208000	720	56000
+M	NmlAtkThrow	7	9	32	999	0	0	192000	0	280000
+M	RemoteThrow	11	0	0	-26	0	0	360000	1800	0
+M	UltimateHaguruma	88	0	0	18	0	0	240000	3000	0
+M	UltimateHagurumaOD	88	0	0	18	0	0	240000	3600	0
+T	ClgSam09_00_00.bin	NmlAtk5B	NmlAtk5B	0	0	3	37:3	5:12	38:3	5:15	6:3	2:3	67:3	5:1
+T	ClgSam09_10_00.bin	NmlAtk5B	NmlAtk5B	0	0	7	37:3	5:12	38:3	5:25	66:3	5:25	2:3	9:10	37:3	5:15	9:7	37:3	5:12	66:3	5:20	2:3	1:3	68:3	5:1
+T	ClgSam09_07_00.bin	NmlAtk6A	NmlAtk6A	2	0	4	22:3	5:18	9:5	37:3	5:15	9:5	37:3	5:10	2:3	1:3	68:3	5:1

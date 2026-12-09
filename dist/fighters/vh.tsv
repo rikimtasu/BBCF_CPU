@@ -1,0 +1,26 @@
+# M state startup lastActive lastFrame onBlock dir button reach damage reachY cancels... (B: block or hit, H: hit only)
+# T sample starter hitCredit target(0:standing,1:crouching,2:airborne) initialHeat hitObjectives packedInput:frames...
+M	NmlAtk5A	6	8	17	0	5	16	160000	300	296000	standing-only	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk6A	10	12	39	-13	6	16	80000	800	408000
+M	NmlAtk2A	7	8	18	0	2	16	184000	300	168000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk5B	10	12	27	-1	5	32	248000	600	240000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk6C
+M	NmlAtk6B	21	23	46	-7	6	32	160000	800	272000	B:NmlAtk2D	B:NmlAtk4D	B:NmlAtk5D
+M	NmlAtk2B	9	12	25	-3	2	32	184000	550	40000	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk6C
+M	NmlAtk5C	14	19	41	-9	5	64	400000	900	272000	standing-only	B:NmlAtk6C
+M	NmlAtk6C	19	30	43	4	6	64	272000	1200	264000	B:NmlAtk3C	B:NmlAtk6B
+M	NmlAtk2C	12	14	40	-10	2	64	136000	820	360000	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk3C	12	14	32	-2	3	64	312000	860	128000
+M	NmlAtk5D	13	0	0	999	5	128	400000	0	0
+M	NmlAtk4D	31	0	0	999	4	128	112000	0	0
+M	NmlAtk2D	13	0	0	999	2	128	400000	0	0
+M	NmlAtkThrow	7	9	32	999	0	0	264000	0	344000
+M	Assault	14	28	51	0	0	0	112000	900	248000
+M	LowAssault	19	22	43	-8	0	0	288000	900	80000
+M	LowAssault2nd	19	22	43	-8	0	0	392000	900	176000
+M	MidAssault	21	24	49	-10	0	0	184000	1050	328000
+M	UltimateAssault	79	0	0	-22	0	0	168000	800	248000
+M	UltimateAssault_OD	79	0	0	-22	0	0	168000	800	248000
+T	ClgSam16_00_00.bin	NmlAtk5B	NmlAtk5B	0	0	3	37:3	5:12	69:3	5:15	2:3	3:3	38:3	5:1
+T	ClgSam16_10_00.bin	NmlAtk5B	NmlAtk5B	0	0	6	37:3	5:12	69:3	5:15	70:3	5:55	67:3	5:15	2:3	3:3	38:3	5:15	2:3	3:3	38:3	5:1
+T	ClgSam16_03_00.bin	NmlAtk5B	NmlAtk5B	1	0	3	37:3	5:12	69:3	5:10	2:3	3:3	70:3	5:1
+T	ClgSam16_13_00.bin	NmlAtk5B	NmlAtk5B	1	0	12	37:3	5:12	69:3	5:10	2:3	3:3	70:3	5:70	37:3	5:18	2:3	9:5	37:3	5:10	2:3	1:3	36:3	5:20	137:3	5:28	21:3	5:12	21:3	5:12	21:3	5:12	69:3	5:20	8:3	133:3	5:7	37:3	5:12	69:3	5:1

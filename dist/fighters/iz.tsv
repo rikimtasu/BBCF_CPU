@@ -1,0 +1,29 @@
+# M state startup lastActive lastFrame onBlock dir button reach damage reachY cancels... (B: block or hit, H: hit only)
+# T sample starter hitCredit target(0:standing,1:crouching,2:airborne) initialHeat hitObjectives packedInput:frames...
+M	NmlAtk5A	6	8	17	0	5	16	160000	300	272000	standing-only	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk6A	12	14	35	-6	6	16	216000	700	208000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D
+M	NmlAtk2A	7	9	17	1	2	16	184000	300	24000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A
+M	NmlAtk5B	10	15	33	-12	5	32	352000	640	248000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6C
+M	NmlAtk6B	24	26	0	-2	6	32	168000	800	312000
+M	NmlAtk2B	9	10	28	-6	2	32	248000	550	40000	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6C
+M	NmlAtk5C	12	17	37	-9	5	64	264000	850	272000	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5D	B:NmlAtk6C
+M	Kakusei_NmlAtk5C	12	17	37	-9	0	0	176000	850	296000	B:NmlAtk6B
+M	NmlAtk6C	19	21	51	-14	6	64	288000	900	232000
+M	Kakusei_NmlAtk6C	19	21	51	-14	0	0	160000	900	376000
+M	NmlAtk2C	12	17	32	-4	2	64	272000	830	128000	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6B	B:NmlAtk6C
+M	Kakusei_NmlAtk2C	12	17	32	-4	0	0	240000	830	208000	B:NmlAtk6B
+M	NmlAtk3C	12	14	35	-7	3	64	232000	900	80000	B:NmlAtk2D	B:NmlAtk5D
+M	Kakusei_NmlAtk3C	12	14	35	-7	0	0	224000	900	48000
+M	NmlAtk5D	25	0	0	999	5	128	320000	0	0
+M	NmlAtk2D	25	0	0	999	2	128	320000	0	0
+M	NmlAtkThrow	7	9	32	999	0	0	192000	0	296000
+M	Shot_A	20	0	0	-3	0	0	800000	800	0
+M	Iai_Slash	96	0	0	-10	0	0	496000	900	232000
+M	Iai_Slash_Gedan	105	0	0	-14	0	0	488000	850	192000
+M	Iai_AntiAirA	90	0	0	-18	0	0	456000	950	448000
+M	Iai_AntiAirB	104	0	0	-32	0	0	136000	1000	640000
+M	UltimateAssault	95	0	0	-39	0	0	600000	2500	288000
+M	UltimateAssault_OD	95	0	0	-39	0	0	952000	2200	288000
+T	ClgSam19_00_00.bin	NmlAtk5B	NmlAtk5B	0	0	3	37:3	5:8	69:3	5:23	67:3	5:17	133:3	5:1
+T	ClgSam19_10_00.bin	NmlAtk5B	NmlAtk5B	0	0	8	37:3	5:8	69:3	5:17	2:3	3:3	38:3	6:10	3:3	2:3	1:3	20:3	5:33	34:3	5:6	69:3	5:25	9:8	41:3	5:15	9:3	41:3	5:15	69:3	5:1
+T	ClgSam19_04_00.bin	NmlAtk5C	NmlAtk5C	1	0	6	69:3	5:13	70:3	5:21	2:3	3:3	38:3	6:15	3:3	2:3	1:3	20:3	5:30	34:3	5:7	69:3	5:20	6:3	2:3	35:3	5:1

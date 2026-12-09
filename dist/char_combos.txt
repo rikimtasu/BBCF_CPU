@@ -1,0 +1,145 @@
+# BBCF Direct Game-Data Optimal Combos (extracted from scr_XX.bin + scr_XXea.bin + .jonbin)
+[am] 0-Heat=7496 | 50-Heat=7830 | OD+50=12411 | launcher=NmlAtk6A | odCancel=NmlAtk6A
+  0H:  NmlAtk5B > NmlAtk6C > NmlAtk5C > NmlAtk2C > NmlAtk6A > FJump > NmlAtkAIR5B > NmlAtkAIR6C > NmlAtkAIR5C > NmlAtkAIR4C
+  50H: NmlAtk5B > NmlAtk6C > NmlAtk5C > NmlAtk2C > NmlAtk4C > MultiStrike > UltimateAssault
+  ODH: NmlAtk6A > OD > NmlAtk5B > NmlAtk6C > NmlAtk5C > NmlAtk2C > NmlAtk4C > MultiStrike > UltimateAssault_OD
+[ar] 0-Heat=7178 | 50-Heat=6967 | OD+50=9141 | launcher=NmlAtk5C | odCancel=NmlAtk5B
+  0H:  NmlAtk5B > NmlAtk5C > FHighJump > NmlAtkAIR5B > NmlAtkAIR5A > NmlAtkAIR6C > FJump > NmlAtkAIR5B > Air_Assault
+  50H: NmlAtk5B > NmlAtk5C > NmlAtk6D > FHighJump > NmlAtkAIR5B > NmlAtkAIR5A > FJump > NmlAtkAIR5B > Air_Assault > UltimateAirShot
+  ODH: NmlAtk5B > OD > NmlAtk5B > NmlAtk5C > NmlAtk6D > FHighJump > NmlAtkAIR5B > NmlAtkAIR5A > FJump > NmlAtkAIR5B > Air_Assault > UltimateAirShotOD
+[az] 0-Heat=4627 | 50-Heat=5090 | OD+50=6847 | launcher=NmlAtk5B | odCancel=NmlAtk5B
+  0H:  NmlAtk5B > FJump > NmlAtkAIR5C > NmlAtkAIR2C > NmlAtkAIR5B > FJump > NmlAtkAIR5C > NmlAtkAIR2C > NmlAtkAIR5B > NmlAtkAIR5D
+  50H: NmlAtk5C > Dunk > SuperPunch
+  ODH: NmlAtk5B > OD > NmlAtk5C > Dunk > SuperPunch_OD
+[bl] 0-Heat=3751 | 50-Heat=7975 | OD+50=9246 | launcher=NmlAtk6C | odCancel=NmlAtk3C
+  0H:  NmlAtk5B > NmlAtk2B > NmlAtk5C > NmlAtk6C > FHighJump > NmlAtkAIR5B > NmlAtkAIR5C > FJump > NmlAtkAIR5B > NmlAtkAIR5C
+  50H: NmlAtk5C > NmlAtk3C > UltimateAssault
+  ODH: NmlAtk5C > NmlAtk3C > OD > UltimateAssault
+[bn] 0-Heat=4841 | 50-Heat=5101 | OD+50=6390 | launcher=NmlAtk2D | odCancel=NmlAtk6D
+  0H:  NmlAtk2B > NmlAtk2D > FHighJump > NmlAtkAIR5C > NmlAtkAIR2C > NmlAtkAIR5D > FJump > NmlAtkAIR5B > NmlAtkAIR2C > Strike_Air
+  50H: NmlAtk5B > NmlAtk2B > NmlAtk6D > Strike > UltimateAntiAir
+  ODH: NmlAtk2B > NmlAtk6D > OD > NmlAtk3C > UltimateAntiAir_OD
+[ca] 0-Heat=3876 | 50-Heat=4216 | OD+50=5342 | launcher=NmlAtk6A | odCancel=NmlAtk6C
+  0H:  NmlAtk5B > NmlAtk5C > NmlAtk6B > NmlAtk6A > FHighJump > NmlAtkAIR2C > NmlAtkAIR5B > FJump > NmlAtkAIR2C > NmlAtkAIR5C
+  50H: NmlAtk5B > NmlAtk5C > NmlAtk6B > NmlAtk6A > RemoteThrow > UltimateHaguruma
+  ODH: NmlAtk5C > NmlAtk6C > OD > NmlAtk3C > RemoteThrow > UltimateHagurumaOD
+[ce] 0-Heat=3141 | 50-Heat=4099 | OD+50=5017 | launcher=NmlAtk2C | odCancel=AN_NmlAtk5DDD
+  0H:  NmlAtk5D > AN_NmlAtk5DD > AN_NmlAtk5DDD > Assault
+  50H: NmlAtk5D > AN_NmlAtk5DD > AN_NmlAtk5DDD > UltimateAssault
+  ODH: NmlAtk5D > AN_NmlAtk5DD > AN_NmlAtk5DDD > OD > NmlAtk5D > AN_NmlAtk5DD > AN_NmlAtk5DDD > MidAssault > UltimateAssaultOD
+[es] 0-Heat=5198 | 50-Heat=5268 | OD+50=6193 | launcher=NmlAtk6D | odCancel=NmlAtk6D
+  0H:  NmlAtk5C > NmlAtk2C > NmlAtk6C > NmlAtk6D > FJump > NmlAtkAIR5B > NmlAtkAir5B_B > NmlAtkAIR5C > NmlAtkAIR5D > AntiAir_Air
+  50H: NmlAtk5C > NmlAtk2C > NmlAtk6D > Assault > Assault_2nd > UltimateAssault
+  ODH: NmlAtk5B > NmlAtk6D > OD > NmlAtk2C > Assault > Assault_2nd > UltimateAssaultOD
+[ha] 0-Heat=4328 | 50-Heat=7144 | OD+50=9041 | launcher=NmlAtk5B | odCancel=NmlAtk6B
+  0H:  NmlAtk6A > NmlAtk6B > NmlAtk2B > NmlAtk5A > NmlAtk5B > FJump > NmlAtkAIR5B > NmlAtkAIR2A > FJump > NmlAtkAIR5C
+  50H: NmlAtk6A > NmlAtk6B > UltimateAssault
+  ODH: NmlAtk6A > NmlAtk6B > OD > NmlAtk3C > UltimateAssault_OD
+[hb] 0-Heat=4412 | 50-Heat=6090 | OD+50=7571 | launcher=NmlAtk2C | odCancel=NmlAtk6C
+  0H:  NmlAtk3C > NmlAtk5D > NmlAtk6D > NmlAtk5C > AntiAir
+  50H: NmlAtk5C > NmlAtk5D > NmlAtk6D > AntiAir > UltimateAssault2
+  ODH: NmlAtk5C > NmlAtk6C > OD > NmlAtk3C > NmlAtk3D > AntiAir > UltimateAssault2_OD
+[hz] 0-Heat=4072 | 50-Heat=4657 | OD+50=4780 | launcher=NmlAtk2C | odCancel=NmlAtk5C
+  0H:  NmlAtk5B > NmlAtk2B > NmlAtk5C > NmlAtk2C > FHighJump > NmlAtkAIR2C > FJump > NmlAtkAIR5B > NmlAtkAIR5C > AirAssault2
+  50H: NmlAtk5B > NmlAtk2B > NmlAtk5C > NmlAtk2C > NmlAtk3C > SpecialAssault > UltimateShot
+  ODH: NmlAtk5C > OD > NmlAtk2C > NmlAtk3C > UltimateShot
+[iz] 0-Heat=4227 | 50-Heat=4933 | OD+50=5287 | launcher=NmlAtk2C | odCancel=NmlAtk6C
+  0H:  NmlAtk6A > NmlAtk5B > NmlAtk5C > NmlAtk2C > FHighJump > NmlAtkAIR5B > NmlAtkAIR5A > NmlAtkAIR5C > Iai_SlashAirA
+  50H: NmlAtk6A > NmlAtk5B > NmlAtk5C > NmlAtk2C > NmlAtk3C > Iai_Slash > UltimateAssault
+  ODH: NmlAtk6C > OD > NmlAtk5C > NmlAtk2C > NmlAtk3C > Iai_Slash > UltimateAssault
+[jb] 0-Heat=3466 | 50-Heat=6606 | OD+50=8770 | launcher=NmlAtk2C | odCancel=NmlAtk5B
+  0H:  NmlAtk5B > NmlAtk2B > NmlAtk5C > NmlAtk2C > FJump > NmlAtkAIR5C > FJump > NmlAtkAIR5B
+  50H: NmlAtk5B > FHighJump > NmlAtkAIR2C > FJump > NmlAtkAIR5C > UltimateAirAssault
+  ODH: NmlAtk5B > OD > NmlAtk2B > FHighJump > NmlAtkAIR5C > UltimateAirAssault_OD
+[jn] 0-Heat=4900 | 50-Heat=6115 | OD+50=8834 | launcher=NmlAtk2D | odCancel=NmlAtk5C
+  0H:  NmlAtk5B > NmlAtk5C > NmlAtk2C > NmlAtk6C > NmlAtk2D > FJump > NmlAtkAIR2C > NmlAtkAIR5C > NmlAtkAIR5D > AirAssault
+  50H: NmlAtk5B > NmlAtk2C > NmlAtk3C > RushAssault > UltimateAntiAirShot
+  ODH: NmlAtk5C > OD > NmlAtk3C > RushAssault > UltimateShot_OD
+[kg] 0-Heat=4412 | 50-Heat=6467 | OD+50=6279 | launcher=NmlAtk5A | odCancel=NmlAtk5C
+  0H:  NmlAtk5C > AntiAirC
+  50H: NmlAtk5C > AntiAirC > UltimateShot
+  ODH: NmlAtk5C > OD > NmlAtk5B > NmlAtk6B > NmlAtk6C > UltimateShotOD
+[kk] 0-Heat=5189 | 50-Heat=5629 | OD+50=7197 | launcher=NmlAtk5C | odCancel=NmlAtk5B
+  0H:  NmlAtk5B > NmlAtk6A > NmlAtk5C > FJump > NmlAtkAIR5A > FJump > NmlAtkAIR5A > NmlAtkAIR5B > NmlAtkAIR5C > NmlAtkAIR2C
+  50H: NmlAtk5C > FJump > NmlAtkAIR5A > FJump > NmlAtkAIR5A > NmlAtkAIR5B > NmlAtkAIR5C > NmlAtkAIR2C > UltimateAirShot_A
+  ODH: NmlAtk5B > OD > NmlAtk5C > NmlAtk6C > FHighJump > NmlAtkAIR5A > FJump > NmlAtkAIR5A > NmlAtkAIR5B > NmlAtkAIR5C > NmlAtkAIR2C > UltimateAirShotOD_A
+[lc] 0-Heat=3802 | 50-Heat=4368 | OD+50=7426 | launcher=NmlAtk6B | odCancel=NmlAtk6C
+  0H:  NmlAtk5B > NmlAtk2B > NmlAtk6A > NmlAtk4B > NmlAtk6B > FJump > NmlAtkAIR5C > FJump > NmlAtkAIR5B > NmlAtkAIR2D
+  50H: NmlAtk5B > NmlAtk2B > NmlAtk6A > NmlAtk4B > NmlAtk6B > NmlAtk6C > UltimateBakuhatsu
+  ODH: NmlAtk6C > OD > NmlAtk5B > NmlAtk2B > NmlAtk6A > NmlAtk4B > NmlAtk6B > NmlAtk6C > UltimateBakuhatsu_OD
+[ma] 0-Heat=3998 | 50-Heat=6776 | OD+50=9212 | launcher=NmlAtk2C | odCancel=NmlAtk5C
+  0H:  NmlAtk5C > com4_2nd > com4_3rd_3
+  50H: NmlAtk5C > com4_2nd > com4_3rd_3 > UltimateJump
+  ODH: NmlAtk5C > OD > NmlAtk5B > com2_2nd > UltimateJumpOD
+[mi] 0-Heat=4469 | 50-Heat=4681 | OD+50=5977 | launcher=NmlAtk6C | odCancel=AN_NmlAtk2CC
+  0H:  NmlAtk2C > NmlAtk5C > NmlAtk6C > FHighJump > NmlAtkAIR5B > NmlAtkAIR5C > NmlAtkAIR2C > AirAssault
+  50H: NmlAtk2C > NmlAtk5C > AN_NmlAtk5CC > Assault > UltimateAssault
+  ODH: NmlAtk2C > AN_NmlAtk2CC > OD > NmlAtk5C > NmlAtk6C > Assault > UltimateAssault_OD
+[mk] 0-Heat=5082 | 50-Heat=5362 | OD+50=5750 | launcher=NmlAtk6A | odCancel=NmlAtk6C
+  0H:  NmlAtk6C > SiriusJolt > NmlAtk5C > NmlAtk6B > Atk5C2nd > NmlAtk2C > NmlAtk2D > Pile Bunker
+  50H: NmlAtk2C > SiriusJolt > NmlAtk6A > FHighJump > NmlAtkAIR5C > BigPunch
+  ODH: NmlAtk6C > OD > NmlAtk6A > NmlAtk5B > NmlAtk2C > SiriusJolt > ShinSyouryu1_OD
+[mu] 0-Heat=4885 | 50-Heat=4481 | OD+50=6420 | launcher=NmlAtk3C | odCancel=NmlAtk5C
+  0H:  NmlAtk6C > FunnelBarrier > NmlAtk2C > NmlAtk5C > NmlAtk3C > FHighJump > NmlAtkAIR5C > NmlAtkAIR2C > FunnelBarrier_Air
+  50H: NmlAtk3C > FHighJump > NmlAtkAIR5C > FJump > NmlAtkAIR5B > NmlAtkAIR2C > FunnelBarrier_Air > UltimateSGShotAir
+  ODH: NmlAtk5C > OD > NmlAtk2C > FHighJump > NmlAtkAIR2C > FunnelBarrier_Air > UltimateSGShotAirOD
+[no] 0-Heat=4837 | 50-Heat=5636 | OD+50=6811 | launcher=NmlAtk5C | odCancel=NmlAtk5D
+  0H:  NmlAtk6C > NmlAtk2C > NmlAtk5C > FHighJump > NmlAtkAIR5B > FJump > NmlAtkAIR5C > NmlAtkAIR2C > NmlAtkAIR5D
+  50H: NmlAtk5B > NmlAtk2C > NmlAtk5C > NmlAtk2D > UltimateShot
+  ODH: NmlAtk5C > NmlAtk5D > OD > NmlAtk2C > NmlAtk2D > ShortAssault > UltimateShotOD
+[nt] 0-Heat=4844 | 50-Heat=5692 | OD+50=7764 | launcher=NmlAtk6D | odCancel=NmlAtk5C
+  0H:  NmlAtk5C > NmlAtk2C > NmlAtk2D > NmlAtk6D > FHighJump > NmlAtkAIR5C > FJump > NmlAtkAIR5B > AntiAirD_Air > AntiAir2nd
+  50H: NmlAtk5C > NmlAtk2C > EdgeAssault > UltimateEdgeAssault
+  ODH: NmlAtk5C > OD > NmlAtk2C > UltimateEdgeAssaultOD
+[ny] 0-Heat=7738 | 50-Heat=9042 | OD+50=10650 | launcher=NmlAtk2C | odCancel=NmlAtk5B
+  0H:  NmlAtk5B > NmlAtk2C > FJump > NmlAtkAIR5C > NmlAtkAIR2C > BackAssault_Air
+  50H: NmlAtk5B > FHighJump > NmlAtkAIR2C > FJump > NmlAtkAIR5C > BackAssault_Air > UltimateLargeSwordAir
+  ODH: NmlAtk5B > OD > NmlAtk2C > FHighJump > NmlAtkAIR5C > BackAssault_Air > UltimateLargeSwordAir
+[ph] 0-Heat=4851 | 50-Heat=6395 | OD+50=7074 | launcher=NmlAtk3C | odCancel=NmlAtk5B
+  0H:  NmlAtk5B > NmlAtk3C > FHighJump > NmlAtkAIR2A > FJump > NmlAtkAIR5B > NmlAtkAIR5C > NmlAtkAIR5A > NmlAtkAIR5A > NmlAtkAIR2B
+  50H: NmlAtk5B > NmlAtk3C > AssaultLand > UltimateShot
+  ODH: NmlAtk5B > OD > NmlAtk3C > UltimateShot
+[pt] 0-Heat=5041 | 50-Heat=6524 | OD+50=7850 | launcher=NmlAtk6A | odCancel=NmlAtk5C
+  0H:  NmlAtk5B > NmlAtk5C > NmlAtk6A > FHighJump > NmlAtkAIR5C > NmlAtkAIR2C > FJump > NmlAtkAIR5B > NmlAtkAIR5C > NmlAtkAIR2C
+  50H: NmlAtk5C > NmlAtk3C > SurfingU > UltimateAssault
+  ODH: NmlAtk5C > OD > NmlAtk3C > SurfingU > UltimateAssault_OD
+[rc] 0-Heat=5079 | 50-Heat=5882 | OD+50=8250 | launcher=NmlAtk6A | odCancel=NmlAtk3C
+  0H:  NmlAtk5A > NmlAtk5B > NmlAtk4B > NmlAtk5C > NmlAtk3C > ShotLandA
+  50H: NmlAtk5B > NmlAtk4B > NmlAtk5C > NmlAtk3C > LightningLandB
+  ODH: NmlAtk3C > OD > NmlAtk6B > NmlAtk5C > NmlAtk3C > LightningLandB_OD
+[rg] 0-Heat=5047 | 50-Heat=5950 | OD+50=8022 | launcher=NmlAtk6D | odCancel=NmlAtk5C
+  0H:  NmlAtk5B > NmlAtk5C > NmlAtk2C > NmlAtk6C > NmlAtk6D > FJump > NmlAtkAIR5B > NmlAtkAIR5C > NmlAtkAIR5D > AirAssault
+  50H: NmlAtk5B > NmlAtk5C > NmlAtk2C > NmlAtk6C > Assault > UltimateAssault
+  ODH: NmlAtk5C > OD > NmlAtk3C > Assault > UltimateAssault_OD
+[rl] 0-Heat=3907 | 50-Heat=4514 | OD+50=5607 | launcher=NmlAtk5C | odCancel=NmlAtk2C
+  0H:  NmlAtk2C > NmlAtk6C > Assault > NmlAtk5B > NmlAtk5C > FJump > NmlAtkAIR5B > NmlAtkAIR5C > Strike_Air
+  50H: NmlAtk5C > NmlAtk2C > Assault > NmlAtk5B > NmlAtk5C > NmlAtk6C > Strike > UltimateField
+  ODH: NmlAtk2A > NmlAtk2C > OD > NmlAtk5C > Assault > NmlAtk5B > NmlAtk2B > NmlAtk6C > Strike > UltimateFieldOD
+[rm] 0-Heat=5378 | 50-Heat=5992 | OD+50=7619 | launcher=NmlAtk2C | odCancel=NmlAtk3C
+  0H:  NmlAtk5B > NmlAtk2C > FJump > NmlAtkAIR5C > NmlAtkAIR2C > FJump > NmlAtkAIR5B > NmlAtkAIR5C > NmlAtkAIR2C > ChudanShot
+  50H: NmlAtk5B > NmlAtk2C > FJump > NmlAtkAIR5C > NmlAtkAIR2C > FJump > NmlAtkAIR5B > NmlAtkAIR5C > NmlAtkAIR2C > UltimateLargeSwordAir
+  ODH: NmlAtk5A > NmlAtk3C > OD > NmlAtk2C > FJump > NmlAtkAIR5C > NmlAtkAIR2C > FJump > NmlAtkAIR5B > NmlAtkAIR5C > NmlAtkAIR2C > UltimateLargeSwordAirOD
+[su] 0-Heat=5022 | 50-Heat=4744 | OD+50=6332 | launcher=NmlAtk2C | odCancel=NmlAtk6B
+  0H:  NmlAtk5C > NmlAtk2C > FJump > NmlAtkAIR5B > NmlAtkAIR5C > FJump > NmlAtkAIR5A > NmlAtkAIR5B > NmlAtkAIR5C > NmlAtkAIR5D
+  50H: NmlAtk5C > NmlAtk2C > NmlAtk6A > UltimateLongAssault
+  ODH: NmlAtk5A > NmlAtk6B > OD > NmlAtk2C > NmlAtk5C > NmlAtk6A > UltimateLongAssaultOD
+[tb] 0-Heat=4297 | 50-Heat=4151 | OD+50=7300 | launcher=NmlAtk5C_2 | odCancel=NmlAtk5C
+  0H:  NmlAtk5B > NmlAtk2C > NmlAtk2C_2 > NmlAtk5C > NmlAtk5C_2 > FJump > NmlAtkAIR5B > NmlAtkAIR5C > NmlAtkAir5C_2 > WingAttack
+  50H: NmlAtk5C > NmlAtk2C > NmlAtk2C_2 > LandTackleB > SwordFuriage_Hasei > UltimateLock_C
+  ODH: NmlAtk5C > OD > NmlAtk2C > NmlAtk2C_2 > UltimateLock_D_OD
+[tg] 0-Heat=5594 | 50-Heat=6127 | OD+50=6546 | launcher=NmlAtk6C | odCancel=NmlAtk2B
+  0H:  NmlAtk5C > NmlAtk6A > NmlAtk6C > FHighJump > NmlAtkAIR5C > AIR5C_Chain > NmlAtkAIR5B > FJump > NmlAtkAIR5C > NmlAtkAIR5D
+  50H: NmlAtk5C > NmlAtk6A > NmlAtk6C > NmlAtk5D > RollingAttackB > MTH
+  ODH: NmlAtk2B > OD > NmlAtk5C > NmlAtk6A > NmlAtk6C > NmlAtk5D > RollingAttackB > MTH
+[tk] 0-Heat=5606 | 50-Heat=7337 | OD+50=8731 | launcher=Rush_C | odCancel=NmlAtk6C
+  0H:  NmlAtk2C > NmlAtk6C > Rush_C > FJump > NmlAtkAIR5C > FJump > NmlAtkAIR2B > NmlAtkAIR5C > Rush_B > NmlAtkAIR8D
+  50H: NmlAtk2C > NmlAtk6C > LandChainSaw > NmlAtk2D > UltimateAssault
+  ODH: NmlAtk5C > NmlAtk6C > OD > NmlAtk3C > LandChainSaw > UltimateAssault
+[tm] 0-Heat=4585 | 50-Heat=5902 | OD+50=7281 | launcher=NmlAtk2C | odCancel=NmlAtk2C
+  0H:  NmlAtk6C > NmlAtk5B > NmlAtk2C > FHighJump > NmlAtkAIR5C > FJump > NmlAtkAIR5B > NmlAtkAIR5C > NmlAtkAIR5D
+  50H: NmlAtk2C > NmlAtk6C > UltimateAntiAir
+  ODH: NmlAtk2C > OD > NmlAtk6C > UltimateAntiAir_OD
+[vh] 0-Heat=4414 | 50-Heat=6236 | OD+50=7915 | launcher=NmlAtk5C | odCancel=NmlAtk2C
+  0H:  NmlAtk5B > NmlAtk2B > NmlAtk2C > NmlAtk5C > NmlAtk6C > NmlAtk3C > LowAssault > LowAssault2nd
+  50H: NmlAtk2C > NmlAtk5C > FJump > NmlAtkAIR5B > NmlAtkAIR5C > UltimateAirAssault
+  ODH: NmlAtk2C > OD > NmlAtk5C > FJump > NmlAtkAIR5C > UltimateAirAssault_OD
