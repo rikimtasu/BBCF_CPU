@@ -35,6 +35,8 @@ func TestReproducibleCombosAll36(t *testing.T) {
 
 	totalRoutes := 0
 	okiRoutes := 0
+	freeRoutes := 0
+	okiFreeRoutes := 0
 	charsWithRoutes := 0
 	for _, code := range codes {
 		scrPath := filepath.Join(vanillaDir, code, "scr_"+code+".bin")
@@ -68,8 +70,14 @@ func TestReproducibleCombosAll36(t *testing.T) {
 			stateTier[info.mv.StateName] = okiTierOf(info.mv)
 		}
 		for _, c := range combos {
+			if c.Heat == 0 {
+				freeRoutes++
+			}
 			if stateTier[c.Finisher] >= 2 {
 				okiRoutes++
+				if c.Heat == 0 {
+					okiFreeRoutes++
+				}
 			}
 		}
 		for _, c := range combos {
@@ -125,14 +133,22 @@ func TestReproducibleCombosAll36(t *testing.T) {
 		t.Logf("[%s] routes=%2d | 0H=%4d (%s) | 50H=%4d (%s) | AA=%4d (%s)",
 			code, len(combos), d0, fmtRoute(best0), d50, fmtRoute(best50), dAir, fmtRoute(bestAir))
 	}
-	t.Logf("TOTAL: %d/%d chars have strictly verified reproducible combos (%d routes, %d ending in knockdown-tier okizeme)", charsWithRoutes, len(codes), totalRoutes, okiRoutes)
+	t.Logf("TOTAL: %d/%d chars have strictly verified reproducible combos (%d routes, %d ending in knockdown-tier okizeme, %d/%d meterless)", charsWithRoutes, len(codes), totalRoutes, okiRoutes, okiFreeRoutes, freeRoutes)
 	if charsWithRoutes != len(codes) {
 		t.Errorf("expected all %d characters to have verified reproducible combos, got %d", len(codes), charsWithRoutes)
 	}
 	if totalRoutes < 1300 {
 		t.Errorf("expected at least 1300 verified routes after the wider search, got %d", totalRoutes)
 	}
-	if okiRoutes*100 < totalRoutes*35 {
-		t.Errorf("expected at least 35%% of routes to end in knockdown-tier okizeme, got %d/%d", okiRoutes, totalRoutes)
+	// The paid classes (50H super vs Rapid Cancel lines, both cost 50) are
+	// damage-optimized and dilute the overall knockdown-tier ratio, so
+	// guard the absolute count (737 at the time of writing, vs 674+ routes
+	// at the same metric before RC routes existed) and the meterless
+	// population's ratio (unchanged by paid routes).
+	if okiRoutes < 700 {
+		t.Errorf("expected at least 700 knockdown-tier okizeme routes, got %d", okiRoutes)
+	}
+	if freeRoutes == 0 || okiFreeRoutes*100 < freeRoutes*18 {
+		t.Errorf("expected at least 18%% of meterless routes to end in knockdown-tier okizeme, got %d/%d", okiFreeRoutes, freeRoutes)
 	}
 }

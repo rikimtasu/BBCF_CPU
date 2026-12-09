@@ -752,6 +752,40 @@ bool HasEnemyProjectileThreat(const uint8_t* enemy, int32_t selfX, bool& outChil
     return threat;
 }
 
+// Main-child (puppet) action name, or "" when no plausible child entity exists.
+bool ReadChildAction(const uint8_t* self, const char*& outAct) {
+    outAct = "";
+    __try {
+        const uint8_t* child = *reinterpret_cast<const uint8_t* const*>(self + kOffMainChildEntity);
+        const uintptr_t pv = reinterpret_cast<uintptr_t>(child);
+        if (pv < 0x100000u || pv > 0x7FFF0000u || (pv & 3u) != 0u) return false;
+        outAct = ReadActionName(child);
+        return outAct != nullptr && outAct[0] != '\0';
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        outAct = "";
+        return false;
+    }
+}
+
+// A puppet-segment combo route may only be selected when the puppet entity
+// exists, is actionable (not dying, not in hitstun) and is positioned next
+// to the opponent (the verifier assumes a nominal adjacent puppet).
+bool SelfPuppetReady(const uint8_t* self, int32_t enemyX) {
+    __try {
+        const uint8_t* child = *reinterpret_cast<const uint8_t* const*>(self + kOffMainChildEntity);
+        const uintptr_t pv = reinterpret_cast<uintptr_t>(child);
+        if (pv < 0x100000u || pv > 0x7FFF0000u || (pv & 3u) != 0u) return false;
+        const char* act = ReadActionName(child);
+        if (!StartsWithA(act, "Nirvana") || strstr(act, "Die") != nullptr) return false;
+        if (ReadI32(child, kOffHitstun) > 0) return false;
+        const int32_t cx = ReadI32(child, kOffPosX);
+        const int32_t cdx = (cx >= enemyX) ? (cx - enemyX) : (enemyX - cx);
+        return cdx <= 200000;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return false;
+    }
+}
+
 bool IsEnemyAttacking(const uint8_t* enemy) {
     if (ReadActiveHitboxes(enemy) > 0) return true;
     const char* act = ReadActionName(enemy);
@@ -966,6 +1000,8 @@ uint16_t EnhanceCpuInput(
     const int32_t selfComboDmgTaken = ReadI32(self, kOffComboDamage);
     const char* selfAct = ReadActionName(self);
     const char* selfAbbr = ReadCharAbbr(self);
+    const char* selfChildAct = "";
+    ReadChildAction(self, selfChildAct);
 
     const int32_t enemyStateChange = ReadI32(enemy, kOffStateChangedCount);
     const int32_t enemyActionTime = ReadI32(enemy, kOffActionTime);
@@ -1494,7 +1530,20 @@ uint16_t EnhanceCpuInput(
             (StartsWithA(selfAct, "CmnActJump") && !isJumpPre && !StartsWithA(selfAct, "CmnActJumpLanding")) ||
             StartsWithA(selfAct, "CmnActAirJump");
 
-        if (st.activeCombo && IsSelfNeutralIdle(selfAct)) {
+        // Post-Rapid-Cancel the route legitimately passes through neutral:
+        // the RC step itself completes on entering neutral, and the follow-up
+        // attack is pressed from there. Neither moment may clear the route.
+        // (Micro-dash steps get the same exemption for their degraded path.)
+        const bool rcStepPending = st.activeCombo &&
+            ((st.comboStepIdx < st.activeCombo->steps.size() &&
+              (st.activeCombo->steps[st.comboStepIdx].motion == "RC" ||
+               st.activeCombo->steps[st.comboStepIdx].motion == "66" ||
+               st.activeCombo->steps[st.comboStepIdx].state.compare(0, 10, "NirvanaAtk") == 0)) ||
+             (st.comboStepIdx > 0 && st.comboStepIdx <= st.activeCombo->steps.size() &&
+              (st.activeCombo->steps[st.comboStepIdx - 1].motion == "RC" ||
+               st.activeCombo->steps[st.comboStepIdx - 1].motion == "66" ||
+               st.activeCombo->steps[st.comboStepIdx - 1].state.compare(0, 10, "NirvanaAtk") == 0)));
+        if (st.activeCombo && IsSelfNeutralIdle(selfAct) && !rcStepPending) {
             ClearActiveCombo(st);
             if (st.macroIsCombo) ClearMacro(st);
         }
@@ -1504,7 +1553,8 @@ uint16_t EnhanceCpuInput(
             int target = st.startedVsAir ? 2 : static_cast<int>(st.startedVsCrouch);
             if (target == 1 && selfMove->whiffsCrouching) target = 0;
             st.activeCombo = selfPlan->SelectCombo(
-                selfMove->state, target, selfHeat, enemyHP, buildingFlow, flowActive, flowPoints, lowHPFlowBoost);
+                selfMove->state, target, selfHeat, enemyHP, buildingFlow, flowActive, flowPoints, lowHPFlowBoost,
+                SelfPuppetReady(self, enemyX));
             if (st.activeCombo) {
                 st.comboStepIdx = 0;
                 st.comboDealtDamage = (st.activeCombo->stepDamage.size() > 1) ? st.activeCombo->stepDamage[0] : st.activeCombo->damage;
@@ -1518,8 +1568,29 @@ uint16_t EnhanceCpuInput(
             while (st.comboStepIdx < st.activeCombo->steps.size()) {
                 const ComboStep& cur = st.activeCombo->steps[st.comboStepIdx];
                 const bool curIsJump = (cur.motion == "J" || cur.motion == "HJ");
-                const bool reached = curIsJump ? (isAirborneJump && selfY > 0)
-                                               : EqualsA(selfAct, cur.state.c_str());
+                bool reached;
+                if (cur.state.compare(0, 10, "NirvanaAtk") == 0) {
+                    // Puppet step completes when the puppet entity enters the
+                    // commanded attack. If the main character returns to
+                    // neutral without the puppet starting (command missed,
+                    // puppet dead/busy), skip the step instead of stalling.
+                    reached = EqualsA(selfChildAct, cur.state.c_str()) ||
+                              (selfChildAct[0] != '\0' && strstr(selfChildAct, "Die") != nullptr) ||
+                              IsSelfNeutralIdle(selfAct);
+                } else if (cur.motion == "RC" || cur.motion == "66") {
+                    // The RC completes when the cancelled move's action ends
+                    // (the game returns the character to neutral); the
+                    // micro-dash completes when the pre-dash move's action
+                    // ends (the game is now dashing).
+                    const std::string& prevState = st.comboStepIdx > 0
+                        ? st.activeCombo->steps[st.comboStepIdx - 1].state
+                        : st.activeCombo->starter;
+                    reached = !EqualsA(selfAct, prevState.c_str());
+                } else if (curIsJump) {
+                    reached = isAirborneJump && selfY > 0;
+                } else {
+                    reached = EqualsA(selfAct, cur.state.c_str());
+                }
                 if (!reached) break;
                 st.comboStepIdx++;
                 if (st.comboStepIdx < st.activeCombo->stepDamage.size()) {
@@ -1540,9 +1611,53 @@ uint16_t EnhanceCpuInput(
                     return finishOverride(st.macroSteps[st.macroIdx++], "COMBO MOTION");
                 }
 
-                const bool ready = isAirborneJump
-                    ? (selfY > 0 && selfActionTime >= step.minFrame)
-                    : (st.confirmedThisAction && selfHitstop <= 2 && selfActionTime >= step.minFrame);
+                if (step.motion == "RC") {
+                    // Hold the Rapid Cancel press (A+B+C) from the first
+                    // recovery frame until the game leaves the cancelled
+                    // move's action. Waiting out hitstop keeps the press on
+                    // real recovery frames instead of relying on buffering.
+                    const std::string& prevState = st.comboStepIdx > 0
+                        ? st.activeCombo->steps[st.comboStepIdx - 1].state
+                        : st.activeCombo->starter;
+                    if (EqualsA(selfAct, prevState.c_str()) && selfBlockstun == 0 &&
+                        selfHitstop == 0 && selfActionTime >= step.minFrame) {
+                        return finishOverride(static_cast<uint16_t>(5 | kBtnA | kBtnB | kBtnC), "COMBO RAPID CANCEL");
+                    }
+                    return finishOverride(5, "COMBO RC SYNC");
+                }
+
+                // After an RC the follow-up is pressed from neutral on the
+                // first actionable frame; the verifier already charged the
+                // freeze and startup against the remaining stun. After a
+                // micro-dash the follow-up is pressed as soon as the pre-dash
+                // move's action ends (i.e. the dash has started).
+                const bool afterRC = st.comboStepIdx > 0 &&
+                    st.activeCombo->steps[st.comboStepIdx - 1].motion == "RC";
+                const bool afterDash = st.comboStepIdx > 0 &&
+                    st.activeCombo->steps[st.comboStepIdx - 1].motion == "66";
+                const bool prevIsPuppet = st.comboStepIdx > 0 &&
+                    st.activeCombo->steps[st.comboStepIdx - 1].state.compare(0, 10, "NirvanaAtk") == 0;
+                bool ready;
+                if (prevIsPuppet) {
+                    // Main-character follow-up after a puppet hit: press as
+                    // soon as the main character is actionable again.
+                    ready = IsSelfNeutralIdle(selfAct) || selfY > 0;
+                } else if (step.motion == "66") {
+                    // Dash-cancel presses on the first recovery frame.
+                    ready = st.confirmedThisAction && selfHitstop == 0 &&
+                        selfActionTime >= step.minFrame;
+                } else if (afterRC) {
+                    ready = IsSelfNeutralIdle(selfAct) || selfY > 0;
+                } else if (afterDash) {
+                    const std::string& preDashState = st.comboStepIdx >= 2
+                        ? st.activeCombo->steps[st.comboStepIdx - 2].state
+                        : st.activeCombo->starter;
+                    ready = !EqualsA(selfAct, preDashState.c_str());
+                } else {
+                    ready = isAirborneJump
+                        ? (selfY > 0 && selfActionTime >= step.minFrame)
+                        : (st.confirmedThisAction && selfHitstop <= 2 && selfActionTime >= step.minFrame);
+                }
                 if (!ready) {
                     return finishOverride(5, "COMBO SYNC");
                 }

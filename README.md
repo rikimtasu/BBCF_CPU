@@ -33,10 +33,10 @@ The build writes patched single-profile `MatchInit` PACs to `dist/data/Char/`, f
 Each fighter plan carries a `C` row per verified route:
 
 ```
-C  starter  target  heat  damage  finisher  hits  stepDamage  state:motion:dir:btn:minFrame...
+C  starter  target  heat  damage  finisher  hits  stepDamage  state:motion:dir:btn:minFrame...  carry:<units>
 ```
 
-`target` is 0 standing / 1 crouching / 2 airborne, `heat` is the meter the route spends, `stepDamage` is the exact simulated damage of the starter and of every following step, and `finisher` names the last damaging state of the route. Routes are stored as a ladder: one free route per starter and target, plus a 50 Heat route only when it deals strictly more damage, so Heat is never spent on a route that is not worth it. Directions are relative to the attacker, so mirrored versions of a route are separate rows.
+`target` is 0 standing / 1 crouching / 2 airborne, `heat` is the meter the route spends, `stepDamage` is the exact simulated damage of the starter and of every following step, `finisher` names the last damaging state of the route, and the trailing `carry:<units>` token records how far the route forces the opponent toward the corner (selection prefers longer carries within its damage tolerance). Routes are stored as a ladder: one free route per starter and target, plus a 50 Heat route only when it deals strictly more damage, so Heat is never spent on a route that is not worth it. Directions are relative to the attacker, so mirrored versions of a route are separate rows.
 
 ## Credits
 

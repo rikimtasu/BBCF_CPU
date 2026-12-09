@@ -135,6 +135,9 @@ func TestExportedFighterPlansValid(t *testing.T) {
 			}
 			heatSum := 0
 			for _, tok := range f[8:] {
+				if strings.HasPrefix(tok, "carry:") {
+					continue
+				}
 				parts := strings.Split(tok, ":")
 				if len(parts) != 5 {
 					t.Fatalf("%s: malformed step %q", path, tok)
@@ -144,6 +147,21 @@ func TestExportedFighterPlansValid(t *testing.T) {
 					t.Fatalf("%s: %s step %s pressed at frame %d after previous active window %d", path, starter, state, minFrame, prev.lastActive)
 				}
 				if motion == "J" || motion == "HJ" {
+					prev = exportedMove{}
+					continue
+				}
+				if motion == "RC" {
+					if btn != 112 {
+						t.Fatalf("%s: %s RC step presses button %d, want 112 (A+B+C)", path, starter, btn)
+					}
+					heatSum += 50
+					prev = exportedMove{}
+					continue
+				}
+				if motion == "66" {
+					if state != "ShortDash" {
+						t.Fatalf("%s: %s dash step has state %s, want ShortDash", path, starter, state)
+					}
 					prev = exportedMove{}
 					continue
 				}

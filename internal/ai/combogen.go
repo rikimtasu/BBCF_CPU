@@ -71,6 +71,7 @@ type GameMove struct {
 	HeatCost       int // 0, 25, 50, or 100
 	RequiresOD     bool
 	IsODVariant    bool
+	IsPuppet       bool // attack owned by a puppet entity (e.g. NirvanaAtk*), not a registered skill
 	FollowupOnly   bool
 	NeutralOnly    bool
 	HitstunOnly    bool
@@ -141,6 +142,13 @@ type MoveDB struct {
 	Moves          map[string]*GameMove
 	MoveOrder      []string
 	StylishCancels map[string][]string // fromSkill -> []toSkill from MatchInit StylishModeCancels
+
+	// Raw bin state indexes retained for puppet-entity move extraction
+	// (e.g. Carl's NirvanaAtk* states live in scr_XXea.bin, not in skills).
+	eaStates   map[string]*rawState
+	mainStates map[string]*rawState
+	mainSubs   map[string]*rawState
+	hitboxes   map[string]jonbin.Envelope
 }
 
 // ComboStep is one node in a generated combo route.
@@ -261,6 +269,10 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 	mainStates := indexBinStates(scrBin)
 	mainSubs := indexBinSubroutines(scrBin)
 	eaStates := indexBinStates(eaBin)
+	db.eaStates = eaStates
+	db.mainStates = mainStates
+	db.mainSubs = mainSubs
+	db.hitboxes = hbs
 	hasAirFDashState := mainStates["CmnActAirFDash"] != nil && len(mainStates["CmnActAirFDash"].Insns) > 0
 
 	// 1. Parse MatchInit skills, ComboRate, AirDashCount, and StylishModeCancels
@@ -495,6 +507,8 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 			}
 		}
 	}
+
+	synthesizePuppetMoves(db)
 
 	if !hasAirFDashState {
 		db.AirDashCount = 0

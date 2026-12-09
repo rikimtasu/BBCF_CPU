@@ -55,6 +55,7 @@ struct GeneratedCombo {
     int hits = 0;
     std::vector<int> stepDamage;  // exact simulated damage per step index (0 for jumps)
     std::vector<ComboStep> steps;
+    int carry = 0;  // total opponent displacement toward the corner (internal units)
 
     // Opponent HP is sampled after the starter hits. Older plans and puppet
     // starters may lack its per-step damage; use the move table in that case.
@@ -118,26 +119,41 @@ struct FighterPlan {
         return left;
     }
 
+    static bool RouteUsesPuppet(const GeneratedCombo& c) {
+        for (const auto& s : c.steps) {
+            if (s.state.compare(0, 10, "NirvanaAtk") == 0) return true;
+        }
+        return false;
+    }
+
     // Smart resource-aware combo selector: avoids wasting 25/50 Heat when a meterless route is
     // already lethal (unless the Heat spend pushes Active Flow to activation), while aggressively
     // cashing in Heat for kills, Active Flow generation (+20p per Heat%), and high-damage conversions.
+    // Puppet-segment routes are only eligible when puppetReady (puppet alive, actionable and
+    // in position); otherwise the main-character fallback route of the same class is used.
     const GeneratedCombo* SelectCombo(const std::string& starter, int target, int heat, int enemyHP,
                                       bool buildingFlow, bool flowActive, int flowPoints,
-                                      bool lowHPFlowBoost) const {
+                                      bool lowHPFlowBoost, bool puppetReady) const {
+        const auto eligible = [puppetReady](const GeneratedCombo& c) {
+            return puppetReady || !RouteUsesPuppet(c);
+        };
         const GeneratedCombo* bestFree = nullptr;
         const GeneratedCombo* bestPaid = nullptr;
         int paidHeat = -1;
         for (const auto& c : combos) {
             if (c.starter != starter || c.target != target || c.heat * 100 > heat) continue;
+            if (!eligible(c)) continue;
             if (c.heat > paidHeat) paidHeat = c.heat;
         }
-        const auto pickClass = [this, starter, target, heat](bool paid, int tierHeat) {
+        const auto pickClass = [this, starter, target, heat, &eligible](bool paid, int tierHeat) {
             const GeneratedCombo* best = nullptr;
             const GeneratedCombo* bestHKD = nullptr;
             for (const auto& c : combos) {
                 if (c.starter != starter || c.target != target || c.heat * 100 > heat) continue;
+                if (!eligible(c)) continue;
                 if ((c.heat > 0) != paid || (paid && c.heat != tierHeat)) continue;
-                if (!best || c.damage > best->damage) best = &c;
+                if (!best || c.damage > best->damage ||
+                    (c.damage == best->damage && c.carry > best->carry)) best = &c;
                 const auto* fin = Move(c.finisher.c_str());
                 if (fin && fin->isHKD && (!bestHKD || c.damage > bestHKD->damage)) bestHKD = &c;
             }
@@ -165,6 +181,14 @@ struct FighterPlan {
                     return bestPaid;
                 }
             }
+            return bestFree;
+        }
+        // Cross-family guard: a free puppet route can out-damage a paid
+        // main-character route. Never spend Heat on a strictly worse route
+        // unless only the paid one kills.
+        if (bestFree->damage >= bestPaid->damage) {
+            const int paidRem = bestPaid->DamageAfterStarter(move ? move->damage : 0, flowActive);
+            if (enemyHP > 0 && paidRem >= enemyHP + 120) return bestPaid;
             return bestFree;
         }
         return bestPaid;
@@ -319,7 +343,8 @@ struct FighterPlan {
             return false;
         }
         if (out.dir < 1 || out.dir > 9 || out.minFrame < 0 || out.minFrame > 120) return false;
-        if (out.button != 0 && out.button != 16 && out.button != 32 && out.button != 64 && out.button != 128) return false;
+        if (out.button != 0 && out.button != 16 && out.button != 32 && out.button != 64 && out.button != 128 &&
+            !(out.motion == "RC" && out.button == 112)) return false;
         return true;
     }
 
@@ -429,6 +454,10 @@ struct FighterPlan {
                 std::string stepTok;
                 while (std::getline(row, stepTok, '\t')) {
                     if (stepTok.empty()) continue;
+                    if (stepTok.compare(0, 6, "carry:") == 0) {
+                        try { c.carry = std::stoi(stepTok.substr(6)); } catch (...) { c.carry = 0; }
+                        continue;
+                    }
                     ComboStep s{};
                     if (!ParseStep(stepTok, s)) return false;
                     c.steps.push_back(std::move(s));
@@ -455,6 +484,19 @@ struct FighterPlan {
             for (const auto& s : c.steps) {
                 if (prev && prev->lastActive > 0 && s.minFrame > prev->lastActive) ok = false;
                 if (s.motion == "J" || s.motion == "HJ") {
+                    prev = nullptr;
+                    continue;
+                }
+                if (s.motion == "RC") {
+                    // Rapid Cancel press: no move row, spends 50 Heat (accounted
+                    // in the route total), and the follow-up starts from neutral.
+                    heatSum += 50;
+                    prev = nullptr;
+                    continue;
+                }
+                if (s.motion == "66") {
+                    // Micro-dash bridge: no move row, no Heat; the follow-up is
+                    // pressed during the dash, so no active-window check applies.
                     prev = nullptr;
                     continue;
                 }

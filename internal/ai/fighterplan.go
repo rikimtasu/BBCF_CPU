@@ -220,6 +220,15 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 			if dir < 1 || dir > 9 {
 				dir = 5
 			}
+		} else if m.IsPuppet {
+			// Puppet attacks are commanded by the main character's D-inputs;
+			// rows carry that real input so combo playback can validate it.
+			// The followup tag keeps neutral starter pickers from ever
+			// starting a string with a puppet move.
+			motion, dir, btn = m.ExecMotion, m.ExecDir, m.ExecBtn
+			if dir < 1 || dir > 9 {
+				dir = 5
+			}
 		} else if m.FollowupOnly && m.HasValidExec && m.ExecMotion == "N" &&
 			m.ExecDir >= 1 && m.ExecDir <= 9 && m.ExecBtn != 0 {
 			// Continuation normals keep their real input in the row so combo
@@ -272,10 +281,10 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 		isProj := !isAir && mv != nil && strings.Contains(mv.Attribute, "P")
 
 		driveChain := db.Code == "ny" && strings.HasPrefix(name, "NmlAtk") && strings.HasSuffix(name, "D_2nd")
-		if !starter && !airStarter && !specExec && !followExec && !airFollowup && onBlock == 999 && lastActive == 0 && !isCmdThrow && !isOverhead && !isInvuln && !driveChain && m.HeatCost < 50 {
+		if !starter && !airStarter && !specExec && !followExec && !airFollowup && !m.IsPuppet && onBlock == 999 && lastActive == 0 && !isCmdThrow && !isOverhead && !isInvuln && !driveChain && m.HeatCost < 50 {
 			continue
 		}
-		if !starter && !airStarter && !specExec && !followExec && !airFollowup {
+		if !starter && !airStarter && !specExec && !followExec && !airFollowup && !m.IsPuppet {
 			dir, btn = 0, 0
 		}
 		if reach <= 0 && sm != nil && sm.VanillaRange != nil {
@@ -331,7 +340,7 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 		if isProj {
 			out.WriteString("\tproj")
 		}
-		if m.FollowupOnly {
+		if m.FollowupOnly || m.IsPuppet {
 			out.WriteString("\tfollowup")
 		}
 		if m.HardKnockdown {
@@ -381,6 +390,7 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 		for _, step := range c.Steps {
 			fmt.Fprintf(&out, "\t%s", formatReproStep(step))
 		}
+		fmt.Fprintf(&out, "\tcarry:%d", c.Carry)
 		out.WriteByte('\n')
 		count++
 	}

@@ -80,8 +80,25 @@ bool TestRosterTakesOpenings(const wchar_t* dataDir) {
     return attacks == 36 && g_charTacticsCount == 36 && g_fighterPlans.size() == 36;
 }
 
+// Gives the test CPU a live Nirvana child next to the (default-positioned)
+// opponent so puppet-segment routes are selectable in playback/punish tests.
+Fighter& TestNirvanaBuf() {
+    static Fighter buf;
+    buf = Fighter{};
+    buf.Set(kOffPosX, 100000);
+    buf.SetAction("NirvanaControl", 5, 1);
+    return buf;
+}
+
+void AttachTestNirvana(Match& match) {
+    Fighter& buf = TestNirvanaBuf();
+    const uintptr_t childPtr = reinterpret_cast<uintptr_t>(buf.data);
+    memcpy(match.cpu.data + kOffMainChildEntity, &childPtr, sizeof(childPtr));
+}
+
 bool TestRosterPunishes(const std::string& code, const FighterPlan& plan, bool facingRight) {
     Match match(code.c_str());
+    AttachTestNirvana(match);
     strcpy_s(reinterpret_cast<char*>(match.opponent.data + kOffCharAbbr), 4, "az");
     match.cpu.Set(kOffFacingLeft, !facingRight);
     match.cpu.SetAction("CmnActCrouchGuard", 1, 1);
@@ -150,6 +167,9 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
     Match match(code.c_str());
     match.cpu.Set(kOffFacingLeft, !facingRight);
     match.cpu.Set(kOffHeatMeter, combo->heat * 100);
+    // Puppet route playback needs a live Nirvana child next to the opponent.
+    Fighter& nirvanaBuf = TestNirvanaBuf();
+    AttachTestNirvana(match);
     match.cpu.SetAction(opener->state.c_str(), 0, 1);
     match.opponent.Set(kOffHitCount, 0);
     match.opponent.Set(kOffHitstun, 0);
@@ -209,7 +229,11 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
             ++stateChange;
             inAirJump = false;
             curActionTime = 8;
-            match.cpu.SetAction(step.state.c_str(), curActionTime, stateChange);
+            if (step.state.compare(0, 10, "NirvanaAtk") == 0) {
+                nirvanaBuf.SetAction(step.state.c_str(), 1, stateChange);
+            } else {
+                match.cpu.SetAction(step.state.c_str(), curActionTime, stateChange);
+            }
             match.cpu.Set(kOffPosY, selfY);
             match.opponent.HitBy(step.state.c_str(), ++hitCount);
         } else if (step.motion == "J" || step.motion == "HJ") {
@@ -232,6 +256,16 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
             curActionTime = 1;
             match.cpu.Set(kOffPosY, selfY);
             match.cpu.SetAction(jumpCount == 1 ? "CmnActJump" : "CmnActAirJump", curActionTime, stateChange);
+        } else if (step.motion == "RC") {
+            // Rapid Cancel: the loader holds A+B+C until the game leaves the
+            // cancelled move; the harness models success as neutral stand.
+            if (!ExpectInput("rapid cancel press", match.Frame(),
+                             static_cast<uint16_t>(5 | kBtnA | kBtnB | kBtnC))) return false;
+            ++stateChange;
+            inAirJump = false;
+            curActionTime = 1;
+            match.cpu.Set(kOffPosY, selfY);
+            match.cpu.SetAction("CmnActStand", curActionTime, stateChange);
         } else {
             std::vector<uint16_t> expected;
             if (step.motion == "22" && (g_cpuState[1].lastInput & kDirMask) == 2) {
@@ -251,7 +285,11 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
             ++stateChange;
             inAirJump = false;
             curActionTime = 10;
-            match.cpu.SetAction(step.state.c_str(), curActionTime, stateChange);
+            if (step.state.compare(0, 10, "NirvanaAtk") == 0) {
+                nirvanaBuf.SetAction(step.state.c_str(), 1, stateChange);
+            } else {
+                match.cpu.SetAction(step.state.c_str(), curActionTime, stateChange);
+            }
             match.cpu.Set(kOffPosY, selfY);
             match.opponent.HitBy(step.state.c_str(), ++hitCount);
         }
@@ -286,6 +324,8 @@ bool TestRosterConversions() {
             const GeneratedCombo* air = nullptr;
             const GeneratedCombo* superRoute = nullptr;
             const GeneratedCombo* jcRoute = nullptr;
+            const GeneratedCombo* rcRoute = nullptr;
+            const GeneratedCombo* dashRoute = nullptr;
             for (const auto& c : entry.second.combos) {
                 if (!basic && c.target == 0 && c.heat == 0) basic = entry.second.Combo(c.starter, 0, 0);
                 if (!air && c.target == 2 && c.heat == 0) air = entry.second.Combo(c.starter, 2, 0);
@@ -294,6 +334,22 @@ bool TestRosterConversions() {
                     for (const auto& s : c.steps) {
                         if (s.motion == "J" || s.motion == "HJ") {
                             jcRoute = entry.second.Combo(c.starter, c.target, c.heat * 100);
+                            break;
+                        }
+                    }
+                }
+                if (!rcRoute) {
+                    for (const auto& s : c.steps) {
+                        if (s.motion == "RC") {
+                            rcRoute = entry.second.Combo(c.starter, c.target, c.heat * 100);
+                            break;
+                        }
+                    }
+                }
+                if (!dashRoute) {
+                    for (const auto& s : c.steps) {
+                        if (s.motion == "66") {
+                            dashRoute = entry.second.Combo(c.starter, c.target, c.heat * 100);
                             break;
                         }
                     }
@@ -313,6 +369,12 @@ bool TestRosterConversions() {
                 if (!TestGeneratedComboPlayback(entry.first, entry.second, facingRight, jcRoute)) return false;
                 ++jumpCancels;
             }
+            if (rcRoute) {
+                if (!TestGeneratedComboPlayback(entry.first, entry.second, facingRight, rcRoute)) return false;
+            }
+            if (dashRoute) {
+                if (!TestGeneratedComboPlayback(entry.first, entry.second, facingRight, dashRoute)) return false;
+            }
         }
     }
     printf("Punish-to-confirm: %d; grounded combos: %d; anti-air: %d; 50H supers: %d; jump-cancel: %d\n",
@@ -327,7 +389,13 @@ bool TestComboGuards() {
     const auto* cashout = plan->Combo("NmlAtk5B", 0, 5000);
     const auto* whiffCrouch = plan->Combo("NmlAtk5B", 1, 0);
     const auto* validCrouch = plan->Combo("NmlAtk2B", 1, 0);
-    if (!lowHeat || lowHeat->heat != 0 || !cashout || cashout->heat != 50 ||
+    // Ladder: below 50 Heat only the free tier (plus any 25H cashout) is
+    // affordable; at 5000 the best 50H route (Distortion Drive or Rapid
+    // Cancel line, both cost 50) takes over.
+    const auto* freeRoute = plan->Combo("NmlAtk5B", 0, 0);
+    if (!freeRoute || freeRoute->heat != 0 ||
+        !lowHeat || lowHeat->heat >= 50 ||
+        !cashout || cashout->heat != 50 || cashout->damage <= freeRoute->damage ||
         whiffCrouch != nullptr || !validCrouch || validCrouch->target != 1) return false;
 
     Match match("rg");
