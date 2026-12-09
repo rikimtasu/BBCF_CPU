@@ -2,8 +2,7 @@
 /tools/external/
 /data/move_maps/
 /data/replays/raw/
-/dist/boss/
-/dist/human/
+/dist/data/
 /release/BBCF_CPU_AI_v*_Windows/
 /release/*.zip
 /release/*.exe

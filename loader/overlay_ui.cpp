@@ -222,7 +222,7 @@ void DrawStartupToast(DWORD now, int menuHotkey) {
     if (ImGui::Begin("##CpuAiToast", nullptr, flags)) {
         ImGui::TextColored(ImVec4(0.42f, 0.85f, 1.0f, 1.0f), "BBCF CPU AI v" BBCF_CPU_AI_VERSION);
         ImGui::SameLine();
-        ImGui::Text("Adaptive Mind-Reader + Instant Block  |  Press [%s]", HotkeyName(menuHotkey));
+        ImGui::Text("Press [%s]", HotkeyName(menuHotkey));
     }
     ImGui::End();
 }
@@ -234,19 +234,18 @@ void DrawConfigWindow(DWORD now) {
     const LiveMatchTelemetry tel = GetLiveTelemetry();
     bool changed = false;
 
-    ImGui::SetNextWindowSize(ImVec2(435.0f, 565.0f), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowSize(ImVec2(410.0f, 360.0f), ImGuiCond_FirstUseEver);
     ImGui::SetNextWindowPos(ImVec2(32.0f, 44.0f), ImGuiCond_FirstUseEver);
 
     char winTitle[96];
-    sprintf_s(winTitle, "BBCF CPU AI — Boss Config [%s]###CpuAiCfg", HotkeyName(cfg.menuHotkey));
+    sprintf_s(winTitle, "BBCF CPU AI [%s]###CpuAiCfg", HotkeyName(cfg.menuHotkey));
 
     if (ImGui::Begin(winTitle, &g_uiOpen)) {
-        // --- Status Banner ---
         if (tel.onlineBypass) {
-            ImGui::TextColored(ImVec4(1.0f, 0.75f, 0.25f, 1.0f), "STATUS: ONLINE / REPLAY SAFETY BYPASS");
+            ImGui::TextColored(ImVec4(1.0f, 0.75f, 0.25f, 1.0f), "STATUS: ONLINE / REPLAY BYPASS");
         } else if (tel.cpuVsCpuActive) {
             ImGui::TextColored(ImVec4(0.98f, 0.75f, 0.25f, 1.0f),
-                               "STATUS: CPU vs CPU LIVE (%s vs %s) | Rounds %d-%d",
+                               "STATUS: CPU vs CPU (%s vs %s) | Rounds %d-%d",
                                tel.selfAbbr, tel.enemyAbbr, tel.p1RoundWins, tel.p2RoundWins);
         } else if (tel.activeOnCpu) {
             ImGui::TextColored(ImVec4(0.32f, 0.95f, 0.52f, 1.0f),
@@ -257,7 +256,6 @@ void DrawConfigWindow(DWORD now) {
                                "STATUS: STANDBY (Enter VS/Arcade/Training vs CPU)");
         }
 
-        // --- Live Telemetry Box ---
         if (tel.activeOnCpu) {
             ImGui::Separator();
             if (tel.cpuVsCpuActive) {
@@ -268,42 +266,39 @@ void DrawConfigWindow(DWORD now) {
                             tel.enemyAbbr, tel.enemyHP, tel.enemyMaxHP, tel.enemyHeat / 100, tel.enemyOD / 1000, tel.enemyBarrier / 100);
                 ImGui::TextColored(ImVec4(1.0f, 0.78f, 0.45f, 1.0f), "  P2 AI: %s", tel.p2LastMode);
             } else {
-                ImGui::Text("CPU: HP %d/%d  |  Heat %d%%  |  OD %d%%  |  Barrier %d%%",
+                ImGui::Text("CPU: HP %d/%d | Heat %d%% | OD %d%% | Bar %d%%",
                             tel.selfHP, tel.selfMaxHP, tel.selfHeat / 100, tel.selfOD / 1000, tel.selfBarrier / 100);
-                ImGui::Text("OPP: HP %d/%d  |  dx=%d  |  Hit=%d  Blk=%d  Combo=%d",
+                ImGui::Text("FLOW: %s (%d/10000)",
+                            tel.selfFlowActive ? "ACTIVE" : "Building", tel.selfFlowPoints);
+                ImGui::Text("OPP: HP %d/%d | dx=%d | Hit=%d Blk=%d Combo=%d",
                             tel.enemyHP, tel.enemyMaxHP, tel.dx, tel.enemyHitstun, tel.enemyBlockstun, tel.enemyHitCount);
-                if (tel.lethalKillReady) {
-                    ImGui::TextColored(ImVec4(1.0f, 0.35f, 0.35f, 1.0f), "METER: LETHAL KILL WINDOW — CASH-OUT ARMED!");
-                } else if (tel.meterSavedMode) {
-                    ImGui::TextColored(ImVec4(0.45f, 0.85f, 1.0f, 1.0f), "METER: CONSERVING HEAT FOR ROUND FINISH");
-                }
                 ImGui::TextColored(ImVec4(0.95f, 0.88f, 0.45f, 1.0f), "ACTION: %s", tel.lastMode);
             }
         }
 
         ImGui::Separator();
+        changed |= ImGui::Checkbox("Enable CPU AI Mod", &cfg.enabled);
 
-        // --- CPU vs CPU Benchmark Mode ---
-        if (ImGui::CollapsingHeader("CPU vs CPU Benchmark Mode (VS / Training)", ImGuiTreeNodeFlags_DefaultOpen)) {
-            changed |= ImGui::Checkbox("Enable CPU vs CPU (P1 & P2 both AI; Pause stays on P1)", &cfg.enableCpuVsCpu);
-            static const char* kRoleLabels[] = {"Boss Tactical (Modded)", "Human-Like", "Vanilla Native CPU"};
-            ImGui::SetNextItemWidth(165.0f);
-            changed |= ImGui::Combo("P1 AI Role", &cfg.cpuVsCpuP1Role, kRoleLabels, 3);
+        if (ImGui::CollapsingHeader("CPU vs CPU Mode (VS / Training)", ImGuiTreeNodeFlags_DefaultOpen)) {
+            changed |= ImGui::Checkbox("Enable CPU vs CPU (P1 & P2 both AI)", &cfg.enableCpuVsCpu);
+            static const char* kRoleLabels[] = {"Modded AI", "Vanilla CPU"};
+            ImGui::SetNextItemWidth(145.0f);
+            changed |= ImGui::Combo("P1", &cfg.cpuVsCpuP1Role, kRoleLabels, 2);
             ImGui::SameLine();
-            ImGui::SetNextItemWidth(165.0f);
-            changed |= ImGui::Combo("P2 AI Role", &cfg.cpuVsCpuP2Role, kRoleLabels, 3);
+            ImGui::SetNextItemWidth(145.0f);
+            changed |= ImGui::Combo("P2", &cfg.cpuVsCpuP2Role, kRoleLabels, 2);
 
-            if (ImGui::Button("Boss vs Vanilla")) {
+            if (ImGui::Button("Modded vs Vanilla")) {
                 cfg.enableCpuVsCpu = true;
-                cfg.cpuVsCpuP1Role = kRoleBoss;
+                cfg.cpuVsCpuP1Role = kRoleModded;
                 cfg.cpuVsCpuP2Role = kRoleVanilla;
                 changed = true;
             }
             ImGui::SameLine();
-            if (ImGui::Button("Boss vs Boss")) {
+            if (ImGui::Button("Modded vs Modded")) {
                 cfg.enableCpuVsCpu = true;
-                cfg.cpuVsCpuP1Role = kRoleBoss;
-                cfg.cpuVsCpuP2Role = kRoleBoss;
+                cfg.cpuVsCpuP1Role = kRoleModded;
+                cfg.cpuVsCpuP2Role = kRoleModded;
                 changed = true;
             }
             ImGui::SameLine();
@@ -313,127 +308,11 @@ void DrawConfigWindow(DWORD now) {
             if (tel.totalRounds > 0) {
                 const float p1Pct = (100.0f * static_cast<float>(tel.p1RoundWins)) / static_cast<float>(tel.totalRounds);
                 ImGui::TextColored(ImVec4(0.42f, 0.95f, 0.62f, 1.0f),
-                                   "Scoreboard: P1 %d - %d P2  (Draws %d, Total %d | P1 Win %.1f%%)",
+                                   "Score: P1 %d - %d P2 (Draws %d, Total %d | P1 %.1f%%)",
                                    tel.p1RoundWins, tel.p2RoundWins, tel.drawRounds, tel.totalRounds, p1Pct);
             }
         }
 
-        // --- Real-Time Adaptive Opponent Learning ---
-        if (ImGui::CollapsingHeader("Adaptive Mind-Reader (On-The-Fly Counter Learning)", ImGuiTreeNodeFlags_DefaultOpen)) {
-            changed |= ImGui::Checkbox("Enable Real-Time Opponent Habit Learning", &cfg.enableAdaptiveLearning);
-            ImGui::SameLine();
-            if (ImGui::Button("Reset Habits")) {
-                ResetAdaptiveHabits();
-            }
-            if (tel.activeOnCpu) {
-                ImGui::Text("Learned Profile (%d samples) | Top Habit: %s (%dx)",
-                            tel.adaptSamples, tel.adaptTopMove, tel.adaptTopMoveCount);
-                ImGui::TextColored(ImVec4(0.38f, 0.96f, 0.65f, 1.0f), "Active Counter: %s", tel.adaptCounterPlan);
-                ImGui::Text("Turtle %d%% | Mash %d%% | WakeupDP %d%% | Jump %d%%",
-                            tel.adaptTurtlePct, tel.adaptMashPct, tel.adaptDpPct, tel.adaptJumpPct);
-                ImGui::Text("Zoner  %d%% | Rush %d%% | Throw    %d%%",
-                            tel.adaptZonePct, tel.adaptRushPct, tel.adaptThrowPct);
-            }
-        }
-
-        // --- Master & Presets ---
-        changed |= ImGui::Checkbox("Enable CPU AI Mod", &cfg.enabled);
-        ImGui::SameLine(220.0f);
-        changed |= ImGui::Checkbox("Tactical Live Engine", &cfg.enableTacticalHook);
-
-        int profIdx = (cfg.profile == L"human" || cfg.profile == L"Human") ? 1 : 0;
-        ImGui::Text("Profile (PAC + Tactical):");
-        ImGui::SameLine();
-        if (ImGui::RadioButton("Boss", &profIdx, 0)) {
-            cfg.profile = L"boss";
-            changed = true;
-        }
-        ImGui::SameLine();
-        if (ImGui::RadioButton("Human", &profIdx, 1)) {
-            cfg.profile = L"human";
-            changed = true;
-        }
-
-        if (ImGui::Button("Boss God Preset")) {
-            cfg.enabled = true;
-            cfg.profile = L"boss";
-            cfg.enableTacticalHook = true;
-            cfg.enforceBossAuthority = true;
-            cfg.enableComboSequencer = true;
-            cfg.enableSaveMeterForKill = false;
-            cfg.enableOkizeme = true;
-            cfg.enableDashNeutral = true;
-            cfg.enableSmartBurstTech = true;
-            cfg.enableIronDefense = true;
-            cfg.enableInputReading = true;
-            cfg.enableHitboxGate = true;
-            cfg.enableBarrierBrake = true;
-            cfg.enableBarrierGuard = true;
-            cfg.enableInstantBlock = true;
-            cfg.enableAdaptiveLearning = true;
-            changed = true;
-        }
-        ImGui::SameLine();
-        if (ImGui::Button("Fair Human Preset")) {
-            cfg.enabled = true;
-            cfg.profile = L"human";
-            cfg.enableTacticalHook = true;
-            cfg.enableComboSequencer = false;
-            cfg.enableSaveMeterForKill = true;
-            cfg.enableOkizeme = false;
-            cfg.enableDashNeutral = false;
-            cfg.enableSmartBurstTech = true;
-            cfg.enableIronDefense = false;
-            cfg.enableInputReading = false;
-            cfg.enableHitboxGate = false;
-            cfg.enableBarrierBrake = true;
-            cfg.enableBarrierGuard = true;
-            cfg.enableInstantBlock = true;
-            cfg.enableAdaptiveLearning = true;
-            changed = true;
-        }
-        ImGui::SameLine();
-        if (ImGui::Button("All Tactical Off")) {
-            cfg.enableTacticalHook = false;
-            changed = true;
-        }
-
-        ImGui::Separator();
-
-        // --- Meter Discipline ---
-        if (ImGui::CollapsingHeader("Meter Usage (EX / Super / OD Spend)", ImGuiTreeNodeFlags_DefaultOpen)) {
-            changed |= ImGui::Checkbox("Hoard Meter Strictly for Lethal Kill (Off = Aggressive Meter Spend)", &cfg.enableSaveMeterForKill);
-            ImGui::SetNextItemWidth(220.0f);
-            changed |= ImGui::SliderInt("Kill HP Margin", &cfg.killHpBonusMargin, -500, 1000, "%+d HP");
-            if (ImGui::IsItemHovered()) {
-                ImGui::SetTooltip("When Hoard Meter is OFF, CPU spends EX specials, Supers & OD aggressively on confirmed hits.\nWhen ON, adjusts Jin's guaranteed kill cash-out threshold.");
-            }
-        }
-
-        // --- Offense & Execution ---
-        if (ImGui::CollapsingHeader("Boss Offense, Combos & Okizeme", ImGuiTreeNodeFlags_DefaultOpen)) {
-            changed |= ImGui::Checkbox("Combo sequencer (Challenge Mode and generated routes)", &cfg.enableComboSequencer);
-            changed |= ImGui::Checkbox("Meaty Okizeme & Safe Blockstrings", &cfg.enableOkizeme);
-            changed |= ImGui::Checkbox("Active Dash-Block Neutral Footsies", &cfg.enableDashNeutral);
-            changed |= ImGui::Checkbox("Hitbox-Only Neutral Attack Gate (.jonbin)", &cfg.enableHitboxGate);
-        }
-
-        // --- Defense & Input Reading ---
-        if (ImGui::CollapsingHeader("Iron Defense & BBCF Mechanics", ImGuiTreeNodeFlags_DefaultOpen)) {
-            changed |= ImGui::Checkbox("Enforce 100% Boss Input Authority (0x1E6A8)", &cfg.enforceBossAuthority);
-            if (ImGui::IsItemHovered()) {
-                ImGui::SetTooltip("Forces BBCF's sub_5ca700 to consume 100% of our tactical inputs\nand suppresses rogue native BBScript button mashing.");
-            }
-            changed |= ImGui::Checkbox("Frame-1 Input Reading (Throw Tech / AA / Whiff Punish)", &cfg.enableInputReading);
-            changed |= ImGui::Checkbox("Proactive Iron Defense + Projectile Guard", &cfg.enableIronDefense);
-            changed |= ImGui::Checkbox("Smart Defensive Burst & Frame-1 Tech", &cfg.enableSmartBurstTech);
-            changed |= ImGui::Checkbox("Barrier Brake While Dashing", &cfg.enableBarrierBrake);
-            ImGui::SameLine(235.0f);
-            changed |= ImGui::Checkbox("Barrier Guard", &cfg.enableBarrierGuard);
-            changed |= ImGui::Checkbox("Safe Startup Instant Block", &cfg.enableInstantBlock);
-        }
-
-        // --- Safety & Persistence ---
         if (ImGui::CollapsingHeader("Safety, Hotkey & INI")) {
             static const int kHotkeys[] = {VK_F9, VK_F8, VK_F10, VK_INSERT, VK_HOME};
             static const char* kHotkeyLabels[] = {"F9 (Default)", "F8", "F10", "Insert", "Home"};
@@ -446,7 +325,7 @@ void DrawConfigWindow(DWORD now) {
                 cfg.menuHotkey = kHotkeys[hkIdx];
                 changed = true;
             }
-            changed |= ImGui::Checkbox("Auto-Disable in Online (Recommended)", &cfg.disableInOnline);
+            changed |= ImGui::Checkbox("Auto-Disable in Online", &cfg.disableInOnline);
             changed |= ImGui::Checkbox("Auto-Disable in Replay Theater", &cfg.disableInReplay);
             changed |= ImGui::Checkbox("Startup Toast Notification", &cfg.showHudToast);
             changed |= ImGui::Checkbox("Write loader.log", &cfg.logEnabled);

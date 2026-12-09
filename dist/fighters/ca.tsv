@@ -1,19 +1,67 @@
-# M state startup lastActive lastFrame onBlock dir button reach damage reachY cancels... (B: block or hit, H: hit only)
-# T sample starter hitCredit target(0:standing,1:crouching,2:airborne) initialHeat hitObjectives packedInput:frames...
+# M state startup lastActive lastFrame onBlock dir button reach damage reachY tags/cancels...
+# C starter target(0:standing,1:crouching,2:airborne) heat damage finisher hits stepDamage(csv) state:motion:dir:btn:minFrame...
 M	NmlAtk5A	6	8	18	-1	5	16	136000	300	200000	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
-M	NmlAtk6A	11	14	38	-11	6	16	112000	600	328000
+M	NmlAtk6A	11	14	38	-11	6	16	112000	600	328000	antiair
 M	NmlAtk2A	7	9	19	-1	2	16	160000	300	88000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk6B	B:NmlAtk6C
-M	NmlAtk5B	9	10	26	-1	5	32	240000	520	208000	B:NmlAtk2B	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B
-M	NmlAtk6B	17	20	36	-3	6	32	264000	650	88000	B:NmlAtk2C	B:NmlAtk6A
-M	NmlAtk2B	9	12	28	-3	2	32	232000	480	88000	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B
-M	NmlAtk5C	13	15	35	-6	5	64	376000	780	176000	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk6B	B:NmlAtk6C
-M	NmlAtk6C	24	29	45	-5	6	64	192000	800	208000
-M	NmlAtk2C	14	16	40	-8	2	64	120000	760	264000
-M	NmlAtk3C	14	23	43	-13	3	64	208000	720	56000
+M	NmlAtk5B	9	10	26	-1	5	32	240000	520	208000	poke	B:NmlAtk2B	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B
+M	NmlAtk6B	17	20	36	-3	6	32	264000	650	88000	low	B:NmlAtk2C	B:NmlAtk6A
+M	NmlAtk2B	9	12	28	-3	2	32	232000	480	88000	low	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B
+M	NmlAtk5C	13	15	35	-6	5	64	376000	780	176000	poke	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk6C	24	29	45	-5	6	64	192000	800	208000	overhead
+M	NmlAtk2C	14	16	40	-8	2	64	120000	760	264000	antiair
+M	NmlAtk3C	14	23	43	-13	3	64	208000	720	56000	low
+M	NmlAtkAIR5A	6	0	0	999	5	16	136000	300	200000	air
+M	NmlAtkAIR5B	9	0	0	999	5	32	216000	550	200000	air
+M	NmlAtkAIR5C	10	0	0	999	5	64	144000	820	256000	air
+M	NmlAtkAIR2C	10	0	0	999	2	64	56000	850	104000	air
 M	NmlAtkThrow	7	9	32	999	0	0	192000	0	280000
-M	RemoteThrow	11	0	0	-26	0	0	360000	1800	0
-M	UltimateHaguruma	88	0	0	18	0	0	240000	3000	0
-M	UltimateHagurumaOD	88	0	0	18	0	0	240000	3600	0
-T	ClgSam09_00_00.bin	NmlAtk5B	NmlAtk5B	0	0	3	37:3	5:12	38:3	5:15	6:3	2:3	67:3	5:1
-T	ClgSam09_10_00.bin	NmlAtk5B	NmlAtk5B	0	0	7	37:3	5:12	38:3	5:25	66:3	5:25	2:3	9:10	37:3	5:15	9:7	37:3	5:12	66:3	5:20	2:3	1:3	68:3	5:1
-T	ClgSam09_07_00.bin	NmlAtk6A	NmlAtk6A	2	0	4	22:3	5:18	9:5	37:3	5:15	9:5	37:3	5:10	2:3	1:3	68:3	5:1
+M	Rolling_A	29	0	0	999	5	16	240000	0	0	mot:236
+M	Rolling_B	40	0	0	999	5	32	320000	0	0	mot:236
+M	Air_MultiHit	13	0	0	999	5	64	200000	0	0	air	mot:214
+M	RemoteThrow	11	0	0	-26	5	64	360000	1800	0	mot:623	proj
+M	OrderNirvanaRush	120	0	0	999	0	0	240000	0	0	heat:50
+M	OrderNirvanaRushOD	120	0	0	999	0	0	240000	0	0	heat:50
+M	OrderNirvanaRushAir	114	0	0	999	0	0	240000	0	0	air	heat:50
+M	OrderNirvanaRushAirOD	114	0	0	999	0	0	240000	0	0	air	heat:50
+M	OrderNirvanaStrike	147	0	0	999	0	0	240000	0	0	heat:50
+M	OrderNirvanaStrikeOD	179	0	0	999	0	0	240000	0	0	heat:50
+M	OrderNirvanaStrikeAir	141	0	0	999	0	0	240000	0	0	air	heat:50
+M	OrderNirvanaStrikeAirOD	173	0	0	999	0	0	240000	0	0	air	heat:50
+M	UltimateHaguruma	11	0	0	18	5	64	240000	3000	0	mot:632146	heat:50	proj
+M	UltimateHagurumaOD	11	0	0	18	0	0	240000	3600	0	heat:50	proj
+M	UltimateLock	461	0	0	999	0	0	320000	0	0	heat:50
+C	NmlAtk5A	0	0	2410	NmlAtk6B	5	300,520,441,655,494	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12
+C	NmlAtk5A	0	50	3029	UltimateHaguruma	16	0,520,441,655,494,919	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12	UltimateHaguruma:632146:5:64:16
+C	NmlAtk5A	1	0	2410	NmlAtk6B	5	300,520,441,655,494	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12
+C	NmlAtk5A	1	50	3029	UltimateHaguruma	16	0,520,441,655,494,919	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12	UltimateHaguruma:632146:5:64:16
+C	NmlAtk5A	2	0	2975	NmlAtkAIR5C	7	300,650,524,0,438,255,0,216,592	NmlAtk6B:N:6:32:5	NmlAtk6A:N:6:16:16	FHighJump:HJ:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:8	FJump:J:9:0:5	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5
+C	NmlAtk6A	0	50	1787	UltimateHaguruma	13	600,1187	UltimateHaguruma:632146:5:64:10
+C	NmlAtk6A	1	50	1787	UltimateHaguruma	13	600,1187	UltimateHaguruma:632146:5:64:10
+C	NmlAtk6A	2	0	2439	NmlAtkAIR5C	6	600,0,455,300,0,353,255,476	FJump:J:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:8	FJump:J:9:0:5	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:8	NmlAtkAIR5C:N:5:64:5
+C	NmlAtk2A	0	0	2410	NmlAtk6B	5	300,520,441,655,494	NmlAtk5B:N:5:32:6	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12
+C	NmlAtk2A	0	50	3029	UltimateHaguruma	16	0,520,441,655,494,919	NmlAtk5B:N:5:32:6	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12	UltimateHaguruma:632146:5:64:16
+C	NmlAtk2A	1	0	2410	NmlAtk6B	5	300,520,441,655,494	NmlAtk5B:N:5:32:6	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12
+C	NmlAtk2A	1	50	3029	UltimateHaguruma	16	0,520,441,655,494,919	NmlAtk5B:N:5:32:6	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12	UltimateHaguruma:632146:5:64:16
+C	NmlAtk5B	0	0	2110	NmlAtk6B	4	520,441,655,494	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12
+C	NmlAtk5B	0	50	3029	UltimateHaguruma	16	520,441,655,494,919	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12	UltimateHaguruma:632146:5:64:16
+C	NmlAtk5B	1	0	2110	NmlAtk6B	4	520,441,655,494	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12
+C	NmlAtk5B	1	50	3029	UltimateHaguruma	16	520,441,655,494,919	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12	UltimateHaguruma:632146:5:64:16
+C	NmlAtk5B	2	0	1783	NmlAtk6B	3	520,717,546	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12
+C	NmlAtk5B	2	50	2823	UltimateHaguruma	15	520,717,546,1040	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12	UltimateHaguruma:632146:5:64:16
+C	NmlAtk6B	0	50	1902	UltimateHaguruma	13	650,1252	UltimateHaguruma:632146:5:64:16
+C	NmlAtk6B	1	50	1902	UltimateHaguruma	13	650,1252	UltimateHaguruma:632146:5:64:16
+C	NmlAtk2B	0	0	1943	NmlAtk6B	4	480,430,589,444	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12
+C	NmlAtk2B	0	50	2775	UltimateHaguruma	16	480,430,589,444,832	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12	UltimateHaguruma:632146:5:64:16
+C	NmlAtk2B	1	0	1943	NmlAtk6B	4	480,430,589,444	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12
+C	NmlAtk2B	1	50	2775	UltimateHaguruma	16	480,430,589,444,832	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:8	NmlAtk6B:N:6:32:12	UltimateHaguruma:632146:5:64:16
+C	NmlAtk5C	0	0	1442	NmlAtk3C	2	780,662	NmlAtk3C:N:3:64:12
+C	NmlAtk5C	0	50	2617	UltimateHaguruma	14	780,662,1175	NmlAtk3C:N:3:64:12	UltimateHaguruma:632146:5:64:13
+C	NmlAtk5C	1	0	1442	NmlAtk3C	2	780,662	NmlAtk3C:N:3:64:12
+C	NmlAtk5C	1	50	2617	UltimateHaguruma	14	780,662,1175	NmlAtk3C:N:3:64:12	UltimateHaguruma:632146:5:64:13
+C	NmlAtk5C	2	0	1378	NmlAtk6B	2	780,598	NmlAtk6B:N:6:32:12
+C	NmlAtk5C	2	50	2553	UltimateHaguruma	14	780,598,1175	NmlAtk6B:N:6:32:12	UltimateHaguruma:632146:5:64:16
+C	NmlAtk2C	0	0	2367	NmlAtkAIR5C	6	760,0,373,300,0,289,255,390	FJump:J:9:0:13	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:8	FJump:J:9:0:5	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:8	NmlAtkAIR5C:N:5:64:5
+C	NmlAtk2C	1	0	2367	NmlAtkAIR5C	6	760,0,373,300,0,289,255,390	FJump:J:9:0:13	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:8	FJump:J:9:0:5	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:8	NmlAtkAIR5C:N:5:64:5
+C	NmlAtk2C	2	0	2367	NmlAtkAIR5C	6	760,0,373,300,0,289,255,390	FJump:J:9:0:13	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:8	FJump:J:9:0:5	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:8	NmlAtkAIR5C:N:5:64:5
+C	NmlAtk3C	0	50	1907	UltimateHaguruma	13	720,1187	UltimateHaguruma:632146:5:64:13
+C	NmlAtk3C	1	50	1907	UltimateHaguruma	13	720,1187	UltimateHaguruma:632146:5:64:13

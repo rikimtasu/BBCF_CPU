@@ -8,67 +8,325 @@
 #include <string>
 #include <vector>
 
+enum class RangeUse { None, Zoning, Setup, Ender, AirMix };
+
 struct FighterMove {
     std::string state;
-    int startup, lastActive, lastFrame, onBlock;
-    int dir, button, reach, damage, reachY;
+    std::string motion = "N";
+    int startup = 0, lastActive = 0, lastFrame = 0, onBlock = 999;
+    int dir = 0, button = 0, reach = 0, damage = 0, reachY = 0, heat = 0;
+    bool isAir = false;
     bool whiffsCrouching = false;
+    bool isLow = false;
+    bool isOverhead = false;
+    bool isCmdThrow = false;
+    bool isInvuln = false;
+    bool isAntiAir = false;
+    bool isProj = false;
+    bool isHKD = false;
+    bool isFollowup = false;
+    bool preferredPoke = false;
+    RangeUse rangeUse = RangeUse::None;
+    int minX = 0, maxX = 0, minY = 0, maxY = 0;
+    std::string swordObject;
     std::vector<std::string> hitCancels;
     std::vector<std::string> blockCancels;
+
+    bool InRange(int x, int y = 0) const {
+        return rangeUse == RangeUse::None ? x <= reach :
+            x >= minX && x <= maxX && y >= minY && y <= maxY;
+    }
 };
 
-struct RecordedCombo {
-    std::string sample, starter, hitCredit;
-    int target, heat, objectives;
-    size_t openerHold, firstFollowup;
-    std::vector<uint16_t> frames;
+struct ComboStep {
+    std::string state;
+    std::string motion;
+    int dir = 5;
+    int button = 0;
+    int minFrame = 1;
+};
+
+struct GeneratedCombo {
+    std::string starter;
+    int target = 0;
+    int heat = 0;
+    int damage = 0;
+    std::string finisher;
+    int hits = 0;
+    std::vector<int> stepDamage;  // exact simulated damage per step index (0 for jumps)
+    std::vector<ComboStep> steps;
+
+    // Opponent HP is sampled after the starter hits. Older plans and puppet
+    // starters may lack its per-step damage; use the move table in that case.
+    int DamageAfterStarter(int starterDamage, bool flowActive) const {
+        const int dealt = !stepDamage.empty() && stepDamage.front() > 0 ? stepDamage.front() : starterDamage;
+        const int remaining = (std::max)(0, damage - dealt);
+        return flowActive ? remaining * 11 / 10 : remaining;
+    }
 };
 
 struct FighterPlan {
     std::map<std::string, FighterMove> moves;
-    std::vector<RecordedCombo> combos;
+    std::vector<GeneratedCombo> combos;
 
     const FighterMove* Move(const char* state) const {
         auto it = moves.find(state);
         return it == moves.end() ? nullptr : &it->second;
     }
 
-    const RecordedCombo* Combo(const std::string& starter, int target, int heat,
-                               const char* credit = nullptr, bool shortRoute = false) const {
-        const RecordedCombo* best = nullptr;
+    // Picks the route that pays off most. Routes are kept as a ladder per (starter, target):
+    // one free route, plus a 50 Heat route only when it deals strictly more damage. Meter is
+    // therefore reserved for routes that actually cash it in.
+    const GeneratedCombo* Combo(const std::string& starter, int target, int heat) const {
+        const GeneratedCombo* best = nullptr;
         for (const auto& c : combos) {
             if (c.starter != starter || c.target != target || c.heat * 100 > heat) continue;
-            if (credit && c.hitCredit != credit && c.starter != credit) continue;
-            if (!best || c.heat > best->heat || (c.heat == best->heat &&
-                (shortRoute ? c.objectives < best->objectives : c.objectives > best->objectives))) best = &c;
+            if (!best || c.heat > best->heat || (c.heat == best->heat && c.damage > best->damage)) {
+                best = &c;
+            }
         }
         return best;
     }
 
+    // Better route that starts from a LATER move of the active route: the AI has already dealt
+    // the first stepsDropped steps, so the plan for the current state is the tail of the
+    // dedicated route rather than a fresh string. Damage is the residual, i.e. every hit the
+    // tail still lands. Returns the route with the highest residual that costs no more Heat.
+    const GeneratedCombo* SubRoute(const GeneratedCombo& route, size_t stepsDropped, int heat) const {
+        const int spent = route.heat * 100;
+        const int budget = heat - spent;
+        if (budget < 0) return nullptr;
+        int dropped = 0;
+        for (size_t i = 0; i < stepsDropped && i < route.stepDamage.size(); ++i) dropped += route.stepDamage[i];
+        const GeneratedCombo* best = nullptr;
+        int bestResidual = 0;
+        for (const auto& c : combos) {
+            if (c.starter != route.finisher || c.target != route.target || c.heat * 100 > budget) continue;
+            if (c.steps.size() * 2 < route.steps.size()) continue;  // never shorten a long route
+            const int residual = c.damage - dropped;
+            if (residual > bestResidual) { best = &c; bestResidual = residual; }
+        }
+        return best;
+    }
+
+    // Total damage the active route still deals from the step currently being played, so the AI
+    // can tell whether the route will actually finish the opponent.
+    static int RemainingDamage(const GeneratedCombo& route, size_t fromStep, int dealtBefore) {
+        int left = 0;
+        for (size_t i = fromStep; i < route.stepDamage.size(); ++i) left += route.stepDamage[i];
+        (void)dealtBefore;
+        return left;
+    }
+
+    // Smart resource-aware combo selector: avoids wasting 25/50 Heat when a meterless route is
+    // already lethal (unless the Heat spend pushes Active Flow to activation), while aggressively
+    // cashing in Heat for kills, Active Flow generation (+20p per Heat%), and high-damage conversions.
+    const GeneratedCombo* SelectCombo(const std::string& starter, int target, int heat, int enemyHP,
+                                      bool buildingFlow, bool flowActive, int flowPoints,
+                                      bool lowHPFlowBoost) const {
+        const GeneratedCombo* bestFree = nullptr;
+        const GeneratedCombo* bestPaid = nullptr;
+        int paidHeat = -1;
+        for (const auto& c : combos) {
+            if (c.starter != starter || c.target != target || c.heat * 100 > heat) continue;
+            if (c.heat > paidHeat) paidHeat = c.heat;
+        }
+        const auto pickClass = [this, starter, target, heat](bool paid, int tierHeat) {
+            const GeneratedCombo* best = nullptr;
+            const GeneratedCombo* bestHKD = nullptr;
+            for (const auto& c : combos) {
+                if (c.starter != starter || c.target != target || c.heat * 100 > heat) continue;
+                if ((c.heat > 0) != paid || (paid && c.heat != tierHeat)) continue;
+                if (!best || c.damage > best->damage) best = &c;
+                const auto* fin = Move(c.finisher.c_str());
+                if (fin && fin->isHKD && (!bestHKD || c.damage > bestHKD->damage)) bestHKD = &c;
+            }
+            // Within 5% (min 120) of the class maximum, a hard-knockdown
+            // finisher wins on better okizeme rather than a few damage points.
+            if (best && bestHKD && bestHKD != best) {
+                const int tol = (std::max)(120, best->damage / 20);
+                if (bestHKD->damage >= best->damage - tol) return bestHKD;
+            }
+            return best;
+        };
+        bestFree = pickClass(false, 0);
+        bestPaid = pickClass(true, paidHeat);
+        if (!bestPaid) return bestFree;
+        if (!bestFree) return bestPaid;
+
+        const auto* move = Move(starter.c_str());
+        if (enemyHP > 0 && bestFree->DamageAfterStarter(move ? move->damage : 0, flowActive) >= enemyHP + 120) {
+            // Free route already kills cleanly: conserve Heat unless spending it triggers Active Flow now.
+            if (buildingFlow) {
+                const int heatFlow = bestPaid->heat * (lowHPFlowBoost ? 40 : 20);
+                const int estHitFlow = bestPaid->hits * (lowHPFlowBoost ? 800 : 400);
+                if (flowPoints + heatFlow + estHitFlow >= 10000 &&
+                    flowPoints + bestFree->hits * (lowHPFlowBoost ? 800 : 400) < 10000) {
+                    return bestPaid;
+                }
+            }
+            return bestFree;
+        }
+        return bestPaid;
+    }
+
     const FighterMove* Starter(int distance, int availableFrames, bool crouching, int heat, bool neutral,
-                               int retreatPerFrame = 0, int* maxReach = nullptr) const {
+                               int retreatPerFrame = 0, int* maxReach = nullptr,
+                               bool preferLow = false, uint32_t varietySalt = 0) const {
         const FighterMove* best = nullptr;
         int bestScore = -100000;
         if (maxReach) *maxReach = 0;
         for (const auto& entry : moves) {
             const FighterMove& m = entry.second;
-            if (!m.button || m.startup > availableFrames) continue;
+            if (m.isAir || m.isFollowup || !m.button || m.motion != "N" || m.heat != 0 || m.startup > availableFrames) continue;
             const auto* c = Combo(m.state, crouching, heat);
             if (crouching && m.whiffsCrouching && !c) continue;
-            if (neutral && (m.onBlock < -9 || (m.onBlock == 999 && !c))) continue;
-            const int reach = m.reach - retreatPerFrame * m.startup;
+            const bool atTip = m.preferredPoke && distance >= m.reach * 3 / 4;
+            if (neutral && (m.onBlock < (atTip ? -12 : -9) || (m.onBlock == 999 && !c))) continue;
+            if (m.rangeUse != RangeUse::None && (m.minY > 0 || m.maxY < 0)) continue;
+            const int reach = (m.rangeUse == RangeUse::None ? m.reach : m.maxX) - retreatPerFrame * m.startup;
             if (maxReach) *maxReach = (std::max)(*maxReach, reach);
-            if (reach < distance) continue;
-            const int score = (c ? 450 : (!m.hitCancels.empty() ? 150 : 0)) +
+            if (!m.InRange(distance + retreatPerFrame * m.startup)) continue;
+            int score = (c ? 450 : (!m.hitCancels.empty() ? 150 : 0)) +
                 (std::min)(m.damage, 1800) / 4 - m.startup * (neutral ? 24 : 8);
+            if (preferLow && m.isLow) score += 230;
+            if (neutral && m.preferredPoke) score += atTip ? 240 : 90;
+            if (!neutral && c) score += c->damage; // A guaranteed opening buys the whole conversion.
+            if (neutral && varietySalt != 0 && m.onBlock >= -5) {
+                const uint32_t h = static_cast<uint32_t>(m.dir * 131 + m.button * 17) ^ (varietySalt * 2654435761u);
+                score += static_cast<int>(h % 85u);
+            }
             if (score > bestScore) { best = &m; bestScore = score; }
         }
         return best;
     }
 
+    const FighterMove* Overhead(int distance, int maxStartup, int heat, int retreatPerFrame = 0,
+                                const char* preferredAct = nullptr) const {
+        if (preferredAct && preferredAct[0] != '\0') {
+            if (const auto* p = Move(preferredAct)) {
+                if (!p->isAir && !p->isFollowup && p->button && p->heat * 100 <= heat && p->startup <= maxStartup &&
+                    p->InRange(distance + retreatPerFrame * p->startup)) {
+                    return p;
+                }
+            }
+        }
+        const FighterMove* best = nullptr;
+        int bestScore = -100000;
+        for (const auto& entry : moves) {
+            const FighterMove& m = entry.second;
+            if (m.isAir || m.isFollowup || !m.isOverhead || !m.button || m.heat * 100 > heat || m.startup > maxStartup) continue;
+            if (!m.InRange(distance + retreatPerFrame * m.startup)) continue;
+            const int score = (m.onBlock != 999 ? (std::max)(-14, m.onBlock) * 12 : -60) -
+                m.startup * 14 + (m.motion == "N" ? 60 : 0) - m.heat * 4;
+            if (score > bestScore) { best = &m; bestScore = score; }
+        }
+        return best;
+    }
+
+    const FighterMove* AirAttack(int dx, int relEnemyY, bool vsAir) const {
+        const FighterMove* best = nullptr;
+        int bestScore = -100000;
+        for (const auto& entry : moves) {
+            const FighterMove& m = entry.second;
+            if (!m.isAir || m.isFollowup || !m.button || m.motion != "N" || m.heat != 0) continue;
+            if (m.rangeUse == RangeUse::None ? dx > m.reach + 35000 : !m.InRange(dx, relEnemyY)) continue;
+            int score = (std::min)(m.reach, 320000) / 1000 - m.startup * (vsAir ? 26 : 12);
+            if (!vsAir && (m.dir == 5 || m.dir == 2)) score += 60;
+            if (vsAir && m.button == 16) score += 70;
+            if (!vsAir && (m.button == 64 || m.button == 32)) score += 85;
+            if (score > bestScore) { best = &m; bestScore = score; }
+        }
+        return best;
+    }
+
+    const FighterMove* CommandThrow(int distance, int maxStartup, int heat) const {
+        const FighterMove* best = nullptr;
+        for (const auto& entry : moves) {
+            const FighterMove& m = entry.second;
+            if (m.isAir || m.isFollowup || !m.isCmdThrow || !m.button || m.heat * 100 > heat || m.startup > maxStartup) continue;
+            if (distance > m.reach) continue;
+            if (!best || m.startup < best->startup || (m.startup == best->startup && m.damage > best->damage)) {
+                best = &m;
+            }
+        }
+        return best;
+    }
+
+    const FighterMove* Reversal(int distance, int heat) const {
+        const FighterMove* best = nullptr;
+        for (const auto& entry : moves) {
+            const FighterMove& m = entry.second;
+            if (m.isAir || m.isFollowup || !m.isInvuln || !m.button || m.damage <= 0 || m.heat * 100 > heat) continue;
+            if (distance > m.reach) continue;
+            // Prefer meterless DP reversals first, then fastest startup.
+            if (!best || (m.heat < best->heat) || (m.heat == best->heat && m.startup < best->startup)) {
+                best = &m;
+            }
+        }
+        return best;
+    }
+
+    const FighterMove* Projectile(int distance, int heat) const {
+        const FighterMove* best = nullptr;
+        for (const auto& entry : moves) {
+            const FighterMove& m = entry.second;
+            if (m.isAir || m.isFollowup || !m.isProj || !m.button || m.heat > 0 || m.heat * 100 > heat || m.startup > 24) continue;
+            if (m.onBlock != 999 && m.onBlock < -12) continue;
+            if (m.rangeUse != RangeUse::None || !m.InRange(distance)) continue;
+            if (!best || m.startup < best->startup) best = &m;
+        }
+        return best;
+    }
+
+    // SkillEstRange is relative to the attacker, including vertical dead zones.
+    // Check both the current position and the projected position at startup.
+    const FighterMove* RangedMove(RangeUse use, int dx, int relY, int closingSpeed,
+                                  bool inAir, int preferredDir = 0) const {
+        const FighterMove* best = nullptr;
+        const int speed = (std::max)(-18000, (std::min)(18000, closingSpeed));
+        for (const auto& entry : moves) {
+            const FighterMove& m = entry.second;
+            if (m.rangeUse != use || m.isAir != inAir || m.isFollowup || !m.button || m.heat || !m.InRange(dx, relY)) continue;
+            if (!m.InRange(dx - speed * m.startup, relY)) continue;
+            if (best && (m.dir == preferredDir) != (best->dir == preferredDir)) {
+                if (m.dir == preferredDir) best = &m;
+            } else if (!best || m.startup < best->startup) {
+                best = &m;
+            }
+        }
+        return best;
+    }
+
+    static bool ParseStep(const std::string& tok, ComboStep& out) {
+        const size_t p4 = tok.rfind(':');
+        if (p4 == std::string::npos || p4 == 0) return false;
+        const size_t p3 = tok.rfind(':', p4 - 1);
+        if (p3 == std::string::npos || p3 == 0) return false;
+        const size_t p2 = tok.rfind(':', p3 - 1);
+        if (p2 == std::string::npos || p2 == 0) return false;
+        const size_t p1 = tok.rfind(':', p2 - 1);
+        if (p1 == std::string::npos || p1 == 0) return false;
+
+        out.state = tok.substr(0, p1);
+        out.motion = tok.substr(p1 + 1, p2 - p1 - 1);
+        if (out.state.empty() || out.state.size() > 32 || out.motion.empty() || out.motion.size() > 11) return false;
+        try {
+            out.dir = std::stoi(tok.substr(p2 + 1, p3 - p2 - 1));
+            out.button = std::stoi(tok.substr(p3 + 1, p4 - p3 - 1));
+            out.minFrame = std::stoi(tok.substr(p4 + 1));
+        } catch (...) {
+            return false;
+        }
+        if (out.dir < 1 || out.dir > 9 || out.minFrame < 0 || out.minFrame > 120) return false;
+        if (out.button != 0 && out.button != 16 && out.button != 32 && out.button != 64 && out.button != 128) return false;
+        return true;
+    }
+
     bool Read(std::istream& file) {
         std::string line;
         while (std::getline(file, line)) {
+            if (!line.empty() && line.back() == '\r') line.pop_back();
             if (line.empty() || line[0] == '#') continue;
             std::istringstream row(line);
             std::string type;
@@ -83,43 +341,140 @@ struct FighterPlan {
                 std::string link;
                 if (!row.eof() && row.get() != '\t') return false;
                 while (std::getline(row, link, '\t')) {
+                    if (link == "poke") { m.preferredPoke = true; continue; }
+                    if (link.compare(0, 6, "sword:") == 0) { m.swordObject = link.substr(6); continue; }
+                    const auto colon = link.find(':');
+                    const auto tag = link.substr(0, colon);
+                    if (tag == "zone" || tag == "setup" || tag == "ender" || tag == "air-mix") {
+                        if (colon == std::string::npos) return false;
+                        std::string values = link.substr(colon + 1);
+                        std::replace(values.begin(), values.end(), ':', ' ');
+                        std::istringstream range(values);
+                        if (!(range >> m.minX >> m.maxX >> m.minY >> m.maxY) || !range.eof() ||
+                            m.minX < 0 || m.maxX <= 0 || m.maxX < m.minX || m.maxY < m.minY) return false;
+                        if (tag == "zone") m.rangeUse = RangeUse::Zoning;
+                        else if (tag == "setup") m.rangeUse = RangeUse::Setup;
+                        else if (tag == "ender") m.rangeUse = RangeUse::Ender;
+                        else m.rangeUse = RangeUse::AirMix;
+                        continue;
+                    }
+                    if (link == "air") { m.isAir = true; continue; }
                     if (link == "standing-only") { m.whiffsCrouching = true; continue; }
+                    if (link == "low") { m.isLow = true; continue; }
+                    if (link == "overhead") { m.isOverhead = true; continue; }
+                    if (link == "cmdthrow") { m.isCmdThrow = true; continue; }
+                    if (link == "invuln") { m.isInvuln = true; continue; }
+                    if (link == "antiair") { m.isAntiAir = true; continue; }
+                    if (link == "proj") { m.isProj = true; continue; }
+                    if (link == "hkd") { m.isHKD = true; continue; }
+                    if (link == "followup") { m.isFollowup = true; continue; }
+                    if (link.compare(0, 4, "mot:") == 0) {
+                        m.motion = link.substr(4);
+                        if (m.motion.empty() || m.motion.size() > 11) return false;
+                        continue;
+                    }
+                    if (link.compare(0, 5, "heat:") == 0) {
+                        try {
+                            m.heat = std::stoi(link.substr(5));
+                        } catch (...) {
+                            return false;
+                        }
+                        if (m.heat < 0 || m.heat > 100) return false;
+                        continue;
+                    }
                     if (link.compare(0, 2, "B:") == 0) m.blockCancels.push_back(link.substr(2));
-                    if (link.compare(0, 2, "B:") == 0 || link.compare(0, 2, "H:") == 0) link.erase(0, 2);
-                    m.hitCancels.push_back(link);
+                    if (link.compare(0, 2, "B:") == 0 || link.compare(0, 2, "H:") == 0) {
+                        link.erase(0, 2);
+                        m.hitCancels.push_back(link);
+                    }
                 }
                 if (!moves.emplace(m.state, m).second) return false;
-            } else if (type == "T") {
-                RecordedCombo c{};
-                std::getline(row, c.sample, '\t');
-                std::getline(row, c.starter, '\t');
-                std::getline(row, c.hitCredit, '\t');
-                if (!(row >> c.target >> c.heat >> c.objectives) ||
-                    !Move(c.starter.c_str()) || c.heat < 0 || c.heat > 100 || c.objectives < 2 ||
-                    c.target < 0 || c.target > 2) return false;
-                int word, count;
-                char colon;
-                while (row >> std::ws && !row.eof()) {
-                    if (!(row >> word >> colon >> count) || colon != ':' || word < 0 || word > 255 ||
-                        (word & 15) < 1 || (word & 15) > 9 || count < 1 || count > 4096 ||
-                        c.frames.size() + count > 4096) return false;
-                    c.frames.insert(c.frames.end(), count, static_cast<uint16_t>(word));
+            } else if (type == "C") {
+                GeneratedCombo c{};
+                std::string targetStr, heatStr, dmgStr, hitsStr, stepDmgStr;
+                if (!std::getline(row, c.starter, '\t') ||
+                    !std::getline(row, targetStr, '\t') ||
+                    !std::getline(row, heatStr, '\t') ||
+                    !std::getline(row, dmgStr, '\t') ||
+                    !std::getline(row, c.finisher, '\t') ||
+                    !std::getline(row, hitsStr, '\t') ||
+                    !std::getline(row, stepDmgStr, '\t')) return false;
+                try {
+                    c.target = std::stoi(targetStr);
+                    c.heat = std::stoi(heatStr);
+                    c.damage = std::stoi(dmgStr);
+                    c.hits = std::stoi(hitsStr);
+                } catch (...) {
+                    return false;
                 }
-                if (c.frames.size() < 2 || !(c.frames.front() & 240)) return false;
-                const int opener = c.frames.front() & 240;
-                c.openerHold = 0;
-                while (c.openerHold < c.frames.size() && (c.frames[c.openerHold] & opener)) ++c.openerHold;
-                // Don't skip the beginning of a motion when a late active frame connects.
-                c.firstFollowup = 1;
-                while (c.firstFollowup < c.frames.size()) {
-                    const int w = c.frames[c.firstFollowup];
-                    if ((w & 240) && (c.firstFollowup >= c.openerHold || (w & 240) != opener)) break;
-                    if ((w & 15) != 5 && (w & 15) != (c.frames.front() & 15)) break;
-                    ++c.firstFollowup;
+                if (!Move(c.starter.c_str()) || c.target < 0 || c.target > 2 || c.heat < 0 || c.heat > 100 ||
+                    c.damage <= 0 || c.finisher.empty() || c.finisher.size() > 32 || c.hits < 0) {
+                    return false;
                 }
+                if (stepDmgStr != "-") {
+                    std::istringstream dmgStream(stepDmgStr);
+                    std::string dmgTok;
+                    while (std::getline(dmgStream, dmgTok, ',')) {
+                        if (dmgTok.empty()) continue;
+                        int d = 0;
+                        try {
+                            d = std::stoi(dmgTok);
+                        } catch (...) {
+                            return false;
+                        }
+                        if (d < 0 || d > 60000) return false;
+                        c.stepDamage.push_back(d);
+                    }
+                }
+                std::string stepTok;
+                while (std::getline(row, stepTok, '\t')) {
+                    if (stepTok.empty()) continue;
+                    ComboStep s{};
+                    if (!ParseStep(stepTok, s)) return false;
+                    c.steps.push_back(std::move(s));
+                }
+                if (c.steps.empty()) return false;
+                if (!c.stepDamage.empty() && c.stepDamage.size() != c.steps.size() + 1) return false;
                 combos.push_back(std::move(c));
-            } else return false;
+            } else {
+                return false;
+            }
         }
+        // Execution safety net: never hand the tactical engine a route it
+        // cannot actually perform. A combo is dropped (not fatal) when any
+        // step has no move row, presses a different input than the row
+        // registers, would be pressed after the previous move's active
+        // window closed, spends Heat the route does not account for, or
+        // carries per-step damage that does not sum to the route total.
+        std::vector<GeneratedCombo> valid;
+        valid.reserve(combos.size());
+        for (const auto& c : combos) {
+            bool ok = true;
+            const FighterMove* prev = Move(c.starter.c_str());
+            int heatSum = 0;
+            for (const auto& s : c.steps) {
+                if (prev && prev->lastActive > 0 && s.minFrame > prev->lastActive) ok = false;
+                if (s.motion == "J" || s.motion == "HJ") {
+                    prev = nullptr;
+                    continue;
+                }
+                const FighterMove* mv = Move(s.state.c_str());
+                if (!mv) { ok = false; break; }
+                if (mv->button && mv->button != s.button) ok = false;
+                if (s.motion == "N" && mv->button && mv->dir != s.dir) ok = false;
+                heatSum += mv->heat;
+                prev = mv;
+                if (!ok) break;
+            }
+            if (ok && heatSum != c.heat) ok = false;
+            if (ok && !c.stepDamage.empty()) {
+                int sum = 0;
+                for (int d : c.stepDamage) sum += d;
+                if (sum != c.damage) ok = false;
+            }
+            if (ok) valid.push_back(c);
+        }
+        combos.swap(valid);
         return file.eof() && !moves.empty();
     }
 };

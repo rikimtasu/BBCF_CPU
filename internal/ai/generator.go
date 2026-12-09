@@ -12,7 +12,6 @@ import (
 	"bbcf-ai/internal/bbs"
 	"bbcf-ai/internal/dustloop"
 	"bbcf-ai/internal/mapper"
-	"bbcf-ai/internal/replay"
 )
 
 // Tuning holds macro parameters differentiating Boss-style vs Human-like CPU AI.
@@ -57,46 +56,10 @@ type Tuning struct {
 	CalibrateHitboxRanges bool
 }
 
-// TuningForStyle returns the calibrated Universal Strategy profile for Boss or Human mode.
-func TuningForStyle(style Style) Tuning {
-	if style == StyleHuman {
-		return Tuning{
-			Style:                 StyleHuman,
-			FastSafeNeutralPri:    2600,
-			MedSafeNeutralPri:     1800,
-			SlowSafeNeutralPri:    1100,
-			MinusNeutralPri:       300,
-			UnsafeOrSlowNeutral:   1,
-			PlusOrEvenBlockWeight: 3800,
-			SafeBlockWeight:       3000,
-			MarginalBlockWeight:   600,
-			SafeOverheadBlock:     1500,
-			RiskyOverheadBlock:    200,
-			TickThrowBlock:        1900,
-			FastConfirmWeight:     3200,
-			HeavyConfirmWeight:    5500,
-			SuperConfirmWeight:    11000,
-			ExConfirmWeight:       10000,
-			ReversalAttackWeight:  2400,
-			SuperReversalWeight:   1500,
-			FastAbareWeight:       1800,
-			AntiAirWeight:         3800,
-			ReversalInterval:      [2]int{150, 260},
-			SuperReversalInterval: [2]int{180, 300},
-			MixupInterval:         [2]int{90, 170},
-			ReversalLevelRate:     [4]int{450, 1000, 100, 900},
-			SuperLevelRate:        [4]int{400, 1000, 150, 1000},
-			SuperTensionRate:      [4]int{500, 1000, 900, 1600},
-			ExTensionRate:         [4]int{250, 1000, 800, 1500},
-			RoutePriorityScale:    0.9,
-			CalibrateHitboxRanges: true,
-		}
-	}
-	// Boss style v4.0: relentless, unpredictable fundamentals — aggressive fast/safe neutral,
-	// full high/low/frametrap pressure variety, zero wasted BBScript throws (handled by DLL
-	// guard-conditioned throw), 90% contact boxes, and lethal Dustloop BnB + EX + Super confirms.
+// DefaultTuning returns the single calibrated Universal Strategy profile.
+func DefaultTuning() Tuning {
 	return Tuning{
-		Style:                 StyleBoss,
+		Style:                 StyleDefault,
 		FastSafeNeutralPri:    2500, // Aggressive, decisive fast neutral pokes ONLY (<=10F, safe)
 		MedSafeNeutralPri:     1600,
 		SlowSafeNeutralPri:    0,    // NEVER throw >=12F slow moves in neutral!
@@ -128,22 +91,18 @@ func TuningForStyle(style Style) Tuning {
 	}
 }
 
-// GeneratePatch builds a MatchInit-only BBScript patch enforcing Universal Strategy fundamentals,
-// direct BBCF game-data synthesized combos (>=3k meterless, 4k-5k+ metered), and cherry-picked
-// high-winrate pro options mined from live BBCF_IM replays.
+// GeneratePatch builds a MatchInit-only BBScript patch driven by BBCF binary data and Dustloop frame data.
 func GeneratePatch(
 	scr *bbs.Script,
 	cm *mapper.CharacterMap,
 	dl *dustloop.CharacterData,
 	profile *CharProfile,
 	comboPlan *CharComboPlan,
-	replayIns *replay.CharReplayInsights,
-	style Style,
 ) *bbs.MatchInitPatch {
-	t := TuningForStyle(style)
+	t := DefaultTuning()
 	patch := &bbs.MatchInitPatch{
 		SkillPatches:   make(map[string]*bbs.SkillPatch),
-		ReplaceTempPri: style == StyleBoss, // Wipe vanilla dead-end roulette edges in Boss mode!
+		ReplaceTempPri: true,
 	}
 
 	isZoner := (profile != nil && profile.Archetype == ArchetypeZoner) ||
@@ -198,17 +157,11 @@ func GeneratePatch(
 		// strictly after opponent guards 3+ hits & exits throw-invuln, followed by Dash Pickup BnB!).
 		if sk.Name == "NmlAtkThrow" || sk.Name == "NmlAtkBackThrow" {
 			sp.SetThrow = true
-			if style == StyleBoss {
-				sp.SetBasePriority = intPtr(1)
-				sp.SetEnemyGuardStun = intPtr(0)
-				sp.SetEnemyAttack = intPtr(0)
-				iv := [2]int{220, 340}
-				sp.SetInterval = &iv
-			} else {
-				sp.SetEnemyGuardStun = intPtr(t.TickThrowBlock)
-				iv := t.MixupInterval
-				sp.SetInterval = &iv
-			}
+			sp.SetBasePriority = intPtr(1)
+			sp.SetEnemyGuardStun = intPtr(0)
+			sp.SetEnemyAttack = intPtr(0)
+			iv := [2]int{220, 340}
+			sp.SetInterval = &iv
 			patch.SkillPatches[sk.Name] = sp
 			continue
 		}
@@ -435,7 +388,7 @@ func GeneratePatch(
 		}
 		isBinarySlowOrSpec := mvDB != nil && !mvDB.Kind.IsAir() &&
 			(mvDB.StartupFrames >= 12 || mvDB.RecoveryFrames >= 16 || mvDB.Kind.IsSpecial() || mvDB.Kind.IsSuper() || mvDB.HeatCost >= 25)
-		if style == StyleBoss && isBinarySlowOrSpec && (sm == nil || sm.Move == nil) {
+		if isBinarySlowOrSpec && (sm == nil || sm.Move == nil) {
 			sp.SetBasePriority = intPtr(0)
 			if mvDB != nil && !mvDB.IsInvuln {
 				sp.SetEnemyAttack = intPtr(0)
@@ -447,7 +400,7 @@ func GeneratePatch(
 			rng := sk.RangeVals
 			rangeChanged := false
 
-			if style == StyleBoss && rng[5] != 0 {
+			if rng[5] != 0 {
 				rng[5] = 0 // ZERO out-of-range weight!
 				rangeChanged = true
 			}
@@ -469,7 +422,13 @@ func GeneratePatch(
 					(sm.Move.StartupNum >= 12 || sm.Move.RecoveryNum >= 16 ||
 						(sm.Move.HasOnBlock && sm.Move.OnBlockNum <= -5) ||
 						sm.RequiresTension >= 25 || sm.Move.IsDistortion))
-			if style == StyleBoss && isSlowOrUnsafe {
+			// A ranged tool can be slow in melee and still be the right neutral choice
+			// in its registered X/Y window. Keep the native in-range weight for it.
+			if neutralTools[cm.Code][sk.Name] == "zone" && mvDB != nil && mvDB.HeatCost == 0 &&
+				!mvDB.RequiresOD && !mvDB.FollowupOnly && !mvDB.IsCPUDisabled && !mvDB.HasSpecialCond {
+				sp.SetBasePriority = intPtr(t.MedSafeNeutralPri)
+				touched = true
+			} else if isSlowOrUnsafe {
 				if rng[4] > 0 {
 					rng[4] = 0 // Zero neutral range weight on slow/unsafe/specials (only fires on hit-confirm!)
 					rangeChanged = true
@@ -487,7 +446,7 @@ func GeneratePatch(
 			}
 		}
 
-		// 9. Apply hand-curated profile overrides (scaled cleanly for Human style)
+		// 9. Apply hand-curated profile overrides
 		if profile != nil {
 			if ov, ok := profile.SkillOverrides[sk.Name]; ok {
 				touched = true
@@ -505,30 +464,18 @@ func GeneratePatch(
 				}
 				if ov.GuardStun != nil {
 					v := *ov.GuardStun
-					if style == StyleHuman && v > 1500 {
-						v = int(float64(v) * 0.8)
-					}
 					sp.SetEnemyGuardStun = &v
 				}
 				if ov.DamageStun != nil {
 					v := *ov.DamageStun
-					if style == StyleHuman && v < 9000 && v > 100 {
-						v = int(float64(v) * 0.85)
-					}
 					sp.SetEnemyDamageStun = &v
 				}
 				if ov.EnemyAttack != nil {
 					v := *ov.EnemyAttack
-					if style == StyleHuman && v > 100 {
-						v = int(float64(v) * 0.45)
-					}
 					sp.SetEnemyAttack = &v
 				}
 				if ov.EnemyAir != nil {
 					v := *ov.EnemyAir
-					if style == StyleHuman && v > 100 {
-						v = int(float64(v) * 0.75)
-					}
 					sp.SetEnemyAir = &v
 				}
 				if ov.CancelWait != nil {
@@ -541,10 +488,6 @@ func GeneratePatch(
 				}
 				if ov.TensionRate != nil {
 					tr := *ov.TensionRate
-					if style == StyleHuman {
-						tr[2] = int(float64(tr[2]) * 0.85)
-						tr[3] = int(float64(tr[3]) * 0.85)
-					}
 					sp.SetTensionValueRate = &tr
 				}
 				if ov.CPULevelRate != nil {
@@ -669,175 +612,8 @@ func GeneratePatch(
 
 	// Optional profile utility/pressure edges (never override game-data combo edges above!)
 	if profile != nil {
-		routes := profile.BossRoutes
-		if style == StyleHuman && len(profile.HumanRoutes) > 0 {
-			routes = profile.HumanRoutes
-		}
-		for _, r := range routes {
+		for _, r := range profile.BossRoutes {
 			addEdge(r.From, r.To, r.Priority)
-		}
-	}
-
-	// Cherry-pick the BEST high-winrate options from live BBCF_IM replays,
-	// strictly validated against game-data legality & Universal Strategy safety!
-	if replayIns != nil && replayIns.Metrics.WinRounds >= 3 {
-		resolveReplaySkill := func(tok string) string {
-			if tok == "FHighJump" || tok == "FJump" || tok == "FDash" || tok == "BDash" {
-				return tok
-			}
-			low := replay.NormalizeToken(tok)
-			if sk, ok := cm.InputToSkill[low]; ok {
-				return sk
-			}
-			// Collapse non-existent directional normals (4X -> 5X, 3X -> 2X, j.4X/j.6X -> j.X)
-			if len(low) == 2 && low[0] == '4' {
-				if sk, ok := cm.InputToSkill["5"+low[1:]]; ok {
-					return sk
-				}
-			}
-			if len(low) == 2 && low[0] == '3' {
-				if sk, ok := cm.InputToSkill["2"+low[1:]]; ok {
-					return sk
-				}
-			}
-			if strings.HasPrefix(low, "j.") && len(low) == 4 && (low[2] == '4' || low[2] == '6') {
-				if sk, ok := cm.InputToSkill["j."+low[3:]]; ok {
-					return sk
-				}
-			}
-			return ""
-		}
-
-		// 1. Boost top safe, fast winning neutral/pressure buttons (never boost unsafe/slow/metered neutral!)
-		boostedNeutral := 0
-		for _, opt := range replayIns.BestNeutral {
-			if boostedNeutral >= 4 || opt.WinRate < 0.55 || opt.WinCount < 8 {
-				continue
-			}
-			skName := resolveReplaySkill(opt.Token)
-			if skName == "" {
-				continue
-			}
-			if _, ok := scr.SkillByName[skName]; !ok {
-				continue
-			}
-			sm := cm.Skills[skName]
-			if sm != nil && sm.Move != nil {
-				m := sm.Move
-				if m.IsReversal || m.IsAirMove || sm.RequiresTension >= 25 || m.StartupNum >= 13 ||
-					(m.HasOnBlock && m.OnBlockNum <= -5) {
-					continue // Strict safety gate: never import unsafe/slow neutral mash from replays!
-				}
-			}
-			sp, exists := patch.SkillPatches[skName]
-			if !exists {
-				sp = &bbs.SkillPatch{}
-				patch.SkillPatches[skName] = sp
-			}
-			lift := int((opt.WinRate - 0.50) * 1100.0)
-			if lift < 200 {
-				lift = 200
-			}
-			if lift > 550 {
-				lift = 550
-			}
-			if sp.SetBasePriority != nil && *sp.SetBasePriority > 100 {
-				v := *sp.SetBasePriority + lift
-				sp.SetBasePriority = &v
-			}
-			if sp.SetEnemyGuardStun != nil && *sp.SetEnemyGuardStun > 1000 {
-				v := *sp.SetEnemyGuardStun + lift + 150
-				sp.SetEnemyGuardStun = &v
-			}
-			boostedNeutral++
-		}
-
-		// 2. Boost top winning Specials/Supers strictly on Hit-Confirm (and safe pressure if onBlock >= -4)
-		boostedSpec := 0
-		for _, opt := range replayIns.BestSpecials {
-			if boostedSpec >= 3 || opt.WinRate < 0.58 || opt.WinCount < 4 {
-				continue
-			}
-			skName := resolveReplaySkill(opt.Token)
-			if skName == "" {
-				continue
-			}
-			if _, ok := scr.SkillByName[skName]; !ok {
-				continue
-			}
-			sm := cm.Skills[skName]
-			if sm != nil && sm.Move != nil && sm.Move.IsAstral {
-				continue
-			}
-			sp, exists := patch.SkillPatches[skName]
-			if !exists {
-				sp = &bbs.SkillPatch{}
-				patch.SkillPatches[skName] = sp
-			}
-			hitBoost := 1800
-			if sp.SetEnemyDamageStun != nil && *sp.SetEnemyDamageStun > 100 {
-				v := *sp.SetEnemyDamageStun + hitBoost
-				sp.SetEnemyDamageStun = &v
-			} else if sp.SetEnemyDamageStun == nil {
-				sp.SetEnemyDamageStun = intPtr(t.HeavyConfirmWeight + hitBoost)
-			}
-			if sm != nil && sm.Move != nil && sm.Move.HasOnBlock && sm.Move.OnBlockNum >= -4 &&
-				!sm.Move.IsReversal && sm.RequiresTension == 0 && !sm.Move.IsAirMove {
-				if sp.SetEnemyGuardStun != nil && *sp.SetEnemyGuardStun > 0 {
-					v := *sp.SetEnemyGuardStun + 550
-					sp.SetEnemyGuardStun = &v
-				}
-			}
-			boostedSpec++
-		}
-
-		// 3. Cherry-pick winning pro From -> To transitions strictly validated against MoveDB legal cancels!
-		addedTrans := 0
-		for _, tr := range replayIns.BestTransitions {
-			if addedTrans >= 8 || tr.WinRate < 0.58 || tr.WinCount < 4 {
-				continue
-			}
-			a := resolveReplaySkill(tr.FromToken)
-			b := resolveReplaySkill(tr.ToToken)
-			if a == "" || b == "" || a == b {
-				continue
-			}
-			legal := false
-			if comboPlan != nil && comboPlan.DB != nil {
-				if mvA := comboPlan.DB.Moves[a]; mvA != nil {
-					for _, c := range mvA.HitOrBlockCancels {
-						if c == b {
-							legal = true
-							break
-						}
-					}
-					if !legal {
-						for _, c := range mvA.HitCancels {
-							if c == b {
-								legal = true
-								break
-							}
-						}
-					}
-					if !legal && b == "FHighJump" && mvA.CanJumpCancel {
-						legal = true
-					}
-					if !legal {
-						if mvB := comboPlan.DB.Moves[b]; mvB != nil && mvA.Kind.IsAir() == mvB.Kind.IsAir() {
-							if mvA.CanSpecialCancel && mvB.Kind.IsSpecial() && !mvB.FollowupOnly {
-								legal = true
-							} else if mvA.CanSuperCancel && mvB.Kind.IsSuper() && !mvB.FollowupOnly {
-								legal = true
-							}
-						}
-					}
-				}
-			}
-			if legal {
-				pri := 14200000 + int((tr.WinRate-0.55)*3000000.0)
-				addEdge(a, b, pri)
-				addedTrans++
-			}
 		}
 	}
 

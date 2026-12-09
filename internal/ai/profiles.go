@@ -19,12 +19,11 @@ const (
 	ArchetypeBalanced Archetype = "balanced"
 )
 
-// Style selects between aggressive Boss-style AI and competitive Human-like AI.
+// Style identifies the single modded CPU AI profile.
 type Style string
 
 const (
-	StyleBoss  Style = "boss"
-	StyleHuman Style = "human"
+	StyleDefault Style = "default"
 )
 
 // SkillOverride lets a profile hand-tune any specific skill on top of automated Dustloop synthesis.
@@ -52,13 +51,12 @@ type CharProfile struct {
 	Archetype       Archetype                 `json:"archetype"`
 	InputOverrides  map[string]string         `json:"input_overrides,omitempty"`
 	BossRoutes      []bbs.TempPriority        `json:"boss_routes,omitempty"`
-	HumanRoutes     []bbs.TempPriority        `json:"human_routes,omitempty"`
 	SkillOverrides  map[string]SkillOverride  `json:"skill_overrides,omitempty"`
 }
 
 func intPtr(v int) *int { return &v }
 
-// BuiltinProfiles provides verified pilot configurations for Ragna (rg), Jin (jn), and Nu-13 (ny).
+// BuiltinProfiles supplies manual mappings and character-specific AI overrides.
 func BuiltinProfiles() map[string]*CharProfile {
 	return map[string]*CharProfile{
 		"rg": {
@@ -558,13 +556,11 @@ func BuiltinProfiles() map[string]*CharProfile {
 				"NmlAtkAIR5D_2nd":        "j.DD",
 				"NmlAtkAIR6D_2nd":        "j.6DD",
 				"NmlAtkAIR2D_2nd":        "j.2DD",
-				"LargeShot":              "236D",
-				"LargeShot_2nd":          "236D~C",
-				"GedanShot":              "214D",
-				"GedanShot_2nd":          "214D~C",
+				"GedanShot":              "236D",
+				"GedanShot_2nd":          "236D~C",
 				"ChudanShot":             "j.214D",
 				"ChudanShot_2nd":         "j.214D~C",
-				"TimelagShot":            "236C",
+				"TimelagShot":            "214D",
 				"BackAssault":            "623C",
 				"BackAssault_Air":        "j.623C",
 				"SlowFieldA":             "214A/B/C",
@@ -579,23 +575,23 @@ func BuiltinProfiles() map[string]*CharProfile {
 			BossRoutes: []bbs.TempPriority{
 				// Core Sword Drive loops: 5D -> 5DD -> 6D -> 6DD -> 4D -> 4DD -> 236D (Sickle Storm) -> Legacy Edge
 				{From: "NmlAtk5D", To: "NmlAtk5D_2nd", Priority: 15000000},
-				{From: "NmlAtk5D", To: "NmlAtk6D_2nd", Priority: 14000000},
-				{From: "NmlAtk5D", To: "NmlAtk4D_2nd", Priority: 13500000},
-				{From: "NmlAtk5D", To: "NmlAtk2D_2nd", Priority: 13000000},
+				{From: "NmlAtk5D", To: "NmlAtk6D", Priority: 14000000},
+				{From: "NmlAtk5D", To: "NmlAtk4D", Priority: 13500000},
+				{From: "NmlAtk5D", To: "NmlAtk2D", Priority: 13000000},
 				{From: "NmlAtk6D", To: "NmlAtk6D_2nd", Priority: 15000000},
-				{From: "NmlAtk6D", To: "NmlAtk4D_2nd", Priority: 14000000},
+				{From: "NmlAtk6D", To: "NmlAtk2D", Priority: 14000000},
 				{From: "NmlAtk4D", To: "NmlAtk4D_2nd", Priority: 15000000},
-				{From: "NmlAtk4D", To: "NmlAtk6D_2nd", Priority: 14000000},
+				{From: "NmlAtk4D", To: "NmlAtk6D", Priority: 14000000},
 				{From: "NmlAtk2D", To: "NmlAtk2D_2nd", Priority: 15000000},
-				{From: "NmlAtk2D", To: "NmlAtk6D_2nd", Priority: 14000000},
+				{From: "NmlAtk2D", To: "NmlAtk6D", Priority: 14000000},
 				// Drive 2nd hit -> Sickle Storm / Spike Chaser / Gravity Seed / Legacy Edge
-				{From: "NmlAtk5D_2nd", To: "LargeShot", Priority: 14000000},
-				{From: "NmlAtk6D_2nd", To: "LargeShot", Priority: 14000000},
-				{From: "NmlAtk4D_2nd", To: "LargeShot", Priority: 14000000},
-				{From: "NmlAtk2D_2nd", To: "LargeShot", Priority: 13500000},
+				{From: "NmlAtk5D_2nd", To: "GedanShot", Priority: 14000000},
+				{From: "NmlAtk6D_2nd", To: "GedanShot", Priority: 14000000},
+				{From: "NmlAtk4D_2nd", To: "GedanShot", Priority: 14000000},
+				{From: "NmlAtk2D_2nd", To: "GedanShot", Priority: 13500000},
 				{From: "NmlAtk6D_2nd", To: "UltimateLargeSwordLand", Priority: 14500000},
 				{From: "NmlAtk4D_2nd", To: "UltimateLargeSwordLand", Priority: 14500000},
-				{From: "LargeShot", To: "LargeShot_2nd", Priority: 15000000},
+				{From: "GedanShot", To: "TimelagShot", Priority: 12500000},
 				{From: "GedanShot", To: "GedanShot_2nd", Priority: 15000000},
 				{From: "ChudanShot", To: "ChudanShot_2nd", Priority: 15000000},
 				// Close-range defense & conversion -> push back to zoning range
@@ -641,12 +637,14 @@ func BuiltinProfiles() map[string]*CharProfile {
 					DamageStun:   intPtr(7000),
 				},
 				"NmlAtk4D": {
-					BasePriority: intPtr(1), // 27F slow overhead sword: anti-air / confirm / mixup only!
-					EnemyAir:     intPtr(5500),
+					BasePriority: intPtr(1), // Tracking overhead: mixup at range, not a close anti-air.
+					EnemyAir:     intPtr(0),
 					DamageStun:   intPtr(7500),
 					GuardStun:    intPtr(800),
 					Interval:     &[2]int{80, 150},
 				},
+				"NmlAtk6D": {EnemyAir: intPtr(7500)}, // shallow air approaches
+				"NmlAtk2D": {EnemyAir: intPtr(8000)}, // high jumps
 				"NmlAtk2C": {
 					BasePriority: intPtr(1),
 					EnemyAir:     intPtr(6500),
@@ -654,8 +652,14 @@ func BuiltinProfiles() map[string]*CharProfile {
 					DamageStun:   intPtr(7500),
 				},
 				"GedanShot": {
-					// 214D Spike Chaser (51F startup, +29 on block!): keep out of close neutral, use at range/knockdown
+					// 236D Sickle Storm: the fast low sword is a confirm ender.
 					ForceGedan:   true,
+					DamageStun:   intPtr(9000),
+					GuardStun:    intPtr(0),
+					BasePriority: intPtr(1),
+				},
+				"TimelagShot": {
+					// 214D Luminous Slave: use the delayed shot behind knockdown cover.
 					BasePriority: intPtr(1),
 					GuardStun:    intPtr(1200),
 					Interval:     &[2]int{90, 170},
@@ -704,10 +708,18 @@ func BuiltinProfiles() map[string]*CharProfile {
 				},
 			},
 		},
+		"lc": {
+			Code: "lc",
+			// Dustloop distinguishes Mantenbō (staff held) from empty-hand normals.
+			InputOverrides: map[string]string{
+				"NmlAtk5B": "5Bm", "NmlAtk6B": "6Bm", "NmlAtk2B": "2Bm", "NmlAtk5C": "5Cm", "NmlAtk3C": "3Cm",
+				"Atk5B_NoRod": "5Be", "Atk6B_NoRod": "6Be", "Atk2B_NoRod": "2Be", "Atk5C_NoRod": "5Ce", "Atk3C_NoRod": "3Ce",
+			},
+		},
 	}
 }
 
-// LoadProfile merges built-in pilot profiles with an optional data/profiles/<code>.json override file.
+// LoadProfile merges built-in profiles with an optional data/profiles/<code>.json override file.
 func LoadProfile(code, profilePath string) *CharProfile {
 	builtins := BuiltinProfiles()
 	p := builtins[code]
@@ -730,9 +742,6 @@ func LoadProfile(code, profilePath string) *CharProfile {
 			}
 			if len(disk.BossRoutes) > 0 {
 				p.BossRoutes = append(p.BossRoutes, disk.BossRoutes...)
-			}
-			if len(disk.HumanRoutes) > 0 {
-				p.HumanRoutes = append(p.HumanRoutes, disk.HumanRoutes...)
 			}
 			if len(disk.SkillOverrides) > 0 {
 				if p.SkillOverrides == nil {

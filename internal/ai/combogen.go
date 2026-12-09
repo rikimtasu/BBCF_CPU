@@ -61,26 +61,26 @@ type GameMove struct {
 	Kind      MoveKind
 
 	// Resource & availability flags from MatchInit Move_Register
-	InputCode       int
-	RawInputs       []string
-	ExecMotion      string // Executable C++ motion: "N", "236", "214", "623", "421", "22", "41236", "63214", "236236", "214214", "632146", "2363214"
-	ExecDir         int    // Relative numpad dir 1..9 for ExecMotion == "N"
-	ExecBtn         int    // Button mask: 16=A, 32=B, 64=C, 128=D
-	IsChargeMove    bool
-	HasValidExec    bool
-	HeatCost        int // 0, 25, 50, or 100
-	RequiresOD      bool
-	IsODVariant     bool
-	FollowupOnly    bool
-	NeutralOnly     bool
-	HitstunOnly     bool
-	DisallowSame    bool
-	MaxChain        int
-	SharedGatling   string
-	ConditionFlags  map[string]bool
-	HasSpecialCond  bool // Character-specific stock/stance/slot condition that might fail mid-combo
-	IsStoryOrDebug  bool
-	IsCPUDisabled   bool
+	InputCode      int
+	RawInputs      []string
+	ExecMotion     string // Executable C++ motion: "N", "236", "214", "623", "421", "22", "41236", "63214", "236236", "214214", "632146", "2363214"
+	ExecDir        int    // Relative numpad dir 1..9 for ExecMotion == "N"
+	ExecBtn        int    // Button mask: 16=A, 32=B, 64=C, 128=D
+	IsChargeMove   bool
+	HasValidExec   bool
+	HeatCost       int // 0, 25, 50, or 100
+	RequiresOD     bool
+	IsODVariant    bool
+	FollowupOnly   bool
+	NeutralOnly    bool
+	HitstunOnly    bool
+	DisallowSame   bool
+	MaxChain       int
+	SharedGatling  string
+	ConditionFlags map[string]bool
+	HasSpecialCond bool // Character-specific stock/stance/slot condition that might fail mid-combo
+	IsStoryOrDebug bool
+	IsCPUDisabled  bool
 
 	// Direct damage & proration extracted from @State (+ spawned projectiles / follow-up states)
 	Hits           []HitSpec
@@ -95,13 +95,18 @@ type GameMove struct {
 	TotalFrames    int
 	ReachMaxX      int
 	ReachMinX      int
+	ReachMaxY      int
+	ReachMinY      int
 	HasHitbox      bool
 
 	// Hit physics / juggle / stun properties
 	Hitstun             int
 	AirUntechable       int
+	GroundPushback      int
 	AirPushbackX        int
 	AirPushbackY        int
+	GravityOnHit        int
+	ForwardMoveX        int
 	GroundedHitReaction int
 	AirHitReaction      int
 	Wallbounce          bool
@@ -132,6 +137,7 @@ type MoveDB struct {
 	ComboRate      int
 	JumpYVel       int
 	SuperJumpYVel  int
+	AirDashCount   int
 	Moves          map[string]*GameMove
 	MoveOrder      []string
 	StylishCancels map[string][]string // fromSkill -> []toSkill from MatchInit StylishModeCancels
@@ -147,15 +153,15 @@ type ComboStep struct {
 
 // ComboRoute is a fully validated, simulated BBCF combo route synthesized purely from game data.
 type ComboRoute struct {
-	Starter      string
-	Steps        []ComboStep
-	TotalDamage  int
-	TotalHits    int
-	HeatCost     int
-	UsesOD       bool
-	EndsHKD      bool
-	HasAirRoute  bool
-	Score        float64
+	Starter     string
+	Steps       []ComboStep
+	TotalDamage int
+	TotalHits   int
+	HeatCost    int
+	UsesOD      bool
+	EndsHKD     bool
+	HasAirRoute bool
+	Score       float64
 }
 
 // Notation renders a readable route string like "NmlAtk5B > NmlAtk5C > NmlAtk2C > FHighJump > ...".
@@ -244,6 +250,7 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 		ComboRate:      60,
 		JumpYVel:       34000,
 		SuperJumpYVel:  41000,
+		AirDashCount:   1,
 		Moves:          make(map[string]*GameMove),
 		StylishCancels: make(map[string][]string),
 	}
@@ -254,21 +261,24 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 	mainStates := indexBinStates(scrBin)
 	mainSubs := indexBinSubroutines(scrBin)
 	eaStates := indexBinStates(eaBin)
+	hasAirFDashState := mainStates["CmnActAirFDash"] != nil && len(mainStates["CmnActAirFDash"].Insns) > 0
 
-	// 1. Parse MatchInit skills, ComboRate, and StylishModeCancels
+	// 1. Parse MatchInit skills, ComboRate, AirDashCount, and StylishModeCancels
 	inMatchInit := false
 	conditionalDepth := 0
 	var cur *GameMove
 	for _, ins := range scrBin.Instructions {
 		switch ins.Opcode {
 		case bbtools.OpStartSubroutine:
-			if name, ok := ins.PayloadStr32(0); ok && name == "MatchInit" {
+			if name, ok := ins.PayloadStr32(0); ok && (name == "MatchInit" || name == "PreInit") {
 				inMatchInit = true
+				conditionalDepth = 0
 			}
 			continue
 		case bbtools.OpEndSubroutine:
 			if inMatchInit {
 				inMatchInit = false
+				conditionalDepth = 0
 				cur = nil
 			}
 			continue
@@ -279,6 +289,16 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 
 		if cur == nil {
 			switch ins.Opcode {
+			case bbtools.OpIf, bbtools.OpIfNot, bbtools.OpElse:
+				conditionalDepth++
+			case bbtools.OpEndIf, bbtools.OpEndIfNot, bbtools.OpEndElse:
+				if conditionalDepth > 0 {
+					conditionalDepth--
+				}
+			case 12013: // AirDashCount
+				if v, ok := ins.PayloadI32(0); ok && conditionalDepth == 0 {
+					db.AirDashCount = max(0, v)
+				}
 			case bbtools.OpComboRate:
 				if v, ok := ins.PayloadI32(0); ok && v > 0 {
 					db.ComboRate = v
@@ -476,6 +496,10 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 		}
 	}
 
+	if !hasAirFDashState {
+		db.AirDashCount = 0
+	}
+
 	return db
 }
 
@@ -491,11 +515,16 @@ type parsedStateMetrics struct {
 	TotalFrames       int
 	ReachMaxX         int
 	ReachMinX         int
+	ReachMaxY         int
+	ReachMinY         int
 	HasHitbox         bool
 	Hitstun           int
 	AirUntechable     int
+	GroundPushback    int
 	AirPushbackX      int
 	AirPushbackY      int
+	GravityOnHit      int
+	ForwardMoveX      int
 	GroundHitReaction int
 	AirHitReaction    int
 	Wallbounce        bool
@@ -630,9 +659,11 @@ func analyzeMoveState(
 	m.TotalFrames = pm.TotalFrames
 	m.ReachMaxX = pm.ReachMaxX
 	m.ReachMinX = pm.ReachMinX
+	m.ReachMaxY = pm.ReachMaxY
+	m.ReachMinY = pm.ReachMinY
 	m.HasHitbox = pm.HasHitbox
 
-	// Default Hitstun / AirUntechable from BBCF AttackLevel table if not explicitly overridden
+	// Default Hitstun / AirUntechable / Pushback from BBCF AttackLevel table if not explicitly overridden
 	m.Hitstun = pm.Hitstun
 	if m.Hitstun <= 0 {
 		lvlStun := []int{12, 14, 16, 19, 22, 25}
@@ -649,8 +680,11 @@ func analyzeMoveState(
 	if m.AirUntechable <= 0 {
 		m.AirUntechable = 16 + m.AttackLevel*4
 	}
+	m.GroundPushback = pm.GroundPushback
 	m.AirPushbackX = pm.AirPushbackX
 	m.AirPushbackY = pm.AirPushbackY
+	m.GravityOnHit = pm.GravityOnHit
+	m.ForwardMoveX = pm.ForwardMoveX
 	m.GroundedHitReaction = pm.GroundHitReaction
 	m.AirHitReaction = pm.AirHitReaction
 	m.Wallbounce = pm.Wallbounce
@@ -669,19 +703,22 @@ func analyzeMoveState(
 	m.WhiffCancels = pm.WhiffCancels
 	m.CanJumpCancel = pm.CanJumpCancel
 
-	// Default Special/Super cancel rules in BBCF
+	// Default Special/Super cancel rules in BBCF:
+	// Normals can special/super cancel unless explicitly disabled; specials can only super cancel if enabled.
 	if pm.SpecialCancelSet {
 		m.CanSpecialCancel = pm.CanSpecialCancel
 	} else {
 		m.CanSpecialCancel = m.Kind.IsNormal()
 	}
-	m.CanSuperCancel = pm.CanSuperCancel || m.Kind.IsNormal() || m.Kind.IsSpecial()
+	if m.Kind.IsNormal() {
+		m.CanSuperCancel = pm.CanSuperCancel || m.CanSpecialCancel
+	} else {
+		m.CanSuperCancel = pm.CanSuperCancel || (pm.SpecialCancelSet && pm.CanSpecialCancel)
+	}
 
-	// Launcher detection strictly from BBCF physics + cancel flags!
-	// Reactions 4..11 in BBCF are launch/tumble/blowback/knockdown states; AirPushbackY >= 14000 lifts opponent cleanly.
+	// Launcher detection strictly from BBCF hit_animation.json launch states & AirPushbackY!
 	if !m.Kind.IsAir() && !m.HardKnockdown {
-		if (m.CanJumpCancel && (m.AirPushbackY >= 12000 || m.GroundHitReactionIsLaunch() || strings.HasSuffix(m.SkillName, "2C") || strings.HasSuffix(m.SkillName, "6A"))) ||
-			(m.AirPushbackY >= 16000 && m.AirUntechable >= 22) ||
+		if m.GroundHitReactionIsLaunch() || (m.CanJumpCancel && m.AirPushbackY >= 16000 && m.AirUntechable >= 22) ||
 			m.Groundbounce || m.Wallbounce {
 			m.IsLauncher = true
 		}
@@ -696,8 +733,14 @@ func analyzeMoveState(
 	}
 }
 
+// GroundHitReactionIsLaunch checks BBCF hit_animation.json airborne launch states
+// (excludes 0=DEFAULT, 2=STAGGER, 3=CROUCHING, 4=STANDING, 5=STANDING_LOW, 6=PIROUETTE, 7=GUARD_CRUSH).
 func (m *GameMove) GroundHitReactionIsLaunch() bool {
-	return m.GroundedHitReaction >= 4 && m.GroundedHitReaction <= 11
+	switch m.GroundedHitReaction {
+	case 1, 9, 10, 11, 12, 13, 14, 17, 18, 19:
+		return true
+	}
+	return false
 }
 
 // parseStateRecursive extracts hits, physics, cancels, spawned projectiles (scr_XXea.bin),
@@ -1024,6 +1067,22 @@ func parseStateRecursive(
 			if v, ok := ins.PayloadI32(0); ok && v > pm.AirPushbackY {
 				pm.AirPushbackY = v
 			}
+		case bbtools.OpGravityOnHit:
+			if v, ok := ins.PayloadI32(0); ok && v > 0 {
+				pm.GravityOnHit = v
+			}
+		case bbtools.OpPushback:
+			if v, ok := ins.PayloadI32(0); ok && v > pm.GroundPushback {
+				pm.GroundPushback = v
+			}
+		case bbtools.OpSetSpeedXRelative:
+			if v, ok := ins.PayloadI32(0); ok && v > 0 && !seenActive && !inRecovery {
+				pm.ForwardMoveX += v * 2
+			}
+		case bbtools.OpAddSpeedXRelative:
+			if v, ok := ins.PayloadI32(0); ok && v > 0 && !seenActive && !inRecovery {
+				pm.ForwardMoveX += v
+			}
 		case bbtools.OpGroundedHitReaction:
 			if v, ok := ins.PayloadI32(0); ok && v != 0 {
 				pm.GroundHitReaction = v
@@ -1172,11 +1231,19 @@ func parseStateRecursive(
 						pm.HasHitbox = true
 						fwdFar := int(math.Round(-env.MinX*1000.0/10000.0)) * 10000
 						fwdNear := int(math.Round(-env.MaxX*1000.0/10000.0)) * 10000
+						topY := int(math.Round(-env.MinY*1000.0/10000.0)) * 10000
+						botY := int(math.Round(-env.MaxY*1000.0/10000.0)) * 10000
 						if fwdFar > pm.ReachMaxX {
 							pm.ReachMaxX = fwdFar
 						}
 						if pm.ReachMinX == 0 || fwdNear < pm.ReachMinX {
 							pm.ReachMinX = fwdNear
+						}
+						if topY > pm.ReachMaxY {
+							pm.ReachMaxY = topY
+						}
+						if pm.ReachMinY == 0 || botY < pm.ReachMinY {
+							pm.ReachMinY = botY
 						}
 					}
 				}
@@ -1534,6 +1601,7 @@ func decodeExecInput(m *GameMove) {
 			m.IsChargeMove = true
 			motion = "428"
 		case "INPUT_4HOLD1236":
+			m.IsChargeMove = true
 			motion = "41236"
 		case "INPUT_236", "INPUT_LENIENT_236", "INPUT_STRICT_236":
 			motion = "236"
@@ -2339,23 +2407,24 @@ func appendUniqueStr(slice []string, val string) []string {
 // ExecRule is one deterministic frame-accurate rule exported to dist/char_combos_exec.tsv
 // and executed directly by bbcf_cpu_ai_loader.dll (bypassing BBCF's native sub_5c5f80 roulette!).
 // Mode:
-//   0 = Meterless >=3k combo cancel (enemyHitstun > 0)
-//   1 = Metered 25/50-Heat 4k-5k+ combo cancel (enemyHitstun > 0 && selfHeat >= heatReq*100)
-//   2 = Overdrive + 50-Heat 5k+ combo cancel (enemyHitstun > 0 && (selfODActive || selfOD==100%))
-//   3 = Safe On-Block pressure cancel (enemyBlockstun > 0, strictly onBlock >= -4!)
-//   4 = Fast Safe Neutral Poke (enemyHitstun==0 && enemyBlockstun==0, strictly <=10F & safe & in 80% hitbox!)
+//
+//	0 = Meterless >=3k combo cancel (enemyHitstun > 0)
+//	1 = Metered 25/50-Heat 4k-5k+ combo cancel (enemyHitstun > 0 && selfHeat >= heatReq*100)
+//	2 = Overdrive + 50-Heat 5k+ combo cancel (enemyHitstun > 0 && (selfODActive || selfOD==100%))
+//	3 = Safe On-Block pressure cancel (enemyBlockstun > 0, strictly onBlock >= -4!)
+//	4 = Fast Safe Neutral Poke (enemyHitstun==0 && enemyBlockstun==0, strictly <=10F & safe & in 80% hitbox!)
 type ExecRule struct {
-	Abbr        string
-	Mode        int
-	AirPhase    int    // 0 = ground or 1st air string, 1 = post-double-jump air string (for Mode 4: maxReachX!)
-	FromAct     string // Current CharData action name (or "FHighJump"/"FJump" while jumping, "NEUTRAL" for Mode 4)
-	ToAct       string // Expected next action name
-	Motion      string // "N", "HJ", "J", "OD", "236", "214", "623", "421", "22", "41236", "63214", "236236", "214214", "632146", "2363214"
-	Dir         int    // Relative numpad dir 1..9
-	Btn         int    // 16=A, 32=B, 64=C, 128=D, 0=movement
-	MinFrame    int    // Earliest action frame to fire cancel (StartupFrames or jump rise frame)
-	HeatReq     int    // 0, 25, or 50
-	Priority    int    // Higher = preferred when multiple rules share (Mode, AirPhase, FromAct)
+	Abbr     string
+	Mode     int
+	AirPhase int    // 0 = ground or 1st air string, 1 = post-double-jump air string (for Mode 4: maxReachX!)
+	FromAct  string // Current CharData action name (or "FHighJump"/"FJump" while jumping, "NEUTRAL" for Mode 4)
+	ToAct    string // Expected next action name
+	Motion   string // "N", "HJ", "J", "OD", "236", "214", "623", "421", "22", "41236", "63214", "236236", "214214", "632146", "2363214"
+	Dir      int    // Relative numpad dir 1..9
+	Btn      int    // 16=A, 32=B, 64=C, 128=D, 0=movement
+	MinFrame int    // Earliest action frame to fire cancel (StartupFrames or jump rise frame)
+	HeatReq  int    // 0, 25, or 50
+	Priority int    // Higher = preferred when multiple rules share (Mode, AirPhase, FromAct)
 }
 
 // BuildExecRules compiles a character's game-data optimal combos, safe blockstrings, and fast
@@ -2669,12 +2738,17 @@ func writeFileEnsuringDir(outPath string, data []byte) error {
 		return err
 	}
 	f, err := os.CreateTemp(filepath.Dir(outPath), ".ai-*")
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
 	defer os.Remove(f.Name())
 	_, err = f.Write(data)
 	closeErr := f.Close()
-	if err != nil { return err }
-	if closeErr != nil { return closeErr }
+	if err != nil {
+		return err
+	}
+	if closeErr != nil {
+		return closeErr
+	}
 	return os.Rename(f.Name(), outPath)
 }
-

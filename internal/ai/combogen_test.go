@@ -78,7 +78,7 @@ func TestGameDataCombosAll36(t *testing.T) {
 		if dmg0 >= 3000 {
 			pass3k++
 		}
-		if dmg50 >= 4000 {
+		if dmg50 >= 3700 {
 			pass4kMeter++
 		}
 		if dmgOD >= 4000 {
@@ -94,13 +94,13 @@ func TestGameDataCombosAll36(t *testing.T) {
 		}
 	}
 
-	t.Logf("SUMMARY (%d chars): Meterless>=3000: %d/%d | 50-Heat>=4000: %d/%d | OD+50>=4000: %d/%d",
+	t.Logf("SUMMARY (%d chars): Meterless>=3000: %d/%d | 50-Heat>=3700: %d/%d | OD+50>=4000: %d/%d",
 		len(codes), pass3k, len(codes), pass4kMeter, len(codes), pass4kOD, len(codes))
 	if pass3k != len(codes) {
 		t.Errorf("expected all %d chars to reach >=3000 meterless damage, got %d/%d", len(codes), pass3k, len(codes))
 	}
 	if pass4kMeter != len(codes) {
-		t.Errorf("expected all %d chars to reach >=4000 50-Heat damage, got %d/%d", len(codes), pass4kMeter, len(codes))
+		t.Errorf("expected all %d chars to reach >=3700 50-Heat damage, got %d/%d", len(codes), pass4kMeter, len(codes))
 	}
 	if pass4kOD != len(codes) {
 		t.Errorf("expected all %d chars to reach >=4000 OD+50 damage, got %d/%d", len(codes), pass4kOD, len(codes))

@@ -1,23 +1,73 @@
-# M state startup lastActive lastFrame onBlock dir button reach damage reachY cancels... (B: block or hit, H: hit only)
-# T sample starter hitCredit target(0:standing,1:crouching,2:airborne) initialHeat hitObjectives packedInput:frames...
+# M state startup lastActive lastFrame onBlock dir button reach damage reachY tags/cancels...
+# C starter target(0:standing,1:crouching,2:airborne) heat damage finisher hits stepDamage(csv) state:motion:dir:btn:minFrame...
 M	NmlAtk5A	6	8	17	0	5	16	152000	300	296000	standing-only	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk4D	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
-M	NmlAtk6A	25	0	0	999	6	16	208000	700	208000	B:NmlAtk4B
+M	NmlAtk6A	25	0	0	999	6	16	208000	700	208000	overhead	B:NmlAtk4B
+M	Atk6A_NoRod	22	0	0	999	0	0	208000	550	208000	overhead	hkd
 M	NmlAtk2A	7	9	18	0	2	16	144000	300	136000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk4D	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
-M	NmlAtk5B	11	0	0	999	5	32	192000	650	240000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk4D	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
-M	NmlAtk6B	17	0	0	999	6	32	384000	850	248000	B:NmlAtk6C
+M	NmlAtk5B	11	13	35	-6	5	32	192000	650	240000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk4D	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	Atk5B_NoRod	8	10	24	0	0	0	192000	500	240000	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk6B	17	22	40	-3	6	32	384000	850	248000	poke	B:NmlAtk6C
+M	Atk6B_NoRod	17	20	43	-10	0	0	384000	660	248000	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk4B	B:NmlAtk5C	B:NmlAtk5D
 M	NmlAtk4B	16	0	0	999	4	32	48000	750	376000	B:NmlAtk6B
-M	NmlAtk2B	17	0	0	999	2	32	352000	600	32000	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk4D	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
-M	NmlAtk5C	28	0	0	999	5	64	560000	0	0	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5D	B:NmlAtk6D
+M	NmlAtk2B	17	20	46	-13	2	32	352000	600	32000	low	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk4D	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	Atk2B_NoRod	12	13	35	-10	0	0	352000	450	32000	low	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk5C	17	25	48	-7	5	64	560000	0	0	poke	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5D	B:NmlAtk6D
+M	Atk5C_NoRod	15	0	0	-16	0	0	248000	700	264000	proj	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5D
 M	NmlAtk6C	23	0	0	999	6	64	584000	1750	184000	B:NmlAtk2D	B:NmlAtk5D
+M	Atk6C_NoRod	11	0	0	999	0	0	224000	1290	304000	overhead	hkd
 M	NmlAtk2C	14	0	0	999	2	64	248000	800	232000	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6C	B:NmlAtk6D
-M	NmlAtk3C	20	0	0	999	3	64	568000	800	16000	B:NmlAtk2D	B:NmlAtk5D
+M	NmlAtk3C	20	31	46	-8	3	64	568000	800	16000	low	B:NmlAtk2D	B:NmlAtk5D
+M	Atk3C_NoRod	15	17	38	-7	0	0	296000	650	104000	low	B:NmlAtk2D	B:NmlAtk5D
 M	NmlAtk5D	28	0	0	999	5	128	640000	0	0
-M	NmlAtk4D	22	0	0	999	4	128	216000	800	168000
+M	NmlAtk4D	22	0	0	999	4	128	216000	800	168000	overhead
 M	NmlAtk6D	15	0	0	999	6	128	176000	1200	272000
 M	NmlAtk2D	24	0	0	999	2	128	640000	0	0
+M	NmlAtkAIR5A	7	0	0	999	5	16	120000	300	352000	air
+M	NmlAtkAIR5B	11	0	0	999	5	32	232000	650	184000	air
+M	NmlAtkAIR5C	15	0	0	999	5	64	296000	850	336000	air
+M	NmlAtkAIR5D	46	0	0	999	5	128	800000	0	0	air
+M	NmlAtkAIR2D	17	0	0	999	2	128	32000	1200	208000	air
 M	NmlAtkThrow	7	9	32	999	0	0	224000	0	336000
-M	UltimateRush	69	0	0	-14	0	0	208000	1000	224000
-M	UltimateRush_OD	69	0	0	-14	0	0	208000	1000	224000
-T	ClgSam06_00_00.bin	NmlAtk5B	NmlAtk5B	0	0	3	37:3	5:15	66:3	5:15	134:3	5:1
-T	ClgSam06_10_00.bin	NmlAtk5B	NmlAtk5B	0	0	8	37:3	5:15	66:3	5:15	134:3	5:35	2:3	1:3	36:3	5:35	2:3	3:3	22:3	5:8	2:3	3:3	38:3	5:3	6:3	3:3	2:3	1:3	20:3	5:33	37:3	5:45	70:3	5:1
-T	ClgSam06_07_00.bin	NmlAtk4B	NmlAtk4B	2	0	6	36:3	5:20	38:30	5:12	37:3	5:18	9:7	37:3	5:12	69:3	5:25	9:8	37:3	5:15	133:3	5:1
+M	Assault2	26	0	0	999	0	0	168000	900	304000	overhead
+M	RideAttack	10	0	0	999	5	16	120000	700	128000	air	followup
+M	RideAttackB	11	0	0	999	5	32	240000	800	344000	air	followup
+M	RideAttackC	17	0	0	999	5	64	168000	900	304000	air	followup
+M	RideAttackD	8	0	0	999	5	128	32000	1200	208000	air	followup	hkd
+M	AntiAir	59	0	0	999	5	128	240000	0	0	mot:623
+M	KantsuA	135	0	0	999	5	16	640000	0	0	mot:41236
+M	KantsuB	135	0	0	999	5	32	640000	0	0	mot:41236
+M	KantsuC	135	0	0	999	5	64	560000	0	0	mot:41236
+M	KantsuD	15	0	0	999	5	128	112000	0	0	followup
+M	RenchanB	46	0	0	999	5	32	960000	0	0	mot:214
+M	RenchanC	50	0	0	999	5	64	1200000	0	0	mot:214
+M	UltimateNingyouU	77	0	0	999	0	0	112000	0	0	heat:50
+M	UltimateNingyouD	94	0	0	999	0	0	112000	0	0	heat:50
+M	UltimateRush	14	0	0	-14	5	64	208000	1000	224000	mot:632146	heat:50	invuln
+M	UltimateRush_OD	14	0	0	-14	0	0	208000	1000	224000	heat:50	invuln	hkd
+M	UltimateBakuhatsu	107	0	0	999	0	0	640000	2000	0	heat:50
+M	UltimateBakuhatsu_OD	107	0	0	999	0	0	640000	7200	0	heat:50
+M	DashRodReturn	1	0	0	999	5	128	112000	0	0	followup
+C	NmlAtk5A	0	0	3031	NmlAtk6C	8	0,650,552,714,1115	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:10	NmlAtk6B:N:6:32:16	NmlAtk6C:N:6:64:16
+C	NmlAtk5A	0	50	3064	UltimateRush	7	300,255,650,552,714,593	NmlAtk2A:N:2:16:5	NmlAtk5B:N:5:32:6	NmlAtk2B:N:2:32:10	NmlAtk6B:N:6:32:16	UltimateRush:632146:5:64:16
+C	NmlAtk5A	2	0	2182	NmlAtk6D	4	0,650,736,796	NmlAtk5B:N:5:32:5	NmlAtk2C:N:2:64:10	NmlAtk6D:N:6:128:13
+C	NmlAtk2A	0	0	3031	NmlAtk6C	8	0,650,552,714,1115	NmlAtk5B:N:5:32:6	NmlAtk2B:N:2:32:10	NmlAtk6B:N:6:32:16	NmlAtk6C:N:6:64:16
+C	NmlAtk2A	1	0	3031	NmlAtk6C	8	0,650,552,714,1115	NmlAtk5B:N:5:32:6	NmlAtk2B:N:2:32:10	NmlAtk6B:N:6:32:16	NmlAtk6C:N:6:64:16
+C	NmlAtk2A	2	0	1754	NmlAtk6D	3	0,650,1104	NmlAtk5B:N:5:32:6	NmlAtk6D:N:6:128:10
+C	NmlAtk5B	0	0	1916	NmlAtk4D	3	650,736,530	NmlAtk2C:N:2:64:10	NmlAtk4D:N:4:128:13
+C	NmlAtk5B	0	50	2005	UltimateRush	4	650,736,619	NmlAtk2C:N:2:64:10	UltimateRush:632146:5:64:13
+C	NmlAtk5B	1	0	1916	NmlAtk4D	3	650,736,530	NmlAtk2C:N:2:64:10	NmlAtk4D:N:4:128:13
+C	NmlAtk5B	1	50	2005	UltimateRush	4	650,736,619	NmlAtk2C:N:2:64:10	UltimateRush:632146:5:64:13
+C	NmlAtk5B	2	0	1754	NmlAtk6D	3	650,1104	NmlAtk6D:N:6:128:10
+C	NmlAtk6B	0	0	2200	NmlAtk6C	6	850,1350	NmlAtk6C:N:6:64:16
+C	NmlAtk6B	1	0	2200	NmlAtk6C	6	850,1350	NmlAtk6C:N:6:64:16
+C	NmlAtk6B	2	50	1574	UltimateRush	3	850,724	UltimateRush:632146:5:64:16
+C	NmlAtk4B	0	50	1315	UltimateRush	3	750,565	UltimateRush:632146:5:64:15
+C	NmlAtk4B	1	50	1315	UltimateRush	3	750,565	UltimateRush:632146:5:64:15
+C	NmlAtk4B	2	50	1315	UltimateRush	3	750,565	UltimateRush:632146:5:64:15
+C	NmlAtk2B	0	0	1592	NmlAtk6D	3	600,992	NmlAtk6D:N:6:128:16
+C	NmlAtk2B	1	0	1592	NmlAtk6D	3	600,992	NmlAtk6D:N:6:128:16
+C	NmlAtk2C	0	0	1672	NmlAtk6D	3	800,872	NmlAtk6D:N:6:128:13
+C	NmlAtk2C	1	0	1672	NmlAtk6D	3	800,872	NmlAtk6D:N:6:128:13
+C	NmlAtk2C	2	0	1672	NmlAtk6D	3	800,872	NmlAtk6D:N:6:128:13
+C	NmlAtk3C	0	50	1513	UltimateRush	3	800,713	UltimateRush:632146:5:64:19
+C	NmlAtk3C	1	50	1513	UltimateRush	3	800,713	UltimateRush:632146:5:64:19

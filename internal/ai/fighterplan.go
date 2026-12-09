@@ -7,11 +7,58 @@ import (
 	"strconv"
 	"strings"
 
+	"bbcf-ai/internal/dustloop"
 	"bbcf-ai/internal/mapper"
 )
 
 var activePattern = regexp.MustCompile(`^\d+(?:\(\d+\)\d+)*$`)
 var frameNumbers = regexp.MustCompile(`\d+`)
+
+// Move choices for the remaining roster (Dustloop starter pokes/key moves and
+// verified script windows). A tier ranking alone never makes an input
+// executable or affordable; every entry below is a real N-input normal or a
+// special with a registered SkillEstRange window.
+var neutralTools = map[string]map[string]string{
+	"ca": {"NmlAtk5B": "poke", "NmlAtk5C": "poke"},
+	"mi": {"NmlAtk5B": "poke", "ShockWave": "zone"},
+	"rc": {"NmlAtk6B": "poke", "ShotLandA": "zone", "ShotLandB": "zone", "ShotLandC": "zone", "ShotFlogLand": "setup"},
+	"lc": {"NmlAtk6B": "poke", "NmlAtk5C": "poke"},
+	"es": {"NmlAtk5C": "poke", "ShotA": "zone", "NmlAtk5D": "setup"},
+	"ma": {"NmlAtk5C": "poke"},
+	"iz": {"NmlAtk2C": "poke", "Shot_A": "zone"},
+	"jn": {"NmlAtk5B": "poke", "NmlAtk5C": "poke", "Shot": "zone"},
+	"nt": {"NmlAtk5B": "poke", "NmlAtk5C": "poke"},
+	"kk": {"NmlAtk3C": "poke", "Shot_A": "setup", "Shot_B": "setup", "Shot_C": "setup"},
+	"ph": {"NmlAtk5B": "poke", "NmlAtk4B": "poke"},
+	"vh": {"NmlAtk5B": "poke", "NmlAtk6C": "poke"},
+	"bn": {"NmlAtk5B": "poke", "NmlAtk6A": "poke"},
+	"ar": {"NmlAtk6A": "poke", "CurseShotLand": "setup"},
+	"su": {"NmlAtk5B": "poke", "NmlAtk6B": "poke"},
+	"ny": {"NmlAtk5D": "zone", "NmlAtk4D": "zone", "NmlAtk2D": "zone", "NmlAtk6D": "zone",
+		"NmlAtkAIR5D": "zone", "NmlAtkAIR2D": "zone", "NmlAtkAIR6D": "zone",
+		"GedanShot": "ender", "TimelagShot": "setup", "ChudanShot": "air-mix"},
+	// Second pass: the rest of the roster.
+	"am": {"NmlAtk5B": "poke", "NmlAtk6B": "poke", "Ginga": "setup"},
+	"az": {"NmlAtk5B": "poke", "NmlAtk5C": "poke"},
+	"bl": {"NmlAtk5B": "poke", "NmlAtk2C": "poke"},
+	"ce": {"NmlAtk5B": "poke", "NmlAtk5C": "poke", "NmlAtk2C": "poke"},
+	"ha": {"NmlAtk5B": "poke", "NmlAtk4C": "poke", "NmlAtk5C": "poke"},
+	"hb": {"NmlAtk5B": "poke", "NmlAtk5C": "poke"},
+	"hz": {"NmlAtk5B": "poke", "NmlAtk3C": "poke", "SpecialShot": "zone"},
+	"jb": {"NmlAtk2B": "poke", "NmlAtk5C": "poke"},
+	"kg": {"NmlAtk6B": "poke", "NmlAtk2B": "poke"},
+	"mk": {"NmlAtk5B": "poke", "NmlAtk5C": "poke"},
+	"mu": {"NmlAtk5C": "poke", "NmlAtk6C": "zone"},
+	"no": {"NmlAtk5B": "poke", "NmlAtk5C": "poke", "Special236A": "zone", "Special236B": "zone"},
+	"pt": {"NmlAtk5B": "poke", "NmlAtk3C": "poke"},
+	"rg": {"NmlAtk5B": "poke", "NmlAtk5C": "poke", "Shot": "zone"},
+	"rl": {"NmlAtk5B": "poke", "Shot_C": "setup"},
+	"rm": {"NmlAtk5B": "poke", "NmlAtk5D": "zone", "NmlAtk6D": "zone", "NmlAtk2D": "zone", "NmlAtk4D": "zone"},
+	"tb": {"NmlAtk5B": "poke", "NmlAtk5C": "poke"},
+	"tg": {"NmlAtk5B": "poke", "NmlAtk6B": "poke"},
+	"tk": {"NmlAtk5B": "poke", "NmlAtk5C": "poke", "NmlAtk3C": "poke"},
+	"tm": {"NmlAtk5B": "poke", "NmlAtk6B": "poke"},
+}
 
 func positiveFrames(text string) int {
 	n, err := strconv.Atoi(strings.TrimSpace(text))
@@ -48,45 +95,156 @@ func normalInput(m *GameMove) (int, int, bool) {
 	return dir, btn, ok && m.HasValidExec && m.ExecMotion == "N" && m.ExecDir == dir && m.ExecBtn == btn
 }
 
-// WriteFighterPlan builds a self-contained per-character file. A pilot build
-// can replace its own plans without dropping the other characters' routes.
-func WriteFighterPlan(path, gameDir string, db *MoveDB, cm *mapper.CharacterMap, whiffsCrouchers []string) (int, error) {
-	trials, err := loadTrials(gameDir, db.Code)
-	if err != nil {
-		return 0, err
+func airNormalInput(m *GameMove) (int, int, bool) {
+	if m == nil || m.Kind != KindAirNormal || m.HeatCost != 0 || m.RequiresOD || m.FollowupOnly ||
+		m.IsCPUDisabled || m.IsStoryOrDebug || m.HasSpecialCond || !strings.HasPrefix(m.SkillName, "NmlAtkAIR") {
+		return 0, 0, false
 	}
+	dir, btn, ok := parseNormalDirBtn(strings.TrimPrefix(m.SkillName, "NmlAtkAIR"))
+	return dir, btn, ok && m.HasValidExec && m.ExecMotion == "N" && m.ExecDir == dir && m.ExecBtn == btn
+}
+
+func specialExecInput(m *GameMove) (string, int, int, bool) {
+	if m == nil || m.RequiresOD || m.FollowupOnly || m.IsCPUDisabled ||
+		m.IsStoryOrDebug || m.HasSpecialCond || m.IsChargeMove || !m.HasValidExec ||
+		m.ExecBtn == 0 || m.HeatCost > 50 || strings.HasPrefix(m.SkillName, "NmlAtk") {
+		return "", 0, 0, false
+	}
+	if !m.Kind.IsSpecial() && !m.Kind.IsSuper() && m.Kind != KindThrow {
+		return "", 0, 0, false
+	}
+	mot := m.ExecMotion
+	if mot == "360" {
+		mot = "6248"
+	} else if !isSupportedMotion(mot) || mot == "N" {
+		return "", 0, 0, false
+	}
+	dir := m.ExecDir
+	if dir < 1 || dir > 9 {
+		dir = 5
+	}
+	return mot, dir, m.ExecBtn, true
+}
+
+func isTrueGroundedCmdThrow(name string, m *GameMove, mv *dustloop.Move) bool {
+	if m == nil || m.Kind.IsAir() {
+		return false
+	}
+	if name == "NmlAtkThrow" || name == "NmlAtkBackThrow" || name == "NmlAtkAirThrow" {
+		return false
+	}
+	low := strings.ToLower(name)
+	if strings.Contains(low, "oiuchi") || strings.Contains(low, "atemi") ||
+		strings.Contains(low, "antiair") || strings.Contains(low, "anti_air") ||
+		strings.Contains(low, "astral") || strings.Contains(low, "air") {
+		return false
+	}
+	if mv != nil {
+		if mv.IsAirMove || mv.IsAstral {
+			return false
+		}
+		g := strings.TrimSpace(mv.Guard)
+		if strings.Contains(g, "Air") || strings.Contains(g, "All") ||
+			strings.Contains(g, "Guard Break") || strings.EqualFold(g, "None") {
+			return false
+		}
+		if strings.HasPrefix(g, "Throw") || strings.HasPrefix(g, "T(") || g == "Unblockable" {
+			return true
+		}
+		return mv.IsThrow && g == ""
+	}
+	return m.Kind == KindThrow
+}
+
+// WriteFighterPlan builds a self-contained per-character table containing verified move
+// frame/hitbox/cancel rows (M) and strictly verified reproducible original combos (C).
+func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.CharacterData) (int, error) {
 	var out strings.Builder
-	out.WriteString("# M state startup lastActive lastFrame onBlock dir button reach damage reachY cancels... (B: block or hit, H: hit only)\n")
-	out.WriteString("# T sample starter hitCredit target(0:standing,1:crouching,2:airborne) initialHeat hitObjectives packedInput:frames...\n")
+	out.WriteString("# M state startup lastActive lastFrame onBlock dir button reach damage reachY tags/cancels...\n")
+	out.WriteString("# C starter target(0:standing,1:crouching,2:airborne) heat damage finisher hits stepDamage(csv) state:motion:dir:btn:minFrame...\n")
 	written := make(map[string]bool)
 	whiffs := make(map[string]bool)
-	for _, input := range whiffsCrouchers {
-		whiffs[strings.ToUpper(strings.TrimSpace(input))] = true
+	starterAA := make(map[string]bool)
+	if dl != nil {
+		for _, input := range dl.OverviewWhiffsCrouchers {
+			whiffs[strings.ToUpper(strings.TrimSpace(input))] = true
+		}
+		for _, input := range dl.StarterAntiAirs {
+			starterAA[strings.ToUpper(strings.TrimSpace(input))] = true
+		}
 	}
 	for _, name := range db.MoveOrder {
 		m := db.Moves[name]
-		if m == nil || m.Kind.IsAir() || m.IsStoryOrDebug || m.StateName == "" || len(m.StateName) > 32 {
+		if m == nil || m.IsStoryOrDebug || m.StateName == "" || len(m.StateName) > 32 {
 			continue
 		}
 		// Prefer the registered state's own frame data over one-button aliases.
 		if m.StateName != name && db.Moves[m.StateName] != nil || written[m.StateName] {
 			continue
 		}
+		var mv *dustloop.Move
+		sm := cm.Skills[name]
+		if sm != nil && sm.Move != nil {
+			mv = sm.Move
+		}
+		isAir := m.Kind.IsAir() || (mv != nil && mv.IsAirMove)
+		use := neutralTools[db.Code][name]
 		dir, btn, starter := normalInput(m)
+		airDir, airBtn, airStarter := airNormalInput(m)
+		specMot, specDir, specBtn, specExec := specialExecInput(m)
+		if isAir && !airStarter && use != "air-mix" {
+			starter = false
+		}
+		// Air normal follow-ups (e.g. Hazama j.5C_2) are continuation-only in
+		// neutral, but their rows must carry the real input for combo playback.
+		airFollowup := false
+		if isAir && !airStarter && !specExec && m.HasValidExec && m.ExecMotion == "N" {
+			if d, b, ok := parseNormalDirBtn(strings.TrimPrefix(name, "NmlAtkAIR")); ok {
+				airDir, airBtn, airFollowup = d, b, true
+			}
+		}
+		// Continuation-only skills (chain follow-ups like AZcombo2,
+		// Assault_3rdTate, Tsubaki's _2 normals) still need rows carrying
+		// their real executable input so combo playback can be validated.
+		// The loader tags them followup and never starts a string with them.
+		followExec := m.FollowupOnly && m.HasValidExec && m.ExecBtn != 0 && m.HeatCost <= 50 &&
+			!m.IsChargeMove && (m.ExecMotion == "N" || isSupportedMotion(m.ExecMotion))
+		motion := "N"
+		if airStarter || airFollowup {
+			dir, btn = airDir, airBtn
+		} else if !starter && specExec {
+			motion, dir, btn = specMot, specDir, specBtn
+		} else if followExec {
+			motion = m.ExecMotion
+			dir, btn = m.ExecDir, m.ExecBtn
+			if dir < 1 || dir > 9 {
+				dir = 5
+			}
+		} else if m.FollowupOnly && m.HasValidExec && m.ExecMotion == "N" &&
+			m.ExecDir >= 1 && m.ExecDir <= 9 && m.ExecBtn != 0 {
+			// Continuation normals keep their real input in the row so combo
+			// playback validation can compare it; the loader never starts
+			// a string with a followup-only row.
+			dir, btn = m.ExecDir, m.ExecBtn
+		}
+
 		startup, lastActive, lastFrame, onBlock := max(1, m.StartupFrames+1), 0, 0, 999
 		reach, damage := m.ReachMaxX, m.TotalRawDamage
 		reachY := 0
-		sm := cm.Skills[name]
 		if sm != nil {
 			if sm.HasHitbox && sm.ReachMaxX > 0 {
 				reach = sm.ReachMaxX
 				reachY = max(0, sm.ReachMaxY)
 			}
-			if mv := sm.Move; mv != nil {
-				if s := positiveFrames(mv.Startup); s > 0 {
+			if mv != nil {
+				if tot, _, ok := parseDustloopStartup(mv.Startup); ok && tot > 0 {
+					startup = tot
+				} else if s := positiveFrames(mv.Startup); s > 0 {
 					startup = s
+				}
+				if s := positiveFrames(mv.Startup); s > 0 {
 					if span := fixedActiveSpan(mv.Active); span > 0 && !strings.Contains(mv.Attribute, "P") && !mv.IsAirMove {
-						lastActive = startup + span - 1
+						lastActive = s + span - 1
 						if r := positiveFrames(mv.Recovery); r > 0 {
 							lastFrame = lastActive + r
 						}
@@ -101,10 +259,23 @@ func WriteFighterPlan(path, gameDir string, db *MoveDB, cm *mapper.CharacterMap,
 				}
 			}
 		}
-		if !starter && onBlock == 999 && lastActive == 0 {
+
+		isCmdThrow := !isAir && isTrueGroundedCmdThrow(name, m, mv)
+		isLow := !isAir && ((mv != nil && mv.IsLow) || (mv == nil && m.IsLow))
+		isOverhead := !isAir && !isLow && ((mv != nil && mv.IsOverhead) || (mv == nil && m.IsOverhead))
+		isInvuln := !isAir && damage > 0 && !strings.HasPrefix(name, "NmlAtk") && mv != nil && mv.IsReversal && !mv.IsAstral
+		inpUpper := strings.ToUpper(strings.TrimSpace(strings.TrimPrefix(name, "NmlAtk")))
+		if mv != nil && mv.Input != "" {
+			inpUpper = strings.ToUpper(strings.TrimSpace(mv.Input))
+		}
+		isAntiAir := !isAir && ((mv != nil && mv.IsAntiAir) || starterAA[inpUpper])
+		isProj := !isAir && mv != nil && strings.Contains(mv.Attribute, "P")
+
+		driveChain := db.Code == "ny" && strings.HasPrefix(name, "NmlAtk") && strings.HasSuffix(name, "D_2nd")
+		if !starter && !airStarter && !specExec && !followExec && !airFollowup && onBlock == 999 && lastActive == 0 && !isCmdThrow && !isOverhead && !isInvuln && !driveChain && m.HeatCost < 50 {
 			continue
 		}
-		if !starter {
+		if !starter && !airStarter && !specExec && !followExec && !airFollowup {
 			dir, btn = 0, 0
 		}
 		if reach <= 0 && sm != nil && sm.VanillaRange != nil {
@@ -115,21 +286,71 @@ func WriteFighterPlan(path, gameDir string, db *MoveDB, cm *mapper.CharacterMap,
 		}
 		written[m.StateName] = true
 		fmt.Fprintf(&out, "M\t%s\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d", m.StateName, startup, lastActive, lastFrame, onBlock, dir, btn, reach*4/5, damage, reachY*4/5)
+		if isAir {
+			out.WriteString("\tair")
+		}
+		if btn != 0 && motion != "N" {
+			fmt.Fprintf(&out, "\tmot:%s", motion)
+		}
+		if m.HeatCost > 0 {
+			fmt.Fprintf(&out, "\theat:%d", m.HeatCost)
+		}
+		if use == "poke" && starter {
+			out.WriteString("\tpoke")
+		} else if use != "" && use != "poke" && btn != 0 && m.HeatCost == 0 && sm != nil && sm.VanillaRange != nil {
+			r := sm.VanillaRange
+			if r[1] > 0 && r[1] >= r[0] && r[3] >= r[2] {
+				fmt.Fprintf(&out, "\t%s:%d:%d:%d:%d", use, max(0, r[0]), r[1], r[2], r[3])
+			}
+		}
+		if db.Code == "ny" && use == "zone" && listContains(m.HitOrBlockCancels, name+"_2nd") {
+			// The first sword spawns a separate attack object. Its name is the hit credit.
+			suffix := strings.Replace(strings.TrimPrefix(name, "NmlAtk"), "AIR", "Air", 1)
+			fmt.Fprintf(&out, "\tsword:NY_Sword%s", suffix)
+		} else if driveChain {
+			out.WriteString("\tsword:NY_SwordDChain")
+		}
 		if starter && whiffs[strings.TrimPrefix(name, "NmlAtk")] {
 			out.WriteString("\tstanding-only")
 		}
+		if isLow {
+			out.WriteString("\tlow")
+		}
+		if isOverhead {
+			out.WriteString("\toverhead")
+		}
+		if isCmdThrow {
+			out.WriteString("\tcmdthrow")
+		}
+		if isInvuln {
+			out.WriteString("\tinvuln")
+		}
+		if isAntiAir {
+			out.WriteString("\tantiair")
+		}
+		if isProj {
+			out.WriteString("\tproj")
+		}
+		if m.FollowupOnly {
+			out.WriteString("\tfollowup")
+		}
+		if m.HardKnockdown {
+			out.WriteString("\thkd")
+		}
 		var links []string
 		seen := make(map[string]bool)
-		for group, cancels := range [][]string{m.HitOrBlockCancels, m.HitCancels} {
-			for _, target := range cancels {
-				next := db.Moves[target]
-				if _, _, ok := normalInput(next); ok && next.StateName != m.StateName && !seen[next.StateName] {
-					seen[next.StateName] = true
-					prefix := "B:"
-					if group == 1 {
-						prefix = "H:"
+		if !isAir {
+			for group, cancels := range [][]string{m.HitOrBlockCancels, m.HitCancels} {
+				for _, target := range cancels {
+					next := db.Moves[target]
+					if _, _, ok := normalInput(next); ok && next.StateName != m.StateName && !seen[next.StateName] {
+						seen[next.StateName] = true
+						prefix := "B:"
+						if group == 1 {
+							prefix = "H:"
+						}
+						links = append(links, prefix+next.StateName)
 					}
-					links = append(links, prefix+next.StateName)
 				}
 			}
 		}
@@ -139,26 +360,32 @@ func WriteFighterPlan(path, gameDir string, db *MoveDB, cm *mapper.CharacterMap,
 		}
 		out.WriteByte('\n')
 	}
+
+	combos := GenerateReproducibleCombos(db, cm, dl)
 	count := 0
-	for _, t := range trials {
-		mv := db.Moves[t.starter]
-		if mv == nil || !written[mv.StateName] {
+	for _, c := range combos {
+		if !written[c.Starter] || len(c.Steps) == 0 {
 			continue
 		}
-		fmt.Fprintf(&out, "T\t%s\t%s\t%s\t%d\t%d\t%d", t.sample, mv.StateName, t.credit, t.target, t.heat, t.hits)
-		for i := 0; i < len(t.inputs); {
-			j := i + 1
-			for j < len(t.inputs) && t.inputs[j] == t.inputs[i] {
-				j++
+		var stepDamage strings.Builder
+		for i, d := range c.StepDamage {
+			if i > 0 {
+				stepDamage.WriteByte(',')
 			}
-			fmt.Fprintf(&out, "\t%d:%d", t.inputs[i], j-i)
-			i = j
+			fmt.Fprintf(&stepDamage, "%d", d)
+		}
+		if stepDamage.Len() == 0 {
+			stepDamage.WriteByte('-')
+		}
+		fmt.Fprintf(&out, "C\t%s\t%d\t%d\t%d\t%s\t%d\t%s", c.Starter, c.Target, c.Heat, c.Damage, c.Finisher, c.Hits, stepDamage.String())
+		for _, step := range c.Steps {
+			fmt.Fprintf(&out, "\t%s", formatReproStep(step))
 		}
 		out.WriteByte('\n')
 		count++
 	}
 	if count == 0 {
-		return 0, fmt.Errorf("%s: no usable challenge recordings", db.Code)
+		return 0, fmt.Errorf("%s: no reproducible game-data combos verified", db.Code)
 	}
 	return count, writeFileEnsuringDir(path, []byte(out.String()))
 }

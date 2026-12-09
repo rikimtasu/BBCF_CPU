@@ -1,29 +1,83 @@
-# M state startup lastActive lastFrame onBlock dir button reach damage reachY cancels... (B: block or hit, H: hit only)
-# T sample starter hitCredit target(0:standing,1:crouching,2:airborne) initialHeat hitObjectives packedInput:frames...
+# M state startup lastActive lastFrame onBlock dir button reach damage reachY tags/cancels...
+# C starter target(0:standing,1:crouching,2:airborne) heat damage finisher hits stepDamage(csv) state:motion:dir:btn:minFrame...
 M	NmlAtk5A	6	16	27	-2	5	16	160000	600	224000	standing-only	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
-M	NmlAtk6A	13	17	34	-5	6	16	104000	700	400000	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk5B	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk6A	13	17	34	-5	6	16	104000	700	400000	antiair	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk5B	B:NmlAtk6B	B:NmlAtk6C
 M	NmlAtk2A	7	10	19	-1	2	16	192000	300	112000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
-M	NmlAtk5B	8	0	0	-7	5	32	208000	600	256000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
-M	NmlAtk6B	11	13	28	-1	6	32	288000	700	176000	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk6C
-M	NmlAtk4B	26	29	46	-2	4	32	200000	750	320000	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk6C
-M	NmlAtk2B	10	0	0	-10	2	32	200000	550	64000	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk5B	8	0	0	-7	5	32	208000	600	256000	proj	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk6B	11	13	28	-1	6	32	288000	700	176000	poke	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk6C
+M	NmlAtk4B	26	29	46	-2	4	32	200000	750	320000	overhead	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk6C
+M	NmlAtk2B	10	0	0	-10	2	32	200000	550	64000	low	proj	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk4B	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk6B	B:NmlAtk6C
 M	NmlAtk5C	13	20	42	-13	5	64	224000	850	168000	B:NmlAtk3C	B:NmlAtk6C
+M	Atk5C_2nd	11	0	0	999	5	64	208000	850	272000	followup	B:NmlAtk3C	B:NmlAtk6C
 M	NmlAtk6C	13	0	0	999	6	64	136000	960	200000
 M	NmlAtk2C	23	35	77	-34	2	64	128000	1200	288000
-M	NmlAtk3C	10	0	0	-2	3	64	176000	3200	120000
+M	NmlAtk3C	10	0	0	-2	3	64	176000	3200	120000	low
+M	Atk3C_Loop	1	0	0	999	5	64	112000	0	0	followup
+M	NmlAtkAIR5A	8	0	0	999	5	16	152000	300	128000	air
+M	NmlAtkAIR5B	9	0	0	999	5	32	192000	600	192000	air
+M	NmlAtkAIR5C	8	0	0	999	5	64	184000	800	424000	air
+M	AtkAIR5C_Loop	4	0	0	999	5	64	112000	0	0	air	followup
+M	NmlAtkAIR2C	13	0	0	999	2	64	88000	800	104000	air
 M	NmlAtkThrow	7	9	32	999	0	0	192000	0	272000
-M	ShotLandA	11	0	0	-9	0	0	440000	850	0
-M	ShotLandB	20	0	0	-5	0	0	800000	850	0
-M	ShotLandC	20	0	0	-5	0	0	1440000	850	0
-M	ShotFlogLand	25	564	0	999	0	0	144000	1500	336000
-M	LightningMini	17	0	0	2	0	0	112000	900	0
-M	LightningLandB	87	0	0	51	0	0	160000	2700	0
-M	LightningLandB_OD	87	0	0	51	0	0	160000	4200	0
-T	ClgSam03_00_00.bin	NmlAtk5B	NmlAtk5B	0	0	3	37:15	197:7	5:20	69:17	2:3	1:3	20:5	5:1
-T	ClgSam03_10_00.bin	NmlAtk5B	NmlAtk5B	0	50	8	37:15	197:7	5:12	69:23	2:3	3:3	70:21	131:5	5:18	6:3	3:3	2:3	1:3	4:3	70:8	5:62	6:3	5:3	6:49	5:4	37:11	22:25	36:12	5:20	2:3	1:3	20:7	5:1
-T	ClgSam03_01_00.bin	NmlAtk2B	NmlAtk2B	0	0	4	34:9	5:3	37:19	69:9	5:13	69:19	5:3	2:3	1:3	20:7	5:1
-T	ClgSam03_04_00.bin	NmlAtk6A	NmlAtk6A	2	0	6	22:20	9:8	37:14	69:13	5:13	9:3	41:18	69:7	5:9	2:3	3:3	22:6	5:1
-T	ClgSam03_14_00.bin	NmlAtk6A	NmlAtk6A	2	0	10	22:19	9:11	37:13	69:7	2:10	130:4	5:5	9:7	5:10	69:9	5:9	6:14	22:22	9:9	37:15	69:13	5:11	9:7	37:12	69:10	5:8	2:3	3:3	22:5	5:1
-T	ClgSam03_05_00.bin	NmlAtk3C	NmlAtk3C	0	0	7	67:5	5:32	136:4	5:23	38:19	9:7	37:14	69:9	5:14	9:6	41:14	69:6	5:10	2:3	3:3	22:5	5:1
-T	ClgSam03_15_00.bin	NmlAtk3C	NmlAtk3C	0	0	12	67:6	5:9	8:20	136:4	5:23	38:20	9:7	37:16	69:6	2:11	130:3	5:3	6:2	9:17	69:4	5:17	6:6	22:9	5:13	9:5	5:3	6:9	37:21	69:6	5:13	6:12	22:17	5:3	36:11	5:47	6:3	5:3	6:5	67:5	5:28	2:3	3:3	38:4	5:1
-T	ClgSam03_07_00.bin	NmlAtk6B	NmlAtk6B	0	0	6	38:11	9:10	6:3	163:25	69:5	5:20	37:12	69:21	5:3	69:21	2:3	1:3	20:4	5:1
+M	ShotLandA	11	0	0	-9	5	16	440000	850	0	mot:236	zone:50000:550000:-200000:200000	proj
+M	ShotLandB	20	0	0	-5	5	32	800000	850	0	mot:236	zone:600000:1000000:-200000:350000	proj
+M	ShotLandC	20	0	0	-5	5	64	1440000	850	0	mot:236	zone:700000:1800000:-200000:200000	proj
+M	ShotAirA	9	0	0	999	5	16	1600000	850	0	air	mot:236
+M	ShotAirB	22	0	0	999	5	32	800000	850	0	air	mot:236
+M	ShotAirC	22	0	0	999	5	64	480000	850	0	air	mot:236
+M	ShotFlogLand	25	564	0	999	5	16	144000	1500	336000	mot:214	setup:500000:15000000:-200000:1000000
+M	IvyBlossom	61	0	0	999	5	32	1600000	0	0	mot:214
+M	IvyBlossomAir	61	0	0	999	5	32	1600000	0	0	air	mot:214
+M	CallWindSuctionGhostLand	37	0	0	999	5	16	1600000	0	0	mot:22	proj
+M	CallWindSuctionGhostAir	49	0	0	999	5	16	1600000	0	0	air	mot:22
+M	LightningMini	17	0	0	2	5	64	112000	900	0	mot:214	proj
+M	LightningMiniAir	22	0	0	24	5	64	112000	900	0	air	mot:214
+M	LightningLandB	17	0	0	51	5	64	160000	2700	0	mot:632146	heat:50	proj
+M	LightningAirB	103	0	0	999	5	64	160000	2700	0	air	mot:632146	heat:50
+M	UltimateStorm	116	0	0	999	5	32	1200000	2400	0	air	mot:632146	heat:50
+M	LightningLandB_OD	17	0	0	51	0	0	160000	4200	0	heat:50	proj
+M	LightningAirB_OD	103	0	0	999	0	0	160000	4200	0	air	heat:50
+M	UltimateStorm_OD	116	0	0	999	0	0	1200000	2400	0	air	heat:50
+C	NmlAtk5A	0	0	3564	NmlAtk3C	11	600,276,2688	NmlAtk2A:N:2:16:5	NmlAtk3C:N:3:64:6
+C	NmlAtk5A	0	50	5332	LightningLandB	16	600,2944,1788	NmlAtk3C:N:3:64:5	LightningLandB:632146:5:64:9
+C	NmlAtk5A	2	0	3544	NmlAtk3C	10	600,2944	NmlAtk3C:N:3:64:5
+C	NmlAtk5A	2	50	5332	LightningLandB	16	600,2944,1788	NmlAtk3C:N:3:64:5	LightningLandB:632146:5:64:9
+C	NmlAtk6A	0	0	3217	NmlAtkAIR5C	9	700,392,418,0,324,300,386,0,255,221,221	NmlAtk5B:N:5:32:12	NmlAtk6B:N:6:32:7	FJump:J:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:8	NmlAtkAIR5C:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:7	NmlAtkAIR5C:N:5:64:8
+C	NmlAtk6A	0	50	4060	LightningLandB	15	700,2088,1272	NmlAtk3C:N:3:64:12	LightningLandB:632146:5:64:9
+C	NmlAtk6A	1	0	3217	NmlAtkAIR5C	9	700,392,418,0,324,300,386,0,255,221,221	NmlAtk5B:N:5:32:12	NmlAtk6B:N:6:32:7	FJump:J:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:8	NmlAtkAIR5C:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:7	NmlAtkAIR5C:N:5:64:8
+C	NmlAtk6A	1	50	4060	LightningLandB	15	700,2088,1272	NmlAtk3C:N:3:64:12	LightningLandB:632146:5:64:9
+C	NmlAtk6A	2	0	3217	NmlAtkAIR5C	9	700,392,418,0,324,300,386,0,255,221,221	NmlAtk5B:N:5:32:12	NmlAtk6B:N:6:32:7	FJump:J:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:8	NmlAtkAIR5C:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:7	NmlAtkAIR5C:N:5:64:8
+C	NmlAtk2A	0	0	3540	NmlAtk3C	11	300,552,2688	NmlAtk5A:N:5:16:6	NmlAtk3C:N:3:64:5
+C	NmlAtk2A	0	50	5160	LightningLandB	17	300,552,2688,1620	NmlAtk5A:N:5:16:6	NmlAtk3C:N:3:64:5	LightningLandB:632146:5:64:9
+C	NmlAtk2A	1	0	3244	NmlAtk3C	9	300,2944	NmlAtk3C:N:3:64:6
+C	NmlAtk2A	1	50	5032	LightningLandB	15	300,2944,1788	NmlAtk3C:N:3:64:6	LightningLandB:632146:5:64:9
+C	NmlAtk2A	2	0	3244	NmlAtk3C	9	300,2944	NmlAtk3C:N:3:64:6
+C	NmlAtk2A	2	50	5032	LightningLandB	15	300,2944,1788	NmlAtk3C:N:3:64:6	LightningLandB:632146:5:64:9
+C	NmlAtk5B	0	0	4070	NmlAtk3C	10	600,782,2688	NmlAtk5C:N:5:64:7	NmlAtk3C:N:3:64:12
+C	NmlAtk5B	0	50	5690	LightningLandB	16	600,782,2688,1620	NmlAtk5C:N:5:64:7	NmlAtk3C:N:3:64:12	LightningLandB:632146:5:64:9
+C	NmlAtk5B	1	0	4070	NmlAtk3C	10	600,782,2688	NmlAtk5C:N:5:64:7	NmlAtk3C:N:3:64:12
+C	NmlAtk5B	1	50	5690	LightningLandB	16	600,782,2688,1620	NmlAtk5C:N:5:64:7	NmlAtk3C:N:3:64:12	LightningLandB:632146:5:64:9
+C	NmlAtk5B	2	0	3544	NmlAtk3C	9	600,2944	NmlAtk3C:N:3:64:7
+C	NmlAtk5B	2	50	5332	LightningLandB	15	600,2944,1788	NmlAtk3C:N:3:64:7	LightningLandB:632146:5:64:9
+C	NmlAtk6B	0	0	3644	NmlAtk3C	9	700,2944	NmlAtk3C:N:3:64:10
+C	NmlAtk6B	0	50	5432	LightningLandB	15	700,2944,1788	NmlAtk3C:N:3:64:10	LightningLandB:632146:5:64:9
+C	NmlAtk6B	1	0	3644	NmlAtk3C	9	700,2944	NmlAtk3C:N:3:64:10
+C	NmlAtk6B	1	50	5432	LightningLandB	15	700,2944,1788	NmlAtk3C:N:3:64:10	LightningLandB:632146:5:64:9
+C	NmlAtk6B	2	0	3644	NmlAtk3C	9	700,2944	NmlAtk3C:N:3:64:10
+C	NmlAtk6B	2	50	5432	LightningLandB	15	700,2944,1788	NmlAtk3C:N:3:64:10	LightningLandB:632146:5:64:9
+C	NmlAtk2B	0	0	3669	NmlAtk3C	10	550,703,2416	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12
+C	NmlAtk2B	0	50	5127	LightningLandB	16	550,703,2416,1458	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	LightningLandB:632146:5:64:9
+C	NmlAtk2B	1	0	3669	NmlAtk3C	10	550,703,2416	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12
+C	NmlAtk2B	1	50	5127	LightningLandB	16	550,703,2416,1458	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	LightningLandB:632146:5:64:9
+C	NmlAtk5C	0	0	3794	NmlAtk3C	9	850,2944	NmlAtk3C:N:3:64:12
+C	NmlAtk5C	0	50	5582	LightningLandB	15	850,2944,1788	NmlAtk3C:N:3:64:12	LightningLandB:632146:5:64:9
+C	NmlAtk5C	1	0	3794	NmlAtk3C	9	850,2944	NmlAtk3C:N:3:64:12
+C	NmlAtk5C	1	50	5582	LightningLandB	15	850,2944,1788	NmlAtk3C:N:3:64:12	LightningLandB:632146:5:64:9
+C	NmlAtk5C	2	0	3794	NmlAtk3C	9	850,2944	NmlAtk3C:N:3:64:12
+C	NmlAtk5C	2	50	5582	LightningLandB	15	850,2944,1788	NmlAtk3C:N:3:64:12	LightningLandB:632146:5:64:9
+C	NmlAtk6C	0	50	1119	LightningLandB	18	549,570	LightningLandB:632146:5:64:12
+C	NmlAtk6C	1	50	1119	LightningLandB	18	549,570	LightningLandB:632146:5:64:12
+C	NmlAtk6C	2	50	1119	LightningLandB	18	549,570	LightningLandB:632146:5:64:12
+C	NmlAtk3C	0	50	5162	LightningLandB	14	3200,1962	LightningLandB:632146:5:64:9
+C	NmlAtk3C	1	50	5162	LightningLandB	14	3200,1962	LightningLandB:632146:5:64:9
+C	NmlAtk3C	2	50	5162	LightningLandB	14	3200,1962	LightningLandB:632146:5:64:9

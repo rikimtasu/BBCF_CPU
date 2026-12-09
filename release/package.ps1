@@ -20,17 +20,12 @@ try {
     foreach ($f in $fighters) {
         Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $data 'fighters')
     }
-    foreach ($style in @('boss','human')) {
-        $folder = "$style\data\Char"
-        $dest = [IO.Directory]::CreateDirectory((Join-Path $data $folder))
-        foreach ($f in $fighters) {
-            $pac = "char_$($f.BaseName)_scr.pac"
-            Copy-Item -LiteralPath (Join-Path $dist "$folder\$pac") -Destination $dest.FullName
-        }
+    $dest = [IO.Directory]::CreateDirectory((Join-Path $data 'data\Char'))
+    foreach ($f in $fighters) {
+        $pac = "char_$($f.BaseName)_scr.pac"
+        Copy-Item -LiteralPath (Join-Path $dist "data\Char\$pac") -Destination $dest.FullName
     }
-    foreach ($file in @('char_tactics.tsv','char_combos_exec.tsv','char_combos.txt','replay_options.txt')) {
-        Copy-Item -LiteralPath (Join-Path $dist $file) -Destination $data
-    }
+    Copy-Item -LiteralPath (Join-Path $dist 'char_tactics.tsv') -Destination $data
     foreach ($file in @('README.txt','install.bat','uninstall.bat','setup.ps1')) {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot "windows\$file") -Destination $package
     }
