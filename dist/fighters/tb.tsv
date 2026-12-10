@@ -85,10 +85,8 @@ C	NmlAtk5B	2	50	4271	AirTackleC	12	550,460,672,0,418,448,402,324,0,288,294,0,111
 C	NmlAtk5B	2	50	6992	UltimateLock_D_OD	8	550,0,6442	Overdrive:OD:5:240:9	UltimateLock_D_OD:236236:5:128:1	carry:23333
 C	NmlAtk6B	0	50	2656	UltimateLock_D	3	600,2056	UltimateLock_D:236236:5:128:16	carry:50000
 C	NmlAtk6B	0	50	6397	UltimateLock_D_OD	8	600,0,5797	Overdrive:OD:5:240:16	UltimateLock_D_OD:236236:5:128:1	carry:50000
-C	NmlAtk6B	0	0	1262	SwordFuriage	2	600,662	SwordFuriage:214:5:32:16	carry:50000	ch
 C	NmlAtk6B	1	50	2656	UltimateLock_D	3	600,2056	UltimateLock_D:236236:5:128:16	carry:50000
 C	NmlAtk6B	1	50	6397	UltimateLock_D_OD	8	600,0,5797	Overdrive:OD:5:240:16	UltimateLock_D_OD:236236:5:128:1	carry:50000
-C	NmlAtk6B	1	0	1262	SwordFuriage	2	600,662	SwordFuriage:214:5:32:16	carry:50000	ch
 C	NmlAtk2B	0	0	2857	NmlAtk6B	7	550,455,378,451,403,329,291	NmlAtk5B:N:5:32:10	NmlAtk5B_2:N:5:32:9	NmlAtk5C:N:5:64:10	NmlAtk2C:N:2:64:7	NmlAtk5C_2:N:5:64:12	NmlAtk6B:N:6:32:11	carry:273600
 C	NmlAtk2B	0	50	3754	UltimateLock_D	8	550,455,378,451,403,329,1188	NmlAtk5B:N:5:32:10	NmlAtk5B_2:N:5:32:9	NmlAtk5C:N:5:64:10	NmlAtk2C:N:2:64:7	NmlAtk6B:N:6:32:12	UltimateLock_D:236236:5:128:16	carry:284000
 C	NmlAtk2B	0	50	6050	UltimateLock_D_OD	14	550,455,378,451,403,329,291,0,3193	NmlAtk5B:N:5:32:10	NmlAtk5B_2:N:5:32:9	NmlAtk5C:N:5:64:10	NmlAtk2C:N:2:64:7	NmlAtk5C_2:N:5:64:12	NmlAtk6B:N:6:32:11	Overdrive:OD:5:240:16	UltimateLock_D_OD:236236:5:128:1	carry:323600
@@ -125,21 +123,29 @@ C	NmlAtk3C	1	50	6597	UltimateLock_D_OD	8	800,0,5797	Overdrive:OD:5:240:17	Ultima
 C	LandTackleA	0	50	2310	NmlAtk6B	10	600,0,196,262,216,212,173,202,180,143,126	RapidCancel:RC:5:112:12	NmlAtk5A:N:5:16:1	NmlAtk5B:N:5:32:5	NmlAtk5B_2:N:5:32:9	NmlAtk2B:N:2:32:10	NmlAtk2B_2:N:5:32:10	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:7	NmlAtk5C_2:N:5:64:12	NmlAtk6B:N:6:32:11	carry:389600
 C	LandTackleA	0	50	5262	UltimateLock_D_OD	8	600,0,4662	Overdrive:OD:5:240:12	UltimateLock_D_OD:236236:5:128:1	carry:50000
 C	LandTackleA	0	0	1057	SwordFuriage_Hasei	2	600,457	SwordFuriage_Hasei:214:5:32:12	carry:50000	ch
+C	LandTackleA	0	50	5323	UltimateLock_D_OD	9	600,457,0,4266	SwordFuriage_Hasei:214:5:32:12	Overdrive:OD:5:240:20	UltimateLock_D_OD:236236:5:128:1	carry:60000	ch
 C	LandTackleA	1	50	2310	NmlAtk6B	10	600,0,196,262,216,212,173,202,180,143,126	RapidCancel:RC:5:112:12	NmlAtk5A:N:5:16:1	NmlAtk5B:N:5:32:5	NmlAtk5B_2:N:5:32:9	NmlAtk2B:N:2:32:10	NmlAtk2B_2:N:5:32:10	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:7	NmlAtk5C_2:N:5:64:12	NmlAtk6B:N:6:32:11	carry:389600
 C	LandTackleA	1	50	5262	UltimateLock_D_OD	8	600,0,4662	Overdrive:OD:5:240:12	UltimateLock_D_OD:236236:5:128:1	carry:50000
 C	LandTackleA	1	0	1057	SwordFuriage_Hasei	2	600,457	SwordFuriage_Hasei:214:5:32:12	carry:50000	ch
+C	LandTackleA	1	50	5323	UltimateLock_D_OD	9	600,457,0,4266	SwordFuriage_Hasei:214:5:32:12	Overdrive:OD:5:240:20	UltimateLock_D_OD:236236:5:128:1	carry:60000	ch
 C	LandTackleA	2	0	1057	SwordFuriage_Hasei	2	600,457	SwordFuriage_Hasei:214:5:32:12	carry:66666
 C	LandTackleA	2	50	3143	AirTackleC	10	600,457,0,328,356,319,260,0,230,238,0,177,178	SwordFuriage_Hasei:214:5:32:12	RapidCancel:RC:5:112:20	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:7	NmlAtk5C_2:N:5:64:12	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:7	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	AirTackleC:214:5:64:10	carry:221997
 C	LandTackleA	2	50	5323	UltimateLock_D_OD	9	600,457,0,4266	SwordFuriage_Hasei:214:5:32:12	Overdrive:OD:5:240:20	UltimateLock_D_OD:236236:5:128:1	carry:76666
 C	LandTackleB	0	50	2872	NmlAtk6B	8	800,0,373,340,280,331,297,239,212	RapidCancel:RC:5:112:17	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:10	NmlAtk5B_2:N:5:32:9	NmlAtk5C:N:5:64:10	NmlAtk2C:N:2:64:7	NmlAtk5C_2:N:5:64:12	NmlAtk6B:N:6:32:11	carry:313200
 C	LandTackleB	0	50	5612	UltimateLock_D_OD	8	800,0,4812	Overdrive:OD:5:240:17	UltimateLock_D_OD:236236:5:128:1	carry:39600
 C	LandTackleB	0	0	1275	SwordFuriage_Hasei	2	800,475	SwordFuriage_Hasei:214:5:32:17	carry:39600	ch
+C	LandTackleB	0	50	5676	UltimateLock_D_OD	9	800,475,0,4401	SwordFuriage_Hasei:214:5:32:17	Overdrive:OD:5:240:20	UltimateLock_D_OD:236236:5:128:1	carry:49600	ch
 C	LandTackleB	1	50	2872	NmlAtk6B	8	800,0,373,340,280,331,297,239,212	RapidCancel:RC:5:112:17	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:10	NmlAtk5B_2:N:5:32:9	NmlAtk5C:N:5:64:10	NmlAtk2C:N:2:64:7	NmlAtk5C_2:N:5:64:12	NmlAtk6B:N:6:32:11	carry:313200
 C	LandTackleB	1	50	5612	UltimateLock_D_OD	8	800,0,4812	Overdrive:OD:5:240:17	UltimateLock_D_OD:236236:5:128:1	carry:39600
 C	LandTackleB	1	0	1275	SwordFuriage_Hasei	2	800,475	SwordFuriage_Hasei:214:5:32:17	carry:39600	ch
+C	LandTackleB	1	50	5676	UltimateLock_D_OD	9	800,475,0,4401	SwordFuriage_Hasei:214:5:32:17	Overdrive:OD:5:240:20	UltimateLock_D_OD:236236:5:128:1	carry:49600	ch
 C	LandTackleB	2	0	1275	SwordFuriage_Hasei	2	800,475	SwordFuriage_Hasei:214:5:32:17	carry:80000
 C	LandTackleB	2	50	3441	AirTackleC	10	800,475,0,340,370,331,270,0,239,247,0,184,185	SwordFuriage_Hasei:214:5:32:17	RapidCancel:RC:5:112:20	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:7	NmlAtk5C_2:N:5:64:12	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:7	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	AirTackleC:214:5:64:10	carry:235331
 C	LandTackleB	2	50	5676	UltimateLock_D_OD	9	800,475,0,4401	SwordFuriage_Hasei:214:5:32:17	Overdrive:OD:5:240:20	UltimateLock_D_OD:236236:5:128:1	carry:90000
+C	LandTackleC	0	50	2872	NmlAtk6B	8	800,0,373,340,280,331,297,239,212	RapidCancel:RC:5:112:17	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:9	NmlAtk5B_2:N:5:32:10	NmlAtk5C:N:5:64:10	NmlAtk2C:N:2:64:7	NmlAtk5C_2:N:5:64:12	NmlAtk6B:N:6:32:11	carry:333600	ch
+C	LandTackleC	0	50	5612	UltimateLock_D_OD	8	800,0,4812	Overdrive:OD:5:240:17	UltimateLock_D_OD:236236:5:128:1	carry:60000	ch
+C	LandTackleC	1	50	2872	NmlAtk6B	8	800,0,373,340,280,331,297,239,212	RapidCancel:RC:5:112:17	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:9	NmlAtk5B_2:N:5:32:10	NmlAtk5C:N:5:64:10	NmlAtk2C:N:2:64:7	NmlAtk5C_2:N:5:64:12	NmlAtk6B:N:6:32:11	carry:333600	ch
+C	LandTackleC	1	50	5612	UltimateLock_D_OD	8	800,0,4812	Overdrive:OD:5:240:17	UltimateLock_D_OD:236236:5:128:1	carry:60000	ch
 C	LandTackleC	2	50	5612	UltimateLock_D_OD	8	800,0,4812	Overdrive:OD:5:240:17	UltimateLock_D_OD:236236:5:128:1	carry:23333
 C	SwordFuriage	0	50	2881	AirTackleC	7	800,0,448,409,0,336,351,0,267,270	RapidCancel:RC:5:112:20	NmlAtk5C:N:5:64:1	NmlAtk2C:N:2:64:7	FJump:J:9:0:12	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:7	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	AirTackleC:214:5:64:10	carry:113332
 C	SwordFuriage	0	50	5612	UltimateLock_D_OD	8	800,0,4812	Overdrive:OD:5:240:20	UltimateLock_D_OD:236236:5:128:1	carry:10000

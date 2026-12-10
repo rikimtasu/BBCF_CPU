@@ -15,6 +15,59 @@ import (
 	"bbcf-ai/internal/mapper"
 )
 
+// TestGroundWindowStagger pins the stagger/crumple window rules calibrated
+// against Dustloop: Crumple(i) is the crumple duration (Hakumen 6A
+// Crumple(29) = "Crumple Duration 29F"), Stagger(i) governs only when no
+// Crumple op is set, and non-stagger reactions keep plain hitstun.
+func TestGroundWindowStagger(t *testing.T) {
+	cases := []struct {
+		name string
+		mv   GameMove
+		want int
+	}{
+		{"plain hitstun", GameMove{Hitstun: 19}, 19},
+		{"stagger reaction uses crumple duration", GameMove{Hitstun: 19, GroundedHitReaction: 2, Stagger: 42, Crumple: 29}, 29},
+		{"stagger only uses stagger duration", GameMove{Hitstun: 19, GroundedHitReaction: 2, Stagger: 45}, 45},
+		{"crumple below hitstun keeps hitstun", GameMove{Hitstun: 30, GroundedHitReaction: 2, Crumple: 23}, 30},
+		{"crumple ignored without stagger reaction", GameMove{Hitstun: 19, GroundedHitReaction: 11, Crumple: 60}, 19},
+	}
+	for _, tc := range cases {
+		if got := groundWindow(&tc.mv); got != tc.want {
+			t.Errorf("%s: groundWindow=%d, want %d", tc.name, got, tc.want)
+		}
+	}
+}
+
+// TestCounterOverrides pins CH starter property application: CH reaction,
+// stagger/crumple durations and knockdown swap the normal-hit properties,
+// absent CH ops fall back to the normal values.
+func TestCounterOverrides(t *testing.T) {
+	mv := &GameMove{
+		Hitstun: 20, CounterHitstun: 25, AirUntechable: 30, CounterAirUntechable: 44,
+		GroundedHitReaction: 0, CounterGroundedHitReaction: 2, HasCounterGroundedHitReaction: true,
+		Stagger: 10, CounterStagger: 52, Crumple: 12, CounterCrumple: 42,
+		HardKnockdown: true, CounterHardKnockdown: false, HasCounterHardKnockdown: true,
+	}
+	got := applyCounterOverrides(mv)
+	if got.Hitstun != 25 || got.AirUntechable != 44 {
+		t.Errorf("CH stun not applied: %+v", got)
+	}
+	if got.GroundedHitReaction != 2 || got.Stagger != 52 || got.Crumple != 42 {
+		t.Errorf("CH reaction/durations not applied: %+v", got)
+	}
+	if got.HardKnockdown {
+		t.Errorf("CH hard-knockdown override (off) not applied")
+	}
+	if groundWindow(got) != 42 {
+		t.Errorf("CH crumple window=%d, want 42", groundWindow(got))
+	}
+	// Absent CH ops keep the normal-hit properties.
+	plain := applyCounterOverrides(&GameMove{Hitstun: 20, CounterHitstun: 20, GroundedHitReaction: 11, Crumple: 29})
+	if plain.GroundedHitReaction != 11 || plain.Crumple != 29 {
+		t.Errorf("absent CH ops changed properties: %+v", plain)
+	}
+}
+
 func TestReproducibleCombosAll36(t *testing.T) {
 	root := filepath.Join("..", "..")
 	vanillaDir := filepath.Join(root, "work", "vanilla")

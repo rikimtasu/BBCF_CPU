@@ -131,7 +131,12 @@ bool TestRosterPunishes(const std::string& code, const FighterPlan& plan, bool f
     uint16_t out = match.Frame();
     if (expectedCombo) {
         if (g_cpuState[1].activeCombo != expectedCombo) {
-            fprintf(stderr, "%s: expected generated combo for %s\n", code.c_str(), opener->state.c_str());
+            const auto* got = g_cpuState[1].activeCombo;
+            fprintf(stderr, "%s: expected generated combo for %s (want %s dmg=%d heat=%d counter=%d) got %s (dmg=%d heat=%d counter=%d target=%d)\n",
+                    code.c_str(), opener->state.c_str(),
+                    expectedCombo->starter.c_str(), expectedCombo->damage, expectedCombo->heat, (int)expectedCombo->counter,
+                    got ? got->starter.c_str() : "(null)", got ? got->damage : -1, got ? got->heat : -1,
+                    got ? (int)got->counter : -1, got ? got->target : -1);
             return false;
         }
         const ComboStep& first = expectedCombo->steps.front();

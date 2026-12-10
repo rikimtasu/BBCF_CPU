@@ -140,6 +140,8 @@ C	Assault	1	50	5958	UltimateAssault_OD	7	900,0,5058	Overdrive:OD:5:240:14	Ultima
 C	Assault	2	50	3654	Air_MidAssault	8	900,0,404,604,0,300,547,402,0,294,203	RapidCancel:RC:5:112:14	NmlAtk2B:N:2:32:1	NmlAtk3C:N:3:64:8	FJump:J:9:0:11	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:6	NmlAtkAIR5D:N:5:128:11	FJump:J:9:0:12	NmlAtkAIR5C:N:5:64:1	Air_MidAssault:214:5:32:11	carry:179997
 C	Assault	2	50	5958	UltimateAssault_OD	7	900,0,5058	Overdrive:OD:5:240:14	UltimateAssault_OD:632146:5:128:1	carry:53333
 C	MidAssault	0	50	3712	NmlAtk5D	8	800,0,455,498,615,856,488	RapidCancel:RC:5:112:19	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:7	NmlAtk6C:N:6:64:12	NmlAtk5D:N:5:128:19	carry:235333
+C	MidAssault	0	50	6489	UltimateAssault_OD	7	800,0,5689	Overdrive:OD:5:240:19	UltimateAssault_OD:632146:5:128:1	carry:60000	ch
 C	MidAssault	1	50	3537	AirAssault	7	800,0,745,0,680,1312	RapidCancel:RC:5:112:19	NmlAtk3C:N:3:64:1	FJump:J:9:0:11	NmlAtkAIR5C:N:5:64:1	AirAssault:214:5:64:11	carry:89999
+C	MidAssault	1	50	6489	UltimateAssault_OD	7	800,0,5689	Overdrive:OD:5:240:19	UltimateAssault_OD:632146:5:128:1	carry:60000	ch
 C	MidAssault	2	50	4112	Air_AntiAirC	10	800,0,300,745,0,255,680,506,0,369,231,226	RapidCancel:RC:5:112:19	NmlAtk5A:N:5:16:1	NmlAtk3C:N:3:64:4	FJump:J:9:0:11	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:6	NmlAtkAIR5D:N:5:128:11	FJump:J:9:0:12	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR5D:N:5:128:11	Air_AntiAirC:623:5:64:12	carry:173330
 C	MidAssault	2	50	6489	UltimateAssault_OD	7	800,0,5689	Overdrive:OD:5:240:19	UltimateAssault_OD:632146:5:128:1	carry:33333

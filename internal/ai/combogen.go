@@ -109,25 +109,43 @@ type GameMove struct {
 	// a move's CHHitstun / CHAirUntechableTime script op replaces the total.
 	CounterHitstun       int
 	CounterAirUntechable int
-	GroundPushback       int
-	AirPushbackX         int
-	AirPushbackY         int
-	GravityOnHit         int
-	ForwardMoveX         int
-	GroundedHitReaction  int
-	AirHitReaction       int
-	Wallbounce           bool
-	Groundbounce         bool
-	FreezeTime           int
-	Stagger              int
-	Crumple              int
-	HardKnockdown        bool
-	Restand              bool
-	IsLow                bool
-	IsOverhead           bool
-	IsInvuln             bool
-	IsLauncher           bool
-	AllowsJugglePickup   bool
+	// Counter-hit overrides for the hit reaction itself: CHStagger/CHCrumple
+	// durations (0 = absent, fall back to the normal values), the CH grounded/
+	// air hit reaction (Has* set when a CH reaction op was present), CH hard
+	// knockdown and CH wall/ground bounce flags (Has* set when present). Only
+	// the first hit of a combo can be a counter hit, so these are applied to
+	// the starter copy in the verifier's counter mode.
+	CounterStagger                int
+	CounterCrumple                int
+	CounterGroundedHitReaction    int
+	HasCounterGroundedHitReaction bool
+	CounterAirHitReaction         int
+	HasCounterAirHitReaction      bool
+	CounterHardKnockdown          bool
+	HasCounterHardKnockdown       bool
+	CounterWallbounce             bool
+	HasCounterWallbounce          bool
+	CounterGroundbounce           bool
+	HasCounterGroundbounce        bool
+	GroundPushback                int
+	AirPushbackX                  int
+	AirPushbackY                  int
+	GravityOnHit                  int
+	ForwardMoveX                  int
+	GroundedHitReaction           int
+	AirHitReaction                int
+	Wallbounce                    bool
+	Groundbounce                  bool
+	FreezeTime                    int
+	Stagger                       int
+	Crumple                       int
+	HardKnockdown                 bool
+	Restand                       bool
+	IsLow                         bool
+	IsOverhead                    bool
+	IsInvuln                      bool
+	IsLauncher                    bool
+	AllowsJugglePickup            bool
 
 	// Exact BBScript cancel permissions
 	HitOrBlockCancels []string
@@ -540,48 +558,59 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 }
 
 type parsedStateMetrics struct {
-	Kind              MoveKind
-	Hits              []HitSpec
-	AttackLevel       int
-	StarterRating     int
-	HeatCost          int
-	StartupFrames     int
-	ActiveFrames      int
-	RecoveryFrames    int
-	TotalFrames       int
-	ReachMaxX         int
-	ReachMinX         int
-	ReachMaxY         int
-	ReachMinY         int
-	HasHitbox         bool
-	Hitstun           int
-	AirUntechable     int
-	CHHitstun         int
-	CHAirUntechable   int
-	GroundPushback    int
-	AirPushbackX      int
-	AirPushbackY      int
-	GravityOnHit      int
-	ForwardMoveX      int
-	GroundHitReaction int
-	AirHitReaction    int
-	Wallbounce        bool
-	Groundbounce      bool
-	FreezeTime        int
-	Stagger           int
-	Crumple           int
-	HardKnockdown     bool
-	Restand           bool
-	IsLow             bool
-	IsOverhead        bool
-	IsInvuln          bool
-	HitOrBlockCancels []string
-	HitCancels        []string
-	WhiffCancels      []string
-	CanJumpCancel     bool
-	SpecialCancelSet  bool
-	CanSpecialCancel  bool
-	CanSuperCancel    bool
+	Kind            MoveKind
+	Hits            []HitSpec
+	AttackLevel     int
+	StarterRating   int
+	HeatCost        int
+	StartupFrames   int
+	ActiveFrames    int
+	RecoveryFrames  int
+	TotalFrames     int
+	ReachMaxX       int
+	ReachMinX       int
+	ReachMaxY       int
+	ReachMinY       int
+	HasHitbox       bool
+	Hitstun         int
+	AirUntechable   int
+	CHHitstun       int
+	CHAirUntechable int
+	CHStagger       int
+	CHCrumple       int
+	// CH hit reactions use -1 as the absent sentinel (0 is a real reaction).
+	CHGroundedHitReaction int
+	CHAirHitReaction      int
+	CHHardKnockdown       bool
+	CHHardKnockdownSet    bool
+	CHWallbounce          bool
+	CHWallbounceSet       bool
+	CHGroundbounce        bool
+	CHGroundbounceSet     bool
+	GroundPushback        int
+	AirPushbackX          int
+	AirPushbackY          int
+	GravityOnHit          int
+	ForwardMoveX          int
+	GroundHitReaction     int
+	AirHitReaction        int
+	Wallbounce            bool
+	Groundbounce          bool
+	FreezeTime            int
+	Stagger               int
+	Crumple               int
+	HardKnockdown         bool
+	Restand               bool
+	IsLow                 bool
+	IsOverhead            bool
+	IsInvuln              bool
+	HitOrBlockCancels     []string
+	HitCancels            []string
+	WhiffCancels          []string
+	CanJumpCancel         bool
+	SpecialCancelSet      bool
+	CanSpecialCancel      bool
+	CanSuperCancel        bool
 }
 
 func defaultMinDmgForKind(k MoveKind, isOD bool) int {
@@ -739,6 +768,23 @@ func analyzeMoveState(
 			m.CounterAirUntechable = m.AirUntechable + chAir[lvl]
 		}
 	}
+	// Counter-hit reaction overrides (absent unless the script sets CH ops).
+	m.CounterStagger = pm.CHStagger
+	m.CounterCrumple = pm.CHCrumple
+	if pm.CHGroundedHitReaction >= 0 {
+		m.CounterGroundedHitReaction = pm.CHGroundedHitReaction
+		m.HasCounterGroundedHitReaction = true
+	}
+	if pm.CHAirHitReaction >= 0 {
+		m.CounterAirHitReaction = pm.CHAirHitReaction
+		m.HasCounterAirHitReaction = true
+	}
+	m.CounterHardKnockdown = pm.CHHardKnockdown
+	m.HasCounterHardKnockdown = pm.CHHardKnockdownSet
+	m.CounterWallbounce = pm.CHWallbounce
+	m.HasCounterWallbounce = pm.CHWallbounceSet
+	m.CounterGroundbounce = pm.CHGroundbounce
+	m.HasCounterGroundbounce = pm.CHGroundbounceSet
 	m.GroundPushback = pm.GroundPushback
 	m.AirPushbackX = pm.AirPushbackX
 	m.AirPushbackY = pm.AirPushbackY
@@ -815,6 +861,8 @@ func parseStateRecursive(
 	visited map[string]bool,
 ) parsedStateMetrics {
 	var pm parsedStateMetrics
+	pm.CHGroundedHitReaction = -1
+	pm.CHAirHitReaction = -1
 	if st == nil || depth > 3 || visited[st.Name] {
 		return pm
 	}
@@ -1158,18 +1206,46 @@ func parseStateRecursive(
 			if v, ok := ins.PayloadI32(0); ok && v != 0 {
 				pm.GroundHitReaction = v
 			}
+		case bbtools.OpCHGroundedHitReaction:
+			if v, ok := ins.PayloadI32(0); ok {
+				pm.CHGroundedHitReaction = v
+			}
+		case bbtools.OpResetCHGroundedHitReaction:
+			pm.CHGroundedHitReaction = -1
 		case bbtools.OpAirHitReaction:
 			if v, ok := ins.PayloadI32(0); ok && v != 0 {
 				pm.AirHitReaction = v
 			}
+		case bbtools.OpCHAirHitReaction:
+			if v, ok := ins.PayloadI32(0); ok {
+				pm.CHAirHitReaction = v
+			}
+		case bbtools.OpResetCHAirHitReaction:
+			pm.CHAirHitReaction = -1
 		case bbtools.OpWallbounce:
 			if v, ok := ins.PayloadI32(0); ok && v != 0 {
 				pm.Wallbounce = true
 			}
+		case bbtools.OpCHWallbounce:
+			if v, ok := ins.PayloadI32(0); ok {
+				pm.CHWallbounce = v != 0
+				pm.CHWallbounceSet = true
+			}
+		case bbtools.OpResetCHWallbounce:
+			pm.CHWallbounce = false
+			pm.CHWallbounceSet = true
 		case bbtools.OpGroundbounce:
 			if v, ok := ins.PayloadI32(0); ok && v != 0 {
 				pm.Groundbounce = true
 			}
+		case bbtools.OpCHGroundbounce:
+			if v, ok := ins.PayloadI32(0); ok {
+				pm.CHGroundbounce = v != 0
+				pm.CHGroundbounceSet = true
+			}
+		case bbtools.OpResetCHGroundbounce:
+			pm.CHGroundbounce = false
+			pm.CHGroundbounceSet = true
 		case bbtools.OpFreezeTime:
 			if v, ok := ins.PayloadI32(0); ok && v > pm.FreezeTime {
 				pm.FreezeTime = v
@@ -1178,14 +1254,34 @@ func parseStateRecursive(
 			if v, ok := ins.PayloadI32(0); ok && v > pm.Stagger {
 				pm.Stagger = v
 			}
+		case bbtools.OpCHStagger:
+			if v, ok := ins.PayloadI32(0); ok && v > pm.CHStagger {
+				pm.CHStagger = v
+			}
+		case bbtools.OpResetCHStagger:
+			pm.CHStagger = 0
 		case bbtools.OpCrumple:
 			if v, ok := ins.PayloadI32(0); ok && v > pm.Crumple {
 				pm.Crumple = v
 			}
+		case bbtools.OpCHCrumple:
+			if v, ok := ins.PayloadI32(0); ok && v > pm.CHCrumple {
+				pm.CHCrumple = v
+			}
+		case bbtools.OpResetCHCrumple:
+			pm.CHCrumple = 0
 		case bbtools.OpHardKnockdown:
 			if v, ok := ins.PayloadI32(0); ok && v != 0 {
 				pm.HardKnockdown = true
 			}
+		case bbtools.OpCHHardKnockdown:
+			if v, ok := ins.PayloadI32(0); ok {
+				pm.CHHardKnockdown = v != 0
+				pm.CHHardKnockdownSet = true
+			}
+		case bbtools.OpResetCHHardKnockdown:
+			pm.CHHardKnockdown = false
+			pm.CHHardKnockdownSet = true
 		case bbtools.OpRestand:
 			if v, ok := ins.PayloadI32(0); ok && v != 0 {
 				pm.Restand = true
@@ -1412,6 +1508,30 @@ func parseStateRecursive(
 			if sub.CHAirUntechable > pm.CHAirUntechable {
 				pm.CHAirUntechable = sub.CHAirUntechable
 			}
+			if sub.CHStagger > pm.CHStagger {
+				pm.CHStagger = sub.CHStagger
+			}
+			if sub.CHCrumple > pm.CHCrumple {
+				pm.CHCrumple = sub.CHCrumple
+			}
+			if sub.CHGroundedHitReaction >= 0 {
+				pm.CHGroundedHitReaction = sub.CHGroundedHitReaction
+			}
+			if sub.CHAirHitReaction >= 0 {
+				pm.CHAirHitReaction = sub.CHAirHitReaction
+			}
+			if sub.CHHardKnockdownSet {
+				pm.CHHardKnockdown = sub.CHHardKnockdown
+				pm.CHHardKnockdownSet = true
+			}
+			if sub.CHWallbounceSet {
+				pm.CHWallbounce = sub.CHWallbounce
+				pm.CHWallbounceSet = true
+			}
+			if sub.CHGroundbounceSet {
+				pm.CHGroundbounce = sub.CHGroundbounce
+				pm.CHGroundbounceSet = true
+			}
 			if sub.AirPushbackY > pm.AirPushbackY {
 				pm.AirPushbackY = sub.AirPushbackY
 			}
@@ -1473,6 +1593,30 @@ func parseStateRecursive(
 				}
 				if sub.CHAirUntechable > pm.CHAirUntechable {
 					pm.CHAirUntechable = sub.CHAirUntechable
+				}
+				if sub.CHStagger > pm.CHStagger {
+					pm.CHStagger = sub.CHStagger
+				}
+				if sub.CHCrumple > pm.CHCrumple {
+					pm.CHCrumple = sub.CHCrumple
+				}
+				if sub.CHGroundedHitReaction >= 0 {
+					pm.CHGroundedHitReaction = sub.CHGroundedHitReaction
+				}
+				if sub.CHAirHitReaction >= 0 {
+					pm.CHAirHitReaction = sub.CHAirHitReaction
+				}
+				if sub.CHHardKnockdownSet {
+					pm.CHHardKnockdown = sub.CHHardKnockdown
+					pm.CHHardKnockdownSet = true
+				}
+				if sub.CHWallbounceSet {
+					pm.CHWallbounce = sub.CHWallbounce
+					pm.CHWallbounceSet = true
+				}
+				if sub.CHGroundbounceSet {
+					pm.CHGroundbounce = sub.CHGroundbounce
+					pm.CHGroundbounceSet = true
 				}
 				if sub.AirPushbackY > pm.AirPushbackY {
 					pm.AirPushbackY = sub.AirPushbackY

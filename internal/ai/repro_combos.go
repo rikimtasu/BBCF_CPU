@@ -395,6 +395,60 @@ func totalFramesOf(info *reproMoveInfo) int {
 	return t
 }
 
+// groundWindow is the grounded opponent's vulnerable window after a hit:
+// normally its hitstun, but a STAGGER-reaction hit (GroundedHitReaction 2)
+// instead crumples them. Dustloop calibrates the script ops: Crumple(i) is the
+// crumple duration (time until crumple recovery becomes available, e.g.
+// Arakune 4B Crumple(29) = "Crumple Duration 29F", Hakumen 6A Crumple(29) =
+// 29F), and Stagger(i) is the stagger duration when no Crumple op is set
+// ("Stagger 74" style ground-hit entries). The follow-up must land inside the
+// crumple duration, so when both ops are present the conservative Crumple
+// value governs; hitstun decay applies to the window the same way.
+func groundWindow(mv *GameMove) int {
+	w := mv.Hitstun
+	if mv.GroundedHitReaction == 2 {
+		if mv.Crumple > w {
+			w = mv.Crumple
+		}
+		if mv.Crumple == 0 && mv.Stagger > w {
+			w = mv.Stagger
+		}
+	}
+	return w
+}
+
+// applyCounterOverrides returns a copy of mv with the move's counter-hit
+// reaction overrides applied (CH stun, CH hit reactions, CH stagger/crumple
+// durations, CH hard knockdown and CH bounce flags). Only the starter hit of
+// a route can be a counter hit, so this is applied to the starter only.
+func applyCounterOverrides(mv *GameMove) *GameMove {
+	cp := *mv
+	cp.Hitstun = max(cp.Hitstun, cp.CounterHitstun)
+	cp.AirUntechable = max(cp.AirUntechable, cp.CounterAirUntechable)
+	if cp.HasCounterGroundedHitReaction {
+		cp.GroundedHitReaction = cp.CounterGroundedHitReaction
+	}
+	if cp.HasCounterAirHitReaction {
+		cp.AirHitReaction = cp.CounterAirHitReaction
+	}
+	if cp.CounterStagger > 0 {
+		cp.Stagger = cp.CounterStagger
+	}
+	if cp.CounterCrumple > 0 {
+		cp.Crumple = cp.CounterCrumple
+	}
+	if cp.HasCounterHardKnockdown {
+		cp.HardKnockdown = cp.CounterHardKnockdown
+	}
+	if cp.HasCounterWallbounce {
+		cp.Wallbounce = cp.CounterWallbounce
+	}
+	if cp.HasCounterGroundbounce {
+		cp.Groundbounce = cp.CounterGroundbounce
+	}
+	return &cp
+}
+
 func decayStun(base int, comboFrames int) int {
 	pct := 100
 	switch {
@@ -498,13 +552,11 @@ func verifyReproducibleCombo(
 	}
 	if counter {
 		// Counter hit: the starter lands on an opponent in startup/active, so
-		// only this hit gets BBCF's CH stun bonus (grounded hitstun or, when
-		// the hit launches, the air untechable bonus). Follow-ups are normal.
-		mv := *first.mv
-		mv.Hitstun = max(mv.Hitstun, mv.CounterHitstun)
-		mv.AirUntechable = max(mv.AirUntechable, mv.CounterAirUntechable)
+		// only this hit gets BBCF's CH properties (CH stun bonus, CH hit
+		// reaction, CH stagger/crumple durations, CH knockdown/bounce flags).
+		// Follow-ups are normal hits.
 		info := *first
-		info.mv = &mv
+		info.mv = applyCounterOverrides(first.mv)
 		first = &info
 	}
 
@@ -790,7 +842,7 @@ func verifyReproducibleCombo(
 		}
 
 		if !oppAirborne {
-			availStun := decayStun(cur.mv.Hitstun, comboFrames)
+			availStun := decayStun(groundWindow(cur.mv), comboFrames)
 			if dt+margin > availStun {
 				return 0, 0, false
 			}
@@ -1142,7 +1194,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			// After a puppet hit the main character follows up, or the puppet
 			// re-commands itself (second puppet attack). Independent actor:
 			// any move of its current plane whose startup fits the stun.
-			stun := cur.mv.Hitstun
+			stun := groundWindow(cur.mv)
 			if cur.mv.GroundHitReactionIsLaunch() {
 				stun = max(stun, cur.mv.AirUntechable)
 			}
@@ -1226,7 +1278,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			for _, name := range db.MoveOrder {
 				ni := index[name]
 				if ni != nil && !ni.puppet && !ni.mv.Kind.IsAir() && !ni.mv.FollowupOnly && !ni.mv.NeutralOnly &&
-					ni.mv.HeatCost <= maxHeat && ni.startup+5 <= cur.mv.Hitstun {
+					ni.mv.HeatCost <= maxHeat && ni.startup+5 <= groundWindow(cur.mv) {
 					add("ShortDash", name)
 				}
 			}
@@ -1234,7 +1286,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 		// Puppet bridges: command the puppet with a D-input buffered during
 		// this move (one puppet segment per route, v1).
 		if allowPuppet && pupCount < 2 && !inAir && !cur.mv.HardKnockdown && !cur.mv.Kind.IsSuper() {
-			stun := cur.mv.Hitstun
+			stun := groundWindow(cur.mv)
 			if cur.mv.GroundHitReactionIsLaunch() {
 				stun = max(stun, cur.mv.AirUntechable)
 			}
@@ -1253,7 +1305,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 		// stun so the startup+freeze can plausibly fit (the verifier's decay
 		// and margin checks make the final call).
 		if maxHeat >= 50 && !cur.mv.HardKnockdown && !cur.mv.Kind.IsSuper() {
-			stun := cur.mv.Hitstun
+			stun := groundWindow(cur.mv)
 			if inAir || cur.mv.GroundHitReactionIsLaunch() {
 				stun = max(stun, cur.mv.AirUntechable)
 			}
@@ -1269,6 +1321,21 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 	}
 
 	searchBest := func(starter string, target int, maxHeat int, allowPuppet bool, allowOD bool, counter bool) *ReproCombo {
+		// Counter searches swap the starter entry for its CH-overridden copy
+		// so candidate prefilters (RC/puppet/dash bridges) see the boosted
+		// starter window; every other entry is shared with the plain index.
+		idx := index
+		if counter {
+			if si := index[starter]; si != nil {
+				idx = make(map[string]*reproMoveInfo, len(index))
+				for k, v := range index {
+					idx[k] = v
+				}
+				cp := *si
+				cp.mv = applyCounterOverrides(si.mv)
+				idx[starter] = &cp
+			}
+		}
 		type node struct {
 			seq      []string
 			inAir    bool
@@ -1280,7 +1347,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			carry    int
 			score    int
 		}
-		beam := []node{{seq: []string{starter}, inAir: false, heat: index[starter].mv.HeatCost}}
+		beam := []node{{seq: []string{starter}, inAir: false, heat: idx[starter].mv.HeatCost}}
 		var best, bestOki, bestMetered, bestMeteredOki *node
 		var bestCarry, bestMeteredCarry *node
 
@@ -1308,7 +1375,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 		for depth := 0; depth < maxDepth; depth++ {
 			var nextBeam []node
 			for _, b := range beam {
-				curInfo := index[b.seq[len(b.seq)-1]]
+				curInfo := idx[b.seq[len(b.seq)-1]]
 				if curInfo == nil || curInfo.mv.HardKnockdown || curInfo.mv.Kind.IsSuper() {
 					continue
 				}
@@ -1319,16 +1386,16 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 					candSeq = append(candSeq, ext...)
 
 					var carry int
-					dmg, hits, ok := verifyReproducibleCombo(db, index, candSeq, target, maxHeat, &carry, counter)
+					dmg, hits, ok := verifyReproducibleCombo(db, idx, candSeq, target, maxHeat, &carry, counter)
 					if !ok {
 						continue
 					}
-					last := index[candSeq[len(candSeq)-1]]
+					last := idx[candSeq[len(candSeq)-1]]
 					extHeat := 0
 					for _, t := range ext {
 						if t == "RC" {
 							extHeat += 50
-						} else if ti := index[t]; ti != nil {
+						} else if ti := idx[t]; ti != nil {
 							extHeat += ti.mv.HeatCost
 						}
 					}
@@ -1469,11 +1536,11 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 		}
 		// Final independent verification gate before accepting.
 		var chosenCarry int
-		dmg, hits, ok := verifyReproducibleCombo(db, index, chosen.seq, target, maxHeat, &chosenCarry, counter)
+		dmg, hits, ok := verifyReproducibleCombo(db, idx, chosen.seq, target, maxHeat, &chosenCarry, counter)
 		if !ok {
 			return nil
 		}
-		steps, ok := buildReproSteps(index, chosen.seq)
+		steps, ok := buildReproSteps(idx, chosen.seq)
 		if !ok {
 			return nil
 		}
@@ -1517,7 +1584,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 					if sum >= dmg {
 						break
 					}
-					info := index[tok]
+					info := idx[tok]
 					if info == nil || info.fallbackDamage == 0 || stepDamage[i] > 0 {
 						continue
 					}
@@ -1537,14 +1604,14 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 				}
 			}
 		}
-		finisher := index[chosen.seq[0]].mv.StateName
+		finisher := idx[chosen.seq[0]].mv.StateName
 		for _, tok := range chosen.seq {
-			if ni := index[tok]; ni != nil && ni.mv.TotalRawDamage > 0 {
+			if ni := idx[tok]; ni != nil && ni.mv.TotalRawDamage > 0 {
 				finisher = ni.mv.StateName
 			}
 		}
 		return &ReproCombo{
-			Starter:    index[starter].mv.StateName,
+			Starter:    idx[starter].mv.StateName,
 			Target:     target,
 			Heat:       chosen.heat,
 			Damage:     dmg,
@@ -1626,11 +1693,23 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 				results = append(results, *r50od)
 				best50 = max(best50, r50od.Damage)
 			}
+			// Puppet + OD variant: a puppet segment followed by the OD
+			// Distortion Drive, for puppet characters whose best paid line
+			// combines both families.
+			if hasPuppet {
+				r50odp := searchBest(st, target, 50, true, true, false)
+				if accept50(r50odp, bestFree) && r50odp.Damage > best50 {
+					results = append(results, *r50odp)
+					best50 = r50odp.Damage
+				}
+			}
 			// Counter-hit variants: the same search with the starter's CH
-			// stun. Emitted only when the extra starter stun buys a strictly
-			// stronger route than the best normal-hit route of its Heat class,
-			// so the block stays a real gain. The loader plays them only when
-			// its counter-hit latch saw the opponent attacking at confirm.
+			// properties (CH stun, and where the script sets them, CH hit
+			// reaction / stagger / crumple / knockdown). Emitted only when
+			// the CH starter buys a strictly stronger route than the best
+			// normal-hit route of its Heat class, so the block stays a real
+			// gain. The loader plays them only when its counter-hit latch
+			// saw the opponent attacking at confirm.
 			chFree := searchBest(st, target, 0, false, false, true)
 			if hasPuppet {
 				if chp := searchBest(st, target, 0, true, false, true); chp != nil &&
@@ -1641,9 +1720,36 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			if chFree != nil && chFree.Damage > bestFree {
 				results = append(results, *chFree)
 			}
+			// 25-Heat CH class (Hakumen stock routes and 25-cost specials):
+			// mirrors the free class, but must also beat the normal 25-Heat
+			// route so the loader's heat-tier pick cannot shadow it.
+			ch25 := searchBest(st, target, 25, false, false, true)
+			if hasPuppet {
+				if chp := searchBest(st, target, 25, true, false, true); chp != nil &&
+					(ch25 == nil || chp.Damage > ch25.Damage) {
+					ch25 = chp
+				}
+			}
+			if ch25 != nil && ch25.Heat > 0 && ch25.Damage > bestFree &&
+				(r25 == nil || (ch25.Heat >= r25.Heat && ch25.Damage > r25.Damage)) {
+				results = append(results, *ch25)
+			}
 			if ch50 := searchBest(st, target, 50, false, false, true); ch50 != nil &&
 				ch50.Damage > best50 && ch50.Damage > bestFree {
 				results = append(results, *ch50)
+				best50 = ch50.Damage
+			}
+			if hasPuppet {
+				if ch50p := searchBest(st, target, 50, true, false, true); ch50p != nil &&
+					ch50p.Damage > best50 && ch50p.Damage > bestFree {
+					results = append(results, *ch50p)
+					best50 = ch50p.Damage
+				}
+			}
+			if ch50od := searchBest(st, target, 50, false, true, true); ch50od != nil &&
+				ch50od.Damage > best50 && ch50od.Damage > bestFree {
+				results = append(results, *ch50od)
+				best50 = ch50od.Damage
 			}
 		}
 	}
