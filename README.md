@@ -30,13 +30,29 @@ go test ./...
 
 The build writes patched single-profile `MatchInit` PACs to `dist/data/Char/`, fighter plans to `dist/fighters/`, and system tactics to `dist/char_tactics.tsv`. Run `.\bbcf-ai.exe deploy` to stage the DLL, INI, and data under `<BBCF_GAME_DIR>\BBCF_CPU_AI\`.
 
-Each fighter plan carries a `C` row per verified route:
+Each fighter plan carries an `M` row per move:
+
+```
+M  state  startup  lastActive  lastFrame  onBlock  dir  button  reach  damage  reachY  tags...
+```
+
+Frame columns are absolute action frames (`lastActive` is the last active frame, `lastFrame` the last frame of the move). Tags mark move properties (`air`, `low`, `overhead`, `hkd`, `invuln`, `followup`, ...), the input motion (`mot:236`), the Heat cost (`heat:50`), and cancel targets (`B:<state>`). `late:<state>,...` lists late gatlings (BBScript `CancelEntryStart`): follow-ups that open only after the active window, which the plan readers accept up to the move's `lastFrame`.
+
+It also carries a `C` row per verified route:
 
 ```
 C  starter  target  heat  damage  finisher  hits  stepDamage  state:motion:dir:btn:minFrame...  carry:<units>
 ```
 
 `target` is 0 standing / 1 crouching / 2 airborne, `heat` is the meter the route spends, `stepDamage` is the exact simulated damage of the starter and of every following step, `finisher` names the last damaging state of the route, and the trailing `carry:<units>` token records how far the route forces the opponent toward the corner (selection prefers longer carries within its damage tolerance). Routes are stored as a ladder: one free route per starter and target, plus a 50 Heat route only when it deals strictly more damage, so Heat is never spent on a route that is not worth it. Directions are relative to the attacker, so mirrored versions of a route are separate rows.
+
+Each step is `state:motion:dir:btn:minFrame`, where `minFrame` is the earliest frame of the previous move's action on which the step may be pressed. Motion `N` is a direction plus button, and a numeric motion (`236`, `632146`, ...) is a special input. Bridge steps have no move row:
+
+- `J` / `HJ`: jump / high-jump cancel into an air segment.
+- `RC`: Rapid Cancel (A+B+C, 50 Heat); the next step is pressed from neutral.
+- `OD`: Overdrive activation (A+B+C+D) before a boosted Distortion Drive.
+- `66`: micro-dash out of a dash-cancelable move.
+- `LK`: link. Nothing is pressed: the previous move fully recovers, then the next step is pressed from neutral while the opponent is still in stun. The verifier charges the full recovery against hitstun with a 4-frame margin.
 
 ## Credits
 
