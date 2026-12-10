@@ -47,91 +47,91 @@ M	UltimateCatch	16	0	0	999	5	64	104000	0	184000	mot:214214	heat:50	cmdthrow
 M	UltimateCatchOD	16	0	0	999	0	0	104000	0	184000	heat:50	cmdthrow
 M	UltimateAirRush	9	0	0	999	5	128	200000	4800	304000	air	mot:236236	heat:50	hkd
 M	UltimateAirRushOD	9	0	0	999	0	0	200000	4800	304000	air	heat:50	hkd
-C	NmlAtk5A	0	0	3029	Rush_A	9	300,772,529,912,516	NmlAtk6A:N:6:16:6	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:162666
-C	NmlAtk5A	0	50	6456	UltimateAssault	12	300,772,1008,4376	NmlAtk6A:N:6:16:6	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:128:9	carry:98666
-C	NmlAtk5A	0	50	7573	UltimateAssault	20	300,1104,920,0,5249	NmlAtk3C:N:3:64:6	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67999
-C	NmlAtk5A	1	0	3029	Rush_A	9	300,772,529,912,516	NmlAtk6A:N:6:16:6	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:162666
-C	NmlAtk5A	1	50	6456	UltimateAssault	12	300,772,1008,4376	NmlAtk6A:N:6:16:6	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:128:9	carry:98666
-C	NmlAtk5A	1	50	7573	UltimateAssault	20	300,1104,920,0,5249	NmlAtk3C:N:3:64:6	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67999
-C	NmlAtk5A	2	0	4042	NmlAtkAIR8D	14	300,772,529,0,228,340,805,0,534,282,252	NmlAtk6A:N:6:16:6	NmlAtk5C:N:5:64:11	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	Rush_B:236:5:32:10	NmlAtkAIR8D:N:8:128:8	carry:181998
-C	NmlAtk5A	2	50	6485	UltimateAssault	13	300,772,588,912,3913	NmlAtk6A:N:6:16:6	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:102665
-C	NmlAtk5A	2	50	7573	UltimateAssault	20	300,1104,920,0,5249	NmlAtk3C:N:3:64:6	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67332
-C	NmlAtk6A	0	0	3131	Rush_A	9	798,521,529,820,463	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:16	Rush_A:236:5:16:9	carry:188666
-C	NmlAtk6A	0	50	6189	UltimateAssault	13	798,521,529,820,3521	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:174666
-C	NmlAtk6A	0	50	7014	UltimateAssault	11	798,992,0,5224	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:9	UltimateAssault:236236:5:128:1	carry:88666
-C	NmlAtk6A	0	0	3796	NmlAtkAIR8D	13	798,521,0,226,342,812,0,546,288,263	NmlAtk5C:N:5:64:11	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	Rush_B:236:5:32:10	NmlAtkAIR8D:N:8:128:8	carry:158665	ch
-C	NmlAtk6A	0	50	7342	UltimateAssault	21	798,992,830,0,4722	NmlAtk3C:N:3:64:11	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67332	ch
-C	NmlAtk6A	1	0	3131	Rush_A	9	798,521,529,820,463	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:16	Rush_A:236:5:16:9	carry:188666
-C	NmlAtk6A	1	50	6189	UltimateAssault	13	798,521,529,820,3521	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:174666
-C	NmlAtk6A	1	50	7014	UltimateAssault	11	798,992,0,5224	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:9	UltimateAssault:236236:5:128:1	carry:88666
-C	NmlAtk6A	1	0	3796	NmlAtkAIR8D	13	798,521,0,226,342,812,0,546,288,263	NmlAtk5C:N:5:64:11	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	Rush_B:236:5:32:10	NmlAtkAIR8D:N:8:128:8	carry:158665	ch
-C	NmlAtk6A	1	50	7342	UltimateAssault	21	798,992,830,0,4722	NmlAtk3C:N:3:64:11	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67332	ch
-C	NmlAtk6A	2	0	3796	NmlAtkAIR8D	13	798,521,0,226,342,812,0,546,288,263	NmlAtk5C:N:5:64:11	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	Rush_B:236:5:32:10	NmlAtkAIR8D:N:8:128:8	carry:158665
-C	NmlAtk6A	2	50	6219	UltimateAssault	12	798,579,905,3937	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:79332
-C	NmlAtk6A	2	50	7342	UltimateAssault	21	798,992,830,0,4722	NmlAtk3C:N:3:64:11	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67332
-C	NmlAtk6A	2	0	3864	NmlAtkAIR8D	13	798,521,0,378,906,0,164,546,288,263	NmlAtk5C:N:5:64:11	FJump:J:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	Rush_B:236:5:32:10	NmlAtkAIR8D:N:8:128:8	carry:160998	ch
-C	NmlAtk2A	0	0	2868	Rush_A	9	300,463,529,430,733,413	NmlAtk2B:N:2:32:5	NmlAtk2C:N:2:64:9	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:220266
-C	NmlAtk2A	0	50	5836	UltimateAssault	12	300,694,905,3937	NmlAtk6A:N:6:16:5	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:128:9	carry:98666
-C	NmlAtk2A	0	50	6844	UltimateAssault	20	300,992,830,0,4722	NmlAtk3C:N:3:64:5	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67999
-C	NmlAtk2A	1	0	2868	Rush_A	9	300,463,529,430,733,413	NmlAtk2B:N:2:32:5	NmlAtk2C:N:2:64:9	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:220266
-C	NmlAtk2A	1	50	5836	UltimateAssault	12	300,694,905,3937	NmlAtk6A:N:6:16:5	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:128:9	carry:98666
-C	NmlAtk2A	1	50	6844	UltimateAssault	20	300,992,830,0,4722	NmlAtk3C:N:3:64:5	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67999
-C	NmlAtk5B	0	0	2932	NmlAtk5D	15	300,1104,920,608	NmlAtk3C:N:3:64:5	LandChainSaw:22:5:64:9	NmlAtk5D:N:5:128:7	carry:67999
-C	NmlAtk5B	0	50	6292	UltimateAssault	12	300,579,588,912,3913	NmlAtk5C:N:5:64:5	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:156666
-C	NmlAtk5B	0	50	7573	UltimateAssault	20	300,1104,920,0,5249	NmlAtk3C:N:3:64:5	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67999
-C	NmlAtk5B	1	0	2932	NmlAtk5D	15	300,1104,920,608	NmlAtk3C:N:3:64:5	LandChainSaw:22:5:64:9	NmlAtk5D:N:5:128:7	carry:67999
-C	NmlAtk5B	1	50	6292	UltimateAssault	12	300,579,588,912,3913	NmlAtk5C:N:5:64:5	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:156666
-C	NmlAtk5B	1	50	7573	UltimateAssault	20	300,1104,920,0,5249	NmlAtk3C:N:3:64:5	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67999
-C	NmlAtk5B	2	0	3633	NmlAtkAIR8D	12	300,579,0,252,380,903,0,606,321,292	NmlAtk5C:N:5:64:5	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	Rush_B:236:5:32:10	NmlAtkAIR8D:N:8:128:8	carry:158665
-C	NmlAtk5B	2	50	6292	UltimateAssault	12	300,579,588,912,3913	NmlAtk5C:N:5:64:5	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:102665
-C	NmlAtk5B	2	50	7573	UltimateAssault	20	300,1104,920,0,5249	NmlAtk3C:N:3:64:5	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67332
-C	NmlAtk2B	0	0	2898	Rush_A	8	560,579,476,820,463	NmlAtk2C:N:2:64:9	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:196266
-C	NmlAtk2B	0	50	5981	UltimateAssault	11	560,579,905,3937	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:132266
-C	NmlAtk2B	0	50	6766	UltimateAssault	11	560,579,905,0,4722	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	Overdrive:OD:5:240:9	UltimateAssault:236236:5:128:1	carry:146266
-C	NmlAtk2B	1	0	2898	Rush_A	8	560,579,476,820,463	NmlAtk2C:N:2:64:9	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:196266
-C	NmlAtk2B	1	50	5981	UltimateAssault	11	560,579,905,3937	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:132266
-C	NmlAtk2B	1	50	6766	UltimateAssault	11	560,579,905,0,4722	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	Overdrive:OD:5:240:9	UltimateAssault:236236:5:128:1	carry:146266
-C	NmlAtk5C	0	0	2858	Rush_A	7	630,644,1008,576	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:16	Rush_A:236:5:16:9	carry:146666
-C	NmlAtk5C	0	50	6658	UltimateAssault	11	630,644,1008,4376	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:132666
-C	NmlAtk5C	0	50	7536	UltimateAssault	10	630,1104,0,5802	NmlAtk3C:N:3:64:10	Overdrive:OD:5:240:9	UltimateAssault:236236:5:128:1	carry:96666
-C	NmlAtk5C	1	0	2858	Rush_A	7	630,644,1008,576	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:16	Rush_A:236:5:16:9	carry:146666
-C	NmlAtk5C	1	50	6658	UltimateAssault	11	630,644,1008,4376	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:132666
-C	NmlAtk5C	1	50	7536	UltimateAssault	10	630,1104,0,5802	NmlAtk3C:N:3:64:10	Overdrive:OD:5:240:9	UltimateAssault:236236:5:128:1	carry:96666
-C	NmlAtk5C	2	0	3262	NmlAtk5D	15	630,1104,920,608	NmlAtk3C:N:3:64:10	LandChainSaw:22:5:64:9	NmlAtk5D:N:5:128:7	carry:67332
-C	NmlAtk5C	2	50	6658	UltimateAssault	11	630,644,1008,4376	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:79332
-C	NmlAtk5C	2	50	7903	UltimateAssault	20	630,1104,920,0,5249	NmlAtk3C:N:3:64:10	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67332
-C	NmlAtk2C	0	0	2863	Rush_A	7	700,579,1008,576	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:146666
-C	NmlAtk2C	0	50	6638	UltimateAssault	10	700,1104,4834	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:82666
-C	NmlAtk2C	0	50	7606	UltimateAssault	10	700,1104,0,5802	NmlAtk3C:N:3:64:16	Overdrive:OD:5:240:9	UltimateAssault:236236:5:128:1	carry:96666
-C	NmlAtk2C	1	0	2863	Rush_A	7	700,579,1008,576	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:146666
-C	NmlAtk2C	1	50	6638	UltimateAssault	10	700,1104,4834	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:82666
-C	NmlAtk2C	1	50	7606	UltimateAssault	10	700,1104,0,5802	NmlAtk3C:N:3:64:16	Overdrive:OD:5:240:9	UltimateAssault:236236:5:128:1	carry:96666
-C	NmlAtk2C	2	0	4033	NmlAtkAIR8D	12	700,579,0,252,380,903,0,606,321,292	NmlAtk5C:N:5:64:16	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	Rush_B:236:5:32:10	NmlAtkAIR8D:N:8:128:8	carry:158665
-C	NmlAtk2C	2	50	6638	UltimateAssault	10	700,1104,4834	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:55999
-C	NmlAtk2C	2	50	7973	UltimateAssault	20	700,1104,920,0,5249	NmlAtk3C:N:3:64:16	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67332
-C	NmlAtk3C	0	0	2624	NmlAtk5D	14	1110,910,604	LandChainSaw:22:5:64:9	NmlAtk5D:N:5:128:7	carry:43999
-C	NmlAtk3C	0	50	5878	UltimateAssault	9	1110,4768	UltimateAssault:236236:5:128:9	carry:32666
-C	NmlAtk3C	0	50	7244	UltimateAssault	19	1110,910,0,5224	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:43999
-C	NmlAtk3C	1	0	2624	NmlAtk5D	14	1110,910,604	LandChainSaw:22:5:64:9	NmlAtk5D:N:5:128:7	carry:43999
-C	NmlAtk3C	1	50	5878	UltimateAssault	9	1110,4768	UltimateAssault:236236:5:128:9	carry:32666
-C	NmlAtk3C	1	50	7244	UltimateAssault	19	1110,910,0,5224	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:43999
-C	NmlAtk3C	2	0	2624	NmlAtk5D	14	1110,910,604	LandChainSaw:22:5:64:9	NmlAtk5D:N:5:128:7	carry:43999
-C	NmlAtk3C	2	50	5878	UltimateAssault	9	1110,4768	UltimateAssault:236236:5:128:9	carry:32666
-C	NmlAtk3C	2	50	7244	UltimateAssault	19	1110,910,0,5224	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:43999
-C	NmlAtk5D	0	50	3401	Rush_A	8	800,0,644,529,912,516	RapidCancel:RC:5:112:18	NmlAtk2C:N:2:64:1	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:226665	ch
-C	NmlAtk5D	0	50	7154	UltimateAssault	7	800,0,6354	Overdrive:OD:5:240:18	UltimateAssault:236236:5:128:1	carry:133333	ch
-C	NmlAtk5D	1	50	3401	Rush_A	8	800,0,644,529,912,516	RapidCancel:RC:5:112:18	NmlAtk2C:N:2:64:1	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:226665	ch
-C	NmlAtk5D	1	50	7154	UltimateAssault	7	800,0,6354	Overdrive:OD:5:240:18	UltimateAssault:236236:5:128:1	carry:133333	ch
-C	NmlAtk5D	2	50	3401	Rush_A	8	800,0,644,529,912,516	RapidCancel:RC:5:112:18	NmlAtk2C:N:2:64:1	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:226665	ch
-C	NmlAtk5D	2	50	7154	UltimateAssault	7	800,0,6354	Overdrive:OD:5:240:18	UltimateAssault:236236:5:128:1	carry:133333	ch
-C	NmlAtk2D	0	50	4188	NmlAtkAIR8D	11	800,0,579,0,420,1008,0,683,366,332	RapidCancel:RC:5:112:12	NmlAtk5C:N:5:64:1	FJump:J:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	Rush_B:236:5:32:10	NmlAtkAIR8D:N:8:128:8	carry:137665	ch
-C	NmlAtk2D	0	50	7154	UltimateAssault	7	800,0,6354	Overdrive:OD:5:240:12	UltimateAssault:236236:5:128:1	carry:23333	ch
-C	NmlAtk2D	1	50	4188	NmlAtkAIR8D	11	800,0,579,0,420,1008,0,683,366,332	RapidCancel:RC:5:112:12	NmlAtk5C:N:5:64:1	FJump:J:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	Rush_B:236:5:32:10	NmlAtkAIR8D:N:8:128:8	carry:137665	ch
-C	NmlAtk2D	1	50	7154	UltimateAssault	7	800,0,6354	Overdrive:OD:5:240:12	UltimateAssault:236236:5:128:1	carry:23333	ch
-C	NmlAtk2D	2	50	2143	NmlAtk2D	4	800,0,772,571	RapidCancel:RC:5:112:12	NmlAtk6A:N:6:16:1	NmlAtk2D:N:2:128:11	carry:46666	ch
-C	NmlAtk2D	2	50	7154	UltimateAssault	7	800,0,6354	Overdrive:OD:5:240:12	UltimateAssault:236236:5:128:1	carry:23333	ch
-C	Rush_A	0	0	1608	Rush_Plus	3	768,840	Rush_Plus:N:5:32:11	carry:24000
-C	Rush_A	0	50	6857	UltimateAssault	9	768,840,0,5249	Rush_Plus:N:5:32:11	Overdrive:OD:5:240:10	UltimateAssault:236236:5:128:1	carry:74000
-C	Rush_A	1	0	1608	Rush_Plus	3	768,840	Rush_Plus:N:5:32:11	carry:24000
-C	Rush_A	1	50	6857	UltimateAssault	9	768,840,0,5249	Rush_Plus:N:5:32:11	Overdrive:OD:5:240:10	UltimateAssault:236236:5:128:1	carry:74000
-C	Rush_A	2	50	6570	UltimateAssault	8	768,0,5802	Overdrive:OD:5:240:11	UltimateAssault:236236:5:128:1	carry:26666
+C	NmlAtk5A	0	0	1626	NmlAtk5D	15	300,576,460,290	NmlAtk3C:N:3:64:6	LandChainSaw:22:5:64:9	NmlAtk5D:N:5:128:7	carry:67999
+C	NmlAtk5A	0	50	3333	UltimateAssault	10	300,576,2457	NmlAtk3C:N:3:64:6	UltimateAssault:236236:5:128:9	carry:56666
+C	NmlAtk5A	0	50	3633	UltimateAssault	20	300,576,460,0,2297	NmlAtk3C:N:3:64:6	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67999
+C	NmlAtk5A	1	0	1626	NmlAtk5D	15	300,576,460,290	NmlAtk3C:N:3:64:6	LandChainSaw:22:5:64:9	NmlAtk5D:N:5:128:7	carry:67999
+C	NmlAtk5A	1	50	3333	UltimateAssault	10	300,576,2457	NmlAtk3C:N:3:64:6	UltimateAssault:236236:5:128:9	carry:56666
+C	NmlAtk5A	1	50	3633	UltimateAssault	20	300,576,460,0,2297	NmlAtk3C:N:3:64:6	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67999
+C	NmlAtk5A	2	0	2072	NmlAtkAIR8D	11	300,402,285,228,0,427,228,202	NmlAtk6A:N:6:16:6	NmlAtk2C:N:2:64:11	NmlAtk5C:N:5:64:16	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	Rush_B:236:5:32:10	NmlAtkAIR8D:N:8:128:8	carry:137665
+C	NmlAtk5A	2	50	3333	UltimateAssault	10	300,576,2457	NmlAtk3C:N:3:64:6	UltimateAssault:236236:5:128:9	carry:55999
+C	NmlAtk5A	2	50	3633	UltimateAssault	20	300,576,460,0,2297	NmlAtk3C:N:3:64:6	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67332
+C	NmlAtk6A	0	0	1900	Rush_A	9	646,289,285,436,244	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:16	Rush_A:236:5:16:9	carry:188666
+C	NmlAtk6A	0	50	3547	UltimateAssault	11	646,549,2352	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:128:9	carry:74666
+C	NmlAtk6A	0	50	3780	UltimateAssault	11	646,549,0,2585	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:9	UltimateAssault:236236:5:128:1	carry:88666
+C	NmlAtk6A	0	0	2189	NmlAtkAIR8D	10	646,321,257,0,480,258,227	NmlAtk2C:N:2:64:11	NmlAtk5C:N:5:64:16	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	Rush_B:236:5:32:10	NmlAtkAIR8D:N:8:128:8	carry:114332	ch
+C	NmlAtk6A	0	50	3835	UltimateAssault	21	646,549,440,0,2200	NmlAtk3C:N:3:64:11	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67332	ch
+C	NmlAtk6A	1	0	1900	Rush_A	9	646,289,285,436,244	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:16	Rush_A:236:5:16:9	carry:188666
+C	NmlAtk6A	1	50	3547	UltimateAssault	11	646,549,2352	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:128:9	carry:74666
+C	NmlAtk6A	1	50	3780	UltimateAssault	11	646,549,0,2585	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:9	UltimateAssault:236236:5:128:1	carry:88666
+C	NmlAtk6A	1	0	2189	NmlAtkAIR8D	10	646,321,257,0,480,258,227	NmlAtk2C:N:2:64:11	NmlAtk5C:N:5:64:16	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	Rush_B:236:5:32:10	NmlAtkAIR8D:N:8:128:8	carry:114332	ch
+C	NmlAtk6A	1	50	3835	UltimateAssault	21	646,549,440,0,2200	NmlAtk3C:N:3:64:11	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67332	ch
+C	NmlAtk6A	2	0	2171	NmlAtkAIR8D	13	646,289,0,122,163,367,0,291,156,137	NmlAtk5C:N:5:64:11	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	Rush_B:236:5:32:10	NmlAtkAIR8D:N:8:128:8	carry:158665
+C	NmlAtk6A	2	50	3547	UltimateAssault	11	646,549,2352	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:128:9	carry:55999
+C	NmlAtk6A	2	50	3835	UltimateAssault	21	646,549,440,0,2200	NmlAtk3C:N:3:64:11	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67332
+C	NmlAtk6A	2	0	2244	NmlAtkAIR8D	12	646,0,275,539,0,97,342,183,162	FJump:J:9:0:11	NmlAtkAIR2B:N:2:32:1	NmlAtkAIR5C:N:5:64:13	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	Rush_B:236:5:32:10	NmlAtkAIR8D:N:8:128:8	carry:137665	ch
+C	NmlAtk2A	0	0	1593	Rush_A	9	300,241,269,215,364,204	NmlAtk2B:N:2:32:5	NmlAtk2C:N:2:64:9	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:220266
+C	NmlAtk2A	0	50	3027	UltimateAssault	10	300,517,2210	NmlAtk3C:N:3:64:5	UltimateAssault:236236:5:128:9	carry:56666
+C	NmlAtk2A	0	50	3177	UltimateAssault	15	300,241,269,215,364,204,0,1584	NmlAtk2B:N:2:32:5	NmlAtk2C:N:2:64:9	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	Overdrive:OD:5:240:11	UltimateAssault:236236:5:128:1	carry:246932
+C	NmlAtk2A	1	0	1593	Rush_A	9	300,241,269,215,364,204	NmlAtk2B:N:2:32:5	NmlAtk2C:N:2:64:9	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:220266
+C	NmlAtk2A	1	50	3027	UltimateAssault	10	300,517,2210	NmlAtk3C:N:3:64:5	UltimateAssault:236236:5:128:9	carry:56666
+C	NmlAtk2A	1	50	3177	UltimateAssault	15	300,241,269,215,364,204,0,1584	NmlAtk2B:N:2:32:5	NmlAtk2C:N:2:64:9	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	Overdrive:OD:5:240:11	UltimateAssault:236236:5:128:1	carry:246932
+C	NmlAtk5B	0	0	1626	NmlAtk5D	15	300,576,460,290	NmlAtk3C:N:3:64:5	LandChainSaw:22:5:64:9	NmlAtk5D:N:5:128:7	carry:67999
+C	NmlAtk5B	0	50	3333	UltimateAssault	10	300,576,2457	NmlAtk3C:N:3:64:5	UltimateAssault:236236:5:128:9	carry:56666
+C	NmlAtk5B	0	50	3633	UltimateAssault	20	300,576,460,0,2297	NmlAtk3C:N:3:64:5	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67999
+C	NmlAtk5B	1	0	1626	NmlAtk5D	15	300,576,460,290	NmlAtk3C:N:3:64:5	LandChainSaw:22:5:64:9	NmlAtk5D:N:5:128:7	carry:67999
+C	NmlAtk5B	1	50	3333	UltimateAssault	10	300,576,2457	NmlAtk3C:N:3:64:5	UltimateAssault:236236:5:128:9	carry:56666
+C	NmlAtk5B	1	50	3633	UltimateAssault	20	300,576,460,0,2297	NmlAtk3C:N:3:64:5	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67999
+C	NmlAtk5B	2	0	1893	NmlAtkAIR8D	12	300,302,0,128,170,383,0,304,162,144	NmlAtk5C:N:5:64:5	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	Rush_B:236:5:32:10	NmlAtkAIR8D:N:8:128:8	carry:158665
+C	NmlAtk5B	2	50	3333	UltimateAssault	10	300,576,2457	NmlAtk3C:N:3:64:5	UltimateAssault:236236:5:128:9	carry:55999
+C	NmlAtk5B	2	50	3633	UltimateAssault	20	300,576,460,0,2297	NmlAtk3C:N:3:64:5	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67332
+C	NmlAtk2B	0	0	1876	Rush_A	8	560,336,269,456,255	NmlAtk2C:N:2:64:9	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:196266
+C	NmlAtk2B	0	50	3600	UltimateAssault	11	560,336,512,2192	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:132266
+C	NmlAtk2B	0	50	3817	UltimateAssault	11	560,336,512,0,2409	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	Overdrive:OD:5:240:9	UltimateAssault:236236:5:128:1	carry:146266
+C	NmlAtk2B	1	0	1876	Rush_A	8	560,336,269,456,255	NmlAtk2C:N:2:64:9	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:196266
+C	NmlAtk2B	1	50	3600	UltimateAssault	11	560,336,512,2192	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:132266
+C	NmlAtk2B	1	50	3817	UltimateAssault	11	560,336,512,0,2409	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	Overdrive:OD:5:240:9	UltimateAssault:236236:5:128:1	carry:146266
+C	NmlAtk5C	0	0	1891	Rush_A	7	630,373,569,319	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:16	Rush_A:236:5:16:9	carry:146666
+C	NmlAtk5C	0	50	4006	UltimateAssault	10	630,640,2736	NmlAtk3C:N:3:64:10	UltimateAssault:236236:5:128:9	carry:82666
+C	NmlAtk5C	0	50	4279	UltimateAssault	10	630,640,0,3009	NmlAtk3C:N:3:64:10	Overdrive:OD:5:240:9	UltimateAssault:236236:5:128:1	carry:96666
+C	NmlAtk5C	1	0	1891	Rush_A	7	630,373,569,319	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:16	Rush_A:236:5:16:9	carry:146666
+C	NmlAtk5C	1	50	4006	UltimateAssault	10	630,640,2736	NmlAtk3C:N:3:64:10	UltimateAssault:236236:5:128:9	carry:82666
+C	NmlAtk5C	1	50	4279	UltimateAssault	10	630,640,0,3009	NmlAtk3C:N:3:64:10	Overdrive:OD:5:240:9	UltimateAssault:236236:5:128:1	carry:96666
+C	NmlAtk5C	2	0	2113	NmlAtk5D	15	630,640,520,323	NmlAtk3C:N:3:64:10	LandChainSaw:22:5:64:9	NmlAtk5D:N:5:128:7	carry:67332
+C	NmlAtk5C	2	50	4006	UltimateAssault	10	630,640,2736	NmlAtk3C:N:3:64:10	UltimateAssault:236236:5:128:9	carry:55999
+C	NmlAtk5C	2	50	4344	UltimateAssault	20	630,640,520,0,2554	NmlAtk3C:N:3:64:10	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67332
+C	NmlAtk2C	0	0	1924	Rush_A	7	700,336,569,319	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:146666
+C	NmlAtk2C	0	50	4076	UltimateAssault	10	700,640,2736	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:82666
+C	NmlAtk2C	0	50	4349	UltimateAssault	10	700,640,0,3009	NmlAtk3C:N:3:64:16	Overdrive:OD:5:240:9	UltimateAssault:236236:5:128:1	carry:96666
+C	NmlAtk2C	1	0	1924	Rush_A	7	700,336,569,319	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:146666
+C	NmlAtk2C	1	50	4076	UltimateAssault	10	700,640,2736	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:82666
+C	NmlAtk2C	1	50	4349	UltimateAssault	10	700,640,0,3009	NmlAtk3C:N:3:64:16	Overdrive:OD:5:240:9	UltimateAssault:236236:5:128:1	carry:96666
+C	NmlAtk2C	2	0	2473	NmlAtkAIR8D	12	700,336,0,142,190,427,0,338,180,160	NmlAtk5C:N:5:64:16	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	Rush_B:236:5:32:10	NmlAtkAIR8D:N:8:128:8	carry:158665
+C	NmlAtk2C	2	50	4076	UltimateAssault	10	700,640,2736	NmlAtk3C:N:3:64:16	UltimateAssault:236236:5:128:9	carry:55999
+C	NmlAtk2C	2	50	4414	UltimateAssault	20	700,640,520,0,2554	NmlAtk3C:N:3:64:16	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:67332
+C	NmlAtk3C	0	0	1632	NmlAtk5D	14	786,520,326	LandChainSaw:22:5:64:9	NmlAtk5D:N:5:128:7	carry:43999
+C	NmlAtk3C	0	50	3554	UltimateAssault	9	786,2768	UltimateAssault:236236:5:128:9	carry:32666
+C	NmlAtk3C	0	50	3891	UltimateAssault	19	786,520,0,2585	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:43999
+C	NmlAtk3C	1	0	1632	NmlAtk5D	14	786,520,326	LandChainSaw:22:5:64:9	NmlAtk5D:N:5:128:7	carry:43999
+C	NmlAtk3C	1	50	3554	UltimateAssault	9	786,2768	UltimateAssault:236236:5:128:9	carry:32666
+C	NmlAtk3C	1	50	3891	UltimateAssault	19	786,520,0,2585	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:43999
+C	NmlAtk3C	2	0	1632	NmlAtk5D	14	786,520,326	LandChainSaw:22:5:64:9	NmlAtk5D:N:5:128:7	carry:43999
+C	NmlAtk3C	2	50	3554	UltimateAssault	9	786,2768	UltimateAssault:236236:5:128:9	carry:32666
+C	NmlAtk3C	2	50	3891	UltimateAssault	19	786,520,0,2585	LandChainSaw:22:5:64:9	Overdrive:OD:5:240:7	UltimateAssault:236236:5:128:1	carry:43999
+C	NmlAtk5D	0	50	2029	Rush_A	8	800,0,314,252,425,238	RapidCancel:RC:5:112:18	NmlAtk2C:N:2:64:1	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:226665	ch
+C	NmlAtk5D	0	50	3649	UltimateAssault	7	800,0,2849	Overdrive:OD:5:240:18	UltimateAssault:236236:5:128:1	carry:133333	ch
+C	NmlAtk5D	1	50	2029	Rush_A	8	800,0,314,252,425,238	RapidCancel:RC:5:112:18	NmlAtk2C:N:2:64:1	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:226665	ch
+C	NmlAtk5D	1	50	3649	UltimateAssault	7	800,0,2849	Overdrive:OD:5:240:18	UltimateAssault:236236:5:128:1	carry:133333	ch
+C	NmlAtk5D	2	50	2029	Rush_A	8	800,0,314,252,425,238	RapidCancel:RC:5:112:18	NmlAtk2C:N:2:64:1	NmlAtk5C:N:5:64:16	NmlAtk3C:N:3:64:10	Rush_A:236:5:16:9	carry:226665	ch
+C	NmlAtk5D	2	50	3649	UltimateAssault	7	800,0,2849	Overdrive:OD:5:240:18	UltimateAssault:236236:5:128:1	carry:133333	ch
+C	NmlAtk2D	0	50	2448	NmlAtkAIR5D	10	800,0,283,0,529,0,419,225,192	RapidCancel:RC:5:112:12	NmlAtk5C:N:5:64:1	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	Rush_B:236:5:32:10	NmlAtkAIR5D:N:5:128:8	carry:114332	ch
+C	NmlAtk2D	0	50	3649	UltimateAssault	7	800,0,2849	Overdrive:OD:5:240:12	UltimateAssault:236236:5:128:1	carry:23333	ch
+C	NmlAtk2D	1	50	2448	NmlAtkAIR5D	10	800,0,283,0,529,0,419,225,192	RapidCancel:RC:5:112:12	NmlAtk5C:N:5:64:1	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	Rush_B:236:5:32:10	NmlAtkAIR5D:N:5:128:8	carry:114332	ch
+C	NmlAtk2D	1	50	3649	UltimateAssault	7	800,0,2849	Overdrive:OD:5:240:12	UltimateAssault:236236:5:128:1	carry:23333	ch
+C	NmlAtk2D	2	50	1481	NmlAtk2D	4	800,0,376,305	RapidCancel:RC:5:112:12	NmlAtk6A:N:6:16:1	NmlAtk2D:N:2:128:11	carry:46666	ch
+C	NmlAtk2D	2	50	3649	UltimateAssault	7	800,0,2849	Overdrive:OD:5:240:12	UltimateAssault:236236:5:128:1	carry:23333	ch
+C	Rush_A	0	0	1088	Rush_Plus	3	613,475	Rush_Plus:N:5:32:11	carry:24000
+C	Rush_A	0	50	3768	UltimateAssault	9	613,475,0,2680	Rush_Plus:N:5:32:11	Overdrive:OD:5:240:10	UltimateAssault:236236:5:128:1	carry:74000
+C	Rush_A	1	0	1088	Rush_Plus	3	613,475	Rush_Plus:N:5:32:11	carry:24000
+C	Rush_A	1	50	3768	UltimateAssault	9	613,475,0,2680	Rush_Plus:N:5:32:11	Overdrive:OD:5:240:10	UltimateAssault:236236:5:128:1	carry:74000
+C	Rush_A	2	50	3622	UltimateAssault	8	613,0,3009	Overdrive:OD:5:240:11	UltimateAssault:236236:5:128:1	carry:26666

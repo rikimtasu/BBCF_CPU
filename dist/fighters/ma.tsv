@@ -52,47 +52,48 @@ M	UltimateAssault	17	0	0	-26	5	128	472000	3000	216000	mot:214	heat:50	invuln	hkd
 M	UltimateAssault_nama	17	0	0	-26	0	0	480000	0	0	heat:50
 M	UltimateAssaultOD	17	0	0	-26	0	0	472000	3600	216000	heat:50	invuln	hkd
 M	UltimateAssaultOD_nama	17	0	0	-26	0	0	480000	0	0	heat:50
-C	NmlAtk5A	0	50	4480	UltimateJump	4	0,4480	UltimateJump:236:5:128:5	carry:24000
-C	NmlAtk5A	0	50	7392	UltimateJumpOD	11	0,0,7392	Overdrive:OD:5:240:5	UltimateJumpOD:236:5:128:1	carry:24000	ch
-C	NmlAtk5A	1	50	4480	UltimateJump	4	0,4480	UltimateJump:236:5:128:5	carry:24000
-C	NmlAtk5A	1	50	7392	UltimateJumpOD	11	0,0,7392	Overdrive:OD:5:240:5	UltimateJumpOD:236:5:128:1	carry:24000	ch
-C	NmlAtk5A	2	50	4480	UltimateJump	4	0,4480	UltimateJump:236:5:128:5	carry:14000
-C	NmlAtk5A	2	0	1967	NmlAtkAIR5C	4	300,0,255,750,662	FJump:J:9:0:5	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	carry:67666	ch
-C	NmlAtk5A	2	50	7392	UltimateJumpOD	11	0,0,7392	Overdrive:OD:5:240:5	UltimateJumpOD:236:5:128:1	carry:23333	ch
-C	NmlAtk2A	0	0	1531	NmlAtkAIR5C	4	300,437,0,381,413	NmlAtk2B:N:2:32:6	FJump:J:9:0:9	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:8	carry:60666
-C	NmlAtk2A	0	50	3613	UltimateJump	5	300,3313	UltimateJump:236:5:128:6	carry:24000
-C	NmlAtk2A	0	50	5251	UltimateJumpOD	13	300,437,0,4514	NmlAtk2B:N:2:32:6	Overdrive:OD:5:240:9	UltimateJumpOD:236:5:128:1	carry:37333
-C	NmlAtk2A	0	50	5851	UltimateJumpOD	12	300,0,5551	Overdrive:OD:5:240:6	UltimateJumpOD:236:5:128:1	carry:24000	ch
-C	NmlAtk2A	1	0	1531	NmlAtkAIR5C	4	300,437,0,381,413	NmlAtk2B:N:2:32:6	FJump:J:9:0:9	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:8	carry:60666
-C	NmlAtk2A	1	50	3613	UltimateJump	5	300,3313	UltimateJump:236:5:128:6	carry:24000
-C	NmlAtk2A	1	50	5251	UltimateJumpOD	13	300,437,0,4514	NmlAtk2B:N:2:32:6	Overdrive:OD:5:240:9	UltimateJumpOD:236:5:128:1	carry:37333
-C	NmlAtk2A	1	50	5851	UltimateJumpOD	12	300,0,5551	Overdrive:OD:5:240:6	UltimateJumpOD:236:5:128:1	carry:24000	ch
-C	NmlAtk5B	0	50	5476	UltimateJump	5	600,4876	UltimateJump:236:5:128:8	carry:50000
-C	NmlAtk5B	0	50	8765	UltimateJumpOD	12	600,0,8165	Overdrive:OD:5:240:8	UltimateJumpOD:236:5:128:1	carry:50000
-C	NmlAtk5B	1	50	5476	UltimateJump	5	600,4876	UltimateJump:236:5:128:8	carry:50000
-C	NmlAtk5B	1	50	8765	UltimateJumpOD	12	600,0,8165	Overdrive:OD:5:240:8	UltimateJumpOD:236:5:128:1	carry:50000
-C	NmlAtk5B	2	0	2346	NmlAtkAIR5C	4	600,0,300,690,756	FJump:J:9:0:8	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	carry:67666
-C	NmlAtk5B	2	50	5476	UltimateJump	5	600,4876	UltimateJump:236:5:128:8	carry:14000
-C	NmlAtk5B	2	50	8765	UltimateJumpOD	12	600,0,8165	Overdrive:OD:5:240:8	UltimateJumpOD:236:5:128:1	carry:23333
-C	NmlAtk2B	0	0	2029	NmlAtkAIR5C	4	700,0,300,491,538	FJump:J:9:0:9	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	carry:57666
-C	NmlAtk2B	0	50	4171	UltimateJump	5	700,3471	UltimateJump:236:5:128:9	carry:8000
-C	NmlAtk2B	0	50	6510	UltimateJumpOD	12	700,0,5810	Overdrive:OD:5:240:9	UltimateJumpOD:236:5:128:1	carry:13333
-C	NmlAtk2B	1	0	2029	NmlAtkAIR5C	4	700,0,300,491,538	FJump:J:9:0:9	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	carry:57666
-C	NmlAtk2B	1	50	4171	UltimateJump	5	700,3471	UltimateJump:236:5:128:9	carry:8000
-C	NmlAtk2B	1	50	6510	UltimateJumpOD	12	700,0,5810	Overdrive:OD:5:240:9	UltimateJumpOD:236:5:128:1	carry:13333
-C	NmlAtk5C	0	50	5776	UltimateJump	5	900,4876	UltimateJump:236:5:128:12	carry:60000
-C	NmlAtk5C	0	50	9065	UltimateJumpOD	12	900,0,8165	Overdrive:OD:5:240:12	UltimateJumpOD:236:5:128:1	carry:60000
-C	NmlAtk5C	1	50	5776	UltimateJump	5	900,4876	UltimateJump:236:5:128:12	carry:60000
-C	NmlAtk5C	1	50	9065	UltimateJumpOD	12	900,0,8165	Overdrive:OD:5:240:12	UltimateJumpOD:236:5:128:1	carry:60000
-C	NmlAtk5C	2	0	2646	NmlAtkAIR5C	4	900,0,300,690,756	FJump:J:9:0:12	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	carry:67666
-C	NmlAtk5C	2	50	5776	UltimateJump	5	900,4876	UltimateJump:236:5:128:12	carry:14000
-C	NmlAtk5C	2	50	9065	UltimateJumpOD	12	900,0,8165	Overdrive:OD:5:240:12	UltimateJumpOD:236:5:128:1	carry:23333
-C	NmlAtk2C	0	0	2899	NmlAtkAIR5C	6	850,0,300,509,557,0,357,326	FJump:J:9:0:9	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:8	carry:104332
-C	NmlAtk2C	0	50	4446	UltimateJump	5	850,3596	UltimateJump:236:5:128:9	carry:16000
-C	NmlAtk2C	0	50	6874	UltimateJumpOD	12	850,0,6024	Overdrive:OD:5:240:9	UltimateJumpOD:236:5:128:1	carry:26666
-C	NmlAtk2C	1	0	2899	NmlAtkAIR5C	6	850,0,300,509,557,0,357,326	FJump:J:9:0:9	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:8	carry:104332
-C	NmlAtk2C	1	50	4446	UltimateJump	5	850,3596	UltimateJump:236:5:128:9	carry:16000
-C	NmlAtk2C	1	50	6874	UltimateJumpOD	12	850,0,6024	Overdrive:OD:5:240:9	UltimateJumpOD:236:5:128:1	carry:26666
-C	NmlAtk2C	2	0	2899	NmlAtkAIR5C	6	850,0,300,509,557,0,357,326	FJump:J:9:0:9	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:8	carry:104332
-C	NmlAtk2C	2	50	4446	UltimateJump	5	850,3596	UltimateJump:236:5:128:9	carry:16000
-C	NmlAtk2C	2	50	6874	UltimateJumpOD	12	850,0,6024	Overdrive:OD:5:240:9	UltimateJumpOD:236:5:128:1	carry:26666
+C	NmlAtk5A	0	50	3168	UltimateJump	4	0,3168	UltimateJump:236:5:128:5	carry:24000
+C	NmlAtk5A	0	50	4589	UltimateJumpOD	11	0,0,4589	Overdrive:OD:5:240:5	UltimateJumpOD:236:5:128:1	carry:24000	ch
+C	NmlAtk5A	1	50	3168	UltimateJump	4	0,3168	UltimateJump:236:5:128:5	carry:24000
+C	NmlAtk5A	1	50	4589	UltimateJumpOD	11	0,0,4589	Overdrive:OD:5:240:5	UltimateJumpOD:236:5:128:1	carry:24000	ch
+C	NmlAtk5A	2	50	3168	UltimateJump	4	0,3168	UltimateJump:236:5:128:5	carry:14000
+C	NmlAtk5A	2	0	1689	NmlAtkAIR5C	4	300,0,255,750,384	FJump:J:9:0:5	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	carry:67666	ch
+C	NmlAtk5A	2	50	3300	UltimateAssault	2	300,3000	UltimateAssault:214:5:128:5	carry:23333	ch
+C	NmlAtk5A	2	50	4589	UltimateJumpOD	11	0,0,4589	Overdrive:OD:5:240:5	UltimateJumpOD:236:5:128:1	carry:23333	ch
+C	NmlAtk2A	0	0	1147	NmlAtkAIR5C	4	300,285,0,272,290	NmlAtk2B:N:2:32:6	FJump:J:9:0:9	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:8	carry:60666
+C	NmlAtk2A	0	50	2507	UltimateJump	6	300,285,1922	NmlAtk2B:N:2:32:6	UltimateJump:236:5:128:9	carry:32000
+C	NmlAtk2A	0	50	3533	UltimateJumpOD	13	300,285,0,2948	NmlAtk2B:N:2:32:6	Overdrive:OD:5:240:9	UltimateJumpOD:236:5:128:1	carry:37333
+C	NmlAtk2A	0	50	3615	UltimateJumpOD	12	300,0,3315	Overdrive:OD:5:240:6	UltimateJumpOD:236:5:128:1	carry:24000	ch
+C	NmlAtk2A	1	0	1147	NmlAtkAIR5C	4	300,285,0,272,290	NmlAtk2B:N:2:32:6	FJump:J:9:0:9	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:8	carry:60666
+C	NmlAtk2A	1	50	2507	UltimateJump	6	300,285,1922	NmlAtk2B:N:2:32:6	UltimateJump:236:5:128:9	carry:32000
+C	NmlAtk2A	1	50	3533	UltimateJumpOD	13	300,285,0,2948	NmlAtk2B:N:2:32:6	Overdrive:OD:5:240:9	UltimateJumpOD:236:5:128:1	carry:37333
+C	NmlAtk2A	1	50	3615	UltimateJumpOD	12	300,0,3315	Overdrive:OD:5:240:6	UltimateJumpOD:236:5:128:1	carry:24000	ch
+C	NmlAtk5B	0	50	3427	UltimateJump	5	600,2827	UltimateJump:236:5:128:8	carry:50000
+C	NmlAtk5B	0	50	4943	UltimateJumpOD	12	600,0,4343	Overdrive:OD:5:240:8	UltimateJumpOD:236:5:128:1	carry:50000
+C	NmlAtk5B	1	50	3427	UltimateJump	5	600,2827	UltimateJump:236:5:128:8	carry:50000
+C	NmlAtk5B	1	50	4943	UltimateJumpOD	12	600,0,4343	Overdrive:OD:5:240:8	UltimateJumpOD:236:5:128:1	carry:50000
+C	NmlAtk5B	2	0	1727	NmlAtkAIR5C	4	600,0,300,400,427	FJump:J:9:0:8	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	carry:67666
+C	NmlAtk5B	2	50	3427	UltimateJump	5	600,2827	UltimateJump:236:5:128:8	carry:14000
+C	NmlAtk5B	2	50	4943	UltimateJumpOD	12	600,0,4343	Overdrive:OD:5:240:8	UltimateJumpOD:236:5:128:1	carry:23333
+C	NmlAtk2B	0	0	1662	NmlAtkAIR5C	4	700,0,300,320,342	FJump:J:9:0:9	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	carry:57666
+C	NmlAtk2B	0	50	2962	UltimateJump	5	700,2262	UltimateJump:236:5:128:9	carry:8000
+C	NmlAtk2B	0	50	4167	UltimateJumpOD	12	700,0,3467	Overdrive:OD:5:240:9	UltimateJumpOD:236:5:128:1	carry:13333
+C	NmlAtk2B	1	0	1662	NmlAtkAIR5C	4	700,0,300,320,342	FJump:J:9:0:9	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	carry:57666
+C	NmlAtk2B	1	50	2962	UltimateJump	5	700,2262	UltimateJump:236:5:128:9	carry:8000
+C	NmlAtk2B	1	50	4167	UltimateJumpOD	12	700,0,3467	Overdrive:OD:5:240:9	UltimateJumpOD:236:5:128:1	carry:13333
+C	NmlAtk5C	0	50	3824	UltimateJump	5	900,2924	UltimateJump:236:5:128:12	carry:60000
+C	NmlAtk5C	0	50	5390	UltimateJumpOD	12	900,0,4490	Overdrive:OD:5:240:12	UltimateJumpOD:236:5:128:1	carry:60000
+C	NmlAtk5C	1	50	3824	UltimateJump	5	900,2924	UltimateJump:236:5:128:12	carry:60000
+C	NmlAtk5C	1	50	5390	UltimateJumpOD	12	900,0,4490	Overdrive:OD:5:240:12	UltimateJumpOD:236:5:128:1	carry:60000
+C	NmlAtk5C	2	0	2056	NmlAtkAIR5C	4	900,0,300,414,442	FJump:J:9:0:12	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	carry:67666
+C	NmlAtk5C	2	50	3824	UltimateJump	5	900,2924	UltimateJump:236:5:128:12	carry:14000
+C	NmlAtk5C	2	50	5390	UltimateJumpOD	12	900,0,4490	Overdrive:OD:5:240:12	UltimateJumpOD:236:5:128:1	carry:23333
+C	NmlAtk2C	0	0	2379	NmlAtkAIR5C	6	850,0,300,332,354,0,263,280	FJump:J:9:0:9	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:8	carry:104332
+C	NmlAtk2C	0	50	3195	UltimateJump	5	850,2345	UltimateJump:236:5:128:9	carry:16000
+C	NmlAtk2C	0	50	4451	UltimateJumpOD	12	850,0,3601	Overdrive:OD:5:240:9	UltimateJumpOD:236:5:128:1	carry:26666
+C	NmlAtk2C	1	0	2379	NmlAtkAIR5C	6	850,0,300,332,354,0,263,280	FJump:J:9:0:9	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:8	carry:104332
+C	NmlAtk2C	1	50	3195	UltimateJump	5	850,2345	UltimateJump:236:5:128:9	carry:16000
+C	NmlAtk2C	1	50	4451	UltimateJumpOD	12	850,0,3601	Overdrive:OD:5:240:9	UltimateJumpOD:236:5:128:1	carry:26666
+C	NmlAtk2C	2	0	2379	NmlAtkAIR5C	6	850,0,300,332,354,0,263,280	FJump:J:9:0:9	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	FJump:J:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:8	carry:104332
+C	NmlAtk2C	2	50	3195	UltimateJump	5	850,2345	UltimateJump:236:5:128:9	carry:16000
+C	NmlAtk2C	2	50	4451	UltimateJumpOD	12	850,0,3601	Overdrive:OD:5:240:9	UltimateJumpOD:236:5:128:1	carry:26666

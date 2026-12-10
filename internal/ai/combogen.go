@@ -701,7 +701,18 @@ func analyzeMoveState(
 			pm.Hits[i].AttackP1 = 100
 		}
 		if pm.Hits[i].AttackP2 <= 0 {
-			pm.Hits[i].AttackP2 = 100
+			// Unset AttackP2 falls back to BBCF's per-AttackLevel default
+			// (Dustloop Attack Level table), not 100: most normals rely on
+			// it (e.g. Jin 2B/5C/2C/3C lvl2-3 -> 85/89).
+			lvlP2 := []int{75, 80, 85, 89, 92, 94}
+			lvl := pm.AttackLevel
+			if lvl < 0 {
+				lvl = 0
+			}
+			if lvl >= len(lvlP2) {
+				lvl = len(lvlP2) - 1
+			}
+			pm.Hits[i].AttackP2 = lvlP2[lvl]
 		}
 		if pm.Hits[i].SMP <= 0 {
 			pm.Hits[i].SMP = 85
@@ -872,7 +883,7 @@ func parseStateRecursive(
 	curDmg := 0
 	curDmgMult := 100
 	curP1 := 100
-	curP2 := 100
+	curP2 := 0 // 0 = unset; analyzeMoveState fills the Attack-Level default
 	curMinDmg := 0
 	curSMP := 85
 	curSinglePro := false
@@ -1637,36 +1648,14 @@ func parseStateRecursive(
 	return pm
 }
 
-// bbcfHitStepScale is a conservative BBCF combo-step proration curve matching real BBCF scaling.
-var bbcfHitStepScale = []float64{
-	1.00, // Step 0 (hit 1)
-	0.92, // Step 1
-	0.84, // Step 2
-	0.76, // Step 3
-	0.68, // Step 4
-	0.61, // Step 5
-	0.54, // Step 6
-	0.48, // Step 7
-	0.42, // Step 8
-	0.37, // Step 9
-	0.32, // Step 10
-	0.28, // Step 11
-	0.24, // Step 12
-	0.20, // Step 13
-	0.17, // Step 14
-}
-
-func stepProration(step int) float64 {
-	if step < 0 {
-		return 1.0
-	}
-	if step < len(bbcfHitStepScale) {
-		return bbcfHitStepScale[step]
-	}
-	return 0.15
-}
-
-// SimulateCombo runs a faithful BBCF hit-by-hit damage & proration simulation over a move sequence.
+// SimulateCombo runs BBCF's documented damage formula (Dustloop
+// BBCF/Damage) over a move sequence: first hit at 100%, every later hit at
+// BaseDamage x ComboRate(60%) x P1(first hit) x cumulative P2 of all
+// preceding hits (x SMP on same-special repeats), floored at the move's
+// minimum-damage percentage, then x1.10 while Overdrive is active (OD
+// supers floor at 25%). There is no per-hit step curve in BBCF; an earlier
+// invented step curve overstated early follow-ups by ~1.5x (0.92 vs the
+// real 0.60 combo rate) and understated very long routes.
 func SimulateCombo(db *MoveDB, steps []ComboStep) *ComboRoute {
 	if db == nil || len(steps) == 0 {
 		return nil
@@ -1678,7 +1667,6 @@ func SimulateCombo(db *MoveDB, steps []ComboStep) *ComboRoute {
 	copy(out.Steps, steps)
 
 	hitCount := 0
-	proStep := 0
 	initP1 := 1.0
 	cumP2 := 1.0
 	cumSMP := 1.0
@@ -1719,7 +1707,9 @@ func SimulateCombo(db *MoveDB, steps []ComboStep) *ComboRoute {
 		isRepeat := usedCount[s.Skill] > 0
 		usedCount[s.Skill]++
 
-		if isRepeat && len(mv.Hits) > 0 {
+		// Same-move proration applies to specials/supers only; repeated
+		// normals (across RC/jump planes) keep full damage.
+		if isRepeat && (mv.Kind.IsSpecial() || mv.Kind.IsSuper()) && len(mv.Hits) > 0 {
 			smp := float64(mv.Hits[0].SMP) / 100.0
 			if smp <= 0 || smp > 1.0 {
 				smp = 0.85
@@ -1739,7 +1729,7 @@ func SimulateCombo(db *MoveDB, steps []ComboStep) *ComboRoute {
 					initP1 = 1.0
 				}
 			} else {
-				scale = initP1 * cumP2 * cumSMP * stepProration(proStep)
+				scale = 0.60 * initP1 * cumP2 * cumSMP
 				floorPct := float64(h.MinDmgPct) / 100.0
 				if odActive && mv.Kind.IsSuper() && floorPct < 0.25 {
 					floorPct = 0.25
@@ -1749,7 +1739,7 @@ func SimulateCombo(db *MoveDB, steps []ComboStep) *ComboRoute {
 				}
 			}
 			if odActive {
-				scale *= 1.20
+				scale *= 1.10
 			}
 			dmg := int(math.Floor(float64(h.Damage) * scale))
 			if dmg < 1 && h.Damage > 0 {
@@ -1761,7 +1751,6 @@ func SimulateCombo(db *MoveDB, steps []ComboStep) *ComboRoute {
 				if h.AttackP2 > 0 && h.AttackP2 < 100 {
 					cumP2 *= float64(h.AttackP2) / 100.0
 				}
-				proStep++
 			}
 		}
 
