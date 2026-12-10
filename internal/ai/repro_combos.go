@@ -850,8 +850,10 @@ func verifyReproducibleCombo(
 			margin = 4
 		}
 		if dashPending {
-			// Dash frames before the button becomes actionable, plus margin.
-			extraFrames += 5
+			// Dash-cancel follow-ups are attack-cancelable only from ~8F
+			// into the dash (the loader waits the same 8F of
+			// CmnActFDash); pressing at dash frame 1 is ignored.
+			extraFrames += 8
 			margin = 3
 		}
 		if odPending {
@@ -1349,7 +1351,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			for _, name := range db.MoveOrder {
 				ni := index[name]
 				if ni != nil && !ni.puppet && !ni.mv.Kind.IsAir() && !ni.mv.FollowupOnly && !ni.mv.NeutralOnly &&
-					ni.mv.HeatCost <= maxHeat && ni.startup+5 <= groundWindow(cur.mv) {
+					ni.mv.HeatCost <= maxHeat && ni.startup+8 <= groundWindow(cur.mv) {
 					add("ShortDash", name)
 				}
 			}

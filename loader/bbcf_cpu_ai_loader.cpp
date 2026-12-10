@@ -712,12 +712,17 @@ const RuntimeCharTactics* FindCharTactics(const char* abbr) {
 
 // A starter is a counter hit when the remembered enemy action is an attack
 // still inside its startup+active window. Recovery hits are not counters and
-// moves missing from the plan are never assumed counterable.
+// moves missing from the plan are never assumed counterable. FighterMove
+// lastActive is the ABSOLUTE last active frame (startup+activeSpan-1) when
+// the plan could derive it, or 0 when unknown (fall back to the first
+// active frame only).
 bool EnemyCounterableAtConfirm(const FighterPlan* plan, const std::string& act, int actTime) {
     if (!plan || act.empty()) return false;
     const FighterMove* mv = plan->Move(act.c_str());
     if (!mv || mv->button == 0 || mv->startup <= 0) return false;
-    return actTime > 0 && actTime <= mv->startup + mv->lastActive;
+    if (actTime <= 0) return false;
+    const int lastCounterable = mv->lastActive > 0 ? mv->lastActive : mv->startup;
+    return actTime <= lastCounterable;
 }
 
 const FighterPlan* FindFighterPlan(const char* abbr) {
@@ -1686,6 +1691,18 @@ uint16_t EnhanceCpuInput(
                 ReplayRouteAffordable(*st.replayDesired, selfHeat, selfOD, puppetReadyNow)) {
                 st.activeCombo = st.replayDesired;
             }
+            // Replay CH attempt confirmed without the latch: abort cleanly
+            // instead of letting the tactical pick play a lookalike route
+            // (which reads as "doing a CH combo without a counter hit").
+            if (replayOwnsSlot && st.replaySentStarter && st.replayDesired &&
+                st.replayDesired->counter && !counterHit &&
+                st.replayDesired->starter == selfMove->state) {
+                st.activeCombo = nullptr;
+                st.replaySentStarter = false;
+                st.replayDesired = nullptr;
+                strncpy_s(st.replayOutcome, "CH route skipped (no counter hit)", _TRUNCATE);
+                st.replayCooldown = 30;
+            }
             if (st.replaySentStarter && st.activeCombo) {
                 st.replayPlaying = st.activeCombo;
                 st.replayLastStepIdx = 0;
@@ -1821,20 +1838,35 @@ uint16_t EnhanceCpuInput(
                     // while still falling, sync-wait (route stays live).
                     ready = selfY == 0 && IsSelfNeutralIdle(selfAct) && selfHitstop <= 2;
                 } else if (step.motion == "66") {
-                    // Dash-cancel presses on the first recovery frame.
-                    ready = st.confirmedThisAction && selfHitstop == 0 &&
-                        selfActionTime >= step.minFrame;
+                    // Dash-cancel press: issue the 66 macro as soon as the
+                    // cancel window opens (action time is frozen during
+                    // hitstop, so starting the macro during hitstop lands
+                    // the second 6 inside the window instead of after it).
+                    ready = st.confirmedThisAction && selfActionTime >= step.minFrame;
                 } else if (afterRC) {
                     ready = IsSelfNeutralIdle(selfAct) || selfY > 0;
                 } else if (afterDash) {
-                    const std::string& preDashState = st.comboStepIdx >= 2
-                        ? st.activeCombo->steps[st.comboStepIdx - 2].state
-                        : st.activeCombo->starter;
-                    ready = !EqualsA(selfAct, preDashState.c_str());
+                    // Dash-cancel follow-up: attacks cancel the dash only
+                    // from its cancelable frames onward (run dashes ~8F+);
+                    // pressing at dash frame 1 is ignored by the engine
+                    // and the buffer expires. The verifier charges the
+                    // same 8F gap. Neutral idle = dash already spent:
+                    // press anyway rather than stall the route.
+                    ready = (StartsWithA(selfAct, "CmnActFDash") && selfActionTime >= 8) ||
+                            IsSelfNeutralIdle(selfAct);
                 } else {
+                    // Motion steps (specials/supers) start during hitstop:
+                    // the input sequence takes several frames, and waiting
+                    // for hitstop to end lands the button after short
+                    // cancel windows have closed. BBCF buffers motion
+                    // inputs during hitstop. Normal steps keep the
+                    // hitstop<=2 gate (their 1-frame pulse is enough).
+                    const bool motionStep = step.motion != "N" && !stepIsJump;
                     ready = isAirborneJump
                         ? (selfY > 0 && selfActionTime >= step.minFrame)
-                        : (st.confirmedThisAction && selfHitstop <= 2 && selfActionTime >= step.minFrame);
+                        : (st.confirmedThisAction &&
+                           (selfHitstop <= 2 || (motionStep && st.comboStepIdx > 0)) &&
+                           selfActionTime >= step.minFrame);
                 }
                 if (!ready) {
                     return finishOverride(5, "COMBO SYNC");
@@ -1877,6 +1909,7 @@ uint16_t EnhanceCpuInput(
             g_replayControl.routeTotal = replayTotal;
             strncpy_s(g_replayControl.routeDesc, st.replayRouteDesc, _TRUNCATE);
             strncpy_s(g_replayControl.status, status, _TRUNCATE);
+            strncpy_s(g_replayControl.outcome, st.replayOutcome, _TRUNCATE);
             g_replayControl.completed = st.replayCompleted;
             g_replayControl.dropped = st.replayDropped;
             g_replayControl.whiffed = st.replayWhiffed;

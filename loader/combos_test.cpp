@@ -352,6 +352,10 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
                 if (idx + 1 < combo->steps.size()) {
                     match.cpu.SetAction("CmnActStand", 1, stateChange);
                 }
+            } else if (step.motion == "66") {
+                // Ground micro-dash: model the dash at the loader's
+                // attack-cancelable frame (8F), still grounded.
+                match.cpu.SetAction("CmnActFDash", 8, stateChange);
             } else {
                 match.cpu.SetAction(step.state.c_str(), curActionTime, stateChange);
             }
@@ -1681,14 +1685,16 @@ bool TestCounterLatchWindow() {
     mv.motion = "N";
     mv.button = 2;
     mv.startup = 13;
-    mv.lastActive = 3;
+    // Exported lastActive is the absolute last active frame
+    // (startup + activeSpan - 1): 13 startup + 3 active -> frame 15.
+    mv.lastActive = 15;
     plan.moves["NmlAtk6B"] = mv;
 
     bool ok = true;
     ok &= EnemyCounterableAtConfirm(&plan, "NmlAtk6B", 1);
     ok &= EnemyCounterableAtConfirm(&plan, "NmlAtk6B", 13);
-    ok &= EnemyCounterableAtConfirm(&plan, "NmlAtk6B", 16);
-    ok &= !EnemyCounterableAtConfirm(&plan, "NmlAtk6B", 17);   // recovery
+    ok &= EnemyCounterableAtConfirm(&plan, "NmlAtk6B", 15);
+    ok &= !EnemyCounterableAtConfirm(&plan, "NmlAtk6B", 16);   // recovery
     ok &= !EnemyCounterableAtConfirm(&plan, "CmnActStand", 5); // not an attack
     ok &= !EnemyCounterableAtConfirm(&plan, "UnknownMove", 5);
     ok &= !EnemyCounterableAtConfirm(nullptr, "NmlAtk6B", 5);

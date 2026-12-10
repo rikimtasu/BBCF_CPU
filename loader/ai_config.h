@@ -87,6 +87,7 @@ struct ComboReplayControl {
     int routeTotal = 0;
     char routeDesc[96] = {};
     char status[96] = {};
+    char outcome[64] = {};
     int completed = 0;
     int dropped = 0;
     int whiffed = 0;

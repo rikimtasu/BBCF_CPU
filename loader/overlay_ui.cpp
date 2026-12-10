@@ -324,6 +324,9 @@ void DrawConfigWindow(DWORD now) {
             if (rep.active) {
                 ImGui::Text("Route %d/%d (%s): %s", rep.routeIndex + 1, rep.routeTotal, rep.charAbbr, rep.routeDesc);
                 ImGui::TextColored(ImVec4(0.45f, 0.90f, 1.0f, 1.0f), "%s", rep.status);
+                if (rep.outcome[0] != '\0') {
+                    ImGui::TextColored(ImVec4(0.95f, 0.75f, 0.40f, 1.0f), "Last: %s", rep.outcome);
+                }
                 ImGui::Text("Completed %d | Dropped %d | No-confirm %d", rep.completed, rep.dropped, rep.whiffed);
             } else {
                 ImGui::TextColored(ImVec4(0.72f, 0.80f, 0.90f, 1.0f),
