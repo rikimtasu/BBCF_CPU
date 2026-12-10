@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 
+	"bbcf-ai/internal/bbtools"
 	"bbcf-ai/internal/dustloop"
 	"bbcf-ai/internal/mapper"
 )
@@ -49,6 +50,9 @@ type ReproCombo struct {
 	// the stage wall (cornerBoundUnits). The loader only plays these when
 	// the opponent is near the wall at confirm.
 	Corner bool
+	// Minerva is set when any step is a Celica Minerva command normal. The
+	// loader only plays these when Minerva is alive and near the opponent.
+	Minerva bool
 }
 
 // cornerBoundUnits is the stage wall clamp in internal position units,
@@ -175,6 +179,353 @@ func puppetDustStartup(code, state string) int {
 
 // synthesizePuppetMoves registers puppet entity attacks as GameMoves by
 // analyzing their scr_XXea.bin states with the same parser used for skills.
+// weakpointOverrides are the property overrides inside a drive move's
+// upon(12) weakpoint-consumed branch (If(2,31) upper / If(2,32) lower).
+type weakpointOverrides struct {
+	typ                                                                 int // 1 upper, 2 lower
+	damage                                                              int
+	hasDamage                                                           bool
+	hitstun                                                             int
+	airUnt                                                              int
+	stagger                                                             int
+	crumple                                                             int
+	gReact                                                              int
+	aReact                                                              int
+	airPushX                                                            int
+	airPushY                                                            int
+	gravity                                                             int
+	pushback                                                            int
+	groundB                                                             bool
+	wallB                                                               bool
+	hardKD                                                              bool
+	restand                                                             bool
+	hasHitstun, hasAirUnt, hasStagger, hasCrumple, hasGReact, hasAReact bool
+	hasAirPushX, hasAirPushY, hasGravity, hasPushback                   bool
+}
+
+func scanWeakpointBranch(st *rawState) (weakpointOverrides, bool) {
+	var ov weakpointOverrides
+	if st == nil {
+		return ov, false
+	}
+	inUpon12 := false
+	depth := 0
+	collect := false
+	for _, ins := range st.Insns {
+		switch ins.Opcode {
+		case bbtools.OpUpon:
+			v, _ := ins.PayloadI32(0)
+			inUpon12 = v == 12
+			continue
+		case bbtools.OpEndUpon:
+			inUpon12 = false
+			collect = false
+			depth = 0
+			continue
+		}
+		if !inUpon12 {
+			continue
+		}
+		if ins.Opcode == bbtools.OpIf || ins.Opcode == bbtools.OpIfNot {
+			if depth == 0 && !collect {
+				v0, _ := ins.PayloadI32(0)
+				v1, _ := ins.PayloadI32(1)
+				if ins.Opcode == bbtools.OpIf && v0 == 2 && (v1 == 31 || v1 == 32) {
+					collect = true
+					depth = 1
+					if v1 == 31 {
+						ov.typ = 1
+					} else {
+						ov.typ = 2
+					}
+					continue
+				}
+			}
+			depth++
+			continue
+		}
+		if ins.Opcode == bbtools.OpEndIf || ins.Opcode == bbtools.OpEndIfNot {
+			depth--
+			if depth <= 0 {
+				collect = false
+				depth = 0
+			}
+			continue
+		}
+		if !collect {
+			continue
+		}
+		v, ok := ins.PayloadI32(0)
+		if !ok {
+			continue
+		}
+		switch ins.Opcode {
+		case bbtools.OpDamage:
+			ov.damage, ov.hasDamage = v, true
+		case bbtools.OpHitstun:
+			ov.hitstun, ov.hasHitstun = v, true
+		case bbtools.OpAirUntechableTime:
+			ov.airUnt, ov.hasAirUnt = v, true
+		case bbtools.OpStagger:
+			ov.stagger, ov.hasStagger = v, true
+		case bbtools.OpCrumple:
+			ov.crumple, ov.hasCrumple = v, true
+		case bbtools.OpGroundedHitReaction:
+			ov.gReact, ov.hasGReact = v, true
+		case bbtools.OpAirHitReaction:
+			ov.aReact, ov.hasAReact = v, true
+		case bbtools.OpAirPushbackX:
+			ov.airPushX, ov.hasAirPushX = v, true
+		case bbtools.OpAirPushbackY:
+			ov.airPushY, ov.hasAirPushY = v, true
+		case bbtools.OpGravityOnHit:
+			ov.gravity, ov.hasGravity = v, true
+		case bbtools.OpResetGravityOnHit:
+			ov.gravity, ov.hasGravity = 0, true
+		case bbtools.OpPushback:
+			ov.pushback, ov.hasPushback = v, true
+		case bbtools.OpGroundbounce:
+			ov.groundB = v != 0
+		case bbtools.OpWallbounce:
+			ov.wallB = v != 0
+		case bbtools.OpHardKnockdown:
+			ov.hardKD = v != 0
+		case bbtools.OpRestand:
+			ov.restand = v != 0
+		}
+	}
+	return ov, ov.typ > 0
+}
+
+// synthesizeWeakpointVariants registers, for each Azrael drive move with an
+// upon(12) weakpoint branch, a "<skill>#WP" variant sharing the base move's
+// state/input but carrying the consumed-branch property overrides. The
+// verifier/search track upper/lower weakpoint flags across the route.
+func synthesizeWeakpointVariants(db *MoveDB) {
+	if db.Code != "az" {
+		return
+	}
+	var order []string
+	for _, name := range db.MoveOrder {
+		m := db.Moves[name]
+		if m == nil || m.TotalRawDamage <= 0 || m.Kind.IsSuper() || m.Kind == KindAstral || m.Kind == KindThrow {
+			continue
+		}
+		ov, ok := scanWeakpointBranch(db.mainStates[m.StateName])
+		if !ok {
+			continue
+		}
+		m.WeakpointApply = ov.typ
+		cp := *m
+		cp.SkillName = name + "#WP"
+		cp.WeakpointApply = 0
+		cp.WeakpointConsume = ov.typ
+		if ov.hasDamage && len(cp.Hits) > 0 {
+			hits := make([]HitSpec, len(cp.Hits))
+			copy(hits, cp.Hits)
+			hits[0].Damage = ov.damage
+			cp.Hits = hits
+			tot := 0
+			for _, h := range hits {
+				tot += h.Damage
+			}
+			cp.TotalRawDamage = tot
+		}
+		if ov.hasHitstun {
+			cp.Hitstun = ov.hitstun
+		}
+		if ov.hasAirUnt {
+			cp.AirUntechable = ov.airUnt
+		}
+		if ov.hasStagger {
+			cp.Stagger = ov.stagger
+		}
+		if ov.hasCrumple {
+			cp.Crumple = ov.crumple
+		}
+		if ov.hasGReact {
+			cp.GroundedHitReaction = ov.gReact
+		}
+		if ov.hasAReact {
+			cp.AirHitReaction = ov.aReact
+		}
+		if ov.hasAirPushX {
+			cp.AirPushbackX = ov.airPushX
+		}
+		if ov.hasAirPushY {
+			cp.AirPushbackY = ov.airPushY
+		}
+		if ov.hasGravity {
+			cp.GravityOnHit = ov.gravity
+		}
+		if ov.hasPushback {
+			cp.GroundPushback = ov.pushback
+		}
+		if ov.groundB {
+			cp.Groundbounce = true
+		}
+		if ov.wallB {
+			cp.Wallbounce = true
+		}
+		if ov.hardKD {
+			cp.HardKnockdown = true
+		}
+		if ov.restand {
+			cp.Restand = true
+		}
+		db.Moves[cp.SkillName] = &cp
+		order = append(order, cp.SkillName)
+	}
+	db.MoveOrder = append(db.MoveOrder, order...)
+}
+
+// baseTokenOf strips the weakpoint variant suffix for plane/global use
+// accounting and BBScript cancel matching (the physical move is the same).
+func baseTokenOf(tok string) string {
+	if i := len(tok) - 3; i > 0 && tok[i:] == "#WP" {
+		return tok[:i]
+	}
+	return tok
+}
+
+// synthesizeHexaEdgeDamage fills in damage/physics for Jubei HexaEdge
+// follow-ups whose main states only call an attack-init subroutine (e.g.
+// HexaEdge_Atk sets Damage/Hitstun) and spawn ea slash objects (hitboxes).
+// The generic parser does not merge subroutine damage, leaving these moves
+// at 0 damage and excluded from the index.
+func synthesizeHexaEdgeDamage(db *MoveDB) {
+	if db.Code != "jb" {
+		return
+	}
+	for _, name := range db.MoveOrder {
+		m := db.Moves[name]
+		if m == nil || !strings.HasPrefix(name, "HexaEdge") || m.TotalRawDamage > 0 {
+			continue
+		}
+		st := db.mainStates[m.StateName]
+		if st == nil {
+			st = db.mainStates[name]
+		}
+		if st == nil {
+			continue
+		}
+		var subPM *parsedStateMetrics
+		var reachMaxX, reachMaxY int
+		hasBox := false
+		for _, ins := range st.Insns {
+			switch ins.Opcode {
+			case bbtools.OpCallSubroutine:
+				if subName, ok := ins.PayloadStr32(0); ok && subPM == nil {
+					if subSt := db.mainSubs[subName]; subSt != nil {
+						// Depth 1: subroutine states have no sprites, so the
+						// end-of-state hit record requires depth>0.
+						pm := parseStateRecursive(subSt, db.mainStates, db.mainSubs, db.eaStates, db.hitboxes, m.IsODVariant, 1, make(map[string]bool))
+						if len(pm.Hits) > 0 {
+							pmCopy := pm
+							subPM = &pmCopy
+						}
+					}
+				}
+			case bbtools.OpCreateObject:
+				if objName, ok := ins.PayloadStr32(0); ok {
+					objSt := db.eaStates[objName]
+					if objSt == nil {
+						objSt = db.mainStates[objName]
+					}
+					if objSt != nil {
+						pm := parseStateRecursive(objSt, db.mainStates, db.mainSubs, db.eaStates, db.hitboxes, m.IsODVariant, 0, make(map[string]bool))
+						if pm.ReachMaxX > reachMaxX {
+							reachMaxX = pm.ReachMaxX
+						}
+						if pm.ReachMaxY > reachMaxY {
+							reachMaxY = pm.ReachMaxY
+						}
+						if pm.HasHitbox {
+							hasBox = true
+						}
+					}
+				}
+			}
+		}
+		if subPM == nil {
+			continue
+		}
+		minDef := defaultMinDmgForKind(m.Kind, m.IsODVariant)
+		lvlP2 := []int{75, 80, 85, 89, 92, 94}
+		lvl := subPM.AttackLevel
+		if lvl < 0 {
+			lvl = 0
+		}
+		if lvl >= len(lvlP2) {
+			lvl = len(lvlP2) - 1
+		}
+		rawTotal := 0
+		for i := range subPM.Hits {
+			if subPM.Hits[i].MinDmgPct <= 0 {
+				subPM.Hits[i].MinDmgPct = minDef
+			}
+			if subPM.Hits[i].AttackP1 <= 0 {
+				subPM.Hits[i].AttackP1 = 100
+			}
+			if subPM.Hits[i].AttackP2 <= 0 {
+				subPM.Hits[i].AttackP2 = lvlP2[lvl]
+			}
+			if subPM.Hits[i].SMP <= 0 {
+				subPM.Hits[i].SMP = 85
+			}
+			rawTotal += subPM.Hits[i].Damage
+		}
+		m.Hits = subPM.Hits
+		m.TotalRawDamage = rawTotal
+		if subPM.AttackLevel > 0 {
+			m.AttackLevel = subPM.AttackLevel
+		}
+		m.Hitstun = subPM.Hitstun
+		if m.Hitstun <= 0 {
+			lvlStun := []int{12, 14, 16, 19, 22, 25}
+			l := m.AttackLevel
+			if l < 0 {
+				l = 1
+			}
+			if l >= len(lvlStun) {
+				l = len(lvlStun) - 1
+			}
+			m.Hitstun = lvlStun[l]
+		}
+		m.AirUntechable = subPM.AirUntechable
+		if m.AirUntechable <= 0 {
+			m.AirUntechable = 16 + m.AttackLevel*4
+		}
+		m.GroundedHitReaction = subPM.GroundHitReaction
+		m.AirHitReaction = subPM.AirHitReaction
+		m.Wallbounce = subPM.Wallbounce
+		m.Groundbounce = subPM.Groundbounce
+		m.HardKnockdown = subPM.HardKnockdown
+		m.Restand = subPM.Restand
+		m.Stagger = subPM.Stagger
+		m.Crumple = subPM.Crumple
+		m.FreezeTime = subPM.FreezeTime
+		m.GroundPushback = subPM.GroundPushback
+		m.AirPushbackX = subPM.AirPushbackX
+		m.AirPushbackY = subPM.AirPushbackY
+		m.GravityOnHit = subPM.GravityOnHit
+		if reachMaxX > 0 {
+			m.ReachMaxX = reachMaxX
+			m.ReachMaxY = reachMaxY
+			m.HasHitbox = hasBox
+		}
+		// Rekka derive follow-ups are selected by input during the move
+		// (HE_Derive* subroutines), not BBScript cancels; register them as
+		// explicit hit-cancel edges so search/verifier can chain them.
+		switch name {
+		case "HexaEdge_1", "HexaEdge_2", "HexaEdge_3", "HexaEdge_4":
+			for _, tgt := range []string{"HexaEdge_2", "HexaEdge_3", "HexaEdge_4", "HexaEdge_Blow", "HexaEdge_Upper", "HexaEdge_Low", "HexaEdge_Mid", "HexaEdge_Multi", "HexaEdge_Chage"} {
+				m.HitOrBlockCancels = appendUniqueStr(m.HitOrBlockCancels, tgt)
+			}
+		}
+	}
+}
+
 func synthesizePuppetMoves(db *MoveDB) {
 	specs := puppetSpecs[db.Code]
 	if len(specs) == 0 || db.eaStates == nil {
@@ -215,7 +566,8 @@ func buildReproMoveIndex(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Chara
 	out := make(map[string]*reproMoveInfo, len(db.Moves))
 	for _, name := range db.MoveOrder {
 		m := db.Moves[name]
-		if m == nil || m.IsStoryOrDebug || m.IsCPUDisabled || m.HasSpecialCond || m.IsChargeMove {
+		if m == nil || m.IsStoryOrDebug || m.IsCPUDisabled || m.IsChargeMove ||
+			(m.HasSpecialCond && !(db.Code == "jb" && strings.HasPrefix(name, "HexaEdge"))) {
 			continue
 		}
 		// Gauge-stock-gated skills (Kokonoe's Gravitron shots) cannot be
@@ -229,6 +581,12 @@ func buildReproMoveIndex(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Chara
 				stockLocked = true
 				break
 			}
+		}
+		// Jubei HexaEdge follow-ups require >=1 of 3 stocks; the verifier
+		// carries an explicit stock count (starting full) instead of
+		// excluding them sight-unseen.
+		if db.Code == "jb" && strings.HasPrefix(name, "HexaEdge") {
+			stockLocked = false
 		}
 		if stockLocked {
 			continue
@@ -579,6 +937,11 @@ func verifyReproducibleCombo(
 	if first == nil || first.puppet || first.mv.FollowupOnly || first.mv.NeutralOnly || (!isNormalStart && !isSpecialStart) {
 		return 0, 0, false
 	}
+	// A weakpoint-consumed variant cannot open a route (no weakpoint is
+	// active yet); a drive starter applies its weakpoint on hit.
+	if first.mv.WeakpointConsume > 0 {
+		return 0, 0, false
+	}
 	if target == 1 && first.whiffsCrouch {
 		return 0, 0, false
 	}
@@ -650,8 +1013,15 @@ func verifyReproducibleCombo(
 		return 0, 0, false
 	}
 
-	usedGlobal := map[string]int{skillSeq[0]: 1}
-	usedInPlane := map[string]bool{skillSeq[0]: true}
+	usedGlobal := map[string]int{baseTokenOf(skillSeq[0]): 1}
+	usedInPlane := map[string]bool{baseTokenOf(skillSeq[0]): true}
+	wpUpper := first.mv.WeakpointApply == 1
+	wpLower := first.mv.WeakpointApply == 2
+	// Jubei HexaEdge stocks: 3 at round start, each HexaEdge use consumes 1.
+	jbStocks := 3
+	if strings.HasPrefix(baseTokenOf(skillSeq[0]), "HexaEdge") {
+		jbStocks--
+	}
 	simSteps := []ComboStep{{Skill: skillSeq[0], EdgeKind: "start"}}
 
 	cur := first
@@ -745,19 +1115,39 @@ func verifyReproducibleCombo(
 		if next == nil || next.mv.NeutralOnly {
 			return 0, 0, false
 		}
+		// Weakpoint state gates: a consumed variant needs its weakpoint
+		// active; a drive hit while its weakpoint is already active would
+		// consume it, so the base variant is then illegal (use #WP).
+		if next.mv.WeakpointConsume == 1 && !wpUpper {
+			return 0, 0, false
+		}
+		if next.mv.WeakpointConsume == 2 && !wpLower {
+			return 0, 0, false
+		}
+		if next.mv.WeakpointApply == 1 && wpUpper {
+			return 0, 0, false
+		}
+		if next.mv.WeakpointApply == 2 && wpLower {
+			return 0, 0, false
+		}
 		if cur.mv.HardKnockdown || cur.mv.Kind.IsSuper() {
 			return 0, 0, false
 		}
 
 		// Disallow repeating a move inside the same string or exceeding global limits.
-		if pendingJump == "" && usedInPlane[tok] {
+		// Weakpoint variants share the base move's physical identity.
+		baseTok := baseTokenOf(tok)
+		if strings.HasPrefix(baseTok, "HexaEdge") && jbStocks <= 0 {
+			return 0, 0, false
+		}
+		if pendingJump == "" && usedInPlane[baseTok] {
 			return 0, 0, false
 		}
 		maxUses := 2
 		if next.mv.DisallowSame || next.mv.Kind.IsSpecial() || next.mv.Kind.IsSuper() {
 			maxUses = 1
 		}
-		if usedGlobal[tok] >= maxUses {
+		if usedGlobal[baseTok] >= maxUses {
 			return 0, 0, false
 		}
 		if heatSpent+next.mv.HeatCost > maxHeat {
@@ -838,7 +1228,8 @@ func verifyReproducibleCombo(
 			if next.mv.Kind.IsAir() != inAir {
 				return 0, 0, false
 			}
-			explicit := listContains(cur.mv.HitOrBlockCancels, tok) || listContains(cur.mv.HitCancels, tok)
+			explicit := listContains(cur.mv.HitOrBlockCancels, tok) || listContains(cur.mv.HitCancels, tok) ||
+				listContains(cur.mv.HitOrBlockCancels, baseTok) || listContains(cur.mv.HitCancels, baseTok)
 			switch {
 			case explicit:
 				edgeKind = "chain"
@@ -1087,6 +1478,23 @@ func verifyReproducibleCombo(
 			oppY = 0
 			oppVelY = 0
 		}
+		// Weakpoint transitions on confirmed contact. During Overdrive
+		// weakpoints are triggered but not consumed (Dustloop Azrael).
+		if next.mv.WeakpointConsume == 1 && !odConsumed {
+			wpUpper = false
+		}
+		if next.mv.WeakpointConsume == 2 && !odConsumed {
+			wpLower = false
+		}
+		if next.mv.WeakpointApply == 1 {
+			wpUpper = true
+		}
+		if next.mv.WeakpointApply == 2 {
+			wpLower = true
+		}
+		if strings.HasPrefix(baseTok, "HexaEdge") {
+			jbStocks--
+		}
 
 		pendingJump = ""
 		rcPending = false
@@ -1103,8 +1511,8 @@ func verifyReproducibleCombo(
 		}
 		cur = next
 		heatSpent += next.mv.HeatCost
-		usedGlobal[tok]++
-		usedInPlane[tok] = true
+		usedGlobal[baseTok]++
+		usedInPlane[baseTok] = true
 		comboFrames += dt + hitstopFor(next.mv)
 		attackMoves++
 		simSteps = append(simSteps, ComboStep{Skill: tok, EdgeKind: edgeKind})
@@ -1262,6 +1670,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 	for _, name := range db.MoveOrder {
 		info := index[name]
 		if info == nil || info.puppet || info.mv.FollowupOnly || info.mv.NeutralOnly ||
+			strings.Contains(name, "#WP") ||
 			info.mv.StateName == "" || len(info.mv.StateName) > 32 {
 			continue
 		}
@@ -1283,10 +1692,33 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 	}
 
 	// Precompute legal candidate next tokens per move for fast beam expansion.
-	candidateNext := func(cur *reproMoveInfo, inAir bool, maxHeat int, pupCount int, allowPuppet bool, allowOD bool) [][]string {
+	candidateNext := func(cur *reproMoveInfo, inAir bool, maxHeat int, pupCount int, allowPuppet bool, allowOD bool, wpU, wpL bool, jbStocks int) [][]string {
 		var out [][]string
 		seen := make(map[string]bool)
 		add := func(seq ...string) {
+			// Weakpoint gating: consumed variants need their weakpoint
+			// active; base drive moves are illegal while theirs is active
+			// (the hit would consume it - the #WP variant must be used).
+			// Jubei HexaEdge moves need a stock available.
+			for _, t := range seq {
+				if strings.HasPrefix(baseTokenOf(t), "HexaEdge") && jbStocks <= 0 {
+					return
+				}
+				if ti := index[t]; ti != nil {
+					if ti.mv.WeakpointConsume == 1 && !wpU {
+						return
+					}
+					if ti.mv.WeakpointConsume == 2 && !wpL {
+						return
+					}
+					if ti.mv.WeakpointApply == 1 && wpU {
+						return
+					}
+					if ti.mv.WeakpointApply == 2 && wpL {
+						return
+					}
+				}
+			}
 			k := strings.Join(seq, ">")
 			if !seen[k] {
 				seen[k] = true
@@ -1324,11 +1756,17 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 		for _, t := range cur.mv.HitOrBlockCancels {
 			if ni := index[t]; ni != nil && !ni.puppet && ni.mv.Kind.IsAir() == inAir && ni.mv.HeatCost <= maxHeat {
 				add(t)
+				if index[t+"#WP"] != nil {
+					add(t + "#WP")
+				}
 			}
 		}
 		for _, t := range cur.mv.HitCancels {
 			if ni := index[t]; ni != nil && !ni.puppet && ni.mv.Kind.IsAir() == inAir && ni.mv.HeatCost <= maxHeat {
 				add(t)
+				if index[t+"#WP"] != nil {
+					add(t + "#WP")
+				}
 			}
 		}
 		if cur.mv.CanSpecialCancel {
@@ -1459,6 +1897,8 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			seq      []string
 			inAir    bool
 			pupCount int
+			wpU, wpL bool
+			jbStocks int
 			dmg      int
 			hits     int
 			heat     int
@@ -1466,7 +1906,12 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			carry    int
 			score    int
 		}
-		beam := []node{{seq: []string{starter}, inAir: false, heat: idx[starter].mv.HeatCost}}
+		initStocks := 3
+		if strings.HasPrefix(starter, "HexaEdge") {
+			initStocks--
+		}
+		beam := []node{{seq: []string{starter}, inAir: false, heat: idx[starter].mv.HeatCost, jbStocks: initStocks,
+			wpU: idx[starter].mv.WeakpointApply == 1, wpL: idx[starter].mv.WeakpointApply == 2}}
 		var best, bestOki, bestMetered, bestMeteredOki *node
 		var bestCarry, bestMeteredCarry *node
 
@@ -1477,14 +1922,16 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			inAir    bool
 			heat     int
 			pupCount int
+			wpU, wpL bool
+			jbStocks int
 		}
 		candCache := make(map[candKey][][]string)
-		cachedNext := func(cur *reproMoveInfo, inAir bool, remHeat int, pupCount int) [][]string {
-			k := candKey{cur, inAir, remHeat, pupCount}
+		cachedNext := func(cur *reproMoveInfo, inAir bool, remHeat int, pupCount int, wpU, wpL bool, jbStocks int) [][]string {
+			k := candKey{cur, inAir, remHeat, pupCount, wpU, wpL, jbStocks}
 			if v, ok := candCache[k]; ok {
 				return v
 			}
-			v := candidateNext(cur, inAir, remHeat, pupCount, allowPuppet, allowOD)
+			v := candidateNext(cur, inAir, remHeat, pupCount, allowPuppet, allowOD, wpU, wpL, jbStocks)
 			candCache[k] = v
 			return v
 		}
@@ -1499,7 +1946,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 					continue
 				}
 				remHeat := maxHeat - b.heat
-				for _, ext := range cachedNext(curInfo, b.inAir, remHeat, b.pupCount) {
+				for _, ext := range cachedNext(curInfo, b.inAir, remHeat, b.pupCount, b.wpU, b.wpL, b.jbStocks) {
 					candSeq := make([]string, len(b.seq), len(b.seq)+len(ext))
 					copy(candSeq, b.seq)
 					candSeq = append(candSeq, ext...)
@@ -1531,7 +1978,22 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 					if maxHeat > 0 && newHeat > 0 {
 						score += 150
 					}
-					n := node{seq: candSeq, inAir: newAir, pupCount: b.pupCount + boolToInt(last.puppet), dmg: dmg, hits: hits, heat: newHeat, tier: tier, carry: carry, score: score}
+					nwpU, nwpL := b.wpU, b.wpL
+					if last.mv.WeakpointConsume == 1 {
+						nwpU = false
+					} else if last.mv.WeakpointApply == 1 {
+						nwpU = true
+					}
+					if last.mv.WeakpointConsume == 2 {
+						nwpL = false
+					} else if last.mv.WeakpointApply == 2 {
+						nwpL = true
+					}
+					nStocks := b.jbStocks
+					if strings.HasPrefix(baseTokenOf(candSeq[len(candSeq)-1]), "HexaEdge") {
+						nStocks--
+					}
+					n := node{seq: candSeq, inAir: newAir, pupCount: b.pupCount + boolToInt(last.puppet), wpU: nwpU, wpL: nwpL, jbStocks: nStocks, dmg: dmg, hits: hits, heat: newHeat, tier: tier, carry: carry, score: score}
 					cp := n
 					// Damage first, but a route that is within 25 damage of the
 					// incumbent does not win by being longer: the verifier's
@@ -1727,9 +2189,15 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			}
 		}
 		finisher := idx[chosen.seq[0]].mv.StateName
+		routeMinerva := false
 		for _, tok := range chosen.seq {
-			if ni := idx[tok]; ni != nil && ni.mv.TotalRawDamage > 0 {
-				finisher = ni.mv.StateName
+			if ni := idx[tok]; ni != nil {
+				if ni.mv.IsMinervaCommand {
+					routeMinerva = true
+				}
+				if ni.mv.TotalRawDamage > 0 {
+					finisher = ni.mv.StateName
+				}
 			}
 		}
 		return &ReproCombo{
@@ -1744,6 +2212,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			Carry:      chosenCarry,
 			Counter:    counter,
 			Corner:     corner,
+			Minerva:    routeMinerva,
 		}
 	}
 

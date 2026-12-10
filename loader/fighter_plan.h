@@ -69,6 +69,9 @@ struct GeneratedCombo {
     // Proven with the opponent clamped at the stage wall. Only selectable
     // when the opponent is near the wall at confirm.
     bool corner = false;
+    // Uses Celica Minerva command normals. Only selectable when Minerva
+    // is alive, actionable and near the opponent (puppetReady).
+    bool minerva = false;
 
     // Opponent HP is sampled after the starter hits. Older plans and puppet
     // starters may lack its per-step damage; use the move table in that case.
@@ -171,7 +174,8 @@ struct FighterPlan {
                                       bool counterHit, bool cornerNear = false) const {
         const auto eligible = [puppetReady, odReady, counterHit, cornerNear](const GeneratedCombo& c) {
             return (puppetReady || !RouteUsesPuppet(c)) && (odReady || !RouteUsesOD(c)) &&
-                   (counterHit || !RouteUsesCounter(c)) && (cornerNear || !RouteUsesCorner(c));
+                   (counterHit || !RouteUsesCounter(c)) && (cornerNear || !RouteUsesCorner(c)) &&
+                   (puppetReady || !c.minerva);
         };
         const GeneratedCombo* bestFree = nullptr;
         const GeneratedCombo* bestPaid = nullptr;
@@ -503,6 +507,10 @@ struct FighterPlan {
                     }
                     if (stepTok == "corner") {
                         c.corner = true;
+                        continue;
+                    }
+                    if (stepTok == "minerva") {
+                        c.minerva = true;
                         continue;
                     }
                     ComboStep s{};

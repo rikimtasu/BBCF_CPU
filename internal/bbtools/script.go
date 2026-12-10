@@ -52,6 +52,7 @@ const (
 	OpAirPushbackX               uint32 = 9070
 	OpAirPushbackY               uint32 = 9082
 	OpGravityOnHit               uint32 = 9094
+	OpResetGravityOnHit          uint32 = 9095
 	OpStagger                    uint32 = 9130
 	OpResetStagger               uint32 = 9131
 	OpCHStagger                  uint32 = 9132 // CHStagger(i): counter-hit stagger duration override
@@ -163,6 +164,7 @@ const (
 	OpInvincibility              uint32 = 22007
 	OpAttrInvincibility          uint32 = 22019
 	OpAttackOff                  uint32 = 23027
+	OpSendSignal                 uint32 = 23029
 )
 
 // StateHeaderEntry is one 0x24-byte header table record for a top-level @State (opcode 0).

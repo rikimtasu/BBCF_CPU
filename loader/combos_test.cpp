@@ -202,6 +202,9 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
         const int32_t oppWallX = facingRight ? (kCornerBoundX - 150000) : -(kCornerBoundX - 150000);
         match.opponent.Set(kOffPosX, oppWallX);
         match.cpu.Set(kOffPosX, oppWallX + (facingRight ? -100000 : 100000));
+        // Keep the fake puppet next to the opponent (wall distance would
+        // otherwise fail the puppet-ready gate for corner+minerva routes).
+        nirvanaBuf.Set(kOffPosX, oppWallX + (facingRight ? -100000 : 100000));
     }
 
     // Must not start combo before starter hits.
@@ -231,8 +234,16 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
     // On hit confirm during high hitstop: select combo, sync with neutral 5.
     if (!ExpectInput("hitstop sync on starter", match.Frame(), 5)) return false;
     if (!g_cpuState[1].activeCombo) {
-        fprintf(stderr, "%s: failed to select combo for %s (target=%d heat=%d)\n",
-                code.c_str(), combo->starter.c_str(), combo->target, combo->heat);
+        const bool puppetReadyDbg = SelfPuppetReady(match.cpu.data, ReadI32(match.opponent.data, kOffPosX));
+        const auto* manual = plan.SelectCombo(combo->starter, combo->target, combo->heat * 100,
+                                              ReadI32(match.opponent.data, kOffCurrentHP),
+                                              false, false, 0, false, puppetReadyDbg,
+                                              ReadI32(match.cpu.data, kOffOverdriveMeter) >= 80000,
+                                              combo->counter, combo->corner);
+        fprintf(stderr, "%s: failed to select combo for %s (target=%d heat=%d minerva=%d corner=%d puppetReady=%d manual=%s)\n",
+                code.c_str(), combo->starter.c_str(), combo->target, combo->heat,
+                (int)combo->minerva, (int)combo->corner, (int)puppetReadyDbg,
+                manual ? manual->starter.c_str() : "(null)");
         return false;
     }
     // SelectCombo may legitimately prefer a near-equal variant (Puppet/OD/

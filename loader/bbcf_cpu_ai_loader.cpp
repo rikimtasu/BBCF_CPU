@@ -819,7 +819,8 @@ bool SelfPuppetReady(const uint8_t* self, int32_t enemyX) {
         const uintptr_t pv = reinterpret_cast<uintptr_t>(child);
         if (pv < 0x100000u || pv > 0x7FFF0000u || (pv & 3u) != 0u) return false;
         const char* act = ReadActionName(child);
-        if (!StartsWithA(act, "Nirvana") && !StartsWithA(act, "IGAct") && !StartsWithA(act, "AN_")) return false;
+        if (!StartsWithA(act, "Nirvana") && !StartsWithA(act, "IGAct") && !StartsWithA(act, "AN_") &&
+            !StartsWithA(act, "Minerva")) return false;
         if (strstr(act, "Die") != nullptr) return false;
         if (ReadI32(child, kOffHitstun) > 0) return false;
         const int32_t cx = ReadI32(child, kOffPosX);
@@ -984,7 +985,7 @@ void ReplayDescribeRoute(char* buf, size_t cap, const GeneratedCombo& c) {
     if (!buf || cap == 0) return;
     buf[0] = '\0';
     char tail[48];
-    sprintf_s(tail, " | %d dmg %dH%s%s", c.damage, c.heat, c.counter ? " CH" : "", c.corner ? " CORNER" : "");
+    sprintf_s(tail, " | %d dmg %dH%s%s%s", c.damage, c.heat, c.counter ? " CH" : "", c.corner ? " CORNER" : "", c.minerva ? " MINERVA" : "");
     const size_t room = cap - 1 - strlen(tail);
     strncat_s(buf, cap, c.starter.c_str(), room);
     for (const auto& s : c.steps) {
@@ -1694,8 +1695,20 @@ uint16_t EnhanceCpuInput(
                 st.replayDesired->target == target && st.replayDesired->heat * 100 <= selfHeat &&
                 (!st.replayDesired->counter || counterHit) &&
                 (!st.replayDesired->corner || cornerNear) &&
+                (!st.replayDesired->minerva || puppetReadyNow) &&
                 ReplayRouteAffordable(*st.replayDesired, selfHeat, selfOD, puppetReadyNow)) {
                 st.activeCombo = st.replayDesired;
+            }
+            // Replay Minerva attempt confirmed without Minerva in position:
+            // abort cleanly (same rationale as CH/corner aborts).
+            if (replayOwnsSlot && st.replaySentStarter && st.replayDesired &&
+                st.replayDesired->minerva && !puppetReadyNow &&
+                st.replayDesired->starter == selfMove->state) {
+                st.activeCombo = nullptr;
+                st.replaySentStarter = false;
+                st.replayDesired = nullptr;
+                strncpy_s(st.replayOutcome, "minerva route skipped (not ready)", _TRUNCATE);
+                st.replayCooldown = 30;
             }
             // Replay corner attempt confirmed away from the wall: abort
             // cleanly (same rationale as the CH abort below).
@@ -2032,6 +2045,7 @@ uint16_t EnhanceCpuInput(
                     const GeneratedCombo& c = selfPlan->combos[idx];
                     if (c.target != posture) continue;
                     if (c.corner && !cornerNearNow) continue;
+                    if (c.minerva && !puppetReadyNow) continue;
                     if (!ReplayRouteAffordable(c, selfHeat, selfOD, puppetReadyNow)) continue;
                     picked = &c;
                     pickedIdx = idx;

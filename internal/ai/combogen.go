@@ -62,27 +62,38 @@ type GameMove struct {
 	Kind      MoveKind
 
 	// Resource & availability flags from MatchInit Move_Register
-	InputCode      int
-	RawInputs      []string
-	ExecMotion     string // Executable C++ motion: "N", "236", "214", "623", "421", "22", "41236", "63214", "236236", "214214", "632146", "2363214"
-	ExecDir        int    // Relative numpad dir 1..9 for ExecMotion == "N"
-	ExecBtn        int    // Button mask: 16=A, 32=B, 64=C, 128=D
-	IsChargeMove   bool
-	HasValidExec   bool
-	HeatCost       int // 0, 25, 50, or 100
-	RequiresOD     bool
-	IsODVariant    bool
-	IsPuppet       bool // attack owned by a puppet entity (e.g. NirvanaAtk*), not a registered skill
-	FollowupOnly   bool
-	NeutralOnly    bool
-	HitstunOnly    bool
-	DisallowSame   bool
-	MaxChain       int
-	SharedGatling  string
-	ConditionFlags map[string]bool
-	HasSpecialCond bool // Character-specific stock/stance/slot condition that might fail mid-combo
-	IsStoryOrDebug bool
-	IsCPUDisabled  bool
+	InputCode    int
+	RawInputs    []string
+	ExecMotion   string // Executable C++ motion: "N", "236", "214", "623", "421", "22", "41236", "63214", "236236", "214214", "632146", "2363214"
+	ExecDir      int    // Relative numpad dir 1..9 for ExecMotion == "N"
+	ExecBtn      int    // Button mask: 16=A, 32=B, 64=C, 128=D
+	IsChargeMove bool
+	HasValidExec bool
+	HeatCost     int // 0, 25, 50, or 100
+	RequiresOD   bool
+	IsODVariant  bool
+	IsPuppet     bool // attack owned by a puppet entity (e.g. NirvanaAtk*), not a registered skill
+	// Azrael weakpoint system: WeakpointApply marks a drive move whose hit
+	// applies that weakpoint (1=upper, 2=lower); WeakpointConsume marks the
+	// synthesized consumed variant (same state/input, boosted properties
+	// from the move's upon(12) branch) usable only while that weakpoint is
+	// active on the opponent.
+	WeakpointApply   int
+	WeakpointConsume int
+	// Celica Minerva command normals: the main state only signals the
+	// Minerva puppet; damage/physics/startup are merged from the ea
+	// MinervaAtk* state in analyzeMoveState.
+	IsMinervaCommand bool
+	FollowupOnly     bool
+	NeutralOnly      bool
+	HitstunOnly      bool
+	DisallowSame     bool
+	MaxChain         int
+	SharedGatling    string
+	ConditionFlags   map[string]bool
+	HasSpecialCond   bool // Character-specific stock/stance/slot condition that might fail mid-combo
+	IsStoryOrDebug   bool
+	IsCPUDisabled    bool
 
 	// Direct damage & proration extracted from @State (+ spawned projectiles / follow-up states)
 	Hits           []HitSpec
@@ -548,6 +559,8 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 		}
 	}
 
+	synthesizeWeakpointVariants(db)
+	synthesizeHexaEdgeDamage(db)
 	synthesizePuppetMoves(db)
 
 	if !hasAirFDashState {
@@ -625,6 +638,33 @@ func defaultMinDmgForKind(k MoveKind, isOD bool) int {
 	default:
 		return 10
 	}
+}
+
+// minervaCommandState detects Celica's Minerva command normals: a main
+// state with NoAttackDuringAction and a SendSignal to the puppet entity,
+// whose damaging counterpart lives on the ea MinervaAtk* state.
+func minervaCommandState(m *GameMove, st *rawState, eaStates map[string]*rawState) (*rawState, bool) {
+	if st == nil || eaStates == nil {
+		return nil, false
+	}
+	noAttack := false
+	signal := false
+	for _, ins := range st.Insns {
+		if ins.Opcode == bbtools.OpNoAttackDuringAction {
+			if v, ok := ins.PayloadI32(0); ok && v != 0 {
+				noAttack = true
+			}
+		}
+		if ins.Opcode == bbtools.OpSendSignal {
+			signal = true
+		}
+	}
+	if !noAttack || !signal {
+		return nil, false
+	}
+	suffix := strings.TrimPrefix(m.SkillName, "NmlAtk")
+	eaSt := eaStates["MinervaAtk"+suffix]
+	return eaSt, eaSt != nil
 }
 
 func analyzeMoveState(
@@ -813,6 +853,117 @@ func analyzeMoveState(
 	m.IsLow = pm.IsLow
 	m.IsOverhead = pm.IsOverhead
 	m.IsInvuln = pm.IsInvuln
+
+	// Celica Minerva command normals: the main state only signals the
+	// Minerva puppet (NoAttackDuringAction + SendSignal); all damage,
+	// physics and reach live on the ea MinervaAtk* state. Merge those
+	// metrics into the command move (cancels stay the main state's), with
+	// startup shifted by the signal delay. The loader gates routes using
+	// these moves on Minerva readiness (minerva token).
+	if eaSt, ok := minervaCommandState(m, st, eaStates); ok {
+		pm2 := parseStateRecursive(eaSt, mainStates, mainSubs, eaStates, hbs, m.IsODVariant, 0, make(map[string]bool))
+		if len(pm2.Hits) > 0 {
+			minDef := defaultMinDmgForKind(m.Kind, m.IsODVariant)
+			lvlP2 := []int{75, 80, 85, 89, 92, 94}
+			lvl := pm2.AttackLevel
+			if lvl < 0 {
+				lvl = 0
+			}
+			if lvl >= len(lvlP2) {
+				lvl = len(lvlP2) - 1
+			}
+			rawTotal := 0
+			for i := range pm2.Hits {
+				if pm2.Hits[i].MinDmgPct <= 0 {
+					pm2.Hits[i].MinDmgPct = minDef
+				}
+				if pm2.Hits[i].AttackP1 <= 0 {
+					pm2.Hits[i].AttackP1 = 100
+				}
+				if pm2.Hits[i].AttackP2 <= 0 {
+					pm2.Hits[i].AttackP2 = lvlP2[lvl]
+				}
+				if pm2.Hits[i].SMP <= 0 {
+					pm2.Hits[i].SMP = 85
+				}
+				rawTotal += pm2.Hits[i].Damage
+			}
+			m.Hits = pm2.Hits
+			m.TotalRawDamage = rawTotal
+			if pm2.AttackLevel > 0 {
+				m.AttackLevel = pm2.AttackLevel
+			}
+			m.StartupFrames = pm2.StartupFrames + 2
+			m.ActiveFrames = pm2.ActiveFrames
+			m.RecoveryFrames = pm2.RecoveryFrames
+			m.TotalFrames = pm2.TotalFrames + 2
+			m.ReachMaxX, m.ReachMinX, m.ReachMaxY, m.ReachMinY = pm2.ReachMaxX, pm2.ReachMinX, pm2.ReachMaxY, pm2.ReachMinY
+			m.HasHitbox = pm2.HasHitbox
+			m.Hitstun = pm2.Hitstun
+			if m.Hitstun <= 0 {
+				lvlStun := []int{12, 14, 16, 19, 22, 25}
+				l := m.AttackLevel
+				if l < 0 {
+					l = 1
+				}
+				if l >= len(lvlStun) {
+					l = len(lvlStun) - 1
+				}
+				m.Hitstun = lvlStun[l]
+			}
+			m.AirUntechable = pm2.AirUntechable
+			if m.AirUntechable <= 0 {
+				m.AirUntechable = 16 + m.AttackLevel*4
+			}
+			{
+				l := m.AttackLevel
+				if l < 0 {
+					l = 1
+				}
+				chGround := []int{4, 4, 4, 5, 5, 6}
+				chAir := []int{11, 12, 12, 14, 15, 16}
+				if l >= len(chGround) {
+					l = len(chGround) - 1
+				}
+				m.CounterHitstun = pm2.CHHitstun
+				if m.CounterHitstun <= 0 {
+					m.CounterHitstun = m.Hitstun + chGround[l]
+				}
+				m.CounterAirUntechable = pm2.CHAirUntechable
+				if m.CounterAirUntechable <= 0 {
+					m.CounterAirUntechable = m.AirUntechable + chAir[l]
+				}
+			}
+			m.CounterStagger = pm2.CHStagger
+			m.CounterCrumple = pm2.CHCrumple
+			if pm2.CHGroundedHitReaction >= 0 {
+				m.CounterGroundedHitReaction = pm2.CHGroundedHitReaction
+				m.HasCounterGroundedHitReaction = true
+			}
+			if pm2.CHAirHitReaction >= 0 {
+				m.CounterAirHitReaction = pm2.CHAirHitReaction
+				m.HasCounterAirHitReaction = true
+			}
+			m.CounterHardKnockdown, m.HasCounterHardKnockdown = pm2.CHHardKnockdown, pm2.CHHardKnockdownSet
+			m.CounterWallbounce, m.HasCounterWallbounce = pm2.CHWallbounce, pm2.CHWallbounceSet
+			m.CounterGroundbounce, m.HasCounterGroundbounce = pm2.CHGroundbounce, pm2.CHGroundbounceSet
+			m.GroundPushback = pm2.GroundPushback
+			m.AirPushbackX = pm2.AirPushbackX
+			m.AirPushbackY = pm2.AirPushbackY
+			m.GravityOnHit = pm2.GravityOnHit
+			m.ForwardMoveX = pm2.ForwardMoveX
+			m.GroundedHitReaction = pm2.GroundHitReaction
+			m.AirHitReaction = pm2.AirHitReaction
+			m.Wallbounce = pm2.Wallbounce
+			m.Groundbounce = pm2.Groundbounce
+			m.FreezeTime = pm2.FreezeTime
+			m.Stagger = pm2.Stagger
+			m.Crumple = pm2.Crumple
+			m.HardKnockdown = pm2.HardKnockdown
+			m.Restand = pm2.Restand
+			m.IsMinervaCommand = true
+		}
+	}
 
 	m.HitOrBlockCancels = pm.HitOrBlockCancels
 	m.HitCancels = pm.HitCancels

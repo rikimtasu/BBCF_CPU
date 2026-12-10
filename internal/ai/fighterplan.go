@@ -192,6 +192,15 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 		dir, btn, starter := normalInput(m)
 		airDir, airBtn, airStarter := airNormalInput(m)
 		specMot, specDir, specBtn, specExec := specialExecInput(m)
+		// Jubei HexaEdge moves carry a stock condition that specialExecInput
+		// rejects; their rows must still export with the real input.
+		isHexa := db.Code == "jb" && strings.HasPrefix(name, "HexaEdge")
+		if isHexa && m.HasValidExec && m.ExecBtn != 0 && !m.IsChargeMove {
+			specMot, specDir, specBtn, specExec = m.ExecMotion, m.ExecDir, m.ExecBtn, true
+			if specDir < 1 || specDir > 9 {
+				specDir = 5
+			}
+		}
 		if isAir && !airStarter && use != "air-mix" {
 			starter = false
 		}
@@ -281,7 +290,7 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 		isProj := !isAir && mv != nil && strings.Contains(mv.Attribute, "P")
 
 		driveChain := db.Code == "ny" && strings.HasPrefix(name, "NmlAtk") && strings.HasSuffix(name, "D_2nd")
-		if !starter && !airStarter && !specExec && !followExec && !airFollowup && !m.IsPuppet && onBlock == 999 && lastActive == 0 && !isCmdThrow && !isOverhead && !isInvuln && !driveChain && m.HeatCost < 50 {
+		if !starter && !airStarter && !specExec && !followExec && !airFollowup && !m.IsPuppet && !isHexa && onBlock == 999 && lastActive == 0 && !isCmdThrow && !isOverhead && !isInvuln && !driveChain && m.HeatCost < 50 {
 			continue
 		}
 		if !starter && !airStarter && !specExec && !followExec && !airFollowup && !m.IsPuppet {
@@ -396,6 +405,9 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 		}
 		if c.Corner {
 			out.WriteString("\tcorner")
+		}
+		if c.Minerva {
+			out.WriteString("\tminerva")
 		}
 		out.WriteByte('\n')
 		count++
