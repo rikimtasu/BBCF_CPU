@@ -85,6 +85,8 @@ func main() {
 		cmdCombos(root, args)
 	case "replays":
 		cmdReplays(root, args)
+	case "dlcompare":
+		cmdDLCompare(root, args)
 	default:
 		usage()
 		os.Exit(1)
@@ -103,6 +105,7 @@ Commands:
                                                 Verify byte integrity, zero non-MatchInit diffs, and BBCF-IM ScrStateReader safety
   parse  <scr_XX.bin|char_XX_scr.pac> [out.py]  Pure-Go BBTools-py3 script decompiler (dumps readable BBCF script)
   combos [--game DIR] [chars...]                Inspect extracted MoveDB & combo routes
+  dlcompare [--refresh] [--out FILE] [chars...] Compare fair meterless plan routes with Dustloop combo tables
   deploy [--game DIR]                           Install loader DLL + ini + single-profile dist/ data (never touches vanilla PACs!)
   status [--game DIR]                           Check vanilla files, built packs, loader DLL, and BBCF-IM settings.ini status`)
 }

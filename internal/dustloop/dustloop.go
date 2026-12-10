@@ -104,6 +104,7 @@ type CharacterData struct {
 	Moves                   []Move     `json:"moves"`
 	ComboRoutes             [][]string `json:"combo_routes"`
 	Blockstrings            [][]string `json:"blockstrings"`
+	ComboTable              []ComboRow `json:"combo_table,omitempty"`
 }
 
 var (
@@ -517,7 +518,12 @@ func FetchCharacter(code string) (*CharacterData, error) {
 	}
 
 	// Prepend Starter combos (highest reliability) ahead of general Combos page routes
-	allCombos := append(starterCombos, extractRoutesFromWikitext(combosWT, 60)...)
+	comboTable := ParseComboTable(combosWT)
+	routes := RoutesFromTable(comboTable, 60)
+	if len(routes) == 0 {
+		routes = extractRoutesFromWikitext(combosWT, 60)
+	}
+	allCombos := append(starterCombos, routes...)
 
 	return &CharacterData{
 		Code:                    code,
@@ -536,6 +542,7 @@ func FetchCharacter(code string) (*CharacterData, error) {
 		Moves:                   moves,
 		ComboRoutes:             allCombos,
 		Blockstrings:            extractRoutesFromWikitext(stratWT, 30),
+		ComboTable:              comboTable,
 	}, nil
 }
 
