@@ -327,7 +327,7 @@ void DrawConfigWindow(DWORD now) {
                 ImGui::Text("Completed %d | Dropped %d | No-confirm %d", rep.completed, rep.dropped, rep.whiffed);
             } else {
                 ImGui::TextColored(ImVec4(0.72f, 0.80f, 0.90f, 1.0f),
-                                   tel.gameMode == 6 ? "Waiting for the dummy CPU slot..." : "Enable in Training mode with the dummy set to CPU.");
+                                   tel.gameMode == 6 ? "Waiting for the P2 dummy slot..." : "Enable in Training mode (P2 dummy slot).");
             }
             if (ImGui::Button("Prev Route")) rep.requestPrev++;
             ImGui::SameLine();
@@ -335,11 +335,13 @@ void DrawConfigWindow(DWORD now) {
             ImGui::SameLine();
             if (ImGui::Button("Restart")) rep.requestRestart++;
             ImGui::TextWrapped(
-                "Training: set the dummy (P2) to CPU and hold still as the dummy "
-                "(stand = target 0, hold Down = target 1, jump = target 2). "
-                "Set Heat and Overdrive gauges to MAX in training options for full "
-                "route coverage. The replay walks to nominal range, hits the "
-                "starter, then plays the exact queued route.");
+                "Training only: enabling replay takes over the P2 dummy slot "
+                "(the dummy does not need to be set to CPU). You hold still "
+                "as P1 (stand = target 0, hold Down = target 1, jump = "
+                "target 2). Set Heat and Overdrive gauges to MAX in training "
+                "options for full route coverage. The replay walks P2 to "
+                "nominal range, hits the starter, then plays the exact "
+                "queued route.");
         }
 
         if (ImGui::CollapsingHeader("Safety, Hotkey & INI")) {

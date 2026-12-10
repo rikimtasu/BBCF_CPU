@@ -1091,6 +1091,12 @@ uint16_t EnhanceCpuInput(
 
     const FighterPlan* selfPlan = FindFighterPlan(selfAbbr);
     const FighterPlan* enemyPlan = FindFighterPlan(enemyAbbr);
+    // The training replay driver owns this slot's inputs (Training, modded
+    // role; P2 dummy slot, or any slot when not in CPU-vs-CPU). Sections
+    // that would otherwise spend OD/Flow or hijack confirm follow-ups are
+    // skipped for owned slots so queued routes play deterministically.
+    const bool replayOwnsSlot = gameMode == kGameModeTraining && g_replayControl.enabled &&
+                                slotRole == kRoleModded && (playerIndex == 1 || !cpuVsCpuActive);
     const FighterMove* enemyMove = enemyPlan ? enemyPlan->Move(enemyAct) : nullptr;
     const FighterMove* selfMove = selfPlan ? selfPlan->Move(selfAct) : nullptr;
 
@@ -1530,7 +1536,7 @@ uint16_t EnhanceCpuInput(
     // -------------------------------------------------------------------------
     // 2. ACTIVE FLOW & LETHAL OVERDRIVE / EXCEED ACCEL (10000p CATALYST + KILL)
     // -------------------------------------------------------------------------
-    if (selfBlockstun == 0 && selfY == 0 && selfHP > 0 && enemyHP > 0 &&
+    if (!replayOwnsSlot && selfBlockstun == 0 && selfY == 0 && selfHP > 0 && enemyHP > 0 &&
         !enemyProjectileThreat && !enemyInSuperOrFlash && st.cancelWatchFrames == 0 &&
         st.cancelledEnemyState != enemyStateChange) {
         const int32_t effectiveAccelDist = (comboLive || StartsWithA(selfAct, "CmnActOverDrive")) ? dx : pokeDistance;
@@ -1603,7 +1609,7 @@ uint16_t EnhanceCpuInput(
     // -------------------------------------------------------------------------
     // 3. CONFIRMED HIT CONVERSION (SMART RESOURCE COMBOS + HIT CANCELS)
     // -------------------------------------------------------------------------
-    if (swordAction && !st.usedSwordFollowup && selfHitstop <= 2 && selfBlockstun == 0 &&
+    if (!replayOwnsSlot && swordAction && !st.usedSwordFollowup && selfHitstop <= 2 && selfBlockstun == 0 &&
         !enemyInSuperOrFlash && !enemyProjectileThreat && !avoidStrike && selfHP > 0 && enemyHP > 0 &&
         selfActionTime >= selfMove->startup) {
         const bool hit = comboLive && st.confirmedThisAction;
@@ -1673,7 +1679,7 @@ uint16_t EnhanceCpuInput(
             // Training replay: play the exact route the checker queued
             // (when the confirm actually matches it) instead of the
             // tactical pick, so the user sees that route's real behavior.
-            if (gameMode == kGameModeTraining && g_replayControl.enabled && !g_replayControl.paused &&
+            if (replayOwnsSlot && !g_replayControl.paused &&
                 st.replayDesired && st.replayDesired->starter == selfMove->state &&
                 st.replayDesired->target == target && st.replayDesired->heat * 100 <= selfHeat &&
                 (!st.replayDesired->counter || counterHit) &&
@@ -1862,7 +1868,7 @@ uint16_t EnhanceCpuInput(
     // block above owns playback while a route is active; this driver owns
     // everything between attempts. Training + modded CPU slot only.
     // -------------------------------------------------------------------------
-    if (gameMode == kGameModeTraining && g_replayControl.enabled && !cpuVsCpuActive && selfPlan && !selfPlan->combos.empty()) {
+    if (replayOwnsSlot && selfPlan && !selfPlan->combos.empty()) {
         const int replayTotal = static_cast<int>(selfPlan->combos.size());
         const auto publishReplay = [&](const char* status) {
             g_replayControl.active = true;
@@ -2736,13 +2742,24 @@ void __fastcall HookedConsumeInput(void* inputSlot, void*) {
                         bool isCpu = false;
                         if (allowCpuVsCpu) isCpu = true;
                         else if (gameMode == kGameModeArcade || gameMode == kGameModeVersus) isCpu = (myPType != 1);
-                        else if (gameMode == kGameModeTraining) isCpu = g_trainingCpuActive[playerIndex];
+                        else if (gameMode == kGameModeTraining) {
+                            // The replay checker drives the P2 dummy slot
+                            // even when the dummy is scripted (non-CPU),
+                            // which never raises g_trainingCpuActive and
+                            // would otherwise leave the slot on vanilla
+                            // dummy inputs no matter the replay settings.
+                            const bool replayDummySlot = g_replayControl.enabled && playerIndex == 1;
+                            isCpu = g_trainingCpuActive[playerIndex] || replayDummySlot;
+                        }
                         else isCpu = (myCtrl != humanSide);
 
                         if (isCpu) {
-                            const int slotRole = allowCpuVsCpu
+                            int slotRole = allowCpuVsCpu
                                 ? ((playerIndex == 0) ? cfg.cpuVsCpuP1Role : cfg.cpuVsCpuP2Role)
                                 : kRoleModded;
+                            if (gameMode == kGameModeTraining && g_replayControl.enabled && playerIndex == 1) {
+                                slotRole = kRoleModded;
+                            }
                             const uint8_t* self = (playerIndex == 0) ? p1 : p2;
                             const uint8_t* enemy = (playerIndex == 0) ? p2 : p1;
                             if (!g_loggedLiveForMatch[playerIndex] && cfg.logEnabled) {
