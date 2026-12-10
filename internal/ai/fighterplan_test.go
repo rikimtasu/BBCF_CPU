@@ -178,6 +178,13 @@ func TestExportedFighterPlansValid(t *testing.T) {
 					prev = exportedMove{}
 					continue
 				}
+				if motion == "LK" {
+					if state != "Link" || btn != 0 {
+						t.Fatalf("%s: %s link step is %s button %d, want Link with no press", path, starter, state, btn)
+					}
+					prev = exportedMove{}
+					continue
+				}
 				if motion == "66" {
 					if state != "ShortDash" {
 						t.Fatalf("%s: %s dash step has state %s, want ShortDash", path, starter, state)

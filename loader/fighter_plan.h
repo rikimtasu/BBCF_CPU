@@ -568,6 +568,13 @@ struct FighterPlan {
                     prev = nullptr;
                     continue;
                 }
+                if (s.motion == "LK") {
+                    // Link wait: no press, no move row, no Heat; the next
+                    // attack is pressed from neutral after full recovery.
+                    if (s.state != "Link" || s.button != 0) ok = false;
+                    prev = nullptr;
+                    continue;
+                }
                 if (s.motion == "66") {
                     // Micro-dash bridge: no move row, no Heat; the follow-up is
                     // pressed during the dash, so no active-window check applies.

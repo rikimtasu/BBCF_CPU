@@ -1084,11 +1084,12 @@ func verifyReproducibleCombo(
 	rcPending := false
 	rcCount := 0
 	dashPending := false
+	linkPending := false
 	odPending := false
 	odConsumed := false
 	for i := 1; i < len(skillSeq); i++ {
 		tok := skillSeq[i]
-		if tok == "OD" || tok == "ShortDash" || tok == "RC" || tok == "FJump" || tok == "FHighJump" {
+		if tok == "OD" || tok == "ShortDash" || tok == "Link" || tok == "RC" || tok == "FJump" || tok == "FHighJump" {
 			chargeAlive = false // system actions leave the down direction
 		}
 		if tok == "OD" {
@@ -1120,6 +1121,17 @@ func verifyReproducibleCombo(
 			}
 			dashPending = true
 			comboFrames += 5 // dash gap frames elapse for decay purposes
+			continue
+		}
+		if tok == "Link" {
+			// Link: the current move recovers fully, then the next grounded
+			// attack is pressed from neutral while the opponent is still in
+			// stun (no cancel). The recovery is charged in the timing proof.
+			if pendingJump != "" || rcPending || dashPending || odPending || linkPending || inAir || cur.puppet ||
+				cur.mv.HardKnockdown || cur.mv.Kind.IsSuper() {
+				return 0, 0, false
+			}
+			linkPending = true
 			continue
 		}
 		if tok == "RC" {
@@ -1263,6 +1275,13 @@ func verifyReproducibleCombo(
 				return 0, 0, false
 			}
 			edgeKind = "dash"
+		} else if linkPending {
+			// Linked from neutral after full recovery: any grounded
+			// non-followup move whose startup fits the remaining stun.
+			if next.mv.Kind.IsAir() || next.mv.FollowupOnly {
+				return 0, 0, false
+			}
+			edgeKind = "link"
 		} else if inAir && !next.mv.Kind.IsAir() {
 			// Landing transition: the attacker falls out of its air move,
 			// lands, and continues grounded. Not a cancel — any grounded
@@ -1324,6 +1343,13 @@ func verifyReproducibleCombo(
 		if odPending {
 			// OD activation freeze plus margin (two-step input like RC).
 			extraFrames += 8
+			margin = 4
+		}
+		if linkPending {
+			// The current move's remaining recovery elapses before the linked
+			// press (same accounting as landing); two-phase execution, so the
+			// wider margin.
+			extraFrames += max(0, totalOf(cur)-cur.startup)
 			margin = 4
 		}
 		if landing {
@@ -1566,6 +1592,7 @@ func verifyReproducibleCombo(
 		pendingJump = ""
 		rcPending = false
 		dashPending = false
+		linkPending = false
 		if odPending {
 			odPending = false
 			odConsumed = true
@@ -1590,7 +1617,7 @@ func verifyReproducibleCombo(
 		simSteps = append(simSteps, ComboStep{Skill: tok, EdgeKind: edgeKind})
 	}
 
-	if pendingJump != "" || rcPending || dashPending || odPending || attackMoves < 2 {
+	if pendingJump != "" || rcPending || dashPending || linkPending || odPending || attackMoves < 2 {
 		return 0, 0, false
 	}
 	sim := SimulateCombo(db, simSteps)
@@ -1647,6 +1674,14 @@ func buildReproSteps(index map[string]*reproMoveInfo, skillSeq []string) ([]Repr
 			// Micro-dash (66) out of the previous move's dash cancel; the
 			// follow-up button is pressed during the dash, so minFrame resets.
 			steps = append(steps, ReproStep{State: "ShortDash", Motion: "66", Dir: 6, Button: 0, MinFrame: prevMinFrame})
+			prevMinFrame = 1
+			prevInfo = nil
+			continue
+		}
+		if tok == "Link" {
+			// Link wait (no press): the loader holds neutral until the
+			// previous move recovers, then presses the next step from neutral.
+			steps = append(steps, ReproStep{State: "Link", Motion: "LK", Dir: 5, Button: 0, MinFrame: prevMinFrame})
 			prevMinFrame = 1
 			prevInfo = nil
 			continue
@@ -1915,6 +1950,29 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 					ni.mv.HeatCost <= maxHeat && ni.startup+8 <= groundWindow(cur.mv) {
 					add("ShortDash", name)
 				}
+			}
+		}
+		// Link bridges: recover fully, then press a grounded attack from
+		// neutral while the opponent is still in stun. Pre-filtered on the
+		// undecayed window; skipped when a cancel already reaches the target
+		// (a cancel is always earlier than the link).
+		if !inAir && !cur.puppet && !cur.mv.HardKnockdown && !cur.mv.Kind.IsSuper() {
+			stun := groundWindow(cur.mv)
+			if cur.mv.GroundHitReactionIsLaunch() {
+				stun = max(stun, cur.mv.AirUntechable)
+			}
+			rec := max(0, totalFramesOf(cur)-cur.startup)
+			for _, name := range db.MoveOrder {
+				ni := index[name]
+				if ni == nil || ni.puppet || ni.mv.Kind.IsAir() || ni.mv.FollowupOnly || ni.mv.HeatCost > maxHeat ||
+					rec+ni.startup+4 > stun {
+					continue
+				}
+				if listContains(cur.mv.HitOrBlockCancels, name) || listContains(cur.mv.HitCancels, name) ||
+					(cur.mv.CanSpecialCancel && ni.mv.Kind.IsSpecial()) || (cur.mv.CanSuperCancel && ni.mv.Kind.IsSuper()) {
+					continue
+				}
+				add("Link", name)
 			}
 		}
 		// Puppet bridges: command the puppet with a D-input buffered during
@@ -2221,7 +2279,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 		}
 		simSteps := make([]ComboStep, 0, len(chosen.seq))
 		for _, tok := range chosen.seq {
-			if tok == "RC" || tok == "ShortDash" {
+			if tok == "RC" || tok == "ShortDash" || tok == "Link" {
 				continue // bridges deal no damage and are not simulated moves
 			}
 			simSteps = append(simSteps, ComboStep{Skill: tok})
@@ -2237,7 +2295,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			stepDamage = make([]int, 0, len(raw)+2)
 			si := 0
 			for _, tok := range chosen.seq {
-				if tok == "RC" || tok == "ShortDash" {
+				if tok == "RC" || tok == "ShortDash" || tok == "Link" {
 					stepDamage = append(stepDamage, 0)
 					continue
 				}

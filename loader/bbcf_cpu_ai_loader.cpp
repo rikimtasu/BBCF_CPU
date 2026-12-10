@@ -1663,11 +1663,13 @@ uint16_t EnhanceCpuInput(
         const bool rcStepPending = st.activeCombo &&
             ((st.comboStepIdx < st.activeCombo->steps.size() &&
               (st.activeCombo->steps[st.comboStepIdx].motion == "RC" ||
+               st.activeCombo->steps[st.comboStepIdx].motion == "LK" ||
                st.activeCombo->steps[st.comboStepIdx].motion == "66" ||
                st.activeCombo->steps[st.comboStepIdx].motion == "OD" ||
                FighterPlan::IsPuppetStepState(st.activeCombo->steps[st.comboStepIdx].state))) ||
              (st.comboStepIdx > 0 && st.comboStepIdx <= st.activeCombo->steps.size() &&
               (st.activeCombo->steps[st.comboStepIdx - 1].motion == "RC" ||
+               st.activeCombo->steps[st.comboStepIdx - 1].motion == "LK" ||
                st.activeCombo->steps[st.comboStepIdx - 1].motion == "66" ||
                st.activeCombo->steps[st.comboStepIdx - 1].motion == "OD" ||
                FighterPlan::IsPuppetStepState(st.activeCombo->steps[st.comboStepIdx - 1].state))));
@@ -1778,7 +1780,7 @@ uint16_t EnhanceCpuInput(
                     reached = EqualsA(selfChildAct, cur.state.c_str()) ||
                               (selfChildAct[0] != '\0' && strstr(selfChildAct, "Die") != nullptr) ||
                               (!prevStepPuppet && IsSelfNeutralIdle(selfAct));
-                } else if (cur.motion == "RC" || cur.motion == "66" || cur.motion == "OD") {
+                } else if (cur.motion == "RC" || cur.motion == "66" || cur.motion == "OD" || cur.motion == "LK") {
                     // The RC completes when the cancelled move's action ends
                     // (the game returns the character to neutral); the
                     // micro-dash completes when the pre-dash move's action
@@ -1851,13 +1853,21 @@ uint16_t EnhanceCpuInput(
                     return finishOverride(5, "COMBO RC SYNC");
                 }
 
+                if (step.motion == "LK") {
+                    // Link: hold neutral until the previous move recovers; the
+                    // step completes when its action ends (see above).
+                    return finishOverride(5, "COMBO LINK WAIT");
+                }
+
                 // After an RC the follow-up is pressed from neutral on the
                 // first actionable frame; the verifier already charged the
                 // freeze and startup against the remaining stun. After a
                 // micro-dash the follow-up is pressed as soon as the pre-dash
                 // move's action ends (i.e. the dash has started).
+                // A link (LK) also continues from neutral once recovered.
                 const bool afterRC = st.comboStepIdx > 0 &&
-                    st.activeCombo->steps[st.comboStepIdx - 1].motion == "RC";
+                    (st.activeCombo->steps[st.comboStepIdx - 1].motion == "RC" ||
+                     st.activeCombo->steps[st.comboStepIdx - 1].motion == "LK");
                 const bool afterDash = st.comboStepIdx > 0 &&
                     st.activeCombo->steps[st.comboStepIdx - 1].motion == "66";
                 const bool prevIsPuppet = st.comboStepIdx > 0 &&

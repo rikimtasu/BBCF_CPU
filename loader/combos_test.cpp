@@ -337,6 +337,15 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
             curActionTime = 1;
             match.cpu.Set(kOffPosY, selfY);
             match.cpu.SetAction("CmnActStand", curActionTime, stateChange);
+        } else if (step.motion == "LK") {
+            // Link: the loader holds neutral while the previous move
+            // recovers; the harness models the recovery ending in stand.
+            if (!ExpectInput("link recovery wait", match.Frame(), 5)) return false;
+            ++stateChange;
+            inAirJump = false;
+            curActionTime = 1;
+            match.cpu.Set(kOffPosY, selfY);
+            match.cpu.SetAction("CmnActStand", curActionTime, stateChange);
         } else if (step.motion == "OD") {
             // Overdrive activation: loader holds A+B+C+D until the game
             // leaves the current move; harness models success as BurstDD.
