@@ -394,6 +394,9 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 		if c.Counter {
 			out.WriteString("\tch")
 		}
+		if c.Corner {
+			out.WriteString("\tcorner")
+		}
 		out.WriteByte('\n')
 		count++
 	}

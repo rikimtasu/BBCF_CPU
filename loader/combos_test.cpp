@@ -197,6 +197,12 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
         // inside an attack's startup/active: arm the latch with Azrael 6B.
         strcpy_s(reinterpret_cast<char*>(match.opponent.data + kOffCharAbbr), 4, "az");
     }
+    if (combo->corner) {
+        // Corner routes are only selectable with the opponent near the wall.
+        const int32_t oppWallX = facingRight ? (kCornerBoundX - 150000) : -(kCornerBoundX - 150000);
+        match.opponent.Set(kOffPosX, oppWallX);
+        match.cpu.Set(kOffPosX, oppWallX + (facingRight ? -100000 : 100000));
+    }
 
     // Must not start combo before starter hits.
     for (int tick = 0; tick < opener->startup; ++tick) {
@@ -398,6 +404,7 @@ bool TestRosterConversions() {
             const GeneratedCombo* rcRoute = nullptr;
             const GeneratedCombo* dashRoute = nullptr;
             const GeneratedCombo* landRoute = nullptr;
+            const GeneratedCombo* cornerRoute = nullptr;
             for (const auto& c : entry.second.combos) {
                 if (!basic && c.target == 0 && c.heat == 0) basic = entry.second.Combo(c.starter, 0, 0);
                 if (!air && c.target == 2 && c.heat == 0) air = entry.second.Combo(c.starter, 2, 0);
@@ -436,6 +443,9 @@ bool TestRosterConversions() {
                         }
                     }
                 }
+                if (!cornerRoute && c.corner) {
+                    cornerRoute = &c; // the actual corner route (Combo() skips corner routes by default)
+                }
             }
             if (!TestGeneratedComboPlayback(entry.first, entry.second, facingRight, basic)) return false;
             ++grounded;
@@ -459,6 +469,9 @@ bool TestRosterConversions() {
             }
             if (landRoute) {
                 if (!TestGeneratedComboPlayback(entry.first, entry.second, facingRight, landRoute)) return false;
+            }
+            if (cornerRoute) {
+                if (!TestGeneratedComboPlayback(entry.first, entry.second, facingRight, cornerRoute)) return false;
             }
         }
     }

@@ -98,6 +98,7 @@ C	NmlAtk5C	2	50	3296	SuperPunch_OD	2	1050,0,2246	Overdrive:OD:5:240:14	SuperPunc
 C	NmlAtk2C	0	50	2199	Dunk	4	1446,0,753	RapidCancel:RC:5:112:12	Dunk:623:5:32:1	carry:29333
 C	NmlAtk2C	1	50	2199	Dunk	4	1446,0,753	RapidCancel:RC:5:112:12	Dunk:623:5:32:1	carry:29333
 C	NmlAtk2C	2	50	1740	NmlAtk5B	3	1446,0,294	RapidCancel:RC:5:112:12	NmlAtk5B:N:5:32:1	carry:29333
+C	NmlAtk2C	2	50	1877	NmlAtk6B	3	1446,0,431	RapidCancel:RC:5:112:12	NmlAtk6B:N:6:32:1	carry:0	corner
 C	NmlAtk5D	0	50	2394	AZcombo3	5	900,0,372,353,314,455	RapidCancel:RC:5:112:20	NmlAtk5B:N:5:32:1	AZcombo1:236:5:64:8	AZcombo2:N:6:64:12	AZcombo3:N:6:64:9	carry:189600
 C	NmlAtk5D	0	50	2921	SuperPunch_OD	2	900,0,2021	Overdrive:OD:5:240:20	SuperPunch_OD:236236:5:128:1	carry:39600
 C	NmlAtk5D	1	50	2394	AZcombo3	5	900,0,372,353,314,455	RapidCancel:RC:5:112:20	NmlAtk5B:N:5:32:1	AZcombo1:236:5:64:8	AZcombo2:N:6:64:12	AZcombo3:N:6:64:9	carry:189600

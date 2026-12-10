@@ -984,7 +984,7 @@ void ReplayDescribeRoute(char* buf, size_t cap, const GeneratedCombo& c) {
     if (!buf || cap == 0) return;
     buf[0] = '\0';
     char tail[48];
-    sprintf_s(tail, " | %d dmg %dH%s", c.damage, c.heat, c.counter ? " CH" : "");
+    sprintf_s(tail, " | %d dmg %dH%s%s", c.damage, c.heat, c.counter ? " CH" : "", c.corner ? " CORNER" : "");
     const size_t room = cap - 1 - strlen(tail);
     strncat_s(buf, cap, c.starter.c_str(), room);
     for (const auto& s : c.steps) {
@@ -1681,9 +1681,11 @@ uint16_t EnhanceCpuInput(
             if (target == 1 && selfMove->whiffsCrouching) target = 0;
             const bool counterHit = EnemyCounterableAtConfirm(enemyPlan, prevFrameEnemyAct, prevFrameEnemyActTime);
             const bool puppetReadyNow = SelfPuppetReady(self, enemyX);
+            const int32_t enemyAbsX = enemyX >= 0 ? enemyX : -enemyX;
+            const bool cornerNear = enemyAbsX >= kCornerBoundX - kCornerNearX;
             st.activeCombo = selfPlan->SelectCombo(
                 selfMove->state, target, selfHeat, enemyHP, buildingFlow, flowActive, flowPoints, lowHPFlowBoost,
-                puppetReadyNow, selfOD >= 80000, counterHit);
+                puppetReadyNow, selfOD >= 80000, counterHit, cornerNear);
             // Training replay: play the exact route the checker queued
             // (when the confirm actually matches it) instead of the
             // tactical pick, so the user sees that route's real behavior.
@@ -1691,8 +1693,20 @@ uint16_t EnhanceCpuInput(
                 st.replayDesired && st.replayDesired->starter == selfMove->state &&
                 st.replayDesired->target == target && st.replayDesired->heat * 100 <= selfHeat &&
                 (!st.replayDesired->counter || counterHit) &&
+                (!st.replayDesired->corner || cornerNear) &&
                 ReplayRouteAffordable(*st.replayDesired, selfHeat, selfOD, puppetReadyNow)) {
                 st.activeCombo = st.replayDesired;
+            }
+            // Replay corner attempt confirmed away from the wall: abort
+            // cleanly (same rationale as the CH abort below).
+            if (replayOwnsSlot && st.replaySentStarter && st.replayDesired &&
+                st.replayDesired->corner && !cornerNear &&
+                st.replayDesired->starter == selfMove->state) {
+                st.activeCombo = nullptr;
+                st.replaySentStarter = false;
+                st.replayDesired = nullptr;
+                strncpy_s(st.replayOutcome, "corner route skipped (not at wall)", _TRUNCATE);
+                st.replayCooldown = 30;
             }
             // Replay CH attempt confirmed without the latch: abort cleanly
             // instead of letting the tactical pick play a lookalike route
@@ -1844,11 +1858,15 @@ uint16_t EnhanceCpuInput(
                     // while still falling, sync-wait (route stays live).
                     ready = selfY == 0 && IsSelfNeutralIdle(selfAct) && selfHitstop <= 2;
                 } else if (step.motion == "66") {
-                    // Dash-cancel press: issue the 66 macro as soon as the
-                    // cancel window opens (action time is frozen during
-                    // hitstop, so starting the macro during hitstop lands
-                    // the second 6 inside the window instead of after it).
-                    ready = st.confirmedThisAction && selfActionTime >= step.minFrame;
+                    // Dash-cancel press: mid-route, issue the 66 macro as
+                    // soon as the cancel window opens (action time is
+                    // frozen during hitstop, so starting during hitstop
+                    // lands the second 6 inside the window instead of
+                    // after it). First-step dashes keep the hitstop==0
+                    // gate (starter-sync semantics).
+                    ready = st.confirmedThisAction &&
+                            (selfHitstop == 0 || st.comboStepIdx > 0) &&
+                            selfActionTime >= step.minFrame;
                 } else if (afterRC) {
                     ready = IsSelfNeutralIdle(selfAct) || selfY > 0;
                 } else if (afterDash) {
@@ -2001,6 +2019,8 @@ uint16_t EnhanceCpuInput(
             if (selfCalm && enemyCalm && selfHP > 0 && enemyHP > 0) {
                 const int posture = (enemyY > 0) ? 2 : (IsEnemyCrouching(enemyAct) ? 1 : 0);
                 const bool puppetReadyNow = SelfPuppetReady(self, enemyX);
+                const int32_t enemyAbsXNow = enemyX >= 0 ? enemyX : -enemyX;
+                const bool cornerNearNow = enemyAbsXNow >= kCornerBoundX - kCornerNearX;
                 const GeneratedCombo* picked = nullptr;
                 int pickedIdx = -1;
                 for (int i = 0; i < replayTotal; ++i) {
@@ -2011,6 +2031,7 @@ uint16_t EnhanceCpuInput(
                     }
                     const GeneratedCombo& c = selfPlan->combos[idx];
                     if (c.target != posture) continue;
+                    if (c.corner && !cornerNearNow) continue;
                     if (!ReplayRouteAffordable(c, selfHeat, selfOD, puppetReadyNow)) continue;
                     picked = &c;
                     pickedIdx = idx;

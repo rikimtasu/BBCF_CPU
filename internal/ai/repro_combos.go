@@ -45,7 +45,16 @@ type ReproCombo struct {
 	// counter hit (extra starter stun). The loader only plays these when its
 	// counter-hit latch saw the opponent attacking at the confirm frame.
 	Counter bool
+	// Corner is set when the route was proven with the opponent clamped at
+	// the stage wall (cornerBoundUnits). The loader only plays these when
+	// the opponent is near the wall at confirm.
+	Corner bool
 }
+
+// cornerBoundUnits is the stage wall clamp in internal position units,
+// measured in game via the WALL PROBE telemetry (opponent |posX| pinned at
+// exactly this value across sessions on the training stage).
+const cornerBoundUnits = 1865000
 
 func isSupportedMotion(motion string) bool {
 	switch motion {
@@ -540,7 +549,7 @@ func VerifyReproducibleCombo(
 	target int,
 	maxHeat int,
 ) (int, int, bool) {
-	return verifyReproducibleCombo(db, index, skillSeq, target, maxHeat, nil, false)
+	return verifyReproducibleCombo(db, index, skillSeq, target, maxHeat, nil, false, false)
 }
 
 // verifyReproducibleCombo is VerifyReproducibleCombo plus the route's total
@@ -553,6 +562,7 @@ func verifyReproducibleCombo(
 	maxHeat int,
 	carryOut *int,
 	counter bool,
+	corner bool,
 ) (int, int, bool) {
 	if db == nil || len(skillSeq) < 2 {
 		return 0, 0, false
@@ -612,8 +622,14 @@ func verifyReproducibleCombo(
 	if initDist < first.reachMinX {
 		initDist = first.reachMinX
 	}
-	oppAbs := initDist
-	carlAbs := 0
+	// Corner mode starts from the same nominal separation, but with the
+	// opponent already backed against the stage wall.
+	posOffset := 0
+	if corner {
+		posOffset = cornerBoundUnits - initDist
+	}
+	oppAbs := initDist + posOffset
+	carlAbs := posOffset
 	pupAbs := 0
 	pupInit := false
 	pupCount := 0
@@ -672,13 +688,16 @@ func verifyReproducibleCombo(
 			continue
 		}
 		if tok == "ShortDash" {
-			// Micro-dash: BBScript dash-cancel out of the current move, a few
-			// dash frames, then the next grounded attack. Legal only where
-			// the current move explicitly cancels into ShortDash.
+			// Micro-dash / dash-cancel: BBScript dash-cancel out of the
+			// current move (explicit ShortDash cancel, or an FDashCancel
+			// dash-cancelable move such as Arakune's normals), a few dash
+			// frames, then the next grounded attack.
 			if pendingJump != "" || rcPending || dashPending || inAir || cur.puppet ||
 				cur.mv.HardKnockdown || cur.mv.Kind.IsSuper() ||
 				(!listContains(cur.mv.HitOrBlockCancels, "ShortDash") &&
-					!listContains(cur.mv.HitCancels, "ShortDash")) {
+					!listContains(cur.mv.HitCancels, "ShortDash") &&
+					!listContains(cur.mv.HitOrBlockCancels, "FDashCancel") &&
+					!listContains(cur.mv.HitCancels, "FDashCancel")) {
 				return 0, 0, false
 			}
 			dashPending = true
@@ -926,16 +945,24 @@ func verifyReproducibleCombo(
 			if cur.mv.GroundPushback < 0 {
 				pb = -pb
 			}
+			prevOppAbs := oppAbs
 			oppAbs += pb
-			oppCarry += pb
+			if corner && oppAbs > cornerBoundUnits {
+				oppAbs = cornerBoundUnits
+			}
+			oppCarry += oppAbs - prevOppAbs
 		} else {
 			airPB := cur.mv.AirPushbackX
 			if airPB <= 0 {
 				airPB = 7000
 			}
 			inc := airPB * min(dt, 10) / 3
+			prevOppAbs := oppAbs
 			oppAbs += inc
-			oppCarry += inc
+			if corner && oppAbs > cornerBoundUnits {
+				oppAbs = cornerBoundUnits
+			}
+			oppCarry += oppAbs - prevOppAbs
 		}
 		var actorDist int
 		if next.puppet {
@@ -943,10 +970,13 @@ func verifyReproducibleCombo(
 				// Puppet starts 120k from the opponent's combo-start position;
 				// the loader only selects puppet routes when the live puppet
 				// is within its gate of the opponent.
-				pupAbs = initDist - 120000
+				pupAbs = initDist - 120000 + posOffset
 				pupInit = true
 			}
 			pupAbs += next.mv.ForwardMoveX
+			if corner && pupAbs > cornerBoundUnits {
+				pupAbs = cornerBoundUnits
+			}
 			actorDist = oppAbs - pupAbs
 		} else {
 			if pendingJump != "" {
@@ -1344,10 +1374,12 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 				}
 			}
 		}
-		// Micro-dash bridges: BBScript dash-cancel (explicit ShortDash cancel
-		// on this move) into a grounded attack, pre-filtered on raw hitstun.
+		// Micro-dash bridges: BBScript dash-cancel (explicit ShortDash or
+		// FDashCancel on this move) into a grounded attack, pre-filtered
+		// on the grounded window.
 		if !inAir && !cur.mv.HardKnockdown && !cur.mv.Kind.IsSuper() &&
-			(listContains(cur.mv.HitOrBlockCancels, "ShortDash") || listContains(cur.mv.HitCancels, "ShortDash")) {
+			(listContains(cur.mv.HitOrBlockCancels, "ShortDash") || listContains(cur.mv.HitCancels, "ShortDash") ||
+				listContains(cur.mv.HitOrBlockCancels, "FDashCancel") || listContains(cur.mv.HitCancels, "FDashCancel")) {
 			for _, name := range db.MoveOrder {
 				ni := index[name]
 				if ni != nil && !ni.puppet && !ni.mv.Kind.IsAir() && !ni.mv.FollowupOnly && !ni.mv.NeutralOnly &&
@@ -1407,7 +1439,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 		return out
 	}
 
-	searchBest := func(starter string, target int, maxHeat int, allowPuppet bool, allowOD bool, counter bool) *ReproCombo {
+	searchBest := func(starter string, target int, maxHeat int, allowPuppet bool, allowOD bool, counter bool, corner bool) *ReproCombo {
 		// Counter searches swap the starter entry for its CH-overridden copy
 		// so candidate prefilters (RC/puppet/dash bridges) see the boosted
 		// starter window; every other entry is shared with the plain index.
@@ -1473,7 +1505,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 					candSeq = append(candSeq, ext...)
 
 					var carry int
-					dmg, hits, ok := verifyReproducibleCombo(db, idx, candSeq, target, maxHeat, &carry, counter)
+					dmg, hits, ok := verifyReproducibleCombo(db, idx, candSeq, target, maxHeat, &carry, counter, corner)
 					if !ok {
 						continue
 					}
@@ -1626,7 +1658,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 		}
 		// Final independent verification gate before accepting.
 		var chosenCarry int
-		dmg, hits, ok := verifyReproducibleCombo(db, idx, chosen.seq, target, maxHeat, &chosenCarry, counter)
+		dmg, hits, ok := verifyReproducibleCombo(db, idx, chosen.seq, target, maxHeat, &chosenCarry, counter, corner)
 		if !ok {
 			return nil
 		}
@@ -1711,6 +1743,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			StepDamage: stepDamage,
 			Carry:      chosenCarry,
 			Counter:    counter,
+			Corner:     corner,
 		}
 	}
 
@@ -1729,10 +1762,10 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			// per Heat class when it out-damages the main-character-only
 			// route; the loader falls back to the plain route whenever the
 			// puppet is not in position.
-			r0 := searchBest(st, target, 0, false, false, false)
+			r0 := searchBest(st, target, 0, false, false, false, false)
 			var r0p *ReproCombo
 			if hasPuppet {
-				r0p = searchBest(st, target, 0, true, false, false)
+				r0p = searchBest(st, target, 0, true, false, false, false)
 			}
 			bestFree := 0
 			if r0 != nil {
@@ -1751,7 +1784,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			if r0 != nil {
 				carlFree = r0.Damage
 			}
-			r25 := searchBest(st, target, 25, false, false, false)
+			r25 := searchBest(st, target, 25, false, false, false, false)
 			if r25 != nil && r25.Heat > 0 && (carlFree == 0 || r25.Damage >= carlFree+180) {
 				results = append(results, *r25)
 			} else {
@@ -1762,14 +1795,14 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 					(r25 == nil || (r.Heat > r25.Heat && r.Damage > r25.Damage)) &&
 					(freeDmg == 0 || r.Damage > freeDmg)
 			}
-			r50 := searchBest(st, target, 50, false, false, false)
+			r50 := searchBest(st, target, 50, false, false, false, false)
 			best50 := 0
 			if accept50(r50, carlFree) {
 				results = append(results, *r50)
 				best50 = r50.Damage
 			}
 			if hasPuppet {
-				r50p := searchBest(st, target, 50, true, false, false)
+				r50p := searchBest(st, target, 50, true, false, false, false)
 				if accept50(r50p, bestFree) && (r50 == nil || r50p.Damage > r50.Damage) {
 					results = append(results, *r50p)
 					best50 = max(best50, r50p.Damage)
@@ -1778,7 +1811,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			// OD variant: Overdrive activation into a (possibly OD-only)
 			// Distortion Drive at boosted damage. The loader selects it only
 			// with a sufficiently full OD gauge.
-			r50od := searchBest(st, target, 50, false, true, false)
+			r50od := searchBest(st, target, 50, false, true, false, false)
 			if accept50(r50od, bestFree) && (r50 == nil || r50od.Damage > r50.Damage) {
 				results = append(results, *r50od)
 				best50 = max(best50, r50od.Damage)
@@ -1787,7 +1820,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			// Distortion Drive, for puppet characters whose best paid line
 			// combines both families.
 			if hasPuppet {
-				r50odp := searchBest(st, target, 50, true, true, false)
+				r50odp := searchBest(st, target, 50, true, true, false, false)
 				if accept50(r50odp, bestFree) && r50odp.Damage > best50 {
 					results = append(results, *r50odp)
 					best50 = r50odp.Damage
@@ -1800,9 +1833,9 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			// normal-hit route of its Heat class, so the block stays a real
 			// gain. The loader plays them only when its counter-hit latch
 			// saw the opponent attacking at confirm.
-			chFree := searchBest(st, target, 0, false, false, true)
+			chFree := searchBest(st, target, 0, false, false, true, false)
 			if hasPuppet {
-				if chp := searchBest(st, target, 0, true, false, true); chp != nil &&
+				if chp := searchBest(st, target, 0, true, false, true, false); chp != nil &&
 					(chFree == nil || chp.Damage > chFree.Damage) {
 					chFree = chp
 				}
@@ -1813,9 +1846,9 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			// 25-Heat CH class (Hakumen stock routes and 25-cost specials):
 			// mirrors the free class, but must also beat the normal 25-Heat
 			// route so the loader's heat-tier pick cannot shadow it.
-			ch25 := searchBest(st, target, 25, false, false, true)
+			ch25 := searchBest(st, target, 25, false, false, true, false)
 			if hasPuppet {
-				if chp := searchBest(st, target, 25, true, false, true); chp != nil &&
+				if chp := searchBest(st, target, 25, true, false, true, false); chp != nil &&
 					(ch25 == nil || chp.Damage > ch25.Damage) {
 					ch25 = chp
 				}
@@ -1824,22 +1857,64 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 				(r25 == nil || (ch25.Heat >= r25.Heat && ch25.Damage > r25.Damage)) {
 				results = append(results, *ch25)
 			}
-			if ch50 := searchBest(st, target, 50, false, false, true); ch50 != nil &&
+			if ch50 := searchBest(st, target, 50, false, false, true, false); ch50 != nil &&
 				ch50.Damage > best50 && ch50.Damage > bestFree {
 				results = append(results, *ch50)
 				best50 = ch50.Damage
 			}
 			if hasPuppet {
-				if ch50p := searchBest(st, target, 50, true, false, true); ch50p != nil &&
+				if ch50p := searchBest(st, target, 50, true, false, true, false); ch50p != nil &&
 					ch50p.Damage > best50 && ch50p.Damage > bestFree {
 					results = append(results, *ch50p)
 					best50 = ch50p.Damage
 				}
 			}
-			if ch50od := searchBest(st, target, 50, false, true, true); ch50od != nil &&
+			if ch50od := searchBest(st, target, 50, false, true, true, false); ch50od != nil &&
 				ch50od.Damage > best50 && ch50od.Damage > bestFree {
 				results = append(results, *ch50od)
 				best50 = ch50od.Damage
+			}
+			// Corner variants: same search with the opponent clamped at
+			// the stage wall. Emitted only when the wall clamp buys a
+			// strictly stronger route than the best open-field route of
+			// its Heat class. The loader plays them only near the wall.
+			coFree := searchBest(st, target, 0, false, false, false, true)
+			if hasPuppet {
+				if cop := searchBest(st, target, 0, true, false, false, true); cop != nil &&
+					(coFree == nil || cop.Damage > coFree.Damage) {
+					coFree = cop
+				}
+			}
+			if coFree != nil && coFree.Damage > bestFree {
+				results = append(results, *coFree)
+			}
+			co25 := searchBest(st, target, 25, false, false, false, true)
+			if hasPuppet {
+				if cop := searchBest(st, target, 25, true, false, false, true); cop != nil &&
+					(co25 == nil || cop.Damage > co25.Damage) {
+					co25 = cop
+				}
+			}
+			if co25 != nil && co25.Heat > 0 && co25.Damage > bestFree &&
+				(r25 == nil || (co25.Heat >= r25.Heat && co25.Damage > r25.Damage)) {
+				results = append(results, *co25)
+			}
+			if co50 := searchBest(st, target, 50, false, false, false, true); co50 != nil &&
+				co50.Damage > best50 && co50.Damage > bestFree {
+				results = append(results, *co50)
+				best50 = co50.Damage
+			}
+			if hasPuppet {
+				if co50p := searchBest(st, target, 50, true, false, false, true); co50p != nil &&
+					co50p.Damage > best50 && co50p.Damage > bestFree {
+					results = append(results, *co50p)
+					best50 = co50p.Damage
+				}
+			}
+			if co50od := searchBest(st, target, 50, false, true, false, true); co50od != nil &&
+				co50od.Damage > best50 && co50od.Damage > bestFree {
+				results = append(results, *co50od)
+				best50 = co50od.Damage
 			}
 		}
 	}

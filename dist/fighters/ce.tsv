@@ -40,28 +40,38 @@ M	UltimateAssaultOD	9	0	0	999	0	0	128000	4000	216000	heat:50	hkd
 C	NmlAtk5A	0	0	1355	NmlAtk5D	3	300,255,800	NmlAtk2A:N:2:16:5	NmlAtk5D:N:5:128:5	carry:48000
 C	NmlAtk5A	0	50	2812	UltimateAssault	13	0,800,2012	NmlAtk5D:N:5:128:5	UltimateAssault:632146:5:64:10	carry:84000
 C	NmlAtk5A	0	50	3016	UltimateAssault	13	0,800,0,2216	NmlAtk5D:N:5:128:5	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:84000
+C	NmlAtk5A	0	0	1561	Assault	5	0,800,761	NmlAtk5D:N:5:128:5	Assault:214:5:64:10	carry:0	corner
 C	NmlAtk5A	1	0	1355	NmlAtk5D	3	300,255,800	NmlAtk2A:N:2:16:5	NmlAtk5D:N:5:128:5	carry:48000
 C	NmlAtk5A	1	50	2812	UltimateAssault	13	0,800,2012	NmlAtk5D:N:5:128:5	UltimateAssault:632146:5:64:10	carry:84000
 C	NmlAtk5A	1	50	3016	UltimateAssault	13	0,800,0,2216	NmlAtk5D:N:5:128:5	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:84000
+C	NmlAtk5A	1	0	1561	Assault	5	0,800,761	NmlAtk5D:N:5:128:5	Assault:214:5:64:10	carry:0	corner
 C	NmlAtk5A	2	0	1561	Assault	5	0,800,761	NmlAtk5D:N:5:128:5	Assault:214:5:64:10	carry:31666
 C	NmlAtk5A	2	50	2812	UltimateAssault	13	0,800,2012	NmlAtk5D:N:5:128:5	UltimateAssault:632146:5:64:10	carry:30833
 C	NmlAtk5A	2	50	3016	UltimateAssault	13	0,800,0,2216	NmlAtk5D:N:5:128:5	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:31666
 C	NmlAtk2A	0	0	1100	NmlAtk5D	2	300,800	NmlAtk5D:N:5:128:5	carry:24000
 C	NmlAtk2A	0	50	2812	UltimateAssault	13	0,800,2012	NmlAtk5D:N:5:128:5	UltimateAssault:632146:5:64:10	carry:84000
 C	NmlAtk2A	0	50	3016	UltimateAssault	13	0,800,0,2216	NmlAtk5D:N:5:128:5	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:84000
+C	NmlAtk2A	0	0	1561	Assault	5	0,800,761	NmlAtk5D:N:5:128:5	Assault:214:5:64:10	carry:0	corner
 C	NmlAtk2A	1	0	1100	NmlAtk5D	2	300,800	NmlAtk5D:N:5:128:5	carry:24000
 C	NmlAtk2A	1	50	2812	UltimateAssault	13	0,800,2012	NmlAtk5D:N:5:128:5	UltimateAssault:632146:5:64:10	carry:84000
 C	NmlAtk2A	1	50	3016	UltimateAssault	13	0,800,0,2216	NmlAtk5D:N:5:128:5	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:84000
+C	NmlAtk2A	1	0	1561	Assault	5	0,800,761	NmlAtk5D:N:5:128:5	Assault:214:5:64:10	carry:0	corner
 C	NmlAtk2A	2	0	1355	NmlAtk5D	3	300,255,800	NmlAtk5A:N:5:16:5	NmlAtk5D:N:5:128:5	carry:37333
 C	NmlAtk2A	2	50	2812	UltimateAssault	13	0,800,2012	NmlAtk5D:N:5:128:5	UltimateAssault:632146:5:64:10	carry:30833
 C	NmlAtk2A	2	50	3016	UltimateAssault	13	0,800,0,2216	NmlAtk5D:N:5:128:5	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:31666
+C	NmlAtk2A	2	0	1561	Assault	5	0,800,761	NmlAtk5D:N:5:128:5	Assault:214:5:64:10	carry:0	corner
 C	NmlAtk5D	0	50	2812	UltimateAssault	13	800,2012	UltimateAssault:632146:5:64:10	carry:60000
 C	NmlAtk5D	0	50	3016	UltimateAssault	13	800,0,2216	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:60000
+C	NmlAtk5D	0	0	1561	Assault	5	800,761	Assault:214:5:64:10	carry:0	corner
 C	NmlAtk5D	1	50	2812	UltimateAssault	13	800,2012	UltimateAssault:632146:5:64:10	carry:60000
 C	NmlAtk5D	1	50	3016	UltimateAssault	13	800,0,2216	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:60000
+C	NmlAtk5D	1	0	1561	Assault	5	800,761	Assault:214:5:64:10	carry:0	corner
 C	NmlAtk5D	2	50	2812	UltimateAssault	13	800,2012	UltimateAssault:632146:5:64:10	carry:7500
 C	NmlAtk5D	2	50	3016	UltimateAssault	13	800,0,2216	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:8333
+C	NmlAtk5D	2	0	1561	Assault	5	800,761	Assault:214:5:64:10	carry:0	corner
 C	NmlAtk2D	0	50	2335	UltimateAssault	13	750,1585	UltimateAssault:632146:5:64:18	carry:7500
 C	NmlAtk2D	0	50	2497	UltimateAssault	13	750,0,1747	Overdrive:OD:5:240:18	UltimateAssault:632146:5:64:1	carry:8333
+C	NmlAtk2D	0	0	1351	Assault	5	750,601	Assault:214:5:64:18	carry:0	corner
 C	NmlAtk2D	1	50	2335	UltimateAssault	13	750,1585	UltimateAssault:632146:5:64:18	carry:7500
 C	NmlAtk2D	1	50	2497	UltimateAssault	13	750,0,1747	Overdrive:OD:5:240:18	UltimateAssault:632146:5:64:1	carry:8333
+C	NmlAtk2D	1	0	1351	Assault	5	750,601	Assault:214:5:64:18	carry:0	corner

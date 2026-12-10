@@ -10,6 +10,13 @@
 
 enum class RangeUse { None, Zoning, Setup, Ender, AirMix };
 
+// Stage wall clamp in internal position units, measured in game via the
+// F9 WALL PROBE telemetry (opponent |posX| pinned at exactly this value
+// across sessions on the training stage). Must match cornerBoundUnits in
+// internal/ai/repro_combos.go.
+constexpr int32_t kCornerBoundX = 1865000;
+constexpr int32_t kCornerNearX = 250000; // gate: within this of a wall
+
 struct FighterMove {
     std::string state;
     std::string motion = "N";
@@ -59,6 +66,9 @@ struct GeneratedCombo {
     // True when the route's plan needs the starter to land as a counter hit
     // (extra starter stun). Only selectable once the counter latch fired.
     bool counter = false;
+    // Proven with the opponent clamped at the stage wall. Only selectable
+    // when the opponent is near the wall at confirm.
+    bool corner = false;
 
     // Opponent HP is sampled after the starter hits. Older plans and puppet
     // starters may lack its per-step damage; use the move table in that case.
@@ -82,11 +92,12 @@ struct FighterPlan {
     // one free route, plus a 50 Heat route only when it deals strictly more damage. Meter is
     // therefore reserved for routes that actually cash it in.
     const GeneratedCombo* Combo(const std::string& starter, int target, int heat,
-                                bool allowCounter = true) const {
+                                bool allowCounter = true, bool cornerNear = false) const {
         const GeneratedCombo* best = nullptr;
         for (const auto& c : combos) {
             if (c.starter != starter || c.target != target || c.heat * 100 > heat) continue;
             if (!allowCounter && c.counter) continue;
+            if (!cornerNear && c.corner) continue;
             if (!best || c.heat > best->heat || (c.heat == best->heat && c.damage > best->damage)) {
                 best = &c;
             }
@@ -147,6 +158,8 @@ struct FighterPlan {
 
     static bool RouteUsesCounter(const GeneratedCombo& c) { return c.counter; }
 
+    static bool RouteUsesCorner(const GeneratedCombo& c) { return c.corner; }
+
     // Smart resource-aware combo selector: avoids wasting 25/50 Heat when a meterless route is
     // already lethal (unless the Heat spend pushes Active Flow to activation), while aggressively
     // cashing in Heat for kills, Active Flow generation (+20p per Heat%), and high-damage conversions.
@@ -155,10 +168,10 @@ struct FighterPlan {
     const GeneratedCombo* SelectCombo(const std::string& starter, int target, int heat, int enemyHP,
                                       bool buildingFlow, bool flowActive, int flowPoints,
                                       bool lowHPFlowBoost, bool puppetReady, bool odReady,
-                                      bool counterHit) const {
-        const auto eligible = [puppetReady, odReady, counterHit](const GeneratedCombo& c) {
+                                      bool counterHit, bool cornerNear = false) const {
+        const auto eligible = [puppetReady, odReady, counterHit, cornerNear](const GeneratedCombo& c) {
             return (puppetReady || !RouteUsesPuppet(c)) && (odReady || !RouteUsesOD(c)) &&
-                   (counterHit || !RouteUsesCounter(c));
+                   (counterHit || !RouteUsesCounter(c)) && (cornerNear || !RouteUsesCorner(c));
         };
         const GeneratedCombo* bestFree = nullptr;
         const GeneratedCombo* bestPaid = nullptr;
@@ -486,6 +499,10 @@ struct FighterPlan {
                     }
                     if (stepTok == "ch") {
                         c.counter = true;
+                        continue;
+                    }
+                    if (stepTok == "corner") {
+                        c.corner = true;
                         continue;
                     }
                     ComboStep s{};
