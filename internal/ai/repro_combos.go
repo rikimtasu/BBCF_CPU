@@ -69,6 +69,38 @@ func isSupportedMotion(motion string) bool {
 	return false
 }
 
+// reproChargeFrames returns the stated down-charge length of a grounded
+// 2[8]X charge move (INPUT_<n>f_2HOLD8), or 0 when the move is not such a
+// charge move or its charge length is not stated in the input name.
+func reproChargeFrames(m *GameMove) int {
+	if m == nil || !m.IsChargeMove || m.ExecMotion != "28" || m.Kind.IsAir() {
+		return 0
+	}
+	for _, inp := range m.RawInputs {
+		if !strings.HasPrefix(inp, "INPUT_") || !strings.HasSuffix(inp, "f_2HOLD8") {
+			continue
+		}
+		n, err := strconv.Atoi(strings.TrimSuffix(strings.TrimPrefix(inp, "INPUT_"), "f_2HOLD8"))
+		if err == nil && n > 0 {
+			return n
+		}
+	}
+	return 0
+}
+
+// holdsDownNormal reports whether a grounded normal is pressed with a down
+// direction (1/2/3), so a held down-charge keeps accumulating through it.
+func holdsDownNormal(info *reproMoveInfo) bool {
+	if info == nil || info.puppet || info.mv.ExecMotion != "N" || info.mv.Kind.IsAir() {
+		return false
+	}
+	dir := info.mv.ExecDir
+	if d, _, ok := parseNormalDirBtn(strings.TrimPrefix(info.mv.StateName, "NmlAtk")); ok {
+		dir = d
+	}
+	return dir >= 1 && dir <= 3
+}
+
 // parseDustloopStartup parses Dustloop startup strings like "11", "6+4", "9+(40 Flash)+4~12",
 // "7+(122 Flash)+4<br/>[7+(149 Flash)+4]", or "1+(42 Flash)+7 / 4 / 4".
 // Superflash freeze frames inside "(...)" pause the opponent's hitstun timer in BBCF, so they
@@ -140,6 +172,7 @@ type reproMoveInfo struct {
 	whiffsCrouch   bool
 	minCancelFrame int
 	puppet         bool // attack belongs to the puppet entity, not the main character
+	chargeFrames   int  // >0: grounded 2[8]X down-charge move needing this many held frames
 }
 
 // puppetSpec maps a puppet entity attack state (scr_XXea.bin) to the input
@@ -566,7 +599,7 @@ func buildReproMoveIndex(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Chara
 	out := make(map[string]*reproMoveInfo, len(db.Moves))
 	for _, name := range db.MoveOrder {
 		m := db.Moves[name]
-		if m == nil || m.IsStoryOrDebug || m.IsCPUDisabled || m.IsChargeMove ||
+		if m == nil || m.IsStoryOrDebug || m.IsCPUDisabled || (m.IsChargeMove && reproChargeFrames(m) == 0) ||
 			(m.HasSpecialCond && !(db.Code == "jb" && strings.HasPrefix(name, "HexaEdge"))) {
 			continue
 		}
@@ -591,7 +624,7 @@ func buildReproMoveIndex(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Chara
 		if stockLocked {
 			continue
 		}
-		if !m.HasValidExec || !isSupportedMotion(m.ExecMotion) || m.ExecBtn == 0 {
+		if !m.HasValidExec || (!isSupportedMotion(m.ExecMotion) && reproChargeFrames(m) == 0) || m.ExecBtn == 0 {
 			continue
 		}
 		if m.Kind == KindAstral || m.Kind == KindThrow || m.Kind == KindUnknown {
@@ -737,6 +770,7 @@ func buildReproMoveIndex(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Chara
 			whiffsCrouch:   whiffs[shortName],
 			minCancelFrame: max(1, cancelStartup-1),
 			puppet:         isPup,
+			chargeFrames:   reproChargeFrames(m),
 		}
 		if isPup {
 			// The main character's follow-up after a puppet hit is pressed as
@@ -1022,6 +1056,11 @@ func verifyReproducibleCombo(
 	if strings.HasPrefix(baseTokenOf(skillSeq[0]), "HexaEdge") {
 		jbStocks--
 	}
+	// Down-charge (2[8]X): counted from the starter's hit confirm (the
+	// loader holds neutral before it), accumulated hit-to-hit through
+	// consecutive down-direction normals only; hitstop earns no credit.
+	chargeAlive := holdsDownNormal(first)
+	chargeHeld := 0
 	simSteps := []ComboStep{{Skill: skillSeq[0], EdgeKind: "start"}}
 
 	cur := first
@@ -1043,6 +1082,9 @@ func verifyReproducibleCombo(
 	odConsumed := false
 	for i := 1; i < len(skillSeq); i++ {
 		tok := skillSeq[i]
+		if tok == "OD" || tok == "ShortDash" || tok == "RC" || tok == "FJump" || tok == "FHighJump" {
+			chargeAlive = false // system actions leave the down direction
+		}
 		if tok == "OD" {
 			// Overdrive activation cancelled out of the current move. Costs
 			// no Heat; the following attack must fit the remaining stun
@@ -1313,6 +1355,13 @@ func verifyReproducibleCombo(
 				return 0, 0, false
 			}
 		}
+		// Charge move: down must have been held continuously (from the
+		// starter confirm) for the stated length plus a 3F safety margin
+		// by the time the release-up press is made at the current hit.
+		if next.chargeFrames > 0 &&
+			(!chargeAlive || inAir || next.puppet || cur.puppet || chargeHeld < next.chargeFrames+3) {
+			return 0, 0, false
+		}
 
 		if !oppAirborne {
 			availStun := decayStun(groundWindow(cur.mv), max(0, comboFrames+decayOffset))
@@ -1504,6 +1553,11 @@ func verifyReproducibleCombo(
 			odConsumed = true
 		}
 		elapsed += dt
+		if chargeAlive && next.chargeFrames == 0 && holdsDownNormal(next) {
+			chargeHeld += dt
+		} else {
+			chargeAlive = false
+		}
 		if next.puppet {
 			pupCount++
 		} else {

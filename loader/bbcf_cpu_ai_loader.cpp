@@ -410,6 +410,21 @@ bool QueueComboMotion(CpuTacticalState& st, bool facingRight, const ComboStep& s
     return true;
 }
 
+// Down-charge routes (2[8]X): while every step from the current one up to
+// the next "28" step is a down-direction normal, sync/wait frames must keep
+// holding down instead of returning to neutral (which resets the charge).
+// The verifier only credits charge from the starter confirm onward.
+bool ComboChargePending(const CpuTacticalState& st) {
+    if (!st.activeCombo) return false;
+    const auto& steps = st.activeCombo->steps;
+    for (size_t i = st.comboStepIdx; i < steps.size(); ++i) {
+        const ComboStep& s = steps[i];
+        if (s.motion == "28") return true;
+        if (s.motion != "N" || s.dir < 1 || s.dir > 3) return false;
+    }
+    return false;
+}
+
 std::wstring GetModuleDirW(HMODULE mod) {
     wchar_t buf[MAX_PATH] = {};
     DWORD len = GetModuleFileNameW(mod, buf, MAX_PATH);
@@ -1907,7 +1922,7 @@ uint16_t EnhanceCpuInput(
                            selfActionTime >= step.minFrame);
                 }
                 if (!ready) {
-                    return finishOverride(5, "COMBO SYNC");
+                    return finishOverride(static_cast<uint16_t>(ComboChargePending(st) ? 2 : 5), "COMBO SYNC");
                 }
 
                 if (step.motion == "N") {
@@ -1922,7 +1937,7 @@ uint16_t EnhanceCpuInput(
                         return finishOverride(st.macroSteps[st.macroIdx++], "COMBO MOTION");
                     }
                 }
-                return finishOverride(5, "COMBO SYNC");
+                return finishOverride(static_cast<uint16_t>(ComboChargePending(st) ? 2 : 5), "COMBO SYNC");
             }
 
             if (!IsSelfNeutralIdle(selfAct)) {
