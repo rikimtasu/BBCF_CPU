@@ -717,6 +717,7 @@ func verifyReproducibleCombo(
 
 		// 1. Strict BBScript cancel legality (zero whiff/stylish/guessed juggle cancels).
 		edgeKind := ""
+		landing := false
 		if next.puppet {
 			// Main character commands the puppet with a D-input buffered
 			// during the current move, or the puppet re-commands itself
@@ -770,6 +771,17 @@ func verifyReproducibleCombo(
 				return 0, 0, false
 			}
 			edgeKind = "dash"
+		} else if inAir && !next.mv.Kind.IsAir() {
+			// Landing transition: the attacker falls out of its air move,
+			// lands, and continues grounded. Not a cancel — any grounded
+			// non-followup move is legal once actionable; the fall time
+			// plus the previous move's remaining recovery is charged
+			// against the opponent's stun in the timing proof below.
+			if next.mv.FollowupOnly {
+				return 0, 0, false
+			}
+			landing = true
+			edgeKind = "land"
 		} else {
 			if next.mv.Kind.IsAir() != inAir {
 				return 0, 0, false
@@ -812,6 +824,22 @@ func verifyReproducibleCombo(
 		if odPending {
 			// OD activation freeze plus margin (two-step input like RC).
 			extraFrames += 8
+			margin = 4
+		}
+		if landing {
+			// Frames until the attacker lands from the previous hit's
+			// trajectory (same gravity model as the airborne proof), but
+			// never before the previous move's recovery has elapsed:
+			// remaining recovery continues on the ground. Wider margin
+			// than a buffered cancel, like RC (two-phase execution).
+			fall := 1
+			for fall < 240 && selfY+selfVelY*fall-gravityDefault*fall*(fall-1)/2 > 0 {
+				fall++
+			}
+			if rec := max(0, totalOf(cur)-cur.startup); rec > fall {
+				fall = rec
+			}
+			extraFrames += fall
 			margin = 4
 		}
 		needStartup := next.startup
@@ -930,6 +958,16 @@ func verifyReproducibleCombo(
 			if selfY == 0 {
 				selfY = 10000
 			}
+		}
+		if landing {
+			// The attacker touched down before this grounded follow-up:
+			// fresh ground string, jump allowances restored.
+			inAir = false
+			selfY = 0
+			selfVelY = 0
+			usedGroundJump = false
+			usedAirJump = false
+			usedInPlane = make(map[string]bool)
 		}
 		if oppAirborne || inAir {
 			grav := cur.mv.GravityOnHit
@@ -1317,6 +1355,20 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 				}
 			}
 		}
+		// Landing transitions: from an air move, fall to the ground and
+		// continue with any grounded move. The verifier charges the fall
+		// time (plus the air move's remaining recovery); this prefilter
+		// only keeps startups that could plausibly fit either window.
+		if inAir && !cur.mv.HardKnockdown && !cur.mv.Kind.IsSuper() {
+			stun := max(groundWindow(cur.mv), cur.mv.AirUntechable)
+			for _, name := range db.MoveOrder {
+				ni := index[name]
+				if ni != nil && !ni.puppet && !ni.mv.Kind.IsAir() && !ni.mv.FollowupOnly && !ni.mv.NeutralOnly &&
+					ni.mv.HeatCost <= maxHeat && ni.startup+10 <= stun {
+					add(name)
+				}
+			}
+		}
 		return out
 	}
 
@@ -1400,7 +1452,10 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 						}
 					}
 					newHeat := b.heat + extHeat
-					newAir := b.inAir || last.mv.Kind.IsAir()
+					// Track the attacker's plane at the node end: an air
+					// move leaves it airborne, a grounded move after an
+					// air segment means it landed on the way.
+					newAir := last.mv.Kind.IsAir()
 					tier := okiTierOf(last.mv)
 					// Damage first. The tier and carry terms only keep knockdown
 					// enders and long-carry lines in the beam; final selection

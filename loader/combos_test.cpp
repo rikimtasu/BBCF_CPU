@@ -245,6 +245,24 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
             match.cpu.Set(kOffActionTime, curActionTime);
         }
 
+        // Landing follow-up (grounded move directly after an air move):
+        // one sync frame with the air move still active (so the loader
+        // advances past it), then model the touchdown the verifier
+        // charged — neutral idle on the ground — instead of the stale
+        // jump height.
+        {
+            const FighterMove* stepMove = plan.Move(step.state.c_str());
+            const FighterMove* prevMove = idx > 0 ? plan.Move(combo->steps[idx - 1].state.c_str()) : nullptr;
+            if (stepMove && !stepMove->isAir && prevMove && prevMove->isAir) {
+                if (!ExpectInput("landing sync", match.Frame(), 5)) return false;
+                ++stateChange;
+                selfY = 0;
+                inAirJump = false;
+                match.cpu.Set(kOffPosY, 0);
+                match.cpu.SetAction("CmnActStand", 1, stateChange);
+            }
+        }
+
         if (step.motion == "N") {
             const uint16_t want = RelDir(step.dir, facingRight) | static_cast<uint16_t>(step.button);
             uint16_t actual = match.Frame();
@@ -373,6 +391,7 @@ bool TestRosterConversions() {
             const GeneratedCombo* jcRoute = nullptr;
             const GeneratedCombo* rcRoute = nullptr;
             const GeneratedCombo* dashRoute = nullptr;
+            const GeneratedCombo* landRoute = nullptr;
             for (const auto& c : entry.second.combos) {
                 if (!basic && c.target == 0 && c.heat == 0) basic = entry.second.Combo(c.starter, 0, 0);
                 if (!air && c.target == 2 && c.heat == 0) air = entry.second.Combo(c.starter, 2, 0);
@@ -401,6 +420,16 @@ bool TestRosterConversions() {
                         }
                     }
                 }
+                if (!landRoute) {
+                    for (size_t si = 1; si < c.steps.size(); ++si) {
+                        const FighterMove* sm = entry.second.Move(c.steps[si].state.c_str());
+                        const FighterMove* pm = entry.second.Move(c.steps[si - 1].state.c_str());
+                        if (sm && pm && !sm->isAir && pm->isAir) {
+                            landRoute = entry.second.Combo(c.starter, c.target, c.heat * 100);
+                            break;
+                        }
+                    }
+                }
             }
             if (!TestGeneratedComboPlayback(entry.first, entry.second, facingRight, basic)) return false;
             ++grounded;
@@ -421,6 +450,9 @@ bool TestRosterConversions() {
             }
             if (dashRoute) {
                 if (!TestGeneratedComboPlayback(entry.first, entry.second, facingRight, dashRoute)) return false;
+            }
+            if (landRoute) {
+                if (!TestGeneratedComboPlayback(entry.first, entry.second, facingRight, landRoute)) return false;
             }
         }
     }

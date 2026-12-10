@@ -1576,7 +1576,22 @@ uint16_t EnhanceCpuInput(
                st.activeCombo->steps[st.comboStepIdx - 1].motion == "66" ||
                st.activeCombo->steps[st.comboStepIdx - 1].motion == "OD" ||
                FighterPlan::IsPuppetStepState(st.activeCombo->steps[st.comboStepIdx - 1].state))));
-        if (st.activeCombo && IsSelfNeutralIdle(selfAct) && !rcStepPending) {
+        // Landing follow-ups pass through neutral idle on touchdown (the
+        // route continues grounded from there), so they get the same
+        // clear exemption as RC/dash/OD/puppet steps. The exemption also
+        // covers the frame where the air move has just ended but the
+        // step index has not advanced past it yet (next step lands).
+        bool landingStepPending = false;
+        if (st.activeCombo && st.comboStepIdx > 0 && st.comboStepIdx < st.activeCombo->steps.size()) {
+            const FighterMove* curMove = selfPlan->Move(st.activeCombo->steps[st.comboStepIdx].state.c_str());
+            const FighterMove* prevMove = selfPlan->Move(st.activeCombo->steps[st.comboStepIdx - 1].state.c_str());
+            landingStepPending = curMove && !curMove->isAir && prevMove && prevMove->isAir;
+            if (!landingStepPending && curMove && curMove->isAir && st.comboStepIdx + 1 < st.activeCombo->steps.size()) {
+                const FighterMove* nextMove = selfPlan->Move(st.activeCombo->steps[st.comboStepIdx + 1].state.c_str());
+                landingStepPending = nextMove && !nextMove->isAir;
+            }
+        }
+        if (st.activeCombo && IsSelfNeutralIdle(selfAct) && !rcStepPending && !landingStepPending) {
             ClearActiveCombo(st);
             if (st.macroIsCombo) ClearMacro(st);
         }
@@ -1689,6 +1704,10 @@ uint16_t EnhanceCpuInput(
                     FighterPlan::IsPuppetStepState(st.activeCombo->steps[st.comboStepIdx - 1].state);
                 const bool prevIsOD = st.comboStepIdx > 0 &&
                     st.activeCombo->steps[st.comboStepIdx - 1].motion == "OD";
+                const FighterMove* stepMoveNow = selfPlan->Move(step.state.c_str());
+                const FighterMove* prevStepMoveNow = st.comboStepIdx > 0
+                    ? selfPlan->Move(st.activeCombo->steps[st.comboStepIdx - 1].state.c_str())
+                    : nullptr;
                 bool ready;
                 if (FighterPlan::IsPuppetStepState(step.state)) {
                     // Puppet commands can be given from neutral (re-command
@@ -1707,6 +1726,12 @@ uint16_t EnhanceCpuInput(
                     // Main-character follow-up after a puppet hit: press as
                     // soon as the main character is actionable again.
                     ready = IsSelfNeutralIdle(selfAct) || selfY > 0;
+                } else if (stepMoveNow && !stepMoveNow->isAir && prevStepMoveNow && prevStepMoveNow->isAir) {
+                    // Grounded follow-up after an air segment: the verifier
+                    // charged the fall time plus the air move's remaining
+                    // recovery, so press only once landed and actionable;
+                    // while still falling, sync-wait (route stays live).
+                    ready = selfY == 0 && IsSelfNeutralIdle(selfAct) && selfHitstop <= 2;
                 } else if (step.motion == "66") {
                     // Dash-cancel presses on the first recovery frame.
                     ready = st.confirmedThisAction && selfHitstop == 0 &&
