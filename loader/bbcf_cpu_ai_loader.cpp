@@ -776,7 +776,8 @@ bool SelfPuppetReady(const uint8_t* self, int32_t enemyX) {
         const uintptr_t pv = reinterpret_cast<uintptr_t>(child);
         if (pv < 0x100000u || pv > 0x7FFF0000u || (pv & 3u) != 0u) return false;
         const char* act = ReadActionName(child);
-        if (!StartsWithA(act, "Nirvana") || strstr(act, "Die") != nullptr) return false;
+        if (!StartsWithA(act, "Nirvana") && !StartsWithA(act, "IGAct") && !StartsWithA(act, "AN_")) return false;
+        if (strstr(act, "Die") != nullptr) return false;
         if (ReadI32(child, kOffHitstun) > 0) return false;
         const int32_t cx = ReadI32(child, kOffPosX);
         const int32_t cdx = (cx >= enemyX) ? (cx - enemyX) : (enemyX - cx);
@@ -1154,6 +1155,12 @@ uint16_t EnhanceCpuInput(
         g_liveTel.enemyOD = ReadI32(enemy, kOffOverdriveMeter);
         g_liveTel.enemyBarrier = enemyBarrier;
         g_liveTel.dx = dx;
+        {
+            const int32_t aSelf = selfX < 0 ? -selfX : selfX;
+            const int32_t aEnemy = enemyX < 0 ? -enemyX : enemyX;
+            if (aSelf > g_liveTel.maxAbsSelfX) g_liveTel.maxAbsSelfX = aSelf;
+            if (aEnemy > g_liveTel.maxAbsEnemyX) g_liveTel.maxAbsEnemyX = aEnemy;
+        }
         g_liveTel.enemyHitstun = enemyHitstun;
         g_liveTel.enemyBlockstun = enemyBlockstun;
         g_liveTel.enemyHitCount = enemyHitCount;
@@ -1457,7 +1464,10 @@ uint16_t EnhanceCpuInput(
 
         const int eaLethalThreshold = flowActive ? 2400 : 1700;
         const bool lethalEAOpportunity = !buildingFlow && enoughForEA && enemyHP <= eaLethalThreshold;
-        if (selfODActive && (buildingFlow || lethalEAOpportunity) && enoughForEA &&
+        // A route that already plans its own OD activation must not be
+        // pre-empted by the generic OD-cancel / Exceed Accel conversions.
+        const bool activeRouteUsesOD = st.activeCombo && FighterPlan::RouteUsesOD(*st.activeCombo);
+        if (!activeRouteUsesOD && selfODActive && (buildingFlow || lethalEAOpportunity) && enoughForEA &&
             (normalHit || odAnimation || (IsSelfGroundedActionable(selfAct) && enemyHitstun >= 20))) {
             ClearMacro(st);
             ClearActiveCombo(st);
@@ -1472,7 +1482,7 @@ uint16_t EnhanceCpuInput(
             // Only cancel a combo into OD when Exceed Accel is actually in range (10,000p catalyst + high damage)
             // or OD's own 100p/200p catalyst immediately triggers Active Flow — never drop a 4,000+ dmg combo out of EA range!
             const bool cancelIntoEA = normalHit && hittable && enemyHitstun >= 16;
-            if (!selfODActive && selfOD >= 100000 && st.odCancelCooldown == 0 &&
+            if (!activeRouteUsesOD && !selfODActive && selfOD >= 100000 && st.odCancelCooldown == 0 &&
                 (activateAlone || cancelIntoEA)) {
                 const auto input = PulseButton(st, 5, kBtnBurstOD);
                 if (input != 5) {
@@ -1483,7 +1493,7 @@ uint16_t EnhanceCpuInput(
                 }
                 return finishOverride(input, activateAlone ? "FLOW: OD CATALYST" : "FLOW: OD CANCEL");
             }
-        } else if (!selfODActive && selfOD >= 100000 && st.odCancelCooldown == 0 &&
+        } else if (!activeRouteUsesOD && !selfODActive && selfOD >= 100000 && st.odCancelCooldown == 0 &&
                    normalHit && hittable && enemyHitstun >= 16 && enemyHP <= eaLethalThreshold) {
             int target = st.startedVsAir ? 2 : static_cast<int>(st.startedVsCrouch);
             if (target == 1 && selfMove->whiffsCrouching) target = 0;
@@ -1538,11 +1548,13 @@ uint16_t EnhanceCpuInput(
             ((st.comboStepIdx < st.activeCombo->steps.size() &&
               (st.activeCombo->steps[st.comboStepIdx].motion == "RC" ||
                st.activeCombo->steps[st.comboStepIdx].motion == "66" ||
-               st.activeCombo->steps[st.comboStepIdx].state.compare(0, 10, "NirvanaAtk") == 0)) ||
+               st.activeCombo->steps[st.comboStepIdx].motion == "OD" ||
+               FighterPlan::IsPuppetStepState(st.activeCombo->steps[st.comboStepIdx].state))) ||
              (st.comboStepIdx > 0 && st.comboStepIdx <= st.activeCombo->steps.size() &&
               (st.activeCombo->steps[st.comboStepIdx - 1].motion == "RC" ||
                st.activeCombo->steps[st.comboStepIdx - 1].motion == "66" ||
-               st.activeCombo->steps[st.comboStepIdx - 1].state.compare(0, 10, "NirvanaAtk") == 0)));
+               st.activeCombo->steps[st.comboStepIdx - 1].motion == "OD" ||
+               FighterPlan::IsPuppetStepState(st.activeCombo->steps[st.comboStepIdx - 1].state))));
         if (st.activeCombo && IsSelfNeutralIdle(selfAct) && !rcStepPending) {
             ClearActiveCombo(st);
             if (st.macroIsCombo) ClearMacro(st);
@@ -1554,7 +1566,7 @@ uint16_t EnhanceCpuInput(
             if (target == 1 && selfMove->whiffsCrouching) target = 0;
             st.activeCombo = selfPlan->SelectCombo(
                 selfMove->state, target, selfHeat, enemyHP, buildingFlow, flowActive, flowPoints, lowHPFlowBoost,
-                SelfPuppetReady(self, enemyX));
+                SelfPuppetReady(self, enemyX), selfOD >= 80000);
             if (st.activeCombo) {
                 st.comboStepIdx = 0;
                 st.comboDealtDamage = (st.activeCombo->stepDamage.size() > 1) ? st.activeCombo->stepDamage[0] : st.activeCombo->damage;
@@ -1569,15 +1581,17 @@ uint16_t EnhanceCpuInput(
                 const ComboStep& cur = st.activeCombo->steps[st.comboStepIdx];
                 const bool curIsJump = (cur.motion == "J" || cur.motion == "HJ");
                 bool reached;
-                if (cur.state.compare(0, 10, "NirvanaAtk") == 0) {
+                if (FighterPlan::IsPuppetStepState(cur.state)) {
                     // Puppet step completes when the puppet entity enters the
                     // commanded attack. If the main character returns to
                     // neutral without the puppet starting (command missed,
                     // puppet dead/busy), skip the step instead of stalling.
+                    const bool prevStepPuppet = st.comboStepIdx > 0 &&
+                        FighterPlan::IsPuppetStepState(st.activeCombo->steps[st.comboStepIdx - 1].state);
                     reached = EqualsA(selfChildAct, cur.state.c_str()) ||
                               (selfChildAct[0] != '\0' && strstr(selfChildAct, "Die") != nullptr) ||
-                              IsSelfNeutralIdle(selfAct);
-                } else if (cur.motion == "RC" || cur.motion == "66") {
+                              (!prevStepPuppet && IsSelfNeutralIdle(selfAct));
+                } else if (cur.motion == "RC" || cur.motion == "66" || cur.motion == "OD") {
                     // The RC completes when the cancelled move's action ends
                     // (the game returns the character to neutral); the
                     // micro-dash completes when the pre-dash move's action
@@ -1611,6 +1625,20 @@ uint16_t EnhanceCpuInput(
                     return finishOverride(st.macroSteps[st.macroIdx++], "COMBO MOTION");
                 }
 
+                if (step.motion == "OD") {
+                    // Hold the Overdrive activation press (A+B+C+D) from the
+                    // first recovery frame until the game leaves the current
+                    // move's action (entered the OD pose / next action).
+                    const std::string& prevState = st.comboStepIdx > 0
+                        ? st.activeCombo->steps[st.comboStepIdx - 1].state
+                        : st.activeCombo->starter;
+                    if (EqualsA(selfAct, prevState.c_str()) && selfBlockstun == 0 &&
+                        selfHitstop == 0 && selfActionTime >= step.minFrame) {
+                        return finishOverride(static_cast<uint16_t>(5 | kBtnBurstOD), "COMBO OVERDRIVE");
+                    }
+                    return finishOverride(5, "COMBO OD SYNC");
+                }
+
                 if (step.motion == "RC") {
                     // Hold the Rapid Cancel press (A+B+C) from the first
                     // recovery frame until the game leaves the cancelled
@@ -1636,9 +1664,24 @@ uint16_t EnhanceCpuInput(
                 const bool afterDash = st.comboStepIdx > 0 &&
                     st.activeCombo->steps[st.comboStepIdx - 1].motion == "66";
                 const bool prevIsPuppet = st.comboStepIdx > 0 &&
-                    st.activeCombo->steps[st.comboStepIdx - 1].state.compare(0, 10, "NirvanaAtk") == 0;
+                    FighterPlan::IsPuppetStepState(st.activeCombo->steps[st.comboStepIdx - 1].state);
+                const bool prevIsOD = st.comboStepIdx > 0 &&
+                    st.activeCombo->steps[st.comboStepIdx - 1].motion == "OD";
                 bool ready;
-                if (prevIsPuppet) {
+                if (FighterPlan::IsPuppetStepState(step.state)) {
+                    // Puppet commands can be given from neutral (re-command
+                    // after a previous puppet attack) as well as buffered
+                    // during the main character's current move.
+                    ready = (st.confirmedThisAction || IsSelfNeutralIdle(selfAct)) &&
+                        selfHitstop <= 2 && selfActionTime >= step.minFrame;
+                } else if (prevIsOD) {
+                    // Buffered super input right after entering the OD pose:
+                    // fire as soon as the pre-OD move's action has ended.
+                    const std::string& preODState = st.comboStepIdx >= 2
+                        ? st.activeCombo->steps[st.comboStepIdx - 2].state
+                        : st.activeCombo->starter;
+                    ready = !EqualsA(selfAct, preODState.c_str());
+                } else if (prevIsPuppet) {
                     // Main-character follow-up after a puppet hit: press as
                     // soon as the main character is actionable again.
                     ready = IsSelfNeutralIdle(selfAct) || selfY > 0;

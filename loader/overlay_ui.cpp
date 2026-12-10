@@ -274,6 +274,7 @@ void DrawConfigWindow(DWORD now) {
                             tel.enemyHP, tel.enemyMaxHP, tel.dx, tel.enemyHitstun, tel.enemyBlockstun, tel.enemyHitCount);
                 ImGui::TextColored(ImVec4(0.95f, 0.88f, 0.45f, 1.0f), "ACTION: %s", tel.lastMode);
             }
+            ImGui::Text("WALL PROBE: max|selfX|=%d max|oppX|=%d", tel.maxAbsSelfX, tel.maxAbsEnemyX);
         }
 
         ImGui::Separator();

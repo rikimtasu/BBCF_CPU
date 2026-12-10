@@ -55,6 +55,10 @@ struct LiveMatchTelemetry {
     int32_t enemyHitstun = 0;
     int32_t enemyBlockstun = 0;
     int32_t enemyHitCount = 0;
+    // Session maxima of |posX| for stage-bound derivation (wall contact pins
+    // the exact clamp value; used to enable corner-verified routes later).
+    int32_t maxAbsSelfX = 0;
+    int32_t maxAbsEnemyX = 0;
 
     char lastMode[48] = "Standby";
     char p1LastMode[48] = "Standby";

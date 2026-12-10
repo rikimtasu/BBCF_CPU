@@ -119,9 +119,22 @@ struct FighterPlan {
         return left;
     }
 
+    static bool IsPuppetStepState(const std::string& state) {
+        return state.compare(0, 10, "NirvanaAtk") == 0 ||
+               state.compare(0, 6, "IGAct_") == 0 ||
+               state.compare(0, 3, "AN_") == 0;
+    }
+
     static bool RouteUsesPuppet(const GeneratedCombo& c) {
         for (const auto& s : c.steps) {
-            if (s.state.compare(0, 10, "NirvanaAtk") == 0) return true;
+            if (IsPuppetStepState(s.state)) return true;
+        }
+        return false;
+    }
+
+    static bool RouteUsesOD(const GeneratedCombo& c) {
+        for (const auto& s : c.steps) {
+            if (s.motion == "OD") return true;
         }
         return false;
     }
@@ -133,9 +146,9 @@ struct FighterPlan {
     // in position); otherwise the main-character fallback route of the same class is used.
     const GeneratedCombo* SelectCombo(const std::string& starter, int target, int heat, int enemyHP,
                                       bool buildingFlow, bool flowActive, int flowPoints,
-                                      bool lowHPFlowBoost, bool puppetReady) const {
-        const auto eligible = [puppetReady](const GeneratedCombo& c) {
-            return puppetReady || !RouteUsesPuppet(c);
+                                      bool lowHPFlowBoost, bool puppetReady, bool odReady) const {
+        const auto eligible = [puppetReady, odReady](const GeneratedCombo& c) {
+            return (puppetReady || !RouteUsesPuppet(c)) && (odReady || !RouteUsesOD(c));
         };
         const GeneratedCombo* bestFree = nullptr;
         const GeneratedCombo* bestPaid = nullptr;
@@ -344,7 +357,8 @@ struct FighterPlan {
         }
         if (out.dir < 1 || out.dir > 9 || out.minFrame < 0 || out.minFrame > 120) return false;
         if (out.button != 0 && out.button != 16 && out.button != 32 && out.button != 64 && out.button != 128 &&
-            !(out.motion == "RC" && out.button == 112)) return false;
+            !(out.motion == "RC" && out.button == 112) &&
+            !(out.motion == "OD" && out.button == 240)) return false;
         return true;
     }
 
@@ -497,6 +511,12 @@ struct FighterPlan {
                 if (s.motion == "66") {
                     // Micro-dash bridge: no move row, no Heat; the follow-up is
                     // pressed during the dash, so no active-window check applies.
+                    prev = nullptr;
+                    continue;
+                }
+                if (s.motion == "OD") {
+                    // Overdrive activation press: no move row, no Heat (gated
+                    // separately on the OD gauge at selection time).
                     prev = nullptr;
                     continue;
                 }

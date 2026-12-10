@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 
 	"bbcf-ai/internal/bbs"
@@ -503,6 +504,22 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 				}
 				if base.CanSuperCancel {
 					m.CanSuperCancel = true
+				}
+			}
+		}
+	}
+
+	// Hakumen's Magatama stocks are Heat in 1,250-unit increments; the
+	// register HeatCost truncates (12/25/37/50), so ceil each stock-priced
+	// move to its exact unit cost for budget proofs.
+	if db.Code == "ha" {
+		for _, m := range db.Moves {
+			for cond := range m.ConditionFlags {
+				if strings.HasPrefix(cond, "MAGATAMA_") {
+					if n, err := strconv.Atoi(strings.TrimPrefix(cond, "MAGATAMA_")); err == nil && n >= 1 && n <= 4 {
+						m.HeatCost = (n*1250 + 99) / 100
+					}
+					break
 				}
 			}
 		}

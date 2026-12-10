@@ -21,3 +21,4 @@
 *.p12
 *.pfx
 __pycache__/
+/handoff.md

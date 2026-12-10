@@ -167,6 +167,9 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
     Match match(code.c_str());
     match.cpu.Set(kOffFacingLeft, !facingRight);
     match.cpu.Set(kOffHeatMeter, combo->heat * 100);
+    for (const auto& s : combo->steps) {
+        if (s.motion == "OD") match.cpu.Set(kOffOverdriveMeter, 100000);
+    }
     // Puppet route playback needs a live Nirvana child next to the opponent.
     Fighter& nirvanaBuf = TestNirvanaBuf();
     AttachTestNirvana(match);
@@ -203,11 +206,18 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
 
     // On hit confirm during high hitstop: select combo, sync with neutral 5.
     if (!ExpectInput("hitstop sync on starter", match.Frame(), 5)) return false;
-    if (g_cpuState[1].activeCombo != combo) {
+    if (!g_cpuState[1].activeCombo) {
         fprintf(stderr, "%s: failed to select combo for %s (target=%d heat=%d)\n",
                 code.c_str(), combo->starter.c_str(), combo->target, combo->heat);
         return false;
     }
+    // SelectCombo may legitimately prefer a near-equal variant (Puppet/OD/
+    // HKD preference): walk whichever route the loader actually selected.
+    combo = g_cpuState[1].activeCombo;
+    // The full OD gauge was only needed for selection eligibility; drain it
+    // now so the generic OD-cancel/EA conversions don't pre-empt playback
+    // of the selected route's steps (covered by their own tests).
+    match.cpu.Set(kOffOverdriveMeter, 0);
 
     for (size_t idx = 0; idx < combo->steps.size(); ++idx) {
         const ComboStep& step = combo->steps[idx];
@@ -229,8 +239,14 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
             ++stateChange;
             inAirJump = false;
             curActionTime = 8;
-            if (step.state.compare(0, 10, "NirvanaAtk") == 0) {
+            if (FighterPlan::IsPuppetStepState(step.state)) {
                 nirvanaBuf.SetAction(step.state.c_str(), 1, stateChange);
+                // The verifier guarantees the main character is actionable by
+                // the puppet's connect time; model the return to neutral only
+                // when a main-character follow-up actually follows.
+                if (idx + 1 < combo->steps.size()) {
+                    match.cpu.SetAction("CmnActStand", 1, stateChange);
+                }
             } else {
                 match.cpu.SetAction(step.state.c_str(), curActionTime, stateChange);
             }
@@ -266,6 +282,16 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
             curActionTime = 1;
             match.cpu.Set(kOffPosY, selfY);
             match.cpu.SetAction("CmnActStand", curActionTime, stateChange);
+        } else if (step.motion == "OD") {
+            // Overdrive activation: loader holds A+B+C+D until the game
+            // leaves the current move; harness models success as BurstDD.
+            if (!ExpectInput("overdrive activation press", match.Frame(),
+                             static_cast<uint16_t>(5 | kBtnBurstOD))) return false;
+            ++stateChange;
+            inAirJump = false;
+            curActionTime = 1;
+            match.cpu.Set(kOffPosY, selfY);
+            match.cpu.SetAction("BurstDD", curActionTime, stateChange);
         } else {
             std::vector<uint16_t> expected;
             if (step.motion == "22" && (g_cpuState[1].lastInput & kDirMask) == 2) {
@@ -285,8 +311,11 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
             ++stateChange;
             inAirJump = false;
             curActionTime = 10;
-            if (step.state.compare(0, 10, "NirvanaAtk") == 0) {
+            if (FighterPlan::IsPuppetStepState(step.state)) {
                 nirvanaBuf.SetAction(step.state.c_str(), 1, stateChange);
+                if (idx + 1 < combo->steps.size()) {
+                    match.cpu.SetAction("CmnActStand", 1, stateChange);
+                }
             } else {
                 match.cpu.SetAction(step.state.c_str(), curActionTime, stateChange);
             }
