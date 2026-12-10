@@ -30,7 +30,7 @@ M	Wolf_NmlAtkStop	6	0	0	999	4	64	120000	0	0	followup
 M	NmlAtkAIR5D	13	0	0	999	5	128	240000	0	0	air
 M	NmlAtkThrow	7	9	32	999	0	0	264000	0	344000
 M	Assault	14	28	51	0	5	16	112000	900	248000	mot:236
-M	LowAssault	19	22	43	-8	5	32	288000	900	80000	mot:236	low
+M	LowAssault	19	22	43	-8	5	32	288000	900	80000	mot:236	late:LowAssault2nd	low
 M	LowAssault2nd	19	22	43	-8	5	32	392000	900	176000	mot:236	low	followup
 M	MidAssault	21	24	49	-10	5	64	184000	1050	328000	mot:236
 M	AirAssault	13	0	0	999	5	32	224000	900	336000	air	mot:214

@@ -1208,6 +1208,8 @@ func verifyReproducibleCombo(
 		// 1. Strict BBScript cancel legality (zero whiff/stylish/guessed juggle cancels).
 		edgeKind := ""
 		landing := false
+		var late lateCancel
+		isLate := false
 		if next.puppet {
 			// Main character commands the puppet with a D-input buffered
 			// during the current move, or the puppet re-commands itself
@@ -1278,6 +1280,11 @@ func verifyReproducibleCombo(
 			}
 			explicit := listContains(cur.mv.HitOrBlockCancels, tok) || listContains(cur.mv.HitCancels, tok) ||
 				listContains(cur.mv.HitOrBlockCancels, baseTok) || listContains(cur.mv.HitCancels, baseTok)
+			if lc, ok := lateCancelOf(cur.mv, tok, baseTok); ok && !explicit {
+				// Late gatling (CancelEntryStart): legal, but the follow-up
+				// fires only once the entry opens; timed in the stun proof.
+				explicit, late, isLate = true, lc, true
+			}
 			switch {
 			case explicit:
 				edgeKind = "chain"
@@ -1341,6 +1348,11 @@ func verifyReproducibleCombo(
 			needStartup = next.startup
 		}
 		dt := extraFrames + needStartup
+		if isLate && extraFrames == 0 {
+			var need int
+			_, need = lateStunNeed(late, cur.startup, needStartup, margin)
+			dt, margin = need, 0
+		}
 		if next.puppet && cur.puppet {
 			// Puppet re-command: the next command can be buffered up to 4f
 			// before the puppet's previous attack ends.
@@ -1610,8 +1622,9 @@ func verifyReproducibleCombo(
 func buildReproSteps(index map[string]*reproMoveInfo, skillSeq []string) ([]ReproStep, bool) {
 	steps := make([]ReproStep, 0, len(skillSeq)-1)
 	prevMinFrame := 1
-	if first := index[skillSeq[0]]; first != nil {
-		prevMinFrame = first.minCancelFrame
+	prevInfo := index[skillSeq[0]]
+	if prevInfo != nil {
+		prevMinFrame = prevInfo.minCancelFrame
 	}
 	for i := 1; i < len(skillSeq); i++ {
 		tok := skillSeq[i]
@@ -1620,12 +1633,14 @@ func buildReproSteps(index map[string]*reproMoveInfo, skillSeq []string) ([]Repr
 			// follow-up press happens from neutral, so its minFrame resets.
 			steps = append(steps, ReproStep{State: "RapidCancel", Motion: "RC", Dir: 5, Button: 16 | 32 | 64, MinFrame: prevMinFrame})
 			prevMinFrame = 1
+			prevInfo = nil
 			continue
 		}
 		if tok == "OD" {
 			// Overdrive activation press (A+B+C+D) fired from the previous move.
 			steps = append(steps, ReproStep{State: "Overdrive", Motion: "OD", Dir: 5, Button: 240, MinFrame: prevMinFrame})
 			prevMinFrame = 1
+			prevInfo = nil
 			continue
 		}
 		if tok == "ShortDash" {
@@ -1633,16 +1648,19 @@ func buildReproSteps(index map[string]*reproMoveInfo, skillSeq []string) ([]Repr
 			// follow-up button is pressed during the dash, so minFrame resets.
 			steps = append(steps, ReproStep{State: "ShortDash", Motion: "66", Dir: 6, Button: 0, MinFrame: prevMinFrame})
 			prevMinFrame = 1
+			prevInfo = nil
 			continue
 		}
 		if tok == "FJump" {
 			steps = append(steps, ReproStep{State: "FJump", Motion: "J", Dir: 9, Button: 0, MinFrame: prevMinFrame})
 			prevMinFrame = 1
+			prevInfo = nil
 			continue
 		}
 		if tok == "FHighJump" {
 			steps = append(steps, ReproStep{State: "FHighJump", Motion: "HJ", Dir: 9, Button: 0, MinFrame: prevMinFrame})
 			prevMinFrame = 1
+			prevInfo = nil
 			continue
 		}
 		info := index[tok]
@@ -1667,14 +1685,22 @@ func buildReproSteps(index map[string]*reproMoveInfo, skillSeq []string) ([]Repr
 		if dir < 1 || dir > 9 {
 			dir = 5
 		}
+		minF := prevMinFrame
+		if prevInfo != nil {
+			if lc, ok := lateCancelOf(prevInfo.mv, tok, baseTokenOf(tok)); ok {
+				// Late gatling: press into the buffer just before the entry opens.
+				minF = max(minF, lateMinFrame(lc))
+			}
+		}
 		steps = append(steps, ReproStep{
 			State:    info.mv.StateName,
 			Motion:   info.mv.ExecMotion,
 			Dir:      dir,
 			Button:   btn,
-			MinFrame: prevMinFrame,
+			MinFrame: minF,
 		})
 		prevMinFrame = info.minCancelFrame
+		prevInfo = info
 	}
 	return steps, len(steps) > 0
 }
@@ -1819,6 +1845,11 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 				if index[t+"#WP"] != nil {
 					add(t + "#WP")
 				}
+			}
+		}
+		for _, t := range lateCancelTargets(cur.mv.LateCancels) {
+			if ni := index[t]; ni != nil && !ni.puppet && ni.mv.Kind.IsAir() == inAir && ni.mv.HeatCost <= maxHeat {
+				add(t)
 			}
 		}
 		for _, t := range cur.mv.HitCancels {

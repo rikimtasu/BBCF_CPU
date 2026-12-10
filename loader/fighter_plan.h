@@ -38,6 +38,14 @@ struct FighterMove {
     std::string swordObject;
     std::vector<std::string> hitCancels;
     std::vector<std::string> blockCancels;
+    std::vector<std::string> lateCancels; // "late:" tag: CancelEntryStart targets
+
+    // A late gatling target may be pressed after the active window closes,
+    // as long as this move has not yet ended.
+    bool AllowsLate(const std::string& target, int frame) const {
+        return frame <= lastFrame &&
+            std::find(lateCancels.begin(), lateCancels.end(), target) != lateCancels.end();
+    }
 
     bool InRange(int x, int y = 0) const {
         return rangeUse == RangeUse::None ? x <= reach :
@@ -436,6 +444,16 @@ struct FighterPlan {
                     if (link == "proj") { m.isProj = true; continue; }
                     if (link == "hkd") { m.isHKD = true; continue; }
                     if (link == "followup") { m.isFollowup = true; continue; }
+                    if (link.compare(0, 5, "late:") == 0) {
+                        std::istringstream names(link.substr(5));
+                        std::string name;
+                        while (std::getline(names, name, ',')) {
+                            if (name.empty() || name.size() > 32) return false;
+                            m.lateCancels.push_back(name);
+                        }
+                        if (m.lateCancels.empty()) return false;
+                        continue;
+                    }
                     if (link.compare(0, 4, "mot:") == 0) {
                         m.motion = link.substr(4);
                         if (m.motion.empty() || m.motion.size() > 11) return false;
@@ -528,7 +546,7 @@ struct FighterPlan {
         // cannot actually perform. A combo is dropped (not fatal) when any
         // step has no move row, presses a different input than the row
         // registers, would be pressed after the previous move's active
-        // window closed, spends Heat the route does not account for, or
+        // window closed (unless it is a listed late gatling), spends Heat the route does not account for, or
         // carries per-step damage that does not sum to the route total.
         std::vector<GeneratedCombo> valid;
         valid.reserve(combos.size());
@@ -537,7 +555,8 @@ struct FighterPlan {
             const FighterMove* prev = Move(c.starter.c_str());
             int heatSum = 0;
             for (const auto& s : c.steps) {
-                if (prev && prev->lastActive > 0 && s.minFrame > prev->lastActive) ok = false;
+                if (prev && prev->lastActive > 0 && s.minFrame > prev->lastActive &&
+                    !prev->AllowsLate(s.state, s.minFrame)) ok = false;
                 if (s.motion == "J" || s.motion == "HJ") {
                     prev = nullptr;
                     continue;

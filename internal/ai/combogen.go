@@ -165,6 +165,8 @@ type GameMove struct {
 	HitOrBlockCancels []string
 	HitCancels        []string
 	WhiffCancels      []string
+	LateCancels       map[string]int  // CancelEntryStart target -> sprite frames elapsed before the entry opens
+	LateBuffered      map[string]bool // CancelBufferStart targets: a press made early fires on the entry frame
 	CanJumpCancel     bool
 	CanSpecialCancel  bool
 	CanSuperCancel    bool
@@ -638,6 +640,8 @@ type parsedStateMetrics struct {
 	HitOrBlockCancels     []string
 	HitCancels            []string
 	WhiffCancels          []string
+	LateCancels           map[string]int
+	LateBuffered          map[string]bool
 	CanJumpCancel         bool
 	SpecialCancelSet      bool
 	CanSpecialCancel      bool
@@ -1042,6 +1046,8 @@ func analyzeMoveState(
 	m.HitOrBlockCancels = pm.HitOrBlockCancels
 	m.HitCancels = pm.HitCancels
 	m.WhiffCancels = pm.WhiffCancels
+	m.LateCancels = pm.LateCancels
+	m.LateBuffered = pm.LateBuffered
 	m.CanJumpCancel = pm.CanJumpCancel
 
 	// Default Special/Super cancel rules in BBCF:
@@ -1252,6 +1258,19 @@ func parseStateRecursive(
 				}
 			}
 			lastEndedIfWasTaken = false
+			continue
+		}
+
+		// Late-gatling input buffer (Hakumen): CancelBufferStart lists are
+		// static target names inside upon/If-Else wrappers, so collect them
+		// before the upon tracking and branch skipping below.
+		if ins.Opcode == bbtools.OpCancelBufferStart && depth == 0 {
+			if target, ok := ins.PayloadStr32(0); ok && target != "" {
+				if pm.LateBuffered == nil {
+					pm.LateBuffered = map[string]bool{}
+				}
+				pm.LateBuffered[target] = true
+			}
 			continue
 		}
 
@@ -1545,6 +1564,17 @@ func parseStateRecursive(
 		case bbtools.OpAddFlexChain:
 			if target, ok := ins.PayloadStr32(0); ok && target != "" {
 				pm.WhiffCancels = appendUniqueStr(pm.WhiffCancels, target)
+			}
+		case bbtools.OpCancelEntryStart:
+			// Late gatling (Hakumen): the cancel into target opens only once
+			// the preceding sprites have elapsed, deep in recovery.
+			if target, ok := ins.PayloadStr32(0); ok && target != "" && depth == 0 {
+				if pm.LateCancels == nil {
+					pm.LateCancels = map[string]int{}
+				}
+				if _, seen := pm.LateCancels[target]; !seen {
+					pm.LateCancels[target] = pm.TotalFrames
+				}
 			}
 		case bbtools.OpHitOrBlockJumpCancel, bbtools.OpHitJumpCancel:
 			if v, ok := ins.PayloadI32(0); ok && v != 0 {
@@ -2229,6 +2259,11 @@ func buildCancelNeighbors(
 	for _, t := range cur.WhiffCancels {
 		if mv := db.Moves[t]; mv != nil && mv.Kind.IsAir() == inAir {
 			add(t, "chain", "", 140)
+		}
+	}
+	for _, t := range lateCancelTargets(cur.LateCancels) {
+		if mv := db.Moves[t]; mv != nil && mv.Kind.IsAir() == inAir {
+			add(t, "chain", "", 110)
 		}
 	}
 

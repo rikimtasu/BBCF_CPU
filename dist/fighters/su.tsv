@@ -1,7 +1,7 @@
 # M state startup lastActive lastFrame onBlock dir button reach damage reachY tags/cancels...
 # C starter target(0:standing,1:crouching,2:airborne) heat damage finisher hits stepDamage(csv) state:motion:dir:btn:minFrame...
 M	NmlAtk5A	8	12	18	3	5	16	232000	450	264000	antiair	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
-M	NmlAtk6A	16	0	0	-10	6	16	960000	800	0	proj
+M	NmlAtk6A	16	0	0	-10	6	16	960000	800	0	late:NmlAtk4D	proj
 M	NmlAtk2A	7	8	18	0	2	16	232000	300	104000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
 M	NmlAtk5B	9	14	30	-5	5	32	376000	770	208000	poke	antiair	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6D
 M	NmlAtk6B	18	37	47	4	6	32	344000	1600	272000	poke	antiair	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk4D	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6C	B:NmlAtk6D

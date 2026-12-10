@@ -14,13 +14,13 @@ M	NmlAtkAIR5A	6	0	0	999	5	16	152000	300	224000	air
 M	NmlAtkAIR5B	9	0	0	999	5	32	248000	500	336000	air
 M	NmlAtkAIR2B	14	0	0	999	2	32	128000	600	360000	air
 M	NmlAtkAIR5C	11	0	0	999	5	64	232000	700	208000	air
-M	NmlAtk5D	19	26	0	999	5	128	144000	800	200000
-M	NmlAtk2D	13	22	0	999	2	128	216000	800	400000
-M	NmlAtk4D	25	0	0	999	4	128	96000	1000	216000	hkd
-M	NmlAtkAIR5D	11	0	0	999	5	128	144000	900	168000	air
-M	NmlAtkAIR2D	15	0	0	999	2	128	152000	850	184000	air
+M	NmlAtk5D	19	26	0	999	5	128	144000	800	200000	late:Assault_Front,Assault_JumpYoko,Assault_StopYoko,Assault_TurnYoko
+M	NmlAtk2D	13	22	0	999	2	128	216000	800	400000	late:Assault_Front,Assault_JumpUe,Assault_StopUe,Assault_TurnUe
+M	NmlAtk4D	25	0	0	999	4	128	96000	1000	216000	late:Assault_Front,Assault_JumpYoko,Assault_StopYoko,Assault_TurnYokoC	hkd
+M	NmlAtkAIR5D	11	0	0	999	5	128	144000	900	168000	air	late:Assault_Front,Assault_JumpYoko,Assault_StopYoko,Assault_TurnYoko
+M	NmlAtkAIR2D	15	0	0	999	2	128	152000	850	184000	air	late:Assault_Front,Assault_JumpSita,Assault_StopSita,Assault_TurnSita
 M	NmlAtkAIR4D	8	0	0	999	4	128	64000	550	136000	air
-M	NmlAtkAIR8D	10	0	0	999	8	128	216000	930	400000	air
+M	NmlAtkAIR8D	10	0	0	999	8	128	216000	930	400000	air	late:Assault_Front,Assault_JumpUe,Assault_StopUe,Assault_TurnUe
 M	Mid_Jump	28	0	0	999	5	128	360000	0	0	mot:214
 M	Assault_JumpYoko	17	0	0	999	5	64	200000	0	0	air	followup
 M	Assault_JumpSita	17	0	0	999	5	64	200000	0	0	air	followup

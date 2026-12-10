@@ -2,16 +2,16 @@
 # C starter target(0:standing,1:crouching,2:airborne) heat damage finisher hits stepDamage(csv) state:motion:dir:btn:minFrame...
 M	SoshiteTokiwaUgokidasu	179	0	0	999	0	0	112000	100	0	heat:50
 M	NmlAtk5A	6	9	17	0	5	16	136000	300	256000	standing-only	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
-M	NmlAtk6A	10	13	0	-14	6	16	96000	770	352000	antiair
+M	NmlAtk6A	10	13	0	-14	6	16	96000	770	352000	late:Flying_Start2	antiair
 M	NmlAtk2A	6	8	17	0	2	16	136000	300	96000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
 M	NmlAtk5B	8	12	30	-6	5	32	240000	650	200000	poke	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
 M	NmlAtk6B	25	28	50	-7	6	32	136000	980	192000	overhead	hkd
 M	NmlAtk2B	9	14	38	-16	2	32	200000	500	64000	low	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
-M	NmlAtk5C	11	13	37	-10	5	64	160000	840	208000	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk5C	11	13	37	-10	5	64	160000	840	208000	late:AN_NmlAtk5CC	B:NmlAtk2C	B:NmlAtk3C	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
 M	AN_NmlAtk5CC	30	0	0	999	5	64	520000	1200	0	followup
 M	NmlAtk6C	21	35	69	-18	6	64	136000	1300	248000	low
 M	AN_NmlAtk6CC	36	0	0	999	5	64	240000	1200	0	followup	hkd
-M	NmlAtk2C	19	21	48	-11	2	64	296000	880	176000	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk2C	19	21	48	-11	2	64	296000	880	176000	late:AN_NmlAtk2CC	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
 M	AN_NmlAtk2CC	34	0	0	999	2	64	480000	1200	0	followup
 M	NmlAtk3C	14	22	55	-23	3	64	192000	900	88000	low
 M	NmlAtkAIR5D	60	0	0	999	5	128	112000	0	0	air
@@ -28,7 +28,7 @@ M	ShotLaser_Open	68	0	0	30	0	0	960000	1000	0	proj
 M	SpecialShot	15	0	0	999	5	64	1200000	2700	0	mot:41236	proj
 M	DrainThrow	13	15	55	999	5	64	184000	0	280000	mot:63214	cmdthrow
 M	Barrier_On	47	0	0	999	5	32	800000	0	0	mot:623
-M	AirAssault	14	0	0	999	5	32	88000	900	280000	air	mot:63214
+M	AirAssault	14	0	0	999	5	32	88000	900	280000	air	mot:63214	late:Flying_Start
 M	UltimateAssault	7	0	0	-17	5	32	136000	3300	328000	mot:236236	heat:50	invuln
 M	UltimateAssault_OD	7	0	0	-17	0	0	136000	4300	328000	heat:50	invuln	hkd
 M	UltimateTimeStopThrow	7	0	0	999	5	64	200000	0	280000	mot:214214	heat:50	cmdthrow

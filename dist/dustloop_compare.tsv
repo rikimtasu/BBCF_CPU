@@ -3,8 +3,8 @@ am	A	1586	3328	47%	2A/5A(1) > 5B(n) > 5C(n) > 6C(1) > 236D~A > microdash 5B > 5C
 am	B	1652	4320	38%	5B(n) > 5C > 6C(1) > 236D~A > microdash 5B > 5C > 6C(1) > 236D~D > 2B > 5B(n) > 4C > 6C > 236A > sideswap j.C(1) > j.6C > j.2B > j.236A > j.2C(n) > j.236C
 ar	A	3009	0	-	
 ar	B	3839	0	-	
-az	A	0	2795	-	Crouching Hit 5A > 5B > 3C~22C, 5C > 236C~6C > 236D/214D
-az	B	2106	0	-	
+az	A	2047	2795	73%	Crouching Hit 5A > 5B > 3C~22C, 5C > 236C~6C > 236D/214D
+az	B	2357	0	-	
 bl	A	2083	1941	107%	2A > 2B > 5B > 5C > 2C > 623B
 bl	B	2198	3988	55%	5B cr. > 5C > 6C > jc > j.D > 623C~623D > 66A > 6C > jc > j.D > 623B
 bn	A	3305	3106	106%	5A > 5B > 2B > 6C > delay IAD > j.C > j.2C > j.236A > 665A > 5B > 6C > jc > j.D > Delay j.236C > 665C > 5D > jump > IAD j.2C
@@ -16,7 +16,7 @@ ce	B	3056	2911	104%	5B > 2C > 5D > 214B > 6C > jc > delay j.C > 6B > 6D
 es	A	2970	2599	114%	5AA/2AA > 5B > 5C > en623C > falling j.D > microdash 2B > 5B > 2C > 8j.C > delay j.D > 6C > dash 6C > 214[B] > 3C > Ender
 es	B	2570	3225	79%	5B > 5C > 6C > 6D > j.236A > air dash j.C > j.2BBB > 5B > 2C > jc > j.C > j.D
 ha	A	1149	1125	102%	2Ax2 > 6A > 6B
-ha	B	0	1475	-	2B > 2A > 6A > 6B
+ha	B	1675	1475	113%	2B > 2A > 6A > 6B
 hb	A	2309	2297	100%	5A > 5A > 5B.B > 6B.B > 6A - 665C > 6C(1) > j236A.dB - 66B > 6D > 4B > 6A > 3C > 214C
 hb	B	2172	3122	69%	5B > 5C > 6C(1) > j236A.dB > 66B > 6D > d.5C > 6C(1) > j236A.dB > 66B > 6D > 4B > 5C > 2C > 6C(1) > j236A.C
 hz	A	1887	2738	68%	2A > 5B > 5C > 214B~66B, 665B ▷ 5C > 2C > 4D~A > j.8D~D > j.C7 > j.214B
@@ -61,10 +61,10 @@ rm	A	1255	3619	34%	5A > 3C > 214C > Dash > 5C > 6C > Delay > 236C > Dash > 6C > 
 rm	B	1421	4736	30%	5B > (5C) > 3C > 214C > 665C > 6C > Delay > 236C > 214D > 66C > 236D > Forward Walk > 5C > 2D > (Delay) > 5D > 236B
 su	A	1958	0	-	
 su	B	1999	3873	51%	5B > 5C > 2C > 5D > 6D > 214B Lv1 > delay 5A > 5B > 2C > 6D > 236B > hjc > j.C(1) > jc > j.B > j.C > j.D
-tb	A	1643	1748	93%	(5AA) / (2AA) > 5BB > 5CC > 6BB > 236A~214B~22B
-tb	B	1900	3941	48%	5BB > 5CC > 236D~214B~(dl).22D, 6C > jc. > j.D > j.C ▷ 5C > 2CC > 9sjc. > j.BB > 9jc. > j.BCC > j.236A~j.214A
+tb	A	1763	1748	100%	(5AA) / (2AA) > 5BB > 5CC > 6BB > 236A~214B~22B
+tb	B	2050	3941	52%	5BB > 5CC > 236D~214B~(dl).22D, 6C > jc. > j.D > j.C ▷ 5C > 2CC > 9sjc. > j.BB > 9jc. > j.BCC > j.236A~j.214A
 tg	A	1504	2700	55%	5A > 5B > 3C > 236A > 5A > 5B > 5C > 623C, 22D
-tg	B	1853	3959	46%	5B > 5C > 41236D , low 6A > 236B , low 6A > 6C > 9jc j.2C , 3C > 623C , 22D
+tg	B	2129	3959	53%	5B > 5C > 41236D , low 6A > 236B , low 6A > 6C > 9jc j.2C , 3C > 623C , 22D
 tk	A	1626	0	-	
 tk	B	1876	0	-	
 tm	A	2139	0	-	

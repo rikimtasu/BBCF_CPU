@@ -34,9 +34,9 @@ M	RideAttackB	11	0	0	999	5	32	240000	800	344000	air	followup
 M	RideAttackC	17	0	0	999	5	64	168000	900	304000	air	followup
 M	RideAttackD	8	0	0	999	5	128	32000	1200	208000	air	followup	hkd
 M	AntiAir	59	0	0	999	5	128	240000	0	0	mot:623
-M	KantsuA	135	0	0	999	5	16	640000	0	0	mot:41236
-M	KantsuB	135	0	0	999	5	32	640000	0	0	mot:41236
-M	KantsuC	135	0	0	999	5	64	560000	0	0	mot:41236
+M	KantsuA	135	0	0	999	5	16	640000	0	0	mot:41236	late:KantsuD
+M	KantsuB	135	0	0	999	5	32	640000	0	0	mot:41236	late:KantsuD
+M	KantsuC	135	0	0	999	5	64	560000	0	0	mot:41236	late:KantsuD
 M	KantsuD	15	0	0	999	5	128	112000	0	0	followup
 M	RenchanB	46	0	0	999	5	32	960000	0	0	mot:214
 M	RenchanC	50	0	0	999	5	64	1200000	0	0	mot:214

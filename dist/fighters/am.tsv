@@ -27,7 +27,7 @@ M	NmlAtkAIR5D	13	0	0	999	5	128	224000	200	144000	air
 M	NmlAtkAIR2B	16	0	0	999	2	32	96000	700	152000	air
 M	NmlAtkAIR6D	17	0	0	999	6	128	296000	300	288000	air
 M	NmlAtkThrow	7	9	32	999	0	0	232000	0	304000
-M	Kamae	36	0	0	999	5	128	1160000	0	0	mot:236	antiair
+M	Kamae	36	0	0	999	5	128	1160000	0	0	mot:236	late:GroundDrill_A,GroundDrill_B,GroundDrill_C	antiair
 M	GroundDrill_A	20	0	0	999	5	16	232000	4700	80000	followup
 M	GroundDrill_B	20	0	0	999	5	32	232000	4700	80000	followup
 M	GroundDrill_C	20	0	0	999	5	64	232000	4700	80000	followup

@@ -313,6 +313,11 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 		if m.HeatCost > 0 {
 			fmt.Fprintf(&out, "\theat:%d", m.HeatCost)
 		}
+		if late := lateCancelTargets(m.LateCancels); len(late) > 0 {
+			// Late gatlings (CancelEntryStart) are pressed after the active
+			// window; readers only accept such steps for listed targets.
+			fmt.Fprintf(&out, "\tlate:%s", strings.Join(late, ","))
+		}
 		if use == "poke" && starter {
 			out.WriteString("\tpoke")
 		} else if use != "" && use != "poke" && btn != 0 && m.HeatCost == 0 && sm != nil && sm.VanillaRange != nil {

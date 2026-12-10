@@ -142,11 +142,13 @@ bool TestRosterPunishes(const std::string& code, const FighterPlan& plan, bool f
         const ComboStep& first = expectedCombo->steps.front();
         if (first.motion == "N") {
             const uint16_t want = RelDir(first.dir, facingRight) | static_cast<uint16_t>(first.button);
-            if (out == RelDir(first.dir, facingRight)) {
-                match.cpu.Set(kOffActionTime, opener->startup + 1);
+            if (out == RelDir(first.dir, facingRight) || out == 5) {
+                // Advance to the step's earliest press frame: startup+1 for a
+                // regular cancel, later for a late gatling (CancelEntryStart).
+                match.cpu.Set(kOffActionTime, (std::max)(opener->startup + 1, first.minFrame));
                 out = match.Frame();
             }
-            return ExpectInput("follow punish with generated combo normal", out, want);
+            return ExpectInput((code + ": follow punish with generated combo normal").c_str(), out, want);
         }
         for (int f = 0; f < 10; ++f) {
             if (first.motion == "J" || first.motion == "HJ") {

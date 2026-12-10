@@ -32,9 +32,9 @@ M	NmlAtkAIR5D	60	0	0	999	5	128	208000	700	296000	air
 M	NmlAtkThrow	7	9	32	999	0	0	200000	0	320000
 M	Syouryu	9	24	0	-42	5	64	152000	900	368000	mot:623	invuln
 M	Air_Syouryu	8	0	0	999	5	64	152000	900	368000	air	mot:623
-M	BunshinStepA	36	0	0	999	5	16	800000	0	0	mot:214
-M	BunshinStepB	42	0	0	999	5	32	800000	0	0	mot:214
-M	BunshinStepC	42	0	0	999	5	64	360000	0	0	mot:214
+M	BunshinStepA	36	0	0	999	5	16	800000	0	0	mot:214	late:DashStop,DashStraight,Pile Bunker,UpperRush1,Urmawari
+M	BunshinStepB	42	0	0	999	5	32	800000	0	0	mot:214	late:PowerDunk3
+M	BunshinStepC	42	0	0	999	5	64	360000	0	0	mot:214	late:PowerDunk3
 M	DashStop	12	0	0	999	5	16	240000	0	0	followup
 M	Urmawari	22	0	0	999	5	32	240000	0	0	followup
 M	DashUpper	12	0	0	999	5	64	152000	550	280000	followup
@@ -43,8 +43,8 @@ M	UpperBodyBlow	34	0	0	999	5	128	112000	700	240000	followup
 M	UpperChudan	15	0	0	999	5	16	112000	1000	320000	overhead	followup
 M	UpperGedan	11	0	0	999	5	32	192000	1000	72000	low	followup
 M	Pile Bunker	22	24	49	-9	5	32	112000	1200	168000	mot:236	invuln
-M	UpperRush1	9	0	0	999	5	64	200000	2750	320000	followup
-M	CreateEnergyBall	16	0	0	-5	5	16	256000	1050	0	mot:236	proj
+M	UpperRush1	9	0	0	999	5	64	200000	2750	320000	late:Pile Bunker,UpperBodyBlow,UpperChudan,UpperGedan	followup
+M	CreateEnergyBall	16	0	0	-5	5	16	256000	1050	0	mot:236	late:PunchShot	proj
 M	PunchShot	46	0	0	999	5	128	112000	800	168000	followup
 M	PowerDunk	51	0	0	999	5	128	152000	800	304000	air	followup
 M	PowerDunk3	51	0	0	999	5	128	136000	800	208000	air	followup	hkd

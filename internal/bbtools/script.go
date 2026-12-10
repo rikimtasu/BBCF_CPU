@@ -118,6 +118,8 @@ const (
 	OpStylishModeCancels         uint32 = 14049 // StylishModeCancels(from[32], to[32], cond, val)
 	OpAddFlexChain               uint32 = 14068 // WhiffCancel / AddFlexChain(name[32])
 	OpAddChain                   uint32 = 14069 // HitOrBlockCancel / AddChain(name[32])
+	OpCancelBufferStart          uint32 = 14070 // CancelBufferStart(name[32]) — late gatling input buffer
+	OpCancelEntryStart           uint32 = 14072 // CancelEntryStart(name[32]) — late gatling entry
 	OpHitOrBlockJumpCancel       uint32 = 14078 // HitOrBlockJumpCancel(bool)
 	OpHitOrBlockSpecCancel       uint32 = 14079 // HitOrBlockSpecialCancel(bool)
 	OpHitCancel                  uint32 = 14080 // HitCancel(name[32])

@@ -77,9 +77,16 @@ func TestOKISelection(t *testing.T) {
 }
 
 type exportedMove struct {
-	lastActive int
-	dir, btn   int
-	heat       int
+	lastActive, lastFrame int
+	dir, btn              int
+	heat                  int
+	late                  map[string]bool
+}
+
+// allowsLate reports whether state is a listed late gatling of mv that is
+// still pressed before mv's last frame.
+func (mv exportedMove) allowsLate(state string, frame int) bool {
+	return mv.late[state] && frame <= mv.lastFrame
 }
 
 func TestExportedFighterPlansValid(t *testing.T) {
@@ -101,10 +108,16 @@ func TestExportedFighterPlansValid(t *testing.T) {
 			}
 			mv := exportedMove{}
 			if _, e := fmt.Sscanf(strings.Join(f[2:11], " "), "%d %d %d %d %d %d %d %d %d",
-				new(int), &mv.lastActive, new(int), new(int), &mv.dir, &mv.btn, new(int), new(int), new(int)); e != nil {
+				new(int), &mv.lastActive, &mv.lastFrame, new(int), &mv.dir, &mv.btn, new(int), new(int), new(int)); e != nil {
 				t.Fatalf("%s: malformed M row %q", path, line)
 			}
 			for _, tag := range f[11:] {
+				if strings.HasPrefix(tag, "late:") {
+					mv.late = map[string]bool{}
+					for _, s := range strings.Split(strings.TrimPrefix(tag, "late:"), ",") {
+						mv.late[s] = true
+					}
+				}
 				if strings.HasPrefix(tag, "heat:") {
 					if n, e := strconv.Atoi(strings.TrimPrefix(tag, "heat:")); e == nil {
 						mv.heat = n
@@ -143,7 +156,7 @@ func TestExportedFighterPlansValid(t *testing.T) {
 					t.Fatalf("%s: malformed step %q", path, tok)
 				}
 				state, motion, dir, btn, minFrame := parts[0], parts[1], atoi(parts[2]), atoi(parts[3]), atoi(parts[4])
-				if prev.lastActive > 0 && minFrame > prev.lastActive {
+				if prev.lastActive > 0 && minFrame > prev.lastActive && !prev.allowsLate(state, minFrame) {
 					t.Fatalf("%s: %s step %s pressed at frame %d after previous active window %d", path, starter, state, minFrame, prev.lastActive)
 				}
 				if motion == "J" || motion == "HJ" {

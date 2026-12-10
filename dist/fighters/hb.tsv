@@ -32,8 +32,8 @@ M	Assault_C	14	22	0	-4	5	64	144000	600	224000	mot:214
 M	Assault_D	33	0	0	-13	5	128	144000	1200	352000	mot:214
 M	BunshinAssault_A	46	48	0	-1	5	16	192000	1000	272000	mot:214	overhead
 M	BunshinAssault_B	51	55	71	0	5	32	192000	1000	80000	mot:214	low
-M	FrontJump	29	0	0	999	5	16	440000	800	0	air	mot:236
-M	FrontJump_Air	25	0	0	999	5	16	440000	800	0	air	mot:236
+M	FrontJump	29	0	0	999	5	16	440000	800	0	air	mot:236	late:Derive_A,Derive_B,Derive_C,Derive_D
+M	FrontJump_Air	25	0	0	999	5	16	440000	800	0	air	mot:236	late:Derive_AirAssault,Derive_B,Derive_C,Derive_D
 M	Derive_A	36	0	0	999	5	16	240000	0	0	air	followup
 M	Derive_B	12	0	0	999	5	32	152000	1100	128000	air	followup
 M	Derive_C	6	0	0	999	5	64	176000	0	304000	cmdthrow	followup
