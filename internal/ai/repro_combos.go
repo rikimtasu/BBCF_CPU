@@ -41,6 +41,10 @@ type ReproCombo struct {
 	// airborne push component the verifier already charges to separation.
 	// Higher carry ends the opponent closer to the corner.
 	Carry int
+	// Counter is set when the route relies on the starter landing as a
+	// counter hit (extra starter stun). The loader only plays these when its
+	// counter-hit latch saw the opponent attacking at the confirm frame.
+	Counter bool
 }
 
 func isSupportedMotion(motion string) bool {
@@ -457,7 +461,7 @@ func VerifyReproducibleCombo(
 	target int,
 	maxHeat int,
 ) (int, int, bool) {
-	return verifyReproducibleCombo(db, index, skillSeq, target, maxHeat, nil)
+	return verifyReproducibleCombo(db, index, skillSeq, target, maxHeat, nil, false)
 }
 
 // verifyReproducibleCombo is VerifyReproducibleCombo plus the route's total
@@ -469,6 +473,7 @@ func verifyReproducibleCombo(
 	target int,
 	maxHeat int,
 	carryOut *int,
+	counter bool,
 ) (int, int, bool) {
 	if db == nil || len(skillSeq) < 2 {
 		return 0, 0, false
@@ -490,6 +495,17 @@ func verifyReproducibleCombo(
 	}
 	if target == 2 && first.reachMaxY < 120000 {
 		return 0, 0, false
+	}
+	if counter {
+		// Counter hit: the starter lands on an opponent in startup/active, so
+		// only this hit gets BBCF's CH stun bonus (grounded hitstun or, when
+		// the hit launches, the air untechable bonus). Follow-ups are normal.
+		mv := *first.mv
+		mv.Hitstun = max(mv.Hitstun, mv.CounterHitstun)
+		mv.AirUntechable = max(mv.AirUntechable, mv.CounterAirUntechable)
+		info := *first
+		info.mv = &mv
+		first = &info
 	}
 
 	const gravityDefault = 2200
@@ -1252,7 +1268,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 		return out
 	}
 
-	searchBest := func(starter string, target int, maxHeat int, allowPuppet bool, allowOD bool) *ReproCombo {
+	searchBest := func(starter string, target int, maxHeat int, allowPuppet bool, allowOD bool, counter bool) *ReproCombo {
 		type node struct {
 			seq      []string
 			inAir    bool
@@ -1303,7 +1319,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 					candSeq = append(candSeq, ext...)
 
 					var carry int
-					dmg, hits, ok := verifyReproducibleCombo(db, index, candSeq, target, maxHeat, &carry)
+					dmg, hits, ok := verifyReproducibleCombo(db, index, candSeq, target, maxHeat, &carry, counter)
 					if !ok {
 						continue
 					}
@@ -1453,7 +1469,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 		}
 		// Final independent verification gate before accepting.
 		var chosenCarry int
-		dmg, hits, ok := verifyReproducibleCombo(db, index, chosen.seq, target, maxHeat, &chosenCarry)
+		dmg, hits, ok := verifyReproducibleCombo(db, index, chosen.seq, target, maxHeat, &chosenCarry, counter)
 		if !ok {
 			return nil
 		}
@@ -1537,6 +1553,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			Finisher:   finisher,
 			StepDamage: stepDamage,
 			Carry:      chosenCarry,
+			Counter:    counter,
 		}
 	}
 
@@ -1555,10 +1572,10 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			// per Heat class when it out-damages the main-character-only
 			// route; the loader falls back to the plain route whenever the
 			// puppet is not in position.
-			r0 := searchBest(st, target, 0, false, false)
+			r0 := searchBest(st, target, 0, false, false, false)
 			var r0p *ReproCombo
 			if hasPuppet {
-				r0p = searchBest(st, target, 0, true, false)
+				r0p = searchBest(st, target, 0, true, false, false)
 			}
 			bestFree := 0
 			if r0 != nil {
@@ -1577,7 +1594,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			if r0 != nil {
 				carlFree = r0.Damage
 			}
-			r25 := searchBest(st, target, 25, false, false)
+			r25 := searchBest(st, target, 25, false, false, false)
 			if r25 != nil && r25.Heat > 0 && (carlFree == 0 || r25.Damage >= carlFree+180) {
 				results = append(results, *r25)
 			} else {
@@ -1588,22 +1605,45 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 					(r25 == nil || (r.Heat > r25.Heat && r.Damage > r25.Damage)) &&
 					(freeDmg == 0 || r.Damage > freeDmg)
 			}
-			r50 := searchBest(st, target, 50, false, false)
+			r50 := searchBest(st, target, 50, false, false, false)
+			best50 := 0
 			if accept50(r50, carlFree) {
 				results = append(results, *r50)
+				best50 = r50.Damage
 			}
 			if hasPuppet {
-				r50p := searchBest(st, target, 50, true, false)
+				r50p := searchBest(st, target, 50, true, false, false)
 				if accept50(r50p, bestFree) && (r50 == nil || r50p.Damage > r50.Damage) {
 					results = append(results, *r50p)
+					best50 = max(best50, r50p.Damage)
 				}
 			}
 			// OD variant: Overdrive activation into a (possibly OD-only)
 			// Distortion Drive at boosted damage. The loader selects it only
 			// with a sufficiently full OD gauge.
-			r50od := searchBest(st, target, 50, false, true)
+			r50od := searchBest(st, target, 50, false, true, false)
 			if accept50(r50od, bestFree) && (r50 == nil || r50od.Damage > r50.Damage) {
 				results = append(results, *r50od)
+				best50 = max(best50, r50od.Damage)
+			}
+			// Counter-hit variants: the same search with the starter's CH
+			// stun. Emitted only when the extra starter stun buys a strictly
+			// stronger route than the best normal-hit route of its Heat class,
+			// so the block stays a real gain. The loader plays them only when
+			// its counter-hit latch saw the opponent attacking at confirm.
+			chFree := searchBest(st, target, 0, false, false, true)
+			if hasPuppet {
+				if chp := searchBest(st, target, 0, true, false, true); chp != nil &&
+					(chFree == nil || chp.Damage > chFree.Damage) {
+					chFree = chp
+				}
+			}
+			if chFree != nil && chFree.Damage > bestFree {
+				results = append(results, *chFree)
+			}
+			if ch50 := searchBest(st, target, 50, false, false, true); ch50 != nil &&
+				ch50.Damage > best50 && ch50.Damage > bestFree {
+				results = append(results, *ch50)
 			}
 		}
 	}

@@ -55,7 +55,11 @@ const (
 	OpStagger              uint32 = 9130
 	OpCrumple              uint32 = 9142
 	OpHitstun              uint32 = 9154
+	OpCHHitstun            uint32 = 9156 // CHHitstun(i): counter-hit hitstun override
+	OpCHHitstunReset       uint32 = 9157
 	OpAirUntechableTime    uint32 = 9166
+	OpCHAirUntechableTime  uint32 = 9168 // CHAirUntechableTime(i): counter-hit untechable override
+	OpCHAirUntechableReset uint32 = 9169
 	OpWallbounce           uint32 = 9178
 	OpGroundbounce         uint32 = 9190
 	OpPushback             uint32 = 9214

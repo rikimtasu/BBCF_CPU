@@ -56,6 +56,9 @@ struct GeneratedCombo {
     std::vector<int> stepDamage;  // exact simulated damage per step index (0 for jumps)
     std::vector<ComboStep> steps;
     int carry = 0;  // total opponent displacement toward the corner (internal units)
+    // True when the route's plan needs the starter to land as a counter hit
+    // (extra starter stun). Only selectable once the counter latch fired.
+    bool counter = false;
 
     // Opponent HP is sampled after the starter hits. Older plans and puppet
     // starters may lack its per-step damage; use the move table in that case.
@@ -78,10 +81,12 @@ struct FighterPlan {
     // Picks the route that pays off most. Routes are kept as a ladder per (starter, target):
     // one free route, plus a 50 Heat route only when it deals strictly more damage. Meter is
     // therefore reserved for routes that actually cash it in.
-    const GeneratedCombo* Combo(const std::string& starter, int target, int heat) const {
+    const GeneratedCombo* Combo(const std::string& starter, int target, int heat,
+                                bool allowCounter = true) const {
         const GeneratedCombo* best = nullptr;
         for (const auto& c : combos) {
             if (c.starter != starter || c.target != target || c.heat * 100 > heat) continue;
+            if (!allowCounter && c.counter) continue;
             if (!best || c.heat > best->heat || (c.heat == best->heat && c.damage > best->damage)) {
                 best = &c;
             }
@@ -102,6 +107,7 @@ struct FighterPlan {
         const GeneratedCombo* best = nullptr;
         int bestResidual = 0;
         for (const auto& c : combos) {
+            if (c.counter) continue;
             if (c.starter != route.finisher || c.target != route.target || c.heat * 100 > budget) continue;
             if (c.steps.size() * 2 < route.steps.size()) continue;  // never shorten a long route
             const int residual = c.damage - dropped;
@@ -139,6 +145,8 @@ struct FighterPlan {
         return false;
     }
 
+    static bool RouteUsesCounter(const GeneratedCombo& c) { return c.counter; }
+
     // Smart resource-aware combo selector: avoids wasting 25/50 Heat when a meterless route is
     // already lethal (unless the Heat spend pushes Active Flow to activation), while aggressively
     // cashing in Heat for kills, Active Flow generation (+20p per Heat%), and high-damage conversions.
@@ -146,9 +154,11 @@ struct FighterPlan {
     // in position); otherwise the main-character fallback route of the same class is used.
     const GeneratedCombo* SelectCombo(const std::string& starter, int target, int heat, int enemyHP,
                                       bool buildingFlow, bool flowActive, int flowPoints,
-                                      bool lowHPFlowBoost, bool puppetReady, bool odReady) const {
-        const auto eligible = [puppetReady, odReady](const GeneratedCombo& c) {
-            return (puppetReady || !RouteUsesPuppet(c)) && (odReady || !RouteUsesOD(c));
+                                      bool lowHPFlowBoost, bool puppetReady, bool odReady,
+                                      bool counterHit) const {
+        const auto eligible = [puppetReady, odReady, counterHit](const GeneratedCombo& c) {
+            return (puppetReady || !RouteUsesPuppet(c)) && (odReady || !RouteUsesOD(c)) &&
+                   (counterHit || !RouteUsesCounter(c));
         };
         const GeneratedCombo* bestFree = nullptr;
         const GeneratedCombo* bestPaid = nullptr;
@@ -216,7 +226,9 @@ struct FighterPlan {
         for (const auto& entry : moves) {
             const FighterMove& m = entry.second;
             if (m.isAir || m.isFollowup || !m.button || m.motion != "N" || m.heat != 0 || m.startup > availableFrames) continue;
-            const auto* c = Combo(m.state, crouching, heat);
+            // Opener scoring must not assume a counter hit; CH routes are only
+            // reachable through SelectCombo's counter latch.
+            const auto* c = Combo(m.state, crouching, heat, false);
             if (crouching && m.whiffsCrouching && !c) continue;
             const bool atTip = m.preferredPoke && distance >= m.reach * 3 / 4;
             if (neutral && (m.onBlock < (atTip ? -12 : -9) || (m.onBlock == 999 && !c))) continue;
@@ -470,6 +482,10 @@ struct FighterPlan {
                     if (stepTok.empty()) continue;
                     if (stepTok.compare(0, 6, "carry:") == 0) {
                         try { c.carry = std::stoi(stepTok.substr(6)); } catch (...) { c.carry = 0; }
+                        continue;
+                    }
+                    if (stepTok == "ch") {
+                        c.counter = true;
                         continue;
                     }
                     ComboStep s{};

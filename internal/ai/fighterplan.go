@@ -391,6 +391,9 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 			fmt.Fprintf(&out, "\t%s", formatReproStep(step))
 		}
 		fmt.Fprintf(&out, "\tcarry:%d", c.Carry)
+		if c.Counter {
+			out.WriteString("\tch")
+		}
 		out.WriteByte('\n')
 		count++
 	}

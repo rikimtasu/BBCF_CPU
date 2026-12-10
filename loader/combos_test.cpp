@@ -110,13 +110,20 @@ bool TestRosterPunishes(const std::string& code, const FighterPlan& plan, bool f
     match.opponent.Set(kOffHitboxCount, 1);
     match.Frame();
     match.opponent.Set(kOffHitboxCount, 0);
-    match.opponent.Set(kOffActionTime, 32);
+    const auto* opener = plan.Starter(100000, 24, false, 0, false);
+    if (!opener) return false;
+    // The punishment usually lands during the blocked move's recovery. A few
+    // starters only have a counter-hit route at Heat 0; for those, keep the
+    // opponent inside 6B's startup so the counter latch arms.
+    const auto* expectedCombo = plan.Combo(opener->state, 0, 0, false);
+    const auto* counterCombo = expectedCombo ? nullptr : plan.Combo(opener->state, 0, 0, true);
+    if (!expectedCombo && counterCombo && counterCombo->counter) expectedCombo = counterCombo;
+    match.opponent.Set(kOffActionTime, (counterCombo && counterCombo->counter) ? 13 : 32);
     match.cpu.Set(kOffBlockstun, 0);
     const uint16_t input = match.Frame();
-    const auto* opener = plan.Starter(100000, 24, false, 0, false);
-    if (!opener || !ExpectInput("punish before recovery ends", input, RelDir(opener->dir, facingRight) | opener->button)) return false;
+    if (!ExpectInput((code + ": punish before recovery ends").c_str(), input,
+                     RelDir(opener->dir, facingRight) | opener->button)) return false;
 
-    const auto* expectedCombo = plan.Combo(opener->state, 0, 0);
     match.cpu.SetAction(opener->state.c_str(), opener->startup, 2);
     match.opponent.SetAction("CmnActDamageLv3", 1, 2);
     match.opponent.Set(kOffHitstun, 24);
@@ -180,9 +187,15 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
     match.opponent.SetAction(
         combo->target == 2 ? "CmnActJumpDown" : (combo->target == 1 ? "CmnActCrouch" : "CmnActStand"),
         7, 1);
+    if (combo->counter) {
+        // CH routes are only selectable when the starter lands on an opponent
+        // inside an attack's startup/active: arm the latch with Azrael 6B.
+        strcpy_s(reinterpret_cast<char*>(match.opponent.data + kOffCharAbbr), 4, "az");
+    }
 
     // Must not start combo before starter hits.
     for (int tick = 0; tick < opener->startup; ++tick) {
+        if (combo->counter) match.opponent.SetAction("NmlAtk6B", 6, 1);
         match.cpu.Set(kOffActionTime, tick);
         match.Frame();
         if (g_cpuState[1].activeCombo) {
@@ -1622,6 +1635,54 @@ bool TestNuSwordDrop(int slot) {
     return ok;
 }
 
+// Counter-hit support: the latch window (startup+active only, never recovery),
+// and SelectCombo's refusal to play CH routes unless the latch fired.
+bool TestCounterLatchWindow() {
+    FighterPlan plan;
+    FighterMove mv;
+    mv.state = "NmlAtk6B";
+    mv.motion = "N";
+    mv.button = 2;
+    mv.startup = 13;
+    mv.lastActive = 3;
+    plan.moves["NmlAtk6B"] = mv;
+
+    bool ok = true;
+    ok &= EnemyCounterableAtConfirm(&plan, "NmlAtk6B", 1);
+    ok &= EnemyCounterableAtConfirm(&plan, "NmlAtk6B", 13);
+    ok &= EnemyCounterableAtConfirm(&plan, "NmlAtk6B", 16);
+    ok &= !EnemyCounterableAtConfirm(&plan, "NmlAtk6B", 17);   // recovery
+    ok &= !EnemyCounterableAtConfirm(&plan, "CmnActStand", 5); // not an attack
+    ok &= !EnemyCounterableAtConfirm(&plan, "UnknownMove", 5);
+    ok &= !EnemyCounterableAtConfirm(nullptr, "NmlAtk6B", 5);
+    ok &= !EnemyCounterableAtConfirm(&plan, "", 5);
+
+    GeneratedCombo plain;
+    plain.starter = "NmlAtk6B";
+    plain.damage = 1000;
+    plain.hits = 1;
+    plain.finisher = "NmlAtk5A";
+    ComboStep s{};
+    s.state = "NmlAtk5A";
+    s.motion = "N";
+    s.dir = 5;
+    s.button = 1;
+    s.minFrame = 1;
+    plain.steps.push_back(s);
+    GeneratedCombo ch = plain;
+    ch.damage = 1500;
+    ch.counter = true;
+    plan.combos = {plain, ch};
+
+    const auto* withoutCounter = plan.SelectCombo("NmlAtk6B", 0, 0, 100000, false, false, 0, false,
+                                                 false, true, false);
+    const auto* withCounter = plan.SelectCombo("NmlAtk6B", 0, 0, 100000, false, false, 0, false,
+                                               false, true, true);
+    ok &= withoutCounter == &plan.combos[0];
+    ok &= withCounter == &plan.combos[1];
+    return ok;
+}
+
 } // namespace
 
 int wmain(int argc, wchar_t** argv) {
@@ -1639,6 +1700,7 @@ int wmain(int argc, wchar_t** argv) {
         printf("CPU-vs-CPU P%d: super reads, priority roster and Nu sword confirms: %s\n", slot + 1, duelOK ? "PASS" : "FAIL");
         ok &= duelOK;
     }
+    ok &= TestCounterLatchWindow();
     ok &= TestCanonicalComboDirections();
     ok &= TestRosterConversions();
     ok &= TestComboGuards();

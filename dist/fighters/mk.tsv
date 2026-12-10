@@ -80,8 +80,12 @@ C	NmlAtk2A	2	50	4070	Pile Bunker	8	300,276,588,1440,0,977,489	NmlAtk5A:N:5:16:5	
 C	NmlAtk2A	2	50	4113	ShinSyouryu1_OD	7	300,276,588,1440,732,0,777	NmlAtk5A:N:5:16:5	NmlAtk5C:N:5:64:4	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:270331
 C	NmlAtk5B	0	0	1106	NmlAtk2B	2	600,506	NmlAtk2B:N:2:32:8	carry:50000
 C	NmlAtk5B	0	50	1862	ShinSyouryu1	3	600,506,756	NmlAtk2B:N:2:32:8	ShinSyouryu1:236236:5:128:8	carry:92000
+C	NmlAtk5B	0	0	3272	Pile Bunker	4	600,1760,912	NmlAtk2C:N:2:64:8	Pile Bunker:236:5:32:21	carry:83333	ch
+C	NmlAtk5B	0	50	4206	Pile Bunker	6	600,1760,0,1224,622	NmlAtk2C:N:2:64:8	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:116666	ch
 C	NmlAtk5B	1	0	1106	NmlAtk2B	2	600,506	NmlAtk2B:N:2:32:8	carry:50000
 C	NmlAtk5B	1	50	1862	ShinSyouryu1	3	600,506,756	NmlAtk2B:N:2:32:8	ShinSyouryu1:236236:5:128:8	carry:92000
+C	NmlAtk5B	1	0	3272	Pile Bunker	4	600,1760,912	NmlAtk2C:N:2:64:8	Pile Bunker:236:5:32:21	carry:83333	ch
+C	NmlAtk5B	1	50	4206	Pile Bunker	6	600,1760,0,1224,622	NmlAtk2C:N:2:64:8	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:116666	ch
 C	NmlAtk5B	2	0	3716	Pile Bunker	7	600,644,1170,867,435	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:80665
 C	NmlAtk5B	2	50	4151	Pile Bunker	9	600,644,1170,867,0,582,288	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:113998
 C	NmlAtk5B	2	50	4180	ShinSyouryu1_OD	8	600,644,1170,867,435,0,464	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:280665
@@ -98,9 +102,13 @@ C	NmlAtk2B	1	50	1726	ShinSyouryu1	3	550,496,680	NmlAtk5B:N:5:32:8	ShinSyouryu1:2
 C	NmlAtk5C	0	0	2536	Pile Bunker	3	700,828,1008	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	carry:132666
 C	NmlAtk5C	0	50	2664	Pile Bunker	4	700,0,547,642,775	RapidCancel:RC:5:112:7	NmlAtk5C:N:5:64:1	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	carry:148666
 C	NmlAtk5C	0	50	3630	ShinSyouryu1_OD	4	700,828,1008,0,1094	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:332666
+C	NmlAtk5C	0	0	3372	Pile Bunker	4	700,1760,912	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:49333	ch
+C	NmlAtk5C	0	50	4562	Pile Bunker	7	700,1760,0,456,1096,550	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk5B:N:5:32:1	NmlAtk2C:N:2:64:8	Pile Bunker:236:5:32:21	carry:105999	ch
 C	NmlAtk5C	1	0	2536	Pile Bunker	3	700,828,1008	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	carry:132666
 C	NmlAtk5C	1	50	2664	Pile Bunker	4	700,0,547,642,775	RapidCancel:RC:5:112:7	NmlAtk5C:N:5:64:1	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	carry:148666
 C	NmlAtk5C	1	50	3630	ShinSyouryu1_OD	4	700,828,1008,0,1094	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:332666
+C	NmlAtk5C	1	0	3372	Pile Bunker	4	700,1760,912	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:49333	ch
+C	NmlAtk5C	1	50	4562	Pile Bunker	7	700,1760,0,456,1096,550	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk5B:N:5:32:1	NmlAtk2C:N:2:64:8	Pile Bunker:236:5:32:21	carry:105999	ch
 C	NmlAtk5C	2	0	2536	Pile Bunker	3	700,828,1008	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	carry:123332
 C	NmlAtk5C	2	50	3652	Pile Bunker	6	700,0,276,504,1440,732	RapidCancel:RC:5:112:7	NmlAtk2A:N:2:16:1	NmlAtk5B:N:5:32:5	NmlAtk2C:N:2:64:8	Pile Bunker:236:5:32:21	carry:84332
 C	NmlAtk6C	0	0	2004	Pile Bunker	2	900,1104	Pile Bunker:236:5:32:13	carry:116666

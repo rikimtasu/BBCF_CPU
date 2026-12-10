@@ -58,9 +58,11 @@ C	NmlAtk2A	2	50	7734	UltimateShot_OD	18	300,736,672,1460,0,4566	NmlAtk5B:N:5:32:
 C	NmlAtk5B	0	0	4306	RushAssault	10	800,736,781,684,1305	NmlAtk5C:N:5:64:7	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	RushAssault:22:5:64:12	carry:160666
 C	NmlAtk5B	0	50	5245	UltimateAntiAirShot	13	800,736,781,684,2244	NmlAtk5C:N:5:64:7	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	UltimateAntiAirShot:632146:5:128:12	carry:165333
 C	NmlAtk5B	0	50	7567	UltimateShot_OD	14	800,736,781,684,0,4566	NmlAtk5C:N:5:64:7	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	Overdrive:OD:5:240:12	UltimateShot_OD:632146:5:64:1	carry:165333
+C	NmlAtk5B	0	0	4349	RushAssault	11	800,855,806,0,480,483,925	NmlAtk2C:N:2:64:7	NmlAtk5D:N:5:128:16	ShortDash:66:6:0:16	NmlAtk5C:N:5:64:1	NmlAtk3C:N:3:64:9	RushAssault:22:5:64:12	carry:221466	ch
 C	NmlAtk5B	1	0	4306	RushAssault	10	800,736,781,684,1305	NmlAtk5C:N:5:64:7	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	RushAssault:22:5:64:12	carry:160666
 C	NmlAtk5B	1	50	5245	UltimateAntiAirShot	13	800,736,781,684,2244	NmlAtk5C:N:5:64:7	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	UltimateAntiAirShot:632146:5:128:12	carry:165333
 C	NmlAtk5B	1	50	7567	UltimateShot_OD	14	800,736,781,684,0,4566	NmlAtk5C:N:5:64:7	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	Overdrive:OD:5:240:12	UltimateShot_OD:632146:5:64:1	carry:165333
+C	NmlAtk5B	1	0	4349	RushAssault	11	800,855,806,0,480,483,925	NmlAtk2C:N:2:64:7	NmlAtk5D:N:5:128:16	ShortDash:66:6:0:16	NmlAtk5C:N:5:64:1	NmlAtk3C:N:3:64:9	RushAssault:22:5:64:12	carry:221466	ch
 C	NmlAtk5B	2	0	4304	Assault_2nd	10	800,855,806,0,180,322,385,383,242,331	NmlAtk2C:N:2:64:7	NmlAtk5D:N:5:128:16	ShortDash:66:6:0:16	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:6	NmlAtk5C:N:5:64:8	NmlAtk3C:N:3:64:9	Assault:214:5:32:12	Assault_2nd:N:5:64:16	carry:220998
 C	NmlAtk5B	2	50	5607	Assault_2nd	14	800,855,1615,0,228,408,488,486,307,420	NmlAtk2C:N:2:64:7	RushAssault:22:5:64:16	RapidCancel:RC:5:112:7	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:6	NmlAtk5C:N:5:64:8	NmlAtk3C:N:3:64:9	Assault:214:5:32:12	Assault_2nd:N:5:64:16	carry:164664
 C	NmlAtk5B	2	50	7567	UltimateShot_OD	14	800,736,781,684,0,4566	NmlAtk5C:N:5:64:7	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	Overdrive:OD:5:240:12	UltimateShot_OD:632146:5:64:1	carry:93332
@@ -76,9 +78,11 @@ C	NmlAtk6B	2	50	6442	UltimateShot_OD	11	840,529,0,5073	Assault:214:5:32:18	Overd
 C	NmlAtk2B	0	0	3755	RushAssault	9	600,662,703,615,1175	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	RushAssault:22:5:64:12	carry:160666
 C	NmlAtk2B	0	50	4597	UltimateAntiAirShot	12	600,662,703,615,2017	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	UltimateAntiAirShot:632146:5:128:12	carry:165333
 C	NmlAtk2B	0	50	6687	UltimateShot_OD	13	600,662,703,615,0,4107	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	Overdrive:OD:5:240:12	UltimateShot_OD:632146:5:64:1	carry:165333
+C	NmlAtk2B	0	0	3792	RushAssault	10	600,770,725,0,432,435,830	NmlAtk2C:N:2:64:8	NmlAtk5D:N:5:128:16	ShortDash:66:6:0:16	NmlAtk5C:N:5:64:1	NmlAtk3C:N:3:64:9	RushAssault:22:5:64:12	carry:221466	ch
 C	NmlAtk2B	1	0	3755	RushAssault	9	600,662,703,615,1175	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	RushAssault:22:5:64:12	carry:160666
 C	NmlAtk2B	1	50	4597	UltimateAntiAirShot	12	600,662,703,615,2017	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	UltimateAntiAirShot:632146:5:128:12	carry:165333
 C	NmlAtk2B	1	50	6687	UltimateShot_OD	13	600,662,703,615,0,4107	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	Overdrive:OD:5:240:12	UltimateShot_OD:632146:5:64:1	carry:165333
+C	NmlAtk2B	1	0	3792	RushAssault	10	600,770,725,0,432,435,830	NmlAtk2C:N:2:64:8	NmlAtk5D:N:5:128:16	ShortDash:66:6:0:16	NmlAtk5C:N:5:64:1	NmlAtk3C:N:3:64:9	RushAssault:22:5:64:12	carry:221466	ch
 C	NmlAtk5C	0	0	3871	RushAssault	8	800,855,756,1460	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	RushAssault:22:5:64:12	carry:118666
 C	NmlAtk5C	0	50	4971	Assault_2nd	11	800,1770,0,672,684,435,610	RushAssault:22:5:64:9	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk3C:N:3:64:7	Assault:214:5:32:12	Assault_2nd:N:5:64:16	carry:144666
 C	NmlAtk5C	0	50	7512	UltimateShot_OD	12	800,855,756,0,5101	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:16	Overdrive:OD:5:240:12	UltimateShot_OD:632146:5:64:1	carry:123333

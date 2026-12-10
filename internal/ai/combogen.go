@@ -102,27 +102,32 @@ type GameMove struct {
 	HasHitbox      bool
 
 	// Hit physics / juggle / stun properties
-	Hitstun             int
-	AirUntechable       int
-	GroundPushback      int
-	AirPushbackX        int
-	AirPushbackY        int
-	GravityOnHit        int
-	ForwardMoveX        int
-	GroundedHitReaction int
-	AirHitReaction      int
-	Wallbounce          bool
-	Groundbounce        bool
-	FreezeTime          int
-	Stagger             int
-	Crumple             int
-	HardKnockdown       bool
-	Restand             bool
-	IsLow               bool
-	IsOverhead          bool
-	IsInvuln            bool
-	IsLauncher          bool
-	AllowsJugglePickup  bool
+	Hitstun       int
+	AirUntechable int
+	// Counter-hit stun. BBCF adds a per-AttackLevel bonus on a counter hit
+	// (+4/+4/+4/+5/+5/+6 grounded hitstun, +11/+12/+12/+14/+15/+16 untechable);
+	// a move's CHHitstun / CHAirUntechableTime script op replaces the total.
+	CounterHitstun       int
+	CounterAirUntechable int
+	GroundPushback       int
+	AirPushbackX         int
+	AirPushbackY         int
+	GravityOnHit         int
+	ForwardMoveX         int
+	GroundedHitReaction  int
+	AirHitReaction       int
+	Wallbounce           bool
+	Groundbounce         bool
+	FreezeTime           int
+	Stagger              int
+	Crumple              int
+	HardKnockdown        bool
+	Restand              bool
+	IsLow                bool
+	IsOverhead           bool
+	IsInvuln             bool
+	IsLauncher           bool
+	AllowsJugglePickup   bool
 
 	// Exact BBScript cancel permissions
 	HitOrBlockCancels []string
@@ -551,6 +556,8 @@ type parsedStateMetrics struct {
 	HasHitbox         bool
 	Hitstun           int
 	AirUntechable     int
+	CHHitstun         int
+	CHAirUntechable   int
 	GroundPushback    int
 	AirPushbackX      int
 	AirPushbackY      int
@@ -710,6 +717,27 @@ func analyzeMoveState(
 	m.AirUntechable = pm.AirUntechable
 	if m.AirUntechable <= 0 {
 		m.AirUntechable = 16 + m.AttackLevel*4
+	}
+	// Counter-hit stun: BBCF's per-AttackLevel counter-hit bonus stacked on
+	// the normal stun, unless the move script overrides the CH total.
+	{
+		lvl := m.AttackLevel
+		if lvl < 0 {
+			lvl = 1
+		}
+		chGround := []int{4, 4, 4, 5, 5, 6}
+		chAir := []int{11, 12, 12, 14, 15, 16}
+		if lvl >= len(chGround) {
+			lvl = len(chGround) - 1
+		}
+		m.CounterHitstun = pm.CHHitstun
+		if m.CounterHitstun <= 0 {
+			m.CounterHitstun = m.Hitstun + chGround[lvl]
+		}
+		m.CounterAirUntechable = pm.CHAirUntechable
+		if m.CounterAirUntechable <= 0 {
+			m.CounterAirUntechable = m.AirUntechable + chAir[lvl]
+		}
 	}
 	m.GroundPushback = pm.GroundPushback
 	m.AirPushbackX = pm.AirPushbackX
@@ -1090,6 +1118,18 @@ func parseStateRecursive(
 			if v, ok := ins.PayloadI32(0); ok && v > pm.AirUntechable {
 				pm.AirUntechable = v
 			}
+		case bbtools.OpCHHitstun:
+			if v, ok := ins.PayloadI32(0); ok && v > pm.CHHitstun {
+				pm.CHHitstun = v
+			}
+		case bbtools.OpCHHitstunReset:
+			pm.CHHitstun = 0
+		case bbtools.OpCHAirUntechableTime:
+			if v, ok := ins.PayloadI32(0); ok && v > pm.CHAirUntechable {
+				pm.CHAirUntechable = v
+			}
+		case bbtools.OpCHAirUntechableReset:
+			pm.CHAirUntechable = 0
 		case bbtools.OpAirPushbackX:
 			if v, ok := ins.PayloadI32(0); ok {
 				pm.AirPushbackX = v
@@ -1366,6 +1406,12 @@ func parseStateRecursive(
 			if sub.AirUntechable > pm.AirUntechable {
 				pm.AirUntechable = sub.AirUntechable
 			}
+			if sub.CHHitstun > pm.CHHitstun {
+				pm.CHHitstun = sub.CHHitstun
+			}
+			if sub.CHAirUntechable > pm.CHAirUntechable {
+				pm.CHAirUntechable = sub.CHAirUntechable
+			}
 			if sub.AirPushbackY > pm.AirPushbackY {
 				pm.AirPushbackY = sub.AirPushbackY
 			}
@@ -1421,6 +1467,12 @@ func parseStateRecursive(
 				}
 				if sub.AirUntechable > pm.AirUntechable {
 					pm.AirUntechable = sub.AirUntechable
+				}
+				if sub.CHHitstun > pm.CHHitstun {
+					pm.CHHitstun = sub.CHHitstun
+				}
+				if sub.CHAirUntechable > pm.CHAirUntechable {
+					pm.CHAirUntechable = sub.CHAirUntechable
 				}
 				if sub.AirPushbackY > pm.AirPushbackY {
 					pm.AirPushbackY = sub.AirPushbackY

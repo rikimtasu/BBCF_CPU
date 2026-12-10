@@ -135,7 +135,7 @@ func TestExportedFighterPlansValid(t *testing.T) {
 			}
 			heatSum := 0
 			for _, tok := range f[8:] {
-				if strings.HasPrefix(tok, "carry:") {
+				if strings.HasPrefix(tok, "carry:") || tok == "ch" {
 					continue
 				}
 				parts := strings.Split(tok, ":")

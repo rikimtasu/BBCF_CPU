@@ -55,6 +55,7 @@ M	UltimateAssaultOD_nama	17	0	0	-26	0	0	480000	0	0	heat:50
 C	NmlAtk5A	0	50	4480	UltimateJump	4	0,4480	UltimateJump:236:5:128:5	carry:24000
 C	NmlAtk5A	1	50	4480	UltimateJump	4	0,4480	UltimateJump:236:5:128:5	carry:24000
 C	NmlAtk5A	2	50	4480	UltimateJump	4	0,4480	UltimateJump:236:5:128:5	carry:14000
+C	NmlAtk5A	2	0	1967	NmlAtkAIR5C	4	300,0,255,750,662	FJump:J:9:0:5	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:8	carry:67666	ch
 C	NmlAtk2A	0	0	1531	NmlAtkAIR5C	4	300,437,0,381,413	NmlAtk2B:N:2:32:6	FJump:J:9:0:9	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:8	carry:60666
 C	NmlAtk2A	0	50	3613	UltimateJump	5	300,3313	UltimateJump:236:5:128:6	carry:24000
 C	NmlAtk2A	0	50	5251	UltimateJumpOD	13	300,437,0,4514	NmlAtk2B:N:2:32:6	Overdrive:OD:5:240:9	UltimateJumpOD:236:5:128:1	carry:37333

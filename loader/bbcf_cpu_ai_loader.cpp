@@ -244,6 +244,11 @@ struct CpuTacticalState {
     bool enemyWasCrouching = false;
     int lastEnemyActionTime = 0;
     int enemyMoveFrame = 0;
+    // Opponent action as of the previous frame. If the starter's hit
+    // registers this frame, the previous frame is the pre-hit state that
+    // decides whether the hit was a counter hit.
+    char prevFrameEnemyAct[32] = {};
+    int prevFrameEnemyActTime = 0;
     int framesOutOfBlock = 0;
 
     const FighterPlan* fighterPlan = nullptr;
@@ -685,6 +690,16 @@ const RuntimeCharTactics* FindCharTactics(const char* abbr) {
     return nullptr;
 }
 
+// A starter is a counter hit when the remembered enemy action is an attack
+// still inside its startup+active window. Recovery hits are not counters and
+// moves missing from the plan are never assumed counterable.
+bool EnemyCounterableAtConfirm(const FighterPlan* plan, const std::string& act, int actTime) {
+    if (!plan || act.empty()) return false;
+    const FighterMove* mv = plan->Move(act.c_str());
+    if (!mv || mv->button == 0 || mv->startup <= 0) return false;
+    return actTime > 0 && actTime <= mv->startup + mv->lastActive;
+}
+
 const FighterPlan* FindFighterPlan(const char* abbr) {
     if (!abbr || !abbr[0]) return nullptr;
     auto it = g_fighterPlans.find(abbr);
@@ -1026,6 +1041,12 @@ uint16_t EnhanceCpuInput(
     const FighterPlan* enemyPlan = FindFighterPlan(enemyAbbr);
     const FighterMove* enemyMove = enemyPlan ? enemyPlan->Move(enemyAct) : nullptr;
     const FighterMove* selfMove = selfPlan ? selfPlan->Move(selfAct) : nullptr;
+
+    // Latch the opponent's pre-hit action; SelectCombo uses it on confirm.
+    const std::string prevFrameEnemyAct(st.prevFrameEnemyAct);
+    const int prevFrameEnemyActTime = st.prevFrameEnemyActTime;
+    if (enemyAct) strncpy_s(st.prevFrameEnemyAct, enemyAct, _TRUNCATE);
+    st.prevFrameEnemyActTime = enemyActionTime;
     const RuntimeCharTactics* selfCT = FindCharTactics(selfAbbr);
     const char* hitCredit = reinterpret_cast<const char*>(enemy + kOffHitByAction);
 
@@ -1564,9 +1585,10 @@ uint16_t EnhanceCpuInput(
         if (!st.activeCombo && st.startedGrounded && selfMove && st.confirmedThisAction) {
             int target = st.startedVsAir ? 2 : static_cast<int>(st.startedVsCrouch);
             if (target == 1 && selfMove->whiffsCrouching) target = 0;
+            const bool counterHit = EnemyCounterableAtConfirm(enemyPlan, prevFrameEnemyAct, prevFrameEnemyActTime);
             st.activeCombo = selfPlan->SelectCombo(
                 selfMove->state, target, selfHeat, enemyHP, buildingFlow, flowActive, flowPoints, lowHPFlowBoost,
-                SelfPuppetReady(self, enemyX), selfOD >= 80000);
+                SelfPuppetReady(self, enemyX), selfOD >= 80000, counterHit);
             if (st.activeCombo) {
                 st.comboStepIdx = 0;
                 st.comboDealtDamage = (st.activeCombo->stepDamage.size() > 1) ? st.activeCombo->stepDamage[0] : st.activeCombo->damage;
