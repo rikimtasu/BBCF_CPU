@@ -104,3 +104,6 @@ C	NmlAtk3C	0	50	2127	NmlAtk5C	5	900,0,300,255,255,417	RapidCancel:RC:5:112:13	Nm
 C	NmlAtk3C	1	50	1872	NmlAtk5C	4	900,0,300,255,417	RapidCancel:RC:5:112:13	NmlAtk5A:N:5:16:1	NmlAtk6B:N:6:32:4	NmlAtk5C:N:5:64:8	carry:84333
 C	NmlAtk3C	1	50	2127	NmlAtk5C	5	900,0,300,255,255,417	RapidCancel:RC:5:112:13	NmlAtk2A:N:2:16:1	NmlAtk5A:N:5:16:6	NmlAtk6B:N:6:32:4	NmlAtk5C:N:5:64:8	carry:0	corner
 C	NmlAtk3C	2	50	1872	NmlAtk5C	4	900,0,300,255,417	RapidCancel:RC:5:112:13	NmlAtk5A:N:5:16:1	NmlAtk6B:N:6:32:4	NmlAtk5C:N:5:64:8	carry:84333
+C	AntiAirB	0	50	2041	NmlAtk5C	5	1572,0,469	RapidCancel:RC:5:112:12	NmlAtk5C:N:5:64:1	carry:20000
+C	AntiAirB	1	50	2041	NmlAtk5C	5	1572,0,469	RapidCancel:RC:5:112:12	NmlAtk5C:N:5:64:1	carry:20000
+C	AntiAirB	2	50	1913	NmlAtk6A	5	1572,0,341	RapidCancel:RC:5:112:12	NmlAtk6A:N:6:16:1	carry:20000

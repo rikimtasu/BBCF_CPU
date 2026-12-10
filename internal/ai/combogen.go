@@ -346,6 +346,14 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 				if v, ok := ins.PayloadI32(0); ok && conditionalDepth == 0 {
 					db.AirDashCount = max(0, v)
 				}
+			case 12005: // JumpYVelocity (per-character jump launch speed)
+				if v, ok := ins.PayloadI32(0); ok && conditionalDepth == 0 && v > 0 {
+					db.JumpYVel = v
+				}
+			case 12006: // SuperJumpYVelocity
+				if v, ok := ins.PayloadI32(0); ok && conditionalDepth == 0 && v > 0 {
+					db.SuperJumpYVel = v
+				}
 			case bbtools.OpComboRate:
 				if v, ok := ins.PayloadI32(0); ok && v > 0 {
 					db.ComboRate = v
