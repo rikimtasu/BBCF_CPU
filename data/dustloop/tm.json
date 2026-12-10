@@ -1447,200 +1447,54 @@
   ],
   "combo_routes": [
     [
-      "hjc",
-      "clr"
+      "5A",
+      "5B",
+      "5C",
+      "2C",
+      "5D",
+      "236D"
     ],
     [
-      "(whiff)",
-      "high",
-      "(1)",
-      "jump cancel"
+      "5B",
+      "5C",
+      "3C",
+      "22CCCC",
+      "236D(1)",
+      "5B",
+      "5C",
+      "3C",
+      "5D",
+      "236D"
     ],
     [
-      "Terumi's",
-      "you",
-      "without"
+      "(2A)",
+      "5B",
+      "5C",
+      "3C",
+      "22CCCC",
+      "236D(whiff)",
+      "2A",
+      "4D",
+      "high jump cancel",
+      "j.B(1)",
+      "j.C",
+      "jump cancel",
+      "j.C",
+      "j.2D"
     ],
     [
-      "This",
-      "omitting"
-    ],
-    [
-      "After",
-      "Okizeme"
-    ],
-    [
-      "(Lv2)",
-      "(whiff)",
-      "hjc",
-      "j.c",
-      "2568"
-    ],
-    [
-      "(2)",
-      "(Lv1)",
-      "(2)"
-    ],
-    [
-      "(2)",
-      "(Lv2)"
-    ],
-    [
-      "(2)",
-      "(Lv2)",
-      "hjc",
-      "j.c"
-    ],
-    [
-      "(2)",
-      "(Lv1)",
-      "(1)",
-      "(",
-      "DD)||2459 3299"
-    ],
-    [
-      "(2)",
-      "(Lv1)",
-      "(1)",
-      "(",
-      "DD)||2648 3488"
-    ],
-    [
-      "(2)",
-      "(Lv2)",
-      "(Whiff)",
-      "hjc",
-      "j.c",
-      "3245"
-    ],
-    [
-      "(2)",
-      "(Lv2)",
-      "(1)",
-      "(2)"
-    ],
-    [
-      "(2)",
-      "(Lv2)",
-      "(2)",
-      "hjc",
-      "j.c"
-    ],
-    [
-      "CH",
-      "(66)",
-      "(2)",
-      "(Lv2)",
-      "hjc",
-      "j.c"
-    ],
-    [
-      "CH",
-      "(2)",
-      "(Lv2)",
-      "hjc",
-      "j.c"
-    ],
-    [
-      "CH",
-      "(2)",
-      "(Lv2)",
-      "(2)"
-    ],
-    [
-      "hjc",
-      "j.c"
-    ],
-    [
-      "hjc",
-      "j.c",
-      "(1)"
-    ],
-    [
-      "FC",
-      "(Lv2)",
-      "(2)",
-      "to"
-    ],
-    [
-      "FC",
-      "(2)",
-      "(Lv2)",
-      "(1)",
-      "s"
-    ],
-    [
-      "FC",
-      "2896 4576",
-      "must"
-    ],
-    [
-      "RC",
-      "(Lv2)",
-      "(Whiff)",
-      "hjc",
-      "j.c"
-    ],
-    [
-      "(2)",
-      "(Lv2)",
-      "5[A"
-    ],
-    [
-      "(2)",
-      "(Lv2)",
-      "5[A",
-      "(2)",
-      "can"
-    ],
-    [
-      "(2)",
-      "(Lv2)",
-      "5[A",
-      "(2)"
-    ],
-    [
-      "(2)",
-      "hjc",
-      "j.c"
-    ],
-    [
-      "(2)",
-      "(Lv2)",
-      "dl",
-      "(2)"
-    ],
-    [
-      "(2)",
-      "(Lv2)",
-      "(2)"
-    ],
-    [
-      "(2)",
-      "(2)"
-    ],
-    [
-      "CH",
-      "hjc",
-      "j.c"
-    ],
-    [
-      "CH",
-      "66",
-      "(2)"
-    ],
-    [
-      "(1)",
-      "(2)"
-    ],
-    [
-      "(Lv2)",
-      "(1)",
-      "(2)"
-    ],
-    [
-      "66",
-      "dl"
+      "5B",
+      "5C",
+      "3C",
+      "2CCCC",
+      "236D(1)",
+      "5B",
+      "5D",
+      "6D",
+      "5C",
+      "3C",
+      "5D",
+      "236D"
     ]
   ],
   "blockstrings": [
@@ -1663,5 +1517,51 @@
       "RC",
       "is"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "Basic Combos / The Bread and Butter Combo",
+      "title": "Universal BnB Combo",
+      "notation": "5A \u003e 5B \u003e 5C \u003e 2C \u003e 5D \u003e 236D",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Basic Combos / The Basic Corner BnB Combo",
+      "title": "The Basic Corner BnB Combo",
+      "notation": "5B \u003e 5C \u003e 3C \u003e 22CCCC \u003e 236D(1) \u003e 5B \u003e 5C \u003e 3C \u003e 5D \u003e 236D",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / The Midscreen Bread and Butter Combo",
+      "title": "The Midscreen BnB Combo",
+      "notation": "(2A) \u003e 5B \u003e 5C \u003e 3C \u003e 22CCCC \u003e 236D(whiff) \u003e 2A \u003e 4D \u003e high jump cancel \u003e j.B(1) \u003e j.C \u003e jump cancel \u003e j.C \u003e j.2D",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / The Optimal Corner BnB Combo",
+      "title": "The Optimal Corner BnB Combo",
+      "notation": "5B \u003e 5C \u003e 3C \u003e 2CCCC \u003e 236D(1) \u003e 5B \u003e 5D \u003e 6D \u003e 5C \u003e 3C \u003e 5D \u003e 236D",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    }
   ]
 }

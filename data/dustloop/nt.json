@@ -1440,24 +1440,114 @@
       "ODC"
     ],
     [
-      "Recipe",
-      "clr"
+      "Starter",
+      "5C 214A~dc/5D~dc En623C, 5A 5AA 2C jc j.C jc j.C j.623D~j.2C"
     ],
     [
-      "Recipe",
-      "66{{clr"
+      "Starter",
+      "5C 214A~dc/5D~dc En623C, 5A 2C 5D 214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C"
     ],
     [
-      "Recipe",
-      "(dl.){{clr"
+      "Starter",
+      "5C 3C 214D, dl.665B En236BBB~dc dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C"
     ],
     [
-      "Recipe",
+      "Starter",
+      "5C 3C 214A~dc En623C~dl.j.2C(w), 2C 5D 214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C"
+    ],
+    [
+      "Route",
+      "6D 214A~dc En214A~8A, Ender"
+    ],
+    [
+      "Starter",
+      "214A~8A, Variation",
+      "En236BBB~dc",
       "Route"
     ],
     [
-      "scales",
-      "Ender"
+      "Starter",
+      "214A~8A, dl.662C",
+      "Variation",
+      "214A~dc En236BBB~dc En623D~j.2C"
+    ],
+    [
+      "Starter",
+      "662C En214A~8A, Variation",
+      "En236BBB~dc Ender"
+    ],
+    [
+      "Starter",
+      "5C",
+      "Variation",
+      "214A~dc En236BBB~dc En623C~dl.j.2C(w), Ender"
+    ],
+    [
+      "Starter",
+      "5C 214A~dc/5D~dc En623C, 5A 2C 214A~dc En236BBB~dc dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C"
+    ],
+    [
+      "Starter",
+      "5C 3C 214D, En623C~dl.j.2C(w), 2C",
+      "Variation",
+      "En214A~8A, En236BBB~dc En623D~j.2C"
+    ],
+    [
+      "Starter",
+      "2C 5D 214A~dc En214D, (66)2C",
+      "Variation",
+      "214A~dc En214A~8A, Ender"
+    ],
+    [
+      "Starter",
+      "(dl.)En214D, 2C 5D 2D 214A~dc, (66)2C 5D 2D 6D 214A~dc En214A~8A, Ender"
+    ],
+    [
+      "Starter",
+      "c.En214D, 662C En214A~8A, 665C En236BBB~dc dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C"
+    ],
+    [
+      "Starter",
+      "c.En214D, Variation (dl.)En236BBB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C"
+    ],
+    [
+      "Starter",
+      "c.En214D, 662C 5D 2D 214A~dc, (66)2C",
+      "Variation",
+      "214A~dc En214A~8A, En236BBB~dc En623D~j.2C"
+    ],
+    [
+      "Starter",
+      "Route (66)2C",
+      "Variation",
+      "214A~dc En214A~8A, 5C 2C jc j.C (jc j.C) j.623D~j.2C"
+    ],
+    [
+      "Route",
+      "(En)214A~8A, 665C En236BBB~dc En623D~j.2C"
+    ],
+    [
+      "Starter",
+      "3C 214D, 662C 5D 2D 214A~dc, (66)2C",
+      "Route"
+    ],
+    [
+      "Starter",
+      "5C 214A~dc En236BBB~dc En623C~dl.j.2C(w), (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C"
+    ],
+    [
+      "Starter",
+      "5C 214A~dc c.En214D",
+      "Route"
+    ],
+    [
+      "Starter",
+      "En623C~dl.j.2C(w), 662C/663C",
+      "Route"
+    ],
+    [
+      "Starter",
+      "5C 214A~dc/5D~dc En623C~dl.j.2C, (dl.)5A 2C 214A~dc En236BBB~dc dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C"
     ]
   ],
   "blockstrings": [
@@ -1481,5 +1571,2011 @@
       "66",
       "66"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "notation": "5A 5AA 5B 5C 6B j.623D~j.2C *(2A 5A 5AA 2C sjc j.C jc j.C j.623C~j.2C)",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2150,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "notation": "(Crouching Hit 5A 5AA) 5B 5C 236BBC sjc j.B j.C jc (dl.)j.B j.C (dl.)j.623D~(dl.)j.2C",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2922,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "notation": "5A 5AA 5B 5C 3C 214D, 5B 236BBC sjc j.C jc j.C j.623D~j.2C",
+      "starter": "5A",
+      "position": "Corner",
+      "damage": 2657,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "notation": "Forward Throw, (66)5C 2C sjc j.B j.C jc j.B j.C j.623D~j.2C",
+      "starter": "5C",
+      "position": "Anywhere",
+      "damage": 2884,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "notation": "Air Hit 2C (s)jc j.C jc j.C j.D j.623D~j.2C",
+      "starter": "AA",
+      "position": "Anywhere",
+      "damage": 2794,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "notation": "Air Hit 2A 5A 5AA 2C sjc j.B j.C jc j.B j.C j.623D~j.2C",
+      "starter": "AA",
+      "position": "Anywhere",
+      "damage": 1911,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "5A 5AA 5C 3C 214A~dc En623C~dl.j.2C(w), (66)2C 5D 2D",
+      "starter": "5A",
+      "damage": 3083,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "5B 5C 3C 214D, dl.665B En236BBB~dc dl.En214D, (66)2C 5D 2D",
+      "starter": "5B",
+      "damage": 3976,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "dl.En214D, (66)2C 5D 6D, 665B 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "2C",
+      "position": "Midscreen",
+      "damage": 3817,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 2739,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "dl.En214D, (66)2C 5D 6D, 665B 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "2C",
+      "position": "Midscreen",
+      "damage": 4331,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 3453,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 3453,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "5D 2D 214A~dc En236BBB~dc En623C~dl.j.2C(w)",
+      "starter": "5D",
+      "damage": 4681,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "2D 214A~dc En236BBB~dc En623C~dl.j.2C(w)",
+      "starter": "2D",
+      "damage": 4640,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "5D 214A~dc En236BBB~dc En623C~dl.j.2C(w)",
+      "starter": "5D",
+      "damage": 4265,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "6D 214A~dc En236BBB~dc dl.En214D",
+      "starter": "6D",
+      "damage": 4640,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "6D 214A~dc En236B(w)BB~dc dl.En214D",
+      "starter": "6D",
+      "damage": 4677,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "5B 5C 3C 21A~dc En623C~dl.j.2C(w), 2C 5D 21A~dc En214D, 2C 5D 6D 21A~dc",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 4009,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Counter Hit 5B/5C 6D 21A~dc dl.En214D, 2C 5D 2D 214A~dc, 2C 5D 6D 214A~dc",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 4662,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "665A c.En214D, 662C 5D 2D 214A~dc, 2C 5D 6D 214A~dc",
+      "starter": "665A",
+      "position": "Back to Corner",
+      "damage": 3955,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "665B/665C c.En214D, 662C 5D 2D 214A~dc, 2C 5D 2D 6D 214A~dc",
+      "starter": "665B",
+      "position": "Back to Corner",
+      "damage": 4676,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "5D 214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "5D",
+      "damage": 3289,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "5D 6D 214A~dc En214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "5D",
+      "damage": 4151,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "5D 2D 6D 214A~dc En214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "5D",
+      "damage": 4045,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "662C En214A~8A, (665C) En236BBB~dc dl.En214D, 5B 2C sjc j.C j.623D~j.2C",
+      "starter": "662C",
+      "damage": 3628,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "662C En214A~8A, 665C En236BBB~dc dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "662C",
+      "damage": 4535,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "662C En214A~8A, 665C En236BBB~dc dl.En214D, 5B 2C sjc j.C j.623D~j.2C",
+      "starter": "662C",
+      "damage": 4137,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "662C En214A~8A, 665C En236BBB~dc dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "662C",
+      "damage": 4931,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "662C En214A~8A, dl.662C 5D 2D 6D 214A~dc En236BBB~dc En623D~j.2C",
+      "starter": "662C",
+      "damage": 3794,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "662C En214A~8A, dl.662C 5D 214A~dc En236BBB~dc En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "662C",
+      "damage": 4577,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "662C En214A~8A, dl.662C 5D 2D 6D 214A~dc En236BBB~dc En623D~j.2C",
+      "starter": "662C",
+      "damage": 4225,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "662C En214A~8A, dl.662C 5D 2D 6D 214A~dc En236BBB~dc En623D~j.2C",
+      "starter": "662C",
+      "damage": 4958,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "662C 5D (2D) 214A~dc En236BBB~dc En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "662C",
+      "damage": 3523,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "662C En236BBB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "662C",
+      "damage": 4627,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "En236BBB~dc En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "2C",
+      "damage": 4241,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "En236BBB~dc En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "2C",
+      "damage": 4974,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "5D 214A~dc En236BBB~dc En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "5D",
+      "position": "Not Back to Corner",
+      "damage": 3125,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "En214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "8A",
+      "position": "Back to Corner",
+      "damage": 3069,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "5B",
+      "position": "Back to Corner",
+      "damage": 4070,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "5B",
+      "position": "Back to Corner",
+      "damage": 3796,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Fatal Counter 236B(w)BC dl.jcc 214A~8A, 665C 2C 6D 214A~dc dl.En214D, 2C 5D 2D 214A~dc, (66)2C 5D 2D 6D 214A~dc En623D~j.2C",
+      "starter": "236B",
+      "position": "Midscreen",
+      "damage": 3739,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Fatal Counter 236B(w)BC dl.jcc 623C, 5B/5C 2C 6D 214A~dc dl.En214D, 665C 5D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "236B",
+      "position": "Midscreen",
+      "damage": 3604,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Crouching Fatal Counter 236B(w)B, 665A c.En214D, 662C En214A~8A, 665C 2C 6D 214A~dc En236B(w)BB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En623D~j.2C",
+      "starter": "236B",
+      "position": "Midscreen",
+      "damage": 4234,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Fatal Counter En236B(w)BB~dc En623C~dl.j.2C(w), 2C 6D 214A~dc dl.En214D, 5C 2C 6D, 66 2C 5D 214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "2C",
+      "position": "Midscreen",
+      "damage": 4991,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Fatal Counter En236B(w)BB~dc En623C~dl.j.2C(w), 662C 6D 214A~dc dl.En214D, 665C 5D 2D 214A~dc, 662C 5D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "662C",
+      "position": "Anywhere",
+      "damage": 4934,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Fatal Counter 236BB(w)B, 5C/5B 2C 6D 214A~dc dl.En214D, 2C 6D, 665C 5D 2D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "236B",
+      "position": "Midscreen/Corner",
+      "damage": 5655,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Fatal Counter 236BB(w)B, 5C 2C 6D 214A~dc dl.En214D, 665C En214D, 2C 6D, 66 2C 5D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "236B",
+      "position": "Midscreen",
+      "damage": 5435,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Fatal Counter 236BB(w)B, dl.5B 6B, 2C dl.5D 2[D] 214A~dc En214D, 5C 5D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "236B",
+      "position": "Corner",
+      "damage": 5576,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Fatal Counter 236BB(w)B, 665C En214A~8A, 665C 2C 6D 214A~dc dl.En214D, (66)2C 5D 2D 6D 236BBC sjc j.C jc j.C j.623D~j.2C",
+      "starter": "236B",
+      "position": "Back to Corner",
+      "damage": 5398,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Fatal Counter En236BB(w)B~dc En214D, (dl.)2C dl.5D 2[D] 6C, dl.5C 5D (2D) 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "2C",
+      "position": "Corner",
+      "damage": 5822,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Fatal Counter 6[D] 214A~dc, 66A 5C 2C 6D 214A~dc En236B(w)BB~dc dl.En214D, 2C 5D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "214A",
+      "position": "Midscreen",
+      "damage": 6378,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Fatal Counter 6[D] dl.IAD/jc j.[D], 66 5C 2C 6D 214A~dc En236B(w)BB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "j.D",
+      "position": "Midscreen/Near Corner",
+      "damage": 6422,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Fatal Counter 6[D], dl.IAD j.[D], 66 5D 2[D] 214A~dc En214D, (66)5C 5D 2D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "j.D",
+      "position": "Midscreen/Near Corner",
+      "damage": 6633,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Fatal Counter 6[D], 5D 2[D], 5D 2[D] 214A~dc En214D, 2C 5D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "5D",
+      "position": "Corner",
+      "damage": 6537,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Counter Hit 2C jc Block, Falling j.B j.C, land 623C, (665A) En623C~dl.j.2C(w), 662C 5D 214A~dc En236BBB~dc En214D, (66)5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "2C",
+      "position": "Not Back to Corner",
+      "damage": 3510,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Counter Hit 2C jc Block, Falling j.B j.C, land 623C, 5A 2C 5D 214A~dc En214D, 2C 5D 6D 214A~dc En214A~8A, En236BBB~dc En623D~j.2C",
+      "starter": "2C",
+      "position": "Corner",
+      "damage": 3711,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Counter Hit 6D jc Block, Falling j.C, land En236BBB~dc dl.En214D, 2C 5D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "6D",
+      "position": "Corner",
+      "damage": 5081,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Specialized Combos",
+      "notation": "Counter Hit 5B/5C 6D jc Block, Falling j.B j.C, land En623C(2nd)~dl.j.2C(w), En623C~dl.j.2C(w), 2C 5D 6D 214A~dc En214A~8A, En236BBB~dc En623D~j.2C",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 3702,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Throw Starters",
+      "notation": "Forward Throw, dl.665C En236BBB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "2C",
+      "position": "Midscreen/Corner",
+      "damage": 3714,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Throw Starters",
+      "notation": "Forward Throw, *En236BBB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "2C",
+      "position": "Corner/Near Corner",
+      "damage": 3648,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Throw Starters",
+      "notation": "Forward Throw, 2[D] 5[D] 214A~dc En214D, 2C 5D 214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "214A",
+      "position": "Near Corner",
+      "damage": 4075,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Throw Starters",
+      "notation": "Forward Throw, 662C En214A~8A, dl.662C 5D 214A~dc En236BBB~dc En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "662C",
+      "position": "Back to Corner",
+      "damage": 3570,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Throw Starters",
+      "notation": "Backward Throw 214A~dc c.En214D, 662C En214A~8A, 665C En236BBB~dc dl.En214D, 5B 2C sjc j.C (jc j.C) j.623D~j.2C",
+      "starter": "214A",
+      "position": "Midscreen",
+      "damage": 3624,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Throw Starters",
+      "notation": "Backward Throw 214A~dc c.En214D, 662C 5D 2D 214A~dc, 2C 5D 6D 214A~dc En214A~8A, En236BBB~dc En623D~j.2C",
+      "starter": "214A",
+      "position": "Corner",
+      "damage": 3738,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Throw Starters",
+      "notation": "Backward Throw, 665C c.En214D, 662C En214A~8A, dl.662C 5D 2D 6D En236BBB~dc En623D~j.2C",
+      "starter": "665C",
+      "position": "Back to Corner",
+      "damage": 3751,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Throw Starters",
+      "notation": "Air Throw, 662C En236BBB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "662C",
+      "position": "Midscreen/Corner",
+      "damage": 3551,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Throw Starters",
+      "notation": "Air Throw, 662C En214A~8A, dl.662C 5D 214A~dc En236BBB~dc En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "662C",
+      "position": "Back to Corner",
+      "damage": 3570,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Throw Starters",
+      "notation": "Air Throw, c.En214D, 662C En214A~8A, dl.662C 5D 2D 6D En236BBB~dc En623D~j.2C",
+      "starter": "662C",
+      "position": "Corner",
+      "damage": 3682,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Throw Starters",
+      "notation": "Air Throw, c.En214D, 662C 5D 2D 214A~dc, 2C 5D 6D 214A~dc En214A~8A, En236BBB~dc En623D~j.2C",
+      "starter": "662C",
+      "position": "Back to Corner",
+      "damage": 3738,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / En214D Starters",
+      "notation": "Air/Counter Hit En214D, dl.665C En236BBB~dc dl.En214D, 2C 5D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "2C",
+      "position": "Midscreen",
+      "damage": 4133,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / En214D Starters",
+      "notation": "Air/Counter Hit En214D, En236BBB~dc dl.En214D, 2C 5D 2D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "2C",
+      "position": "Midscreen",
+      "damage": 4082,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / En214D Starters",
+      "notation": "f.En214D, 665A En236BBB~dc En623C~dl.j.2C(w), 2C 5D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "665A",
+      "position": "Midscreen",
+      "damage": 3553,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / En214D Starters",
+      "notation": "Far f.En214D, 665B En236BBB~dc En623C~dl.j.2C(w), 2C 5D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "665B",
+      "position": "Midscreen",
+      "damage": 3936,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / En214D Starters",
+      "notation": "c.En214D, 662C En214A~8A, En236BBB~dc dl.En214D, (66)2C 5D 6D, 665B 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "662C",
+      "position": "Midscreen",
+      "damage": 4215,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / En214D Starters",
+      "notation": "c.En214D, 662C En214A~8A, dl.662C 5D 2D 214A~dc, (66)2C 5D 2D 6D 214A~dc En236BBB~dc En623D~j.2C",
+      "starter": "662C",
+      "position": "Corner",
+      "damage": 4291,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / En214D Starters",
+      "notation": "c.En214D, En236BBB~dc En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "2C",
+      "position": "Back to Corner",
+      "damage": 4282,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / En214D Starters",
+      "notation": "c.En214D, 662C 5D 2D 214A~dc, 2C 5D 2D 214A~dc, 2C 5D 214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "662C",
+      "position": "Back to Corner",
+      "damage": 4347,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / En214D Starters",
+      "notation": "Counter Hit c.En214D, 662C/665C c.En214D, 662C En236BBB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "662C",
+      "position": "Midscreen",
+      "damage": 4282,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / En214D Starters",
+      "notation": "Counter Hit c.En214D, 66A 214A~dc c.En214D, 662C 5D 2D 214A~dc, 2C 5D 6D 214A~dc En214A~8A, En236BBB~dc En623D~j.2C",
+      "starter": "66A",
+      "position": "Corner",
+      "damage": 4496,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / En214D Starters",
+      "notation": "Counter Hit c.En214D, 66A 2D 214A~dc, 2C 5D 2D 214A~dc, 2C 5D 6D 214A~dc En214A~8A, En236BBB~dc En623D~j.2C",
+      "starter": "66A",
+      "position": "Back to Corner",
+      "damage": 4642,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "Close 5[D]/2[D] 214A~dc En236BBB~dc En623C~dl.j.2C(w), (66)2C 5D 2D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "214A",
+      "position": "Midscreen",
+      "damage": 5283,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "Far 5[D]/2[D] 214A~dc f.En214D, 665A En236BBB~dc En623C~dl.j.2C(w), 2C 5D 6D 214A~dc En214A~8A, 5C 2C jc j.C j.623D~j.2C",
+      "starter": "214A",
+      "position": "Midscreen",
+      "damage": 4865,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "Very Far 5[D]/2[D] 214A~dc f.En214D, 662B En236BBB~dc En623C~dl.j.2C(w), 2C 5D 6D 214A~dc En214A~8A, 5C 2C jc j.C j.623D~j.2C",
+      "starter": "214A",
+      "position": "Midscreen",
+      "damage": 5132,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "Close and Low j.[D], 665C En236BBB~dc dl.En214D, 2C 5D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "j.D",
+      "position": "Midscreen",
+      "damage": 4708,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "Close and High j.[D], 665B En236BBB~dc dl.En214D, 2C 5D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "j.D",
+      "position": "Midscreen",
+      "damage": 4497,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "Far and Low j.[D], En214D, En236BBB~dc En214D, 2C 5D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "j.D",
+      "position": "Midscreen",
+      "damage": 4588,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "Close and Low j.[D], 662C En214A~8A, En236BBB~dc En214D, (66)2C 5D 6D, 665B 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "j.D",
+      "position": "Back to Corner",
+      "damage": 4513,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "6[D] 214A~dl.dc En236B(w)BB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "214A",
+      "position": "Midscreen",
+      "damage": 5807,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "6[D] 214A~dl.dc En236B(w)BB~dc dl.En214D, 2C 5D 2D 214A~dc, (66)2C 5D 2D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "214A",
+      "position": "Midscreen",
+      "damage": 5842,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "6[D] IAD j.[D], dl.665C En236BBB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "j.D",
+      "position": "Midscreen",
+      "damage": 6116,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "6[D], (dl.)665C En236BBB~dc dl.En214D, 2C 5D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "665C",
+      "position": "Corner",
+      "damage": 5777,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "6[D] 214A~dc, 66 En214D, 662C En214A~8A, 665C En236BBB~dc dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "214A",
+      "position": "Back to Corner",
+      "damage": 5474,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "Far Counter Hit 5[D] 214A~dc, (6)6A 5C 214A~dc c.En214D, 662C En214A~8A, 665C En236BBB~dc dl.En214D, 5B 2C sjc j.C j.623D~j.2C",
+      "starter": "214A",
+      "position": "Midscreen",
+      "damage": 5920,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "Far Counter Hit 5[D] 214A~dc, (6)6A 5C 214A~dc c.En214D, 662C En214A~8A, dl.662C 5D 2D 6D 214A~dc En236BBB~dc En623D~j.2C",
+      "starter": "214A",
+      "position": "Corner",
+      "damage": 6026,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "Far Counter Hit 5[D] 214A~dc, 665C c.En214D, En236BBB~dc En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "214A",
+      "position": "Back to Corner",
+      "damage": 5738,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "Close Counter Hit 5[D] 6[D] 214A~dc, 66A 6D 214A~dc dl.En214D, 2C 5D 6D 214A~dc En214A~8A, En236BBB~dc En623D~j.2C",
+      "starter": "214A",
+      "position": "Midscreen",
+      "damage": 6374,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "Close Counter Hit 5[D] 6[D], 665C En236BBB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "665C",
+      "position": "Corner",
+      "damage": 6252,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Charged Drive Starters",
+      "notation": "Close Counter Hit 5[D] 2[D] 214A~dc dl.c.En214D, En236BBB~dc En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "214A",
+      "position": "Back to Corner",
+      "damage": 6131,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Unassorted Combos",
+      "notation": "6D 214A~dc dl.En214D, 665C En236BBB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "6D",
+      "position": "Midscreen",
+      "damage": 4641,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Unassorted Combos",
+      "notation": "2D 214A~dc En214D, 665C En236BBB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "2D",
+      "position": "Midscreen",
+      "damage": 4389,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Unassorted Combos",
+      "notation": "c.En214D, 662C 5D 2D 214A~dc, 2C 5D 2D 6D 214A~dc En214A~8A, En236BBB~dc En623D~j.2C",
+      "starter": "662C",
+      "position": "Back to Corner",
+      "damage": 4464,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Unassorted Combos",
+      "notation": "6D 214A~dc dl.En214D, En236BBB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "6D",
+      "position": "Midscreen",
+      "damage": 4933,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Unassorted Combos",
+      "notation": "6D 214A~dc En214A~8A, dl.662C 5D 214A~dc En214D, (66)2C 5D 2D 6D 214A~dc En236BBB~dc En623D~j.2C",
+      "starter": "6D",
+      "position": "Corner",
+      "damage": 4907,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Unassorted Combos",
+      "notation": "c.En214D, 662C 5D 2D 214A~dc, (66)2C 5D 6D 214A~dc En214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "662C",
+      "position": "Corner",
+      "damage": 4310,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Unassorted Combos",
+      "notation": "665A/665B En236BBB~dc En214D, 2C 5D 6D 214A~dc En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "665A",
+      "position": "Midscreen",
+      "damage": 3300,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Unassorted Combos",
+      "notation": "214A~dc En623C, 5A 2C 214A~dc En236BBB~dc dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "214A",
+      "position": "Midscreen",
+      "damage": 3045,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Miscellaneous Combos / Unassorted Combos",
+      "notation": "j.B dl.j.A j.C, 665C c.En214D, 66 2C En214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "j.B",
+      "position": "Midscreen",
+      "damage": 2477,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "6D [CT], 5D 2[D] 214A~dc En214D, 2C 5D 6D 214A~dc En214A~8A, En236BBB~dc En623D~j.2C",
+      "starter": "6D",
+      "damage": 5328,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "(dl.)[CT], 5D 2[D] 214A~dc En214D, 2C 5D 6D 214A~dc En214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "5D",
+      "damage": 5792,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "5AA 5C 623C(1) RC, 2[D] 6[D], 662C 5D 214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "5A",
+      "damage": 4062,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "5AA 5C 623C(1) RC, (dl.)662[D] (dl.)5[D] 6[D] dl.214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "5A",
+      "damage": 4238,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "5C 623D(1) RC, 2[D] 5[D] 214A~dc En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 236BBC sjc j.C j.623D~j.2C",
+      "starter": "5C",
+      "damage": 5182,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "5C 623D(1) RC, 662[D] (dl.)5[D] 6[D], 665C En236BBB~dc dl.En214D, 5B 2C sjc j.C j.623D~j.2C",
+      "starter": "5C",
+      "damage": 5315,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "c.En214D RC, (66)2[D] 5[D] 214A~dc, 6A 2D 214A~dc, 2C 5D 214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "214A",
+      "damage": 5948,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "632146D RC, 66 En236BBB~dc En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "632146D",
+      "position": "Not Back to Corner",
+      "damage": 5223,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "632146D RC, 66 En214D, 2C 5D 6D 214A~dc En214A~8A, En236BBB~dc En623D~j.2C",
+      "starter": "632146D",
+      "position": "Midscreen",
+      "damage": 5629,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "632146D RC, 662[D] 5[D] 6[D] dl.214A~8A, 665C En623D~j.2C",
+      "starter": "632146D",
+      "position": "Corner",
+      "damage": 6102,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "632146D(1) RC, 66 6D 214A~dc En236B(w)B(dl.)B~dc (dl.)En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "632146D",
+      "position": "Back to Corner",
+      "damage": 5429,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "632146D(1) RC, 66 5[D] 2[D] 214A~dc En214D, 2C 5D 214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "632146D",
+      "position": "Back to Corner",
+      "damage": 6047,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "Counter Hit (En)632146B, 665A/665B En236BBB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "632146B",
+      "position": "Corner",
+      "damage": 4917,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "(En)632146B RC, dl.665D 2[D] 214A~dc En214D, 2C 5D 6D 214A~dc En214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "632146B",
+      "position": "Corner",
+      "damage": 5589,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "Counter Hit (En)632146B RC, En214D, En236BBB~dc dl.En214D, 2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "632146B",
+      "position": "Midscreen",
+      "damage": 5408,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "Counter Hit (En)632146B RC, En214D, 662C En214A~8A, 665C En236BBB~dc dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "632146B",
+      "position": "Back to Corner",
+      "damage": 5368,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "665A c.En214D, 662C En214A~8A, 665C En236BBB~dc dl.En214D, 5B 2C sjc j.C jc j.C j.632146B, 623C~j.2C",
+      "starter": "665A",
+      "position": "Midscreen",
+      "damage": 4366,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "5A 5AA 5C 3C 214A~dc En623C~dl.j.2C(w), (66)2C 5D 2D 6D 214A~dc En214A~8A, 662C En632146B",
+      "starter": "5A",
+      "position": "Corner",
+      "damage": 3782,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "5A 5AA 5C 3C 214A~dc En623C~dl.j.2C(w), (66)2C 5D 2D 6D 214A~dc En214A~8A, dl.2C 632146D",
+      "starter": "5A",
+      "position": "Corner",
+      "damage": 3826,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "665A c.En214D, 662C En214A~8A, 665C En236BBB~dc En632146D, (En)632146D",
+      "starter": "665A",
+      "position": "Midscreen",
+      "damage": 4470,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "665A c.En214D, 662C En214A~8A, 665C En236BBB~dc dl.En214D, 5B 2C sjc j.C jc j.C j.632146B, (En)632146B",
+      "starter": "665A",
+      "position": "Midscreen",
+      "damage": 5054,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "5A 5AA 5C 3C 214A~dc En623C~dl.j.2C(w), (66)2C 5D 2D 6D IAD j.C j.632146B, 2C 632146D",
+      "starter": "5A",
+      "position": "Corner",
+      "damage": 4285,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Metered Combos",
+      "notation": "5A 5AA 5C 3C 214A~dc En623C~dl.j.2C(w), 2C 5D 2D 6D 214A~dc En214A~8A, 2C jc j.632146B, 2C 632146D",
+      "starter": "5A",
+      "position": "Corner",
+      "damage": 4604,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Unassorted Metered Combos",
+      "notation": "5AA 5C RC, 665C c.En214D, 662C En236BBB~dc dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "5A",
+      "position": "Back to Corner",
+      "damage": 3538,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Unassorted Metered Combos",
+      "notation": "Backward Throw 214A~dc c.En214D, 662C 5D 2D 214A~dc, 2C 5D 6D 214A~dc En214A~8A, En236BBB~dc En623D~j.2C",
+      "starter": "214A",
+      "position": "Corner",
+      "damage": 3287,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Unassorted Metered Combos",
+      "notation": "j.623C RC, j.[D], (66)2C 5D 214A~dc En214D, 2C 5D 214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "j.623C",
+      "position": "Corner",
+      "damage": 3271,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Unassorted Metered Combos",
+      "notation": "RC, j.[D], En236BBC 8sjc j.C jc j.C j.623D~j.2C",
+      "starter": "j.D",
+      "position": "Midscreen",
+      "damage": 2435,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Unassorted Metered Combos",
+      "notation": "RC, dl.(En)214A~8A, 665C En236BBC 8sjc j.C j.623D~j.2C",
+      "starter": "214A",
+      "position": "Midscreen",
+      "damage": 2476,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Overdrive Combos",
+      "notation": "5AA 5C 3C 214A~dc En623C~dl.j.2C(w), 2C 5D 2D ODC, 2[D] 5[D]~dc, 6[D]~dc En632146D",
+      "starter": "5A",
+      "damage": 4195,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Overdrive Combos",
+      "notation": "5AA 5C 3C 214A~dc En623C~dl.j.2C(w), 2C 5D 2D ODC, 2[D] 5[D]~dc, 2[D] 5[D] 6[D] 214A~dl.dc En632146D",
+      "starter": "5A",
+      "damage": 4221,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Overdrive Combos",
+      "notation": "5AA 5C 3C 214A~dc En623C~dl.j.2C(w), 2C 5D 2D ODC, 2[D] 5[D]~dc, 2[D] 5[D] 632146D",
+      "starter": "5A",
+      "damage": 4365,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Overdrive Combos",
+      "notation": "5AA 5C 3C 214A~dc En623C~dl.j.2C(w), 2C 5D 2D ODC, 2[D] 5[D]~dc, 2[D] 5[D] 6[D]~dc En632146D",
+      "starter": "5A",
+      "damage": 4567,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Overdrive Combos",
+      "notation": "5AA 3C 214D, 662C 5D 2D ODC, 2[D] 5[D]~dc, 2[D] 5[D]~dc, 2[D] 5[D] 6[D] 214A~dl.dc En632146D",
+      "starter": "5A",
+      "damage": 4661,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Overdrive Combos",
+      "notation": "5AA 3C 214D, 662C 5D 2D ODC, 2[D] 5[D]~dc, 2[D] 5[D]~dc, 6A 2D 6[D]~dc En632146D",
+      "starter": "5A",
+      "damage": 4753,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Overdrive Combos",
+      "notation": "6D 214A~dc dl.En214D, 2C 5D 2D ODC, 2[D] 5[D]~dc, 2[D] 5[D]~dc, 2[D] 5[D] 6[D] dl.jc j.632146B, En632146D",
+      "starter": "6D",
+      "damage": 7257,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Unassorted Overdrive Cancel Combos",
+      "notation": "5AA 5C 3C 214A~dc En623C~dl.j.2C(w), 2C 5D 2D ODC, 2[D] 5[D]~dc, 2[D] 5[D] 6[D] dl.214A~8A, (En)632146B",
+      "starter": "5A",
+      "position": "Corner",
+      "damage": 4345,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Unassorted Overdrive Cancel Combos",
+      "notation": "j.ODC, j.[D], 5D 2[D] 6[D] 214A~8A, En236BBB~dc En632146D",
+      "starter": "j.D",
+      "position": "Corner",
+      "damage": 5090,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Unassorted Overdrive Cancel Combos",
+      "notation": "ODC, 665C 5D 2D~dc dl.c.En214D, 662C En214A~8A, 665C En236BBB~dc dl.En632146D",
+      "starter": "665C",
+      "position": "Corner",
+      "damage": 5120,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Unassorted Overdrive Cancel Combos",
+      "notation": "ODC, 665C c.En214D RC, dl.2[D] 5[D]~dc, 2[D] 6[D]~dc En236BBB~dc dl.En632146D",
+      "starter": "665C",
+      "position": "Corner",
+      "damage": 5683,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Unassorted Overdrive Cancel Combos",
+      "notation": "5[D] 2[D]~dc dl.c.En214D (dl.)RC, dl.(66)2[D] 5[D]~dc, 2[D] 5[D]~dc, 2[D] 5[D]~dc, 2[D] 5[D] 6[D]~dc En632146D",
+      "starter": "5[D] 2[D]~dc dl.c.En214D (dl.)RC, dl.(66)2[D] 5[D]~dc, 2[D] 5[D]~dc, 2[D] 5[D]~dc, 2[D] 5[D] 6[D]~dc En632146D",
+      "position": "Corner (Back to Corner)",
+      "damage": 8611,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Unassorted Overdrive Cancel Combos",
+      "notation": "dl.[CT], 2[D] 5[D]~dc, 2[D] 5[D]~dc, 2[D] 5[D]~dc, 2[D] 5[D]~dc, 2[D] 6[D] 632146D, (En)632146B",
+      "starter": "632146D",
+      "position": "Corner",
+      "damage": 10411,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Unassorted Overdrive Cancel Combos",
+      "notation": "RC, 6A 2D~dc, 2D 5[D]~dc, 2[D] 5[D]~dc, 2[D] 5[D]~dc, 2D 6[D]~dc EA",
+      "starter": "6A",
+      "position": "Midscreen",
+      "damage": 8080,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Unassorted Overdrive Cancel Combos",
+      "notation": "RC, 2D 5[D]~dc, 2[D] 5[D]~dc, 2[D] 5[D]~dc, 2[D] 5[D] 6[D]~dc EA",
+      "starter": "2D",
+      "position": "Corner",
+      "damage": 8490,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Metered and Overdrive Combos / Unassorted Overdrive Cancel Combos",
+      "notation": "RC, 66 2D~dc, 2D~dc, 2D 5[D]~dc, 2[D] 5[D]~dc, 2[D] 5[D] 6[D]~dc EA",
+      "starter": "2D",
+      "position": "Back to Corner",
+      "damage": 7672,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Character Specific Combos",
+      "notation": "665C En236BBB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "665C",
+      "position": "Midscreen/Corner",
+      "damage": 3714,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "CharSpecific",
+      "source": "wikitable"
+    },
+    {
+      "section": "Character Specific Combos",
+      "notation": "En236BBB~dc dl.En214D, 2C 5D 2D, 665C 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "2C",
+      "position": "Midscreen",
+      "damage": 3817,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "CharSpecific",
+      "source": "wikitable"
+    },
+    {
+      "section": "Character Specific Combos",
+      "notation": "c.En214D, 665C En236BBB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "665C",
+      "position": "Back to Corner",
+      "damage": 3931,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "CharSpecific",
+      "source": "wikitable"
+    },
+    {
+      "section": "Character Specific Combos",
+      "notation": "dl.(66)5B 6B, (66)2C dl.2D 5[D] 214A~dc, 6A 2D 214A~dc dl.c.En214D, 662C En214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "5B",
+      "damage": 5676,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "CharSpecific",
+      "source": "wikitable"
+    },
+    {
+      "section": "Character Specific Combos",
+      "notation": "6D [CT], 2D 5[D] 214A~dc, 2D 5[D] 214A~dc En214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "6D",
+      "damage": 5821,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "requires": "CharSpecific",
+      "source": "wikitable"
+    },
+    {
+      "section": "Character Specific Combos",
+      "notation": "5C 623C RC, (dl.)2[D] (dl.)5[D] 214A~dc, 6A 2D 5[D] 214A~dc En214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "5C",
+      "damage": 5323,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "requires": "CharSpecific",
+      "source": "wikitable"
+    },
+    {
+      "section": "Character Specific Combos",
+      "notation": "c.En214D RC, (66)2[D] 5[D] 214A~dc, 6A 2D 5[D] 214A~dc En214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "214A",
+      "damage": 6172,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "requires": "CharSpecific",
+      "source": "wikitable"
+    },
+    {
+      "section": "Character Specific Combos",
+      "notation": "6D [CT], 6A 2D 5[D] 214A~dc, 2D 5[D] 214A~dc, 2D 6D 214A~dc En214A~8A, En623D~j.2C",
+      "starter": "6D",
+      "damage": 5909,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "requires": "CharSpecific",
+      "source": "wikitable"
+    },
+    {
+      "section": "Character Specific Combos",
+      "notation": "2[D] (dl.)5[D] 214A~dc, 2D 5[D] 214A~dc, 6A 2D 6D 214A~dc En214A~8A, En623D~j.2C",
+      "starter": "214A",
+      "damage": 4148,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "CharSpecific",
+      "source": "wikitable"
+    },
+    {
+      "section": "Character Specific Combos",
+      "notation": "5B 5C 236BBC dl.jcc 214A~8A, 663C En214D, 2C 5D 2D, 665C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 3530,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "CharSpecific",
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "title": "Basic BnB",
+      "notation": "Starter \u003e 5C 214A~dc/5D~dc En623C, 5A 5AA 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "title": "Basic Midscreen to Corner BnB",
+      "notation": "Starter \u003e 5C 214A~dc/5D~dc En623C, 5A 2C 5D 214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "title": "Basic Corner BnB",
+      "notation": "Starter \u003e 5C 3C 214D, dl.665B En236BBB~dc dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Corner Whiff j.2C",
+      "notation": "Starter \u003e 5C 3C 214A~dc En623C~dl.j.2C(w), 2C 5D 214A~8A, 5C 2C jc j.C jc j.C j.623D~j.2C",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Corner En214A~8A Ender",
+      "notation": "Route \u003e 6D 214A~dc En214A~8A, Ender",
+      "starter": "Route",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Midscreen 214A~8A",
+      "notation": "Starter \u003e 214A~8A, Variation \u003e En236BBB~dc \u003e Route",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Corner 214A~8A",
+      "notation": "Starter \u003e 214A~8A, dl.662C \u003e Variation \u003e 214A~dc En236BBB~dc En623D~j.2C",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "662C En214A~8A Side Swap",
+      "notation": "Starter \u003e 662C En214A~8A, Variation \u003e En236BBB~dc Ender",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Crouching Hit into En236BBB",
+      "notation": "Starter \u003e 5C \u003e Variation \u003e 214A~dc En236BBB~dc En623C~dl.j.2C(w), Ender",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Midscreen En623C, 5A 2C",
+      "notation": "Starter \u003e 5C 214A~dc/5D~dc En623C, 5A 2C 214A~dc En236BBB~dc dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Corner 3C 214D, En623C",
+      "notation": "Starter \u003e 5C 3C 214D, En623C~dl.j.2C(w), 2C \u003e Variation \u003e En214A~8A, En236BBB~dc En623D~j.2C",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Corner 5D into En214D",
+      "notation": "Starter \u003e 2C 5D 214A~dc En214D, (66)2C \u003e Variation \u003e 214A~dc En214A~8A, Ender",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Corner Drive Loop",
+      "notation": "Starter \u003e (dl.)En214D, 2C 5D 2D 214A~dc, (66)2C 5D 2D 6D 214A~dc En214A~8A, Ender",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Midscreen Microdashed Normal into c.En214D",
+      "notation": "Starter \u003e c.En214D, 662C En214A~8A, 665C En236BBB~dc dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Back to Corner c.En214D into En236BBB",
+      "notation": "Starter \u003e c.En214D, Variation (dl.)En236BBB~dc dl.En214D, (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Back to Corner c.En214D into Drive Loop",
+      "notation": "Starter \u003e c.En214D, 662C 5D 2D 214A~dc, (66)2C \u003e Variation \u003e 214A~dc En214A~8A, En236BBB~dc En623D~j.2C",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Corner En214A~8A, 5C 2C Optimisation",
+      "notation": "Starter \u003e Route (66)2C \u003e Variation \u003e 214A~dc En214A~8A, 5C 2C jc j.C (jc j.C) j.623D~j.2C",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Corner (En)214A~8A, 665C En236BBB Optimisation",
+      "notation": "Route \u003e (En)214A~8A, 665C En236BBB~dc En623D~j.2C",
+      "starter": "Route",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Corner 3C 214D into Drive Loop",
+      "notation": "Starter \u003e 3C 214D, 662C 5D 2D 214A~dc, (66)2C \u003e Route",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Crouching Hit 5C into En236BBB",
+      "notation": "Starter \u003e 5C 214A~dc En236BBB~dc En623C~dl.j.2C(w), (66)2C 5D 2D 6D 214A~dc En214A~8A, 665C En623D~j.2C",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Crouching Hit into c.En214D",
+      "notation": "Starter \u003e 5C 214A~dc c.En214D \u003e Route",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Whiff j.2C, 662C/663C",
+      "notation": "Starter \u003e En623C~dl.j.2C(w), 662C/663C \u003e Route",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Character Specific Combos",
+      "title": "En623C~dl.j.2C, (dl.)5A",
+      "notation": "Starter \u003e 5C 214A~dc/5D~dc En623C~dl.j.2C, (dl.)5A 2C 214A~dc En236BBB~dc dl.En214D, 5B 2C sjc j.C jc j.C j.623D~j.2C",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "CharSpecific",
+      "source": "TheoryBox"
+    }
   ]
 }

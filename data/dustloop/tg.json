@@ -1253,179 +1253,609 @@
   ],
   "combo_routes": [
     [
-      "( )",
-      "("
+      "5A",
+      "5B",
+      "3C",
+      "(236A* , ) 22D"
     ],
     [
-      ")",
-      "(whiff)"
+      "5A",
+      "5B",
+      "3C",
+      "236A~236A"
     ],
     [
-      "9jc",
-      "land",
-      "9jc"
+      "5A",
+      "5B",
+      "3C",
+      "236A",
+      "5A",
+      "5B",
+      "5C",
+      "623C, 22D"
     ],
     [
-      ")",
-      "9jc"
+      "[Crouching] 5A",
+      "5B",
+      "5C",
+      "6A",
+      "6B",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "9jc",
-      "9jc"
+      "5A",
+      "5B",
+      "3C",
+      "623C (whiff) , 5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "RC",
-      "9jc"
+      "5A",
+      "3C",
+      "623C (whiff) , 5C",
+      "4D , 5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "low",
-      "low",
-      "9jc"
+      "5A, 5B",
+      "5C",
+      "41236D , 5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "9jc",
-      "window"
+      "5A",
+      "5B",
+      "5C",
+      "41236D , low 6A",
+      "236B , low 6A",
+      "6C",
+      "9jc j.2C , 3C",
+      "623C , 22D"
     ],
     [
-      "AA",
-      "low",
-      "9jc"
+      "[AA] 5A / 2A",
+      "9jc j.A",
+      "j.B",
+      "j.C",
+      "j.63214A"
     ],
     [
-      "RC dl",
-      "9jc",
-      "9jc"
+      "[AA] 5A",
+      "623D , 5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "9jc dl",
-      "(whiff)"
+      "[AA] 5A",
+      "623D , walk back , low 6A",
+      "236B , low 6A",
+      "6C",
+      "9jc j.2C , 3C",
+      "623C , 22D"
     ],
     [
-      "low",
-      "9jc"
+      "[CH AA] 5A",
+      "9jc j.2C , 5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "CH",
-      "9jc",
-      "(whiff)"
+      "[CH AA] 5A / 2A",
+      "9jc j.2C , 5B",
+      "5C",
+      "6A",
+      "2C",
+      "623D , walk back , low 6A",
+      "6C",
+      "9jc j.2C , 3C",
+      "623C , 22D"
     ],
     [
-      "(whiff)",
-      "(whiff)"
+      "6A",
+      "6BB",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "CH",
-      "9jc"
+      "6A",
+      "6BB",
+      "236A , 5A",
+      "5B",
+      "3C",
+      "(236A* ,) 22D"
     ],
     [
-      "AA",
-      "9jc"
+      "6A",
+      "6BB",
+      "236A , 5A",
+      "5B",
+      "3C",
+      "623C (whiff) , 5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "AA",
-      "RC",
-      "jc",
-      "(whiff)"
+      "6A",
+      "2C",
+      "623D , 5C",
+      "236A , 5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "AA",
-      "RC",
-      "x3"
+      "6A",
+      "2C",
+      "623D , walk back , low 6A",
+      "6C",
+      "9jc j.D , 5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "AA",
-      "low",
-      "low",
-      "jc"
+      "6A",
+      "2C",
+      "623C",
+      "RC dl.6C",
+      "9jc j.2C , 5B",
+      "5C",
+      "6A",
+      "2C 623D ,",
+      "9jc j.2C , 6BB",
+      "236A~236A"
     ],
     [
-      "CH",
-      "9jc",
-      "RC",
-      "9jc"
+      "[CH AA] 6A",
+      "6C",
+      "9jc dl.j.D",
+      "5C",
+      "6A",
+      "2C",
+      "22D (whiff) , 2A",
+      "5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "FCH",
-      "9jc",
-      "land",
-      "9jc",
-      "land",
-      "9jc",
-      "land"
+      "[CH AA] 6A",
+      "236B, low 6A",
+      "6C",
+      "9jc j.2C , 5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "CH",
-      "ODC"
+      "[CH] 6A (max hold)",
+      "6C",
+      "9jc dl. j.D , land 5C",
+      "6A",
+      "2C",
+      "22D (whiff) , 2A",
+      "5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "CH",
+      "5B",
+      "5C",
+      "6A",
+      "6B",
+      "236A , 5A",
+      "5B",
+      "3C",
+      "(236A* ,) 22D"
+    ],
+    [
+      "5B",
+      "3C",
+      "623C (whiff) , 5C",
+      "6A",
+      "2C",
+      "22D (whiff) , 2A",
+      "5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
+    ],
+    [
+      "5B",
+      "5C",
+      "6A",
+      "6B",
+      "236A , 5A",
+      "5B",
+      "3C",
+      "623C (whiff) , 5C",
+      "6A",
+      "2C",
+      "623C , 22D"
+    ],
+    [
+      "5B",
+      "5C",
+      "41236D , low 6A",
+      "236B , low 6A",
+      "6C",
+      "9jc j.2C , 3C",
+      "623C , 22D"
+    ],
+    [
+      "6BB",
+      "236A , 5A",
+      "5B",
+      "3C",
+      "623C (whiff) , 5C",
+      "6A",
+      "2C",
+      "623C , 22D"
+    ],
+    [
+      "[CH] 6B",
+      "6C",
+      "9jc j.2C , land 5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C . 22D"
+    ],
+    [
+      "[CH] 6B",
+      "6C",
+      "9jc dl. j.D , land 5C",
+      "6A",
+      "2C",
+      "22D (whiff) , 2A",
+      "5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
+    ],
+    [
+      "5C",
+      "6A",
+      "6BB",
+      "236A , 5A",
+      "5B",
+      "3C",
+      "(236A* , ) 22D"
+    ],
+    [
+      "5C",
+      "6A",
+      "6BB",
+      "236A , 5A",
+      "5B",
+      "3C",
+      "623C (whiff) , 5C",
+      "6A",
+      "2C",
+      "623C , 22D"
+    ],
+    [
+      "5C",
+      "41236D , low 6A",
+      "6C",
+      "9jc j.2C , 5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
+    ],
+    [
+      "[AA] 2C",
+      "623C , 22D"
+    ],
+    [
+      "[AA] 2C",
+      "623C , 5A",
+      "9jc j.A",
+      "j.B",
+      "j.C",
+      "j.63214A"
+    ],
+    [
+      "[AA] 2C",
+      "623C",
+      "RC 6C",
+      "jc j.D , land 5B",
+      "2C",
+      "22D (whiff) , 5B",
+      "5C",
+      "6A",
+      "6BB",
+      "236A~236A"
+    ],
+    [
+      "[AA] 2C",
+      "623C",
+      "RC [6C",
+      "5D]x3",
+      "236B , 6A",
+      "6C",
+      "5D",
+      "236B , 6B",
+      "2D"
+    ],
+    [
+      "[AA] 2C",
+      "623C , 5A",
+      "623D , low 6A",
+      "236B , low 6A",
+      "6C",
+      "jc j.2C , 3C",
+      "236A~236A"
+    ],
+    [
+      "[CH] 5C",
+      "6C",
+      "9jc j.D , land 5B*",
+      "5C",
+      "6A",
+      "2C",
+      "22D (whiff) , 2A",
+      "5B",
+      "5C",
+      "623C , 22D"
+    ],
+    [
+      "[CH] 5C",
+      "6C",
+      "9jc j.D , land 5C",
+      "6A",
+      "2C",
+      "22D (whiff) , 2A",
+      "5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
+    ],
+    [
+      "[CH] 5C",
+      "6C",
+      "9jc j.D",
+      "j.63214A",
+      "RC 236B , 6A",
+      "6C",
+      "9jc j.2C , 3C",
+      "623C , 22D"
+    ],
+    [
+      "[CH] 5C",
+      "6C",
+      "5D",
+      "41236D",
+      "6C",
+      "9jc j.2C , 5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
+    ],
+    [
+      "[CH AA] 2C",
+      "236B , 5C",
+      "236A , 5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
+    ],
+    [
+      "[FCH] 6C",
+      "9jc j.C",
+      "j.D , land",
+      "9jc j.C",
+      "j.D , land",
+      "9jc j.C",
+      "j.D",
+      "land 5C",
+      "236A , 5B",
+      "5C",
+      "6A",
+      "2C , 22D"
+    ],
+    [
+      "[CH] 5C",
       "ODC",
-      "EA",
-      "TB"
+      "236236B",
+      "236236B , 6C",
+      "j.2C , 3C",
+      "236A~236A"
     ],
     [
-      "9jc",
-      "land"
+      "[CH] 5C",
+      "ODC",
+      "236236B",
+      "236236B , 6C",
+      "j.2C , 3C",
+      "623D , 5C",
+      "623C , 22D"
     ],
     [
-      "(whiff)",
-      "(whiff)",
-      "can"
+      "[CH] 5C",
+      "ODC",
+      "236236B",
+      "236236B , 6C",
+      "EA"
     ],
     [
-      "(whiff)",
-      "9jc",
-      "(whiff)"
+      "5D",
+      "41236D , 5C",
+      "236A , 5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "(whiff)",
-      "9jc",
-      "land",
-      "9jc",
-      "land"
+      "[CH] 5D , 6A (charge)",
+      "6BB",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "(whiff)",
-      "9jc"
+      "[CH] 5D , 360B",
+      "6C",
+      "9jc",
+      "j.2C",
+      "land 5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "CH",
-      "land",
-      "(whiff)"
+      "[CH] 5D, 236A (whiff), 360B",
+      "5C",
+      "236A , 5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C",
+      "22D"
     ],
     [
-      "jc",
-      "(whiff)"
+      "[FCH] 2D , 5C",
+      "6A",
+      "6B",
+      "5D",
+      "236A , 5A",
+      "3C",
+      "623C (whiff) , 5C",
+      "4D, 5C",
+      "6A",
+      "2C",
+      "22D (whiff) , 2A",
+      "5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "9jc",
-      "(whiff)"
+      "[FCH] 2D , 3C",
+      "623C (whiff) , 5B",
+      "9jc j.C",
+      "j.D , land microwalk 5C",
+      "236A , 5B",
+      "5C",
+      "6A",
+      "2C",
+      "22D (whiff) , 2A",
+      "5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "RC",
-      "(whiff)"
+      "[FCH] 2D , 3C",
+      "623C (whiff) , 5B",
+      "9jc j.C",
+      "j.D , land",
+      "9jc j.C",
+      "j.D , land",
+      "5C",
+      "236A , 5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ],
     [
-      "9jc",
-      "land",
-      "9jc",
-      "land"
+      "[CH] 4D , 3C",
+      "623C (whiff) , 5C",
+      "6A",
+      "2C",
+      "22D (whiff) , 2A",
+      "5B",
+      "5C",
+      "623C , 22D"
     ],
     [
-      "9jc",
-      "land",
-      "9jc",
-      "land",
-      "9jc",
-      "land"
+      "[CH] 4D , 3C",
+      "623C (whiff) , 5C",
+      "6A",
+      "2C",
+      "623D , walk back low 6A",
+      "6C",
+      "9jc j.2C , 3C",
+      "623C , 22D"
     ],
     [
-      "9jc",
-      "land",
-      "8jc",
-      "land",
-      "9jc",
-      "land"
+      "j.A",
+      "j.B",
+      "j.C",
+      "j.63214A"
+    ],
+    [
+      "j.A",
+      "j.B",
+      "j.C",
+      "j.63214A",
+      "RC 236B , low 6A",
+      "6C",
+      "623C , 22D"
+    ],
+    [
+      "[CH] j.A",
+      "j.D , land 5C",
+      "6A",
+      "2C",
+      "22D (whiff) , 2A",
+      "5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
+    ],
+    [
+      "[CH] j.B , land 5C",
+      "6A",
+      "2C*",
+      "22D (whiff) , 2A",
+      "5B",
+      "2C",
+      "22D (whiff) , 5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
+    ],
+    [
+      "[CH] j.B , land low 6A",
+      "6C",
+      "jc j.D , land 5B",
+      "2C",
+      "22D (whiff) , 5B",
+      "5C",
+      "6A",
+      "2C",
+      "623C , 22D"
     ]
   ],
   "blockstrings": [
@@ -1444,5 +1874,929 @@
       "is",
       "quickly"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "5A \u003e 5B \u003e 3C \u003e (236A* , ) 22D",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 1104,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "5A \u003e 5B \u003e 3C \u003e 236A~236A",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 1935,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "5A \u003e 5B \u003e 3C \u003e 236A \u003e 5A \u003e 5B \u003e 5C \u003e 623C, 22D",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2700,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[Crouching] 5A \u003e 5B \u003e 5C \u003e 6A \u003e 6B \u003e 2C \u003e 623C , 22D",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2631,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "5A \u003e 5B \u003e 3C \u003e 623C (whiff) , 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2699,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "5A \u003e 3C \u003e 623C (whiff) , 5C \u003e 4D , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 3133,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "5A, 5B \u003e 5C \u003e 41236D , 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 3109,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "SB",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "5A \u003e 5B \u003e 5C \u003e 41236D , low 6A \u003e 236B , low 6A \u003e 6C \u003e 9jc j.2C , 3C \u003e 623C , 22D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 3710,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "SB",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[AA] 5A / 2A \u003e 9jc j.A \u003e j.B \u003e j.C \u003e j.63214A",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 1902,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[AA] 5A \u003e 623D , 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 2850,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "SB",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[AA] 5A \u003e 623D , walk back , low 6A \u003e 236B , low 6A \u003e 6C \u003e 9jc j.2C , 3C \u003e 623C , 22D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 3583,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "SB",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH AA] 5A \u003e 9jc j.2C , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2982,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH AA] 5A / 2A \u003e 9jc j.2C , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623D , walk back , low 6A \u003e 6C \u003e 9jc j.2C , 3C \u003e 623C , 22D",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 3835,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "SB",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "6A \u003e 6BB \u003e 2C \u003e 623C , 22D",
+      "starter": "6A",
+      "position": "Anywhere",
+      "damage": 2581,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "6A \u003e 6BB \u003e 236A , 5A \u003e 5B \u003e 3C \u003e (236A* ,) 22D",
+      "starter": "6A",
+      "position": "Anywhere",
+      "damage": 2392,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "6A \u003e 6BB \u003e 236A , 5A \u003e 5B \u003e 3C \u003e 623C (whiff) , 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "6A",
+      "position": "Anywhere",
+      "damage": 3231,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "6A \u003e 2C \u003e 623D , 5C \u003e 236A , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "6A",
+      "position": "Midscreen",
+      "damage": 3812,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "SB",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "6A \u003e 2C \u003e 623D , walk back , low 6A \u003e 6C \u003e 9jc j.D , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "6A",
+      "position": "Midscreen",
+      "damage": 4057,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "SB",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "6A \u003e 2C \u003e 623C \u003e RC dl.6C \u003e 9jc j.2C , 5B \u003e 5C \u003e 6A \u003e 2C 623D , \u003e 9jc j.2C , 6BB \u003e 236A~236A",
+      "starter": "6A",
+      "position": "Midscreen",
+      "damage": 4629,
+      "meter_used": 28,
+      "metered": true,
+      "counter_hit": false,
+      "requires": "SB",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH AA] 6A \u003e 6C \u003e 9jc dl.j.D \u003e 5C \u003e 6A \u003e 2C \u003e 22D (whiff) , 2A \u003e 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "6A",
+      "position": "Anywhere",
+      "damage": 4335,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH AA] 6A \u003e 236B, low 6A \u003e 6C \u003e 9jc j.2C , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "6A",
+      "position": "Anywhere",
+      "damage": 4301,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH] 6A (max hold) \u003e 6C \u003e 9jc dl. j.D , land 5C \u003e 6A \u003e 2C \u003e 22D (whiff) , 2A \u003e 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "6A",
+      "position": "Anywhere",
+      "damage": 4747,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "5B \u003e 5C \u003e 6A \u003e 6B \u003e 236A , 5A \u003e 5B \u003e 3C \u003e (236A* ,) 22D",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 2573,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "5B \u003e 3C \u003e 623C (whiff) , 5C \u003e 6A \u003e 2C \u003e 22D (whiff) , 2A \u003e 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 3252,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "5B \u003e 5C \u003e 6A \u003e 6B \u003e 236A , 5A \u003e 5B \u003e 3C \u003e 623C (whiff) , 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 3400,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "5B \u003e 5C \u003e 41236D , low 6A \u003e 236B , low 6A \u003e 6C \u003e 9jc j.2C , 3C \u003e 623C , 22D",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 3959,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "6BB \u003e 236A , 5A \u003e 5B \u003e 3C \u003e 623C (whiff) , 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "6B",
+      "position": "Midscreen",
+      "damage": 3073,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH] 6B \u003e 6C \u003e 9jc j.2C , land 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C . 22D",
+      "starter": "6B",
+      "position": "Anywhere",
+      "damage": 3760,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH] 6B \u003e 6C \u003e 9jc dl. j.D , land 5C \u003e 6A \u003e 2C \u003e 22D (whiff) , 2A \u003e 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "6B",
+      "position": "Anywhere",
+      "damage": 4137,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "5C \u003e 6A \u003e 6BB \u003e 236A , 5A \u003e 5B \u003e 3C \u003e (236A* , ) 22D",
+      "starter": "5C",
+      "position": "Anywhere",
+      "damage": 3067,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "5C \u003e 6A \u003e 6BB \u003e 236A , 5A \u003e 5B \u003e 3C \u003e 623C (whiff) , 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "5C",
+      "position": "Anywhere",
+      "damage": 3986,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "5C \u003e 41236D , low 6A \u003e 6C \u003e 9jc j.2C , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "5C",
+      "position": "Midscreen",
+      "damage": 4783,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[AA] 2C \u003e 623C , 22D",
+      "starter": "2C",
+      "position": "Anywhere",
+      "damage": 2196,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[AA] 2C \u003e 623C , 5A \u003e 9jc j.A \u003e j.B \u003e j.C \u003e j.63214A",
+      "starter": "2C",
+      "position": "Anywhere",
+      "damage": 3147,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[AA] 2C \u003e 623C \u003e RC 6C \u003e jc j.D , land 5B \u003e 2C \u003e 22D (whiff) , 5B \u003e 5C \u003e 6A \u003e 6BB \u003e 236A~236A",
+      "starter": "2C",
+      "position": "Anywhere",
+      "damage": 4485,
+      "meter_used": 28,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[AA] 2C \u003e 623C \u003e RC [6C \u003e 5D]x3 \u003e 236B , 6A \u003e 6C \u003e 5D \u003e 236B , 6B \u003e 2D",
+      "starter": "2C",
+      "position": "Back to corner",
+      "damage": 4862,
+      "meter_used": 24,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[AA] 2C \u003e 623C , 5A \u003e 623D , low 6A \u003e 236B , low 6A \u003e 6C \u003e jc j.2C , 3C \u003e 236A~236A",
+      "starter": "2C",
+      "position": "Not in corner",
+      "damage": 4123,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "SB",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH] 5C \u003e 6C \u003e 9jc j.D , land 5B* \u003e 5C \u003e 6A \u003e 2C \u003e 22D (whiff) , 2A \u003e 5B \u003e 5C \u003e 623C , 22D",
+      "starter": "5C",
+      "position": "Anywhere",
+      "damage": 4827,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH] 5C \u003e 6C \u003e 9jc j.D , land 5C \u003e 6A \u003e 2C \u003e 22D (whiff) , 2A \u003e 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "5C",
+      "position": "Anywhere",
+      "damage": 5057,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH] 5C \u003e 6C \u003e 9jc j.D \u003e j.63214A \u003e RC 236B , 6A \u003e 6C \u003e 9jc j.2C , 3C \u003e 623C , 22D",
+      "starter": "5C",
+      "position": "Anywhere",
+      "damage": 5920,
+      "meter_used": 13,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH] 5C \u003e 6C \u003e 5D \u003e 41236D \u003e 6C \u003e 9jc j.2C , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "5C",
+      "position": "Not in corner",
+      "damage": 5256,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH AA] 2C \u003e 236B , 5C \u003e 236A , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "2C",
+      "position": "Anywhere",
+      "damage": 4075,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[FCH] 6C \u003e 9jc j.C \u003e j.D , land \u003e 9jc j.C \u003e j.D , land \u003e 9jc j.C \u003e j.D \u003e land 5C \u003e 236A , 5B \u003e 5C \u003e 6A \u003e 2C , 22D",
+      "starter": "6C",
+      "position": "Anywhere",
+      "damage": 5747,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH] 5C \u003e ODC \u003e 236236B \u003e 236236B , 6C \u003e j.2C , 3C \u003e 236A~236A",
+      "starter": "5C",
+      "position": "Not in corner",
+      "damage": 8246,
+      "meter_used": 88,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH] 5C \u003e ODC \u003e 236236B \u003e 236236B , 6C \u003e j.2C , 3C \u003e 623D , 5C \u003e 623C , 22D",
+      "starter": "5C",
+      "position": "Not in corner",
+      "damage": 8701,
+      "meter_used": 84,
+      "metered": true,
+      "counter_hit": true,
+      "requires": "SB",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH] 5C \u003e ODC \u003e 236236B \u003e 236236B , 6C \u003e EA",
+      "starter": "5C",
+      "position": "Not in corner",
+      "damage": 9248,
+      "meter_used": 99,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "5D \u003e 41236D , 5C \u003e 236A , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "5D",
+      "position": "Midscreen",
+      "damage": 4251,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "SB",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH] 5D , 6A (charge) \u003e 6BB \u003e 2C \u003e 623C , 22D",
+      "starter": "5D",
+      "position": "Anywhere",
+      "damage": 3282,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH] 5D , 360B \u003e 6C \u003e 9jc \u003e j.2C \u003e land 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "5D",
+      "position": "Anywhere, Somewhat close",
+      "damage": 5000,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH] 5D, 236A (whiff), 360B \u003e 5C \u003e 236A , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C \u003e 22D",
+      "starter": "5D",
+      "position": "Anywhere except max range",
+      "damage": 4717,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[FCH] 2D , 5C \u003e 6A \u003e 6B \u003e 5D \u003e 236A , 5A \u003e 3C \u003e 623C (whiff) , 5C \u003e 4D, 5C \u003e 6A \u003e 2C \u003e 22D (whiff) , 2A \u003e 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "2D",
+      "position": "Anywhere",
+      "damage": 4309,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[FCH] 2D , 3C \u003e 623C (whiff) , 5B \u003e 9jc j.C \u003e j.D , land microwalk 5C \u003e 236A , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 22D (whiff) , 2A \u003e 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "2D",
+      "position": "Anywhere",
+      "damage": 4737,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[FCH] 2D , 3C \u003e 623C (whiff) , 5B \u003e 9jc j.C \u003e j.D , land \u003e 9jc j.C \u003e j.D , land \u003e 5C \u003e 236A , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "2D",
+      "position": "Anywhere",
+      "damage": 4929,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH] 4D , 3C \u003e 623C (whiff) , 5C \u003e 6A \u003e 2C \u003e 22D (whiff) , 2A \u003e 5B \u003e 5C \u003e 623C , 22D",
+      "starter": "4D",
+      "position": "Anywhere",
+      "damage": 3635,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Ground Combos",
+      "notation": "[CH] 4D , 3C \u003e 623C (whiff) , 5C \u003e 6A \u003e 2C \u003e 623D , walk back low 6A \u003e 6C \u003e 9jc j.2C , 3C \u003e 623C , 22D",
+      "starter": "4D",
+      "position": "Anywhere",
+      "damage": 4448,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "SB",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "j.A \u003e j.B \u003e j.C \u003e j.63214A",
+      "starter": "j.A",
+      "position": "Anywhere",
+      "damage": 1720,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "j.A \u003e j.B \u003e j.C \u003e j.63214A \u003e RC 236B , low 6A \u003e 6C \u003e 623C , 22D",
+      "starter": "j.A",
+      "position": "Anywhere",
+      "damage": 3096,
+      "meter_used": 31,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "[CH] j.A \u003e j.D , land 5C \u003e 6A \u003e 2C \u003e 22D (whiff) , 2A \u003e 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "j.A",
+      "position": "Anywhere",
+      "damage": 2818,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "[CH] j.B , land 5C \u003e 6A \u003e 2C* \u003e 22D (whiff) , 2A \u003e 5B \u003e 2C \u003e 22D (whiff) , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "j.B",
+      "position": "Anywhere",
+      "damage": 3146,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "[CH] j.B , land low 6A \u003e 6C \u003e jc j.D , land 5B \u003e 2C \u003e 22D (whiff) , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "j.B",
+      "position": "Anywhere",
+      "damage": 3689,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "[CH] j.B \u003e j.D , land low 6A \u003e 6C \u003e 9jc j.2C , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "j.B",
+      "position": "Anywhere",
+      "damage": 3882,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "[CH] j.C , land 5B \u003e 5C \u003e 236A , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "j.C",
+      "position": "Anywhere",
+      "damage": 3121,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "[CH] j.C \u003e j.D , land 5C \u003e 6A \u003e 2C \u003e 22D (whiff) , 2A \u003e 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "j.C",
+      "position": "Anywhere",
+      "damage": 3878,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "j.D , land (5B) \u003e 5C \u003e 6A \u003e 2C \u003e 22D (whiff) , 2A \u003e 5B \u003e 2C \u003e 22D (whiff) , 5C \u003e 6A \u003e 623C , 22D",
+      "starter": "j.D",
+      "position": "Anywhere",
+      "damage": 3625,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "j.D , land low 6A \u003e 6C \u003e 9jc j.2C , 5B 2C \u003e 22D (whiff) , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "j.D",
+      "position": "Anywhere",
+      "damage": 4066,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "j.D , land (5B) \u003e 5C \u003e 623C \u003e RC 6C \u003e 9jc j.D , land 5B \u003e 5C \u003e 6A \u003e 6BB \u003e 236A~236A",
+      "starter": "j.D",
+      "position": "Anywhere",
+      "damage": 4641,
+      "meter_used": 26,
+      "metered": true,
+      "counter_hit": false,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "[CH] j.D , land 6A \u003e 6C \u003e jc j.D , land 5B \u003e 2C \u003e 22D (whiff) , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "j.D",
+      "position": "Anywhere",
+      "damage": 4308,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "j.2C \u003e RC \u003e 5B \u003e 5C \u003e 6A \u003e 2C* \u003e 22D (whiff) , 2A \u003e 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "j.2C",
+      "position": "Anywhere",
+      "damage": 3553,
+      "meter_used": 31,
+      "metered": true,
+      "counter_hit": false,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "[FCH] j.2C , 5B \u003e 9jc j.C \u003e j.D , land \u003e 9jc j.C \u003e j.D , land 5C \u003e 236A , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "j.2C",
+      "position": "Anywhere",
+      "damage": 4809,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "[FCH] j.2C , 5B \u003e 9jc j.C \u003e j.D , land \u003e 9jc j.C \u003e j.D , land \u003e 9jc j.C \u003e j.D , land 5C \u003e 236A , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "j.2C",
+      "position": "Anywhere",
+      "damage": 4684,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "[FCH] j.2C , low 6A \u003e 6C \u003e 9jc j.C \u003e j.D \u003e land \u003e 8jc j.C \u003e j.D , land \u003e 9jc j.C \u003e j.D \u003e land 236A , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "j.2C",
+      "position": "Anywhere",
+      "damage": 5491,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "360A , 22D \u003e RC 6C \u003e 623C , 22D",
+      "starter": "360A",
+      "position": "Anywhere",
+      "damage": 3660,
+      "meter_used": 26,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "360B , 6C \u003e 9jc j.2C , 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "360B",
+      "position": "Midscreen",
+      "damage": 3530,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "360B , 6C \u003e 9jc j.D , land 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "360B",
+      "position": "Midscreen",
+      "damage": 3531,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "360B , 5D , 6C \u003e 5D , 6C \u003e 5D , 6C \u003e 5D \u003e 236B , 6BB \u003e 236A \u003e 236A",
+      "starter": "360B",
+      "position": "Back to Corner",
+      "damage": 3792,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "360B , 5D , 6C \u003e 5D , 6C \u003e 5D \u003e 236B , 6A \u003e 6C \u003e 5D \u003e 236B , 6BB \u003e 22D",
+      "starter": "360B",
+      "position": "Back to Corner",
+      "damage": 3801,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "41236D , 5C \u003e 6A \u003e 2C \u003e 22D (whiff) , 2A \u003e 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "41236D",
+      "position": "Midscreen",
+      "damage": 3619,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "SB",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "41236D, 6A \u003e 6C \u003e j.2C, 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "41236D",
+      "position": "Not facing corner",
+      "damage": 4082,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "SB",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "236B , 5A \u003e 5B \u003e 3C \u003e (236A , ) 22D",
+      "starter": "236B",
+      "position": "Anywhere",
+      "damage": 2000,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "236B , 5A \u003e 5B \u003e 3C \u003e 623C (whiff) , 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "236B",
+      "position": "Anywhere",
+      "damage": 3135,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Magnetism",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air-to-Air Combos",
+      "notation": "[CH] 236B , 6C \u003e 9jc j.D , land 5B \u003e 5C \u003e 6A \u003e 2C \u003e 623C , 22D",
+      "starter": "236B",
+      "position": "Anywhere",
+      "damage": 4177,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    }
   ]
 }

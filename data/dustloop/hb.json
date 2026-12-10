@@ -1415,145 +1415,209 @@
   ],
   "combo_routes": [
     [
-      "Oneliner",
-      "special",
-      "safejump"
+      "5A",
+      "5BB",
+      "3C",
+      "214C"
     ],
     [
-      "Recipe",
-      "clr"
-    ],
-    [
-      "delay",
-      "jc"
-    ],
-    [
-      "Works",
-      "in"
-    ],
-    [
-      "Oneliner",
-      "j.236A~B loop"
-    ],
-    [
-      "(1)",
-      "dl",
-      "dl",
-      "(1)",
-      "dl",
-      "(2980 dmg)"
-    ],
-    [
-      "dl",
-      "(1)",
-      "dl",
-      "(3387 dmg)"
-    ],
-    [
-      "Oneliner",
-      "j.6D"
-    ],
-    [
-      "jc",
-      "(1)",
-      "dl",
-      "(3055 dmg)"
-    ],
-    [
-      "dl",
-      "(1)",
-      "dl",
-      "(3141 dmg)"
-    ],
-    [
-      "sjc",
-      "dj",
-      "(3544 dmg)"
-    ],
-    [
-      "High",
-      "sjc"
-    ],
-    [
-      "For",
-      "j.236Ad.B loop"
-    ],
-    [
-      "(1)",
+      "5A",
+      "5B",
+      "5C",
+      "6C(1)",
       "j.236AB",
+      "2C",
       "236AC"
     ],
     [
+      "5A",
+      "5A",
       "5B.B",
       "6B.B",
-      "(1)",
-      "j236A.dB"
+      "6A - 665C",
+      "6C(1)",
+      "j236A.dB - 66B",
+      "6D",
+      "4B",
+      "6A",
+      "3C",
+      "214C"
     ],
     [
-      "(1)",
-      "j236A.dB"
+      "5A",
+      "5A",
+      "5BB",
+      "6C(1)",
+      "j236A.dB",
+      "66B",
+      "6D",
+      "4B",
+      "6A",
+      "3C",
+      "214C"
     ],
     [
-      "(1)",
+      "5B",
+      "5C",
+      "6C(1)",
       "j236A.dB",
-      "(1)",
+      "66B",
+      "6D",
+      "d.5C",
+      "6C(1)",
       "j236A.dB",
-      "(1)",
+      "66B",
+      "6D",
+      "4B",
+      "5C",
+      "2C",
+      "6C(1)",
       "j236A.C"
     ],
     [
+      "5BB",
+      "6BB",
+      "2C",
       "jc",
+      "j.B",
+      "j.C",
       "djc",
+      "j.B",
+      "j.C",
       "236AC"
     ],
     [
+      "5BB",
+      "6BB",
+      "6A",
+      "5C",
+      "2C",
       "236AB",
+      "2C",
       "236AC"
     ],
     [
-      "Forward Throw",
+      "..",
+      "5B",
+      "5BB",
+      "5C",
+      "3C",
+      "214C"
+    ],
+    [
+      "2C",
+      "delay",
+      "sj.B",
+      "j.BB",
+      "j.C",
       "jc",
-      "236AB",
-      "236AC"
+      "j.B",
+      "j.C",
+      "j.236A~C"
     ],
     [
-      "Back Throw",
-      "236AB",
-      "236AC"
+      "4/6B+C, 2C",
+      "236A~B, 2C",
+      "236A~C"
     ],
     [
-      "Air Throw",
-      "d"
+      "5B~B",
+      "5C",
+      "6C(1)",
+      "j.236A~dl.B, 66B",
+      "6D",
+      "dl.5C",
+      "6C(1)",
+      "j.236A~dl.B, 66B",
+      "6D",
+      "4B",
+      "6A",
+      "3C",
+      "214C (2980 dmg)"
     ],
     [
-      "RC",
-      "236AC"
+      "5B~B",
+      "6B~B",
+      "dl.2C",
+      "6D",
+      "4B",
+      "5C",
+      "6C(1)",
+      "j.236A~dl.B, 66B",
+      "6D",
+      "4B",
+      "6A",
+      "3C",
+      "214C (3387 dmg)"
     ],
     [
-      "ODC",
-      "EA"
-    ],
-    [
-      "A",
-      "again"
-    ],
-    [
+      "5B~B",
+      "5C",
+      "6C",
+      "j.6D",
       "djc",
-      "236AC"
+      "j.3D",
+      "3C",
+      "214C",
+      "5B",
+      "5C",
+      "2C",
+      "236A~C (3761 dmg)"
     ],
     [
-      "CH",
-      "djc",
-      "236AC"
+      "5B~B",
+      "6B~B",
+      "2C",
+      "5D",
+      "6D",
+      "4B",
+      "6A",
+      "3C",
+      "214C, 5B",
+      "5C",
+      "2C",
+      "236A~C (3627 dmg)"
     ],
     [
-      "For",
-      "will",
-      "combos"
+      "5/6B+C",
+      "j.6D",
+      "jc",
+      "j.3D",
+      "5C",
+      "6C(1)",
+      "j.236A~dl.B, 66B",
+      "6D",
+      "4B",
+      "6A",
+      "3C",
+      "214C (3055 dmg)"
     ],
     [
-      "In",
-      "j.236AB"
+      "4B+C, 2C",
+      "6D",
+      "6B~B",
+      "dl.5C",
+      "6C(1)",
+      "j.236A~dl.B, 6B",
+      "6D",
+      "4B",
+      "6A",
+      "3C",
+      "214C (3141 dmg)"
+    ],
+    [
+      "236A~B, 2C",
+      "6D",
+      "6B",
+      "214D, 5C",
+      "2C",
+      "sjc",
+      "j.B",
+      "j.C",
+      "dj",
+      "j.B",
+      "j.C",
+      "j.214A (3544 dmg)"
     ]
   ],
   "blockstrings": [
@@ -1584,5 +1648,187 @@
       "It's",
       "or"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "Combo List / BnBs For Anywhere On The Screen",
+      "notation": "5A \u003e 5BB \u003e 3C \u003e 214C",
+      "starter": "5A",
+      "damage": 1674,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / BnBs For Anywhere On The Screen",
+      "notation": "5A \u003e 5B \u003e 5C \u003e 6C(1) \u003e j.236AB \u003e 2C \u003e 236AC",
+      "starter": "5A",
+      "damage": 2154,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / BnBs For Anywhere On The Screen",
+      "notation": "5A \u003e 5A \u003e 5B.B \u003e 6B.B \u003e 6A - 665C \u003e 6C(1) \u003e j236A.dB - 66B \u003e 6D \u003e 4B \u003e 6A \u003e 3C \u003e 214C",
+      "starter": "5A",
+      "damage": 2297,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / BnBs For Anywhere On The Screen",
+      "notation": "5A \u003e 5A \u003e 5BB \u003e 6C(1) \u003e j236A.dB \u003e 66B \u003e 6D \u003e 4B \u003e 6A \u003e 3C \u003e 214C",
+      "starter": "5A",
+      "damage": 1981,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / BnBs For Anywhere On The Screen",
+      "notation": "5B \u003e 5C \u003e 6C(1) \u003e j236A.dB \u003e 66B \u003e 6D \u003e d.5C \u003e 6C(1) \u003e j236A.dB \u003e 66B \u003e 6D \u003e 4B \u003e 5C \u003e 2C \u003e 6C(1) \u003e j236A.C",
+      "starter": "5B",
+      "damage": 3122,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / BnBs For Anywhere On The Screen",
+      "notation": "5BB \u003e 6BB \u003e 2C \u003e jc \u003e j.B \u003e j.C \u003e djc \u003e j.B \u003e j.C \u003e 236AC",
+      "starter": "5B",
+      "damage": 3087,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / BnBs For Anywhere On The Screen",
+      "notation": "5BB \u003e 6BB \u003e 6A \u003e 5C \u003e 2C \u003e 236AB \u003e 2C \u003e 236AC",
+      "starter": "5B",
+      "damage": 3075,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "Beginner Grounded Combo",
+      "notation": ".. \u003e 5B \u003e 5BB \u003e 5C \u003e 3C \u003e 214C",
+      "starter": "..",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "Beginner 2C Anti-Air Combo",
+      "notation": "2C \u003e delay \u003e sj.B \u003e j.BB \u003e j.C \u003e jc \u003e j.B \u003e j.C \u003e j.236A~C",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "Beginner Grounded Throw Combo",
+      "notation": "4/6B+C, 2C \u003e 236A~B, 2C \u003e 236A~C",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Midscreen BnB",
+      "notation": "5B~B \u003e 5C \u003e 6C(1) \u003e j.236A~dl.B, 66B \u003e 6D \u003e dl.5C \u003e 6C(1) \u003e j.236A~dl.B, 66B \u003e 6D \u003e 4B \u003e 6A \u003e 3C \u003e 214C (2980 dmg)",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Midscreen Crouch Confirm BnB",
+      "notation": "5B~B \u003e 6B~B \u003e dl.2C \u003e 6D \u003e 4B \u003e 5C \u003e 6C(1) \u003e j.236A~dl.B, 66B \u003e 6D \u003e 4B \u003e 6A \u003e 3C \u003e 214C (3387 dmg)",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Corner BnB",
+      "notation": "5B~B \u003e 5C \u003e 6C \u003e j.6D \u003e djc \u003e j.3D \u003e 3C \u003e 214C \u003e 5B \u003e 5C \u003e 2C \u003e 236A~C (3761 dmg)",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Crouch Confirm Corner BnB",
+      "notation": "5B~B \u003e 6B~B \u003e 2C \u003e 5D \u003e 6D \u003e 4B \u003e 6A \u003e 3C \u003e 214C, 5B \u003e 5C \u003e 2C \u003e 236A~C (3627 dmg)",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Forward Throw Combo",
+      "notation": "5/6B+C \u003e j.6D \u003e jc \u003e j.3D \u003e 5C \u003e 6C(1) \u003e j.236A~dl.B, 66B \u003e 6D \u003e 4B \u003e 6A \u003e 3C \u003e 214C (3055 dmg)",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Back Throw Combo",
+      "notation": "4B+C, 2C \u003e 6D \u003e 6B~B \u003e dl.5C \u003e 6C(1) \u003e j.236A~dl.B, 6B \u003e 6D \u003e 4B \u003e 6A \u003e 3C \u003e 214C (3141 dmg)",
+      "starter": "4B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Thrashing Claw Starter",
+      "notation": "236A~B, 2C \u003e 6D \u003e 6B \u003e 214D, 5C \u003e 2C \u003e sjc \u003e j.B \u003e j.C \u003e dj \u003e j.B \u003e j.C \u003e j.214A (3544 dmg)",
+      "starter": "236A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    }
   ]
 }

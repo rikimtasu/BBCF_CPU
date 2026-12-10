@@ -1689,353 +1689,1515 @@
   ],
   "combo_routes": [
     [
-      ")",
-      "(",
-      ")"
+      "5A/2A",
+      "2B",
+      "5B",
+      "5C",
+      "3C",
+      "5D",
+      "236236A/236B (",
+      "236C)"
     ],
     [
-      "Recipe",
-      "clr"
+      "5A/2A",
+      "5C",
+      "3C",
+      "236A",
+      "2B",
+      "5B",
+      "5C(1)",
+      "2C",
+      "j.214B",
+      "5B",
+      "5C(1)",
+      "3C(1)",
+      "632146C",
+      "236B (",
+      "236C)"
     ],
     [
-      "(1))",
-      "link"
+      "5B/2B",
+      "5C",
+      "3C",
+      "236A",
+      "2B",
+      "5C(1)",
+      "3C(1)",
+      "632146C",
+      "2B",
+      "5C",
+      "2C",
+      "j.214B",
+      "2B",
+      "5C(1)",
+      "236B (",
+      "236C)"
     ],
     [
+      "5A/2A",
+      "5C",
+      "3C",
+      "236A",
+      "2B",
+      "5C(1)",
+      "3C(1)",
+      "632146C",
+      "2B",
+      "5C",
+      "sjc",
+      "j.C",
       "jc",
+      "j.B",
+      "j.214C"
+    ],
+    [
+      "5B/2B",
+      "5C",
+      "3C",
+      "236A",
+      "2B",
+      "5C(1)",
+      "3C(1)",
+      "632146C",
+      "2B",
+      "5C",
+      "sjc",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.214C"
+    ],
+    [
+      "(66)5B/2B (",
+      "5C(1))",
+      "2C",
+      "jc",
+      "j.2C",
+      "236A[2]",
+      "5C",
+      "632146C",
+      "5C",
+      "2C",
+      "j.214B",
+      "5B",
+      "5C(1)",
+      "3C(1)",
+      "6246C(1)",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "(66)5B/2B (",
+      "5C(1))",
+      "2C",
+      "jc",
+      "j.2C",
+      "236A[2]",
+      "5C",
+      "632146C",
+      "5C",
+      "2C",
+      "j.214B",
+      "5B",
+      "5C",
+      "sjc",
+      "j.C",
+      "jc",
+      "j.B",
+      "j.214C"
+    ],
+    [
+      "(5A/2A",
+      ") 5B/2B",
+      "2C",
+      "jc(9)",
+      "dl.j.C",
+      "(dl.)j.214B",
+      "5B",
+      "5C",
+      "sjc(9)",
+      "j.C",
+      "djc(9)",
       "Ender"
     ],
     [
-      "Recipe",
-      "(66{{clr"
+      "5B/2B",
+      "5C",
+      "236B",
+      "360A",
+      "66C",
+      "236AB",
+      "646C",
+      "5C(1)",
+      "236AAAAA",
+      "2B",
+      "2C",
+      "j.D2A",
+      "236B (",
+      "236C)"
     ],
     [
-      "If",
-      "(Oki"
+      "5B/2B",
+      "5C",
+      "236B",
+      "360A",
+      "66C",
+      "236AB",
+      "646C",
+      "5C",
+      "632146C",
+      "2B",
+      "5C",
+      "sjc",
+      "j.C",
+      "jc",
+      "j.B",
+      "j.214C"
     ],
     [
-      "If",
-      "clr"
+      "5B/2B",
+      "5C",
+      "236B",
+      "360A",
+      "66C",
+      "236AB",
+      "646C",
+      "662B",
+      "2C",
+      "j.D2A",
+      "665C",
+      "236AAABA",
+      "236B (",
+      "236C)"
     ],
     [
-      "If",
-      "(",
-      ")"
+      "5B/2B",
+      "5C",
+      "236B",
+      "360A",
+      "66C",
+      "236AB",
+      "646C",
+      "5C",
+      "632146C",
+      "2C",
+      "j.D2A",
+      "2C",
+      "j.D2A",
+      "236B (",
+      "236C)"
     ],
     [
+      "5A/2A",
+      "2B",
+      "5C",
+      "236AAB",
+      "646C",
+      "5C",
+      "632146C",
+      "2B",
+      "5C",
+      "sjc",
+      "j.C",
+      "jc",
+      "j.B",
+      "j.214C"
+    ],
+    [
+      "5B/2B",
+      "5C",
+      "236AB",
+      "646C",
+      "5C",
+      "632146C",
+      "5C(1)",
+      "236AAAAA",
       "66",
+      "5C/2B",
+      "2C",
+      "j.D8A",
+      "jc",
+      "j.B",
+      "j.214C"
+    ],
+    [
+      "5A/2A",
+      "2B",
+      "5C",
+      "236AB",
+      "646C",
+      "5C(1)",
+      "236AAAAA",
+      "66",
+      "2B",
+      "2C",
+      "j.D2A",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "5B/2B",
+      "5C",
+      "236AB",
+      "646C",
+      "5C",
+      "632146C",
+      "5C(1)",
+      "236AAAAA",
+      "66",
+      "5C/2B",
+      "2C",
+      "j.D2A",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "5B",
+      "5C",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "5B",
+      "5C",
+      "3C",
+      "236A"
+    ],
+    [
+      "5A/2A",
+      "5B",
+      "5C",
+      "3C",
+      "(5D)",
+      "236A or 236236A or 236B (",
+      "236C)"
+    ],
+    [
+      "2C",
+      "jc",
+      "j.B or j.C",
+      "j.214C"
+    ],
+    [
+      "2C",
+      "jc",
+      "j.C",
+      "j.214B",
+      "j.6D",
+      "236A or 236236A or 236B (",
+      "236C)"
+    ],
+    [
+      "6C (",
+      "5D)",
+      "632146C",
+      "2B",
+      "5C",
       "hjc",
-      "jc"
-    ],
-    [
-      "66",
-      "66",
-      "(1)",
-      "(",
-      ")"
-    ],
-    [
-      "Recipe",
-      "(66){{clr"
-    ],
-    [
-      "The",
-      "ender"
-    ],
-    [
+      "j.C",
       "jc",
-      "2",
-      "(1)",
-      "(",
-      ")"
+      "j.C",
+      "j.214C"
     ],
     [
-      "jc",
-      "(1)",
-      "8"
-    ],
-    [
-      "jc",
-      "66",
-      "sjc",
-      "jc"
-    ],
-    [
+      "5B",
+      "5C (",
+      "5D)",
+      "632146C",
+      "2B",
+      "5C",
       "hjc",
-      "jc"
-    ],
-    [
-      "(1)",
-      "(1)",
-      "(1)",
-      "(",
-      ")"
-    ],
-    [
-      "(1)",
-      "(1)",
-      "sjc",
-      "jc"
-    ],
-    [
-      "(1))",
+      "j.C",
       "jc",
-      "2",
-      "(1)",
-      "(1)",
-      "(1)",
-      "(",
-      ")"
+      "j.C",
+      "j.214C"
     ],
     [
-      "(1))",
+      "5B",
+      "5C",
       "jc",
-      "2",
-      "sjc",
-      "jc"
+      "j.6D",
+      "632146C",
+      "2B",
+      "5C",
+      "hjc",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.214C"
     ],
     [
-      ")",
+      "CH 5C",
+      "5C",
+      "632146C",
+      "2B",
+      "5C",
+      "hjc",
+      "j.C",
       "jc",
-      "dl",
-      "(dl.)",
-      "sjc",
+      "j.C",
+      "j.214C"
+    ],
+    [
+      "6A",
+      "632146C",
+      "2B",
+      "5C",
+      "hjc",
+      "j.C",
       "djc",
-      "Ender"
+      "j.B",
+      "j.214C"
     ],
     [
-      "(1)",
-      "(",
-      ")",
-      "(",
-      ") with",
-      "for"
-    ],
-    [
-      "sjc",
-      "jc"
-    ],
-    [
-      "(",
-      ")"
-    ],
-    [
-      "(",
-      ")",
-      "(",
-      ") with",
-      "for"
-    ],
-    [
-      "(1)",
-      "66",
-      "jc"
-    ],
-    [
-      "(1)",
-      "66",
-      "(",
-      ")"
-    ],
-    [
-      "sjc",
-      "2",
-      "(",
-      ")"
-    ],
-    [
-      "sjc",
-      "2",
-      "sjc",
-      "jc"
-    ],
-    [
-      "sjc",
-      "2",
-      "(1)",
-      "(",
-      ")"
-    ],
-    [
-      "66",
-      "66",
-      "sjc",
-      "jc"
-    ],
-    [
-      "(1)",
-      "(",
-      ")"
-    ],
-    [
-      "66",
-      "66",
-      "(1)",
-      "66",
-      "(",
-      ")",
-      "with",
-      "(1)"
-    ],
-    [
-      "66",
-      "(1)",
-      "(66)",
-      "with",
-      "(1)"
-    ],
-    [
-      "RC",
-      "(1)",
-      "sjc",
-      "jc"
-    ],
-    [
-      "RC",
-      "(1)",
-      "(1)",
-      "(",
-      ")"
-    ],
-    [
-      "RC",
-      "2",
-      "(1)",
-      "(",
-      ")"
-    ],
-    [
-      "RC",
-      "2",
-      "sjc",
-      "jc"
-    ],
-    [
-      "66",
-      "sjc",
-      "jc"
-    ],
-    [
-      "(1)",
-      "jc"
-    ],
-    [
-      "RC",
-      "sjc",
-      "jc"
-    ],
-    [
-      "RC",
-      "66",
-      "66",
-      "(1)",
-      "(",
-      ")"
-    ],
-    [
-      "RC",
-      "2",
-      "66",
-      "(1)",
-      "(66)",
-      "(",
-      ")"
-    ],
-    [
-      "RC",
-      "66",
-      "66",
-      "(1)",
-      "(66)"
-    ],
-    [
-      "RC",
-      "2",
-      "(",
-      ")"
-    ],
-    [
-      "RC",
-      "2"
-    ],
-    [
-      "sjc",
-      "jc",
-      "with",
-      "if"
-    ],
-    [
-      "sjc",
-      "1",
-      "sjc",
-      "jc"
-    ],
-    [
-      "66",
-      "(1)",
-      "(",
-      ")"
-    ],
-    [
-      "66",
-      "66",
-      "(1)"
-    ],
-    [
-      "( )",
-      "or or",
-      ")"
-    ],
-    [
-      "jc",
-      "or"
-    ],
-    [
-      "jc",
-      "or or",
-      ")"
-    ],
-    [
-      ")",
+      "6B",
+      "632146C",
+      "2B",
+      "5C",
       "hjc",
+      "j.C",
       "jc",
-      "won't"
-    ],
-    [
-      "(",
-      ")",
-      "hjc",
-      "jc",
-      "won't",
-      "for"
-    ],
-    [
-      "jc",
-      "hjc",
-      "jc"
-    ],
-    [
-      "CH",
-      "hjc",
-      "jc"
-    ],
-    [
-      "hjc",
-      "djc"
+      "j.C",
+      "j.214C"
     ],
     [
       "6T/4T/j.T",
       "(66)",
-      "clr"
+      "5C",
+      "632146C",
+      "2B",
+      "5C",
+      "hjc",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.214C"
     ],
     [
+      "5B",
+      "5C",
+      "236B",
+      "360A",
       "66",
+      "5C",
+      "632146C",
+      "2B",
+      "5C",
+      "hjc",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.214C"
+    ],
+    [
+      "5B",
+      "5C",
+      "236B",
+      "360A",
       "66",
-      "(1)",
-      "(",
-      ")",
-      "to connect"
+      "2B",
+      "2C",
+      "j.D2A",
+      "66",
+      "2B",
+      "5C(1)",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "5B",
+      "5C",
+      "236AAAB",
+      "646C",
+      "2B",
+      "5C",
+      "sjc",
+      "j.C",
+      "djc",
+      "j.C",
+      "j.214C"
+    ],
+    [
+      "5B",
+      "5C",
+      "236AAAB",
+      "646C",
+      "66",
+      "3C(1)",
+      "j.D2A",
+      "66",
+      "2B",
+      "5C(1)",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "(2A",
+      "2A",
+      ") 5B",
+      "5C",
+      "3C",
+      "236A",
+      "2B",
+      "5B",
+      "5C(1)",
+      "2C",
+      "j.214B",
+      "5B",
+      "5C(1)",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "5B",
+      "5C",
+      "632146C",
+      "2B",
+      "5C",
+      "236A",
+      "2B",
+      "5B",
+      "5C(1)",
+      "2C",
+      "j.214B",
+      "5B",
+      "5C(1)",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "6T/4T/j.T",
+      "5C",
+      "236A",
+      "2B",
+      "5B",
+      "5C(1)",
+      "2C",
+      "j.214B",
+      "5B",
+      "5C(1)",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "5B",
+      "5C",
+      "236B",
+      "360A",
+      "6C",
+      "236AAAB.dl.A",
+      "(4)2C",
+      "j.D2A",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "5B",
+      "5C",
+      "236AAAB",
+      "646C",
+      "236AAAB delay A",
+      "(4)2C",
+      "j.D2A",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "Throw/Back throw/Air throw",
+      "5C(1)",
+      "236AB",
+      "646C",
+      "236AAAB delay A",
+      "(4)2C",
+      "j.D2A",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "(2A",
+      "2A",
+      ") 5B",
+      "5C",
+      "3C (",
+      "5D)",
+      "236B/236236A"
+    ],
+    [
+      "(2A",
+      "2A",
+      ") 5B",
+      "5C",
+      "236AAAA6B (",
+      "236C)"
+    ],
+    [
+      "Starter",
+      "5B",
+      "5C",
+      "3C",
+      "236A",
+      "2B",
+      "5B",
+      "5C",
+      "sjc",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.214C"
+    ],
+    [
+      "Starter",
+      "5B",
+      "5C",
+      "236AAAB",
+      "dl.A",
+      "2C",
+      "j.D2A",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "j.B",
+      "jc",
+      "j.B",
+      "j.214C"
+    ],
+    [
+      "j.B",
+      "jc",
+      "j.B",
+      "j.214B",
+      "6D",
+      "Ender"
+    ],
+    [
+      "2C",
+      "j.C",
+      "j.214C"
+    ],
+    [
+      "6T/4T/j.T",
+      "(66)5C",
+      "632146C",
+      "2B",
+      "5C",
+      "hjc",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.214C"
+    ],
+    [
+      "Starter",
+      "5B",
+      "5C",
+      "3C",
+      "236A",
+      "2B",
+      "5B",
+      "5C(1)",
+      "2C",
+      "j.214B",
+      "5B",
+      "5C(1)",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "Starter",
+      "5B",
+      "5C",
+      "236AAA5B",
+      "646C",
+      "236AAAB.dl.A",
+      "2C",
+      "j.D2A",
+      "Ender"
+    ],
+    [
+      "5B",
+      "5C",
+      "236B",
+      "360A",
+      "66",
+      "5C",
+      "632146C",
+      "2B",
+      "5C",
+      "hjc",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.214C"
+    ],
+    [
+      "5B",
+      "5C",
+      "236B",
+      "360A",
+      "66",
+      "2B",
+      "2C",
+      "j.D2A",
+      "66",
+      "2B",
+      "5C(1)",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "Starter",
+      "5B",
+      "5C",
+      "236AAAB.646C",
+      "66",
+      "3C(1)",
+      "j.D2A",
+      "66",
+      "2B",
+      "5C(1)",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "T",
+      "(66)5C",
+      "632146C",
+      "5C",
+      "632146C",
+      "2B",
+      "5C",
+      "sjc",
+      "j.C",
+      "jc",
+      "j.C|",
+      "j.214C"
+    ],
+    [
+      "T/4T",
+      "236B",
+      "360A",
+      "66C",
+      "236AB",
+      "646C",
+      "5C(1)",
+      "236AAAAA",
+      "2B",
+      "2C",
+      "j.D2A",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "T/4T",
+      "236AB.646C",
+      "5C",
+      "632146C",
+      "2B",
+      "5C",
+      "sjc",
+      "j.C",
+      "j.C",
+      "j.214C"
+    ],
+    [
+      "T/4T",
+      "5B",
+      "5C(1)",
+      "236A",
+      "2B",
+      "5B",
+      "5C(1)",
+      "2C",
+      "j.214B",
+      "5B",
+      "5C(1)",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "T/4T",
+      "236B",
+      "360A",
+      "6C",
+      "236AB",
+      "646C",
+      "236AAABA",
+      "2C",
+      "j.D2A",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "T/4T",
+      "236AB",
+      "646C",
+      "5C",
+      "632146C",
+      "236AAABA",
+      "2C",
+      "j.D2A",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "669",
+      "j.A(1)",
+      "236A[2]"
+    ],
+    [
+      "669",
+      "j.A(1)",
+      "236A[2]",
+      "360A",
+      "5B",
+      "2C",
+      "j.D2A",
+      "dl.2B",
+      "2C",
+      "j.D2A",
+      "2C",
+      "j.D2A",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "669",
+      "j.A(1)",
+      "j.236AA[2]B.646C",
+      "5C",
+      "632146C",
+      "236AAAAA",
+      "2B",
+      "2C",
+      "j.D2A",
+      "236B",
+      "236C"
     ]
   ],
-  "blockstrings": null
+  "blockstrings": null,
+  "combo_table": [
+    {
+      "section": "Optimized Combos / Standard Combos",
+      "notation": "5A/2A \u003e 2B \u003e 5B \u003e 5C \u003e 3C \u003e 5D \u003e 236236A/236B (\u003e 236C)",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2272,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Optimized Combos / Standard Combos",
+      "notation": "5A/2A \u003e 5C \u003e 3C \u003e 236A \u003e 2B \u003e 5B \u003e 5C(1) \u003e 2C \u003e j.214B \u003e 5B \u003e 5C(1) \u003e 3C(1) \u003e 632146C \u003e 236B (\u003e 236C)",
+      "starter": "5A",
+      "position": "Corner",
+      "damage": 2657,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Optimized Combos / Standard Combos",
+      "notation": "5B/2B \u003e 5C \u003e 3C \u003e 236A \u003e 2B \u003e 5C(1) \u003e 3C(1) \u003e 632146C \u003e 2B \u003e 5C \u003e 2C \u003e j.214B \u003e 2B \u003e 5C(1) \u003e 236B (\u003e 236C)",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 3226,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Optimized Combos / Standard Combos",
+      "notation": "5A/2A \u003e 5C \u003e 3C \u003e 236A \u003e 2B \u003e 5C(1) \u003e 3C(1) \u003e 632146C \u003e 2B \u003e 5C \u003e sjc \u003e j.C \u003e jc \u003e j.B \u003e j.214C",
+      "starter": "5A",
+      "position": "Corner",
+      "damage": 2883,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Optimized Combos / Standard Combos",
+      "notation": "5B/2B \u003e 5C \u003e 3C \u003e 236A \u003e 2B \u003e 5C(1) \u003e 3C(1) \u003e 632146C \u003e 2B \u003e 5C \u003e sjc \u003e j.C \u003e jc \u003e j.C \u003e j.214C",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 3422,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Optimized Combos / Standard Combos",
+      "notation": "(66)5B/2B (\u003e 5C(1)) \u003e 2C \u003e jc \u003e j.2C \u003e 236A[2] \u003e 5C \u003e 632146C \u003e 5C \u003e 2C \u003e j.214B \u003e 5B \u003e 5C(1) \u003e 3C(1) \u003e 6246C(1) \u003e 236B (\u003e 236C)",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 3623,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Optimized Combos / Standard Combos",
+      "notation": "(66)5B/2B (\u003e 5C(1)) \u003e 2C \u003e jc \u003e j.2C \u003e 236A[2] \u003e 5C \u003e 632146C \u003e 5C \u003e 2C \u003e j.214B \u003e 5B \u003e 5C \u003e sjc \u003e j.C \u003e jc \u003e j.B \u003e j.214C",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 3935,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Optimized Combos / Standard Combos",
+      "notation": "(5A/2A \u003e) 5B/2B \u003e 2C \u003e jc(9) \u003e dl.j.C \u003e (dl.)j.214B \u003e 5B \u003e 5C \u003e sjc(9) \u003e j.C \u003e djc(9) \u003e Ender",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2538,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Optimized Combos / Standard Combos",
+      "notation": "5B/2B \u003e 5C \u003e 236B \u003e 360A \u003e 66C \u003e 236AB \u003e 646C \u003e 5C(1) \u003e 236AAAAA \u003e 2B \u003e 2C \u003e j.D2A \u003e 236B (\u003e 236C)",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 4308,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Optimized Combos / Standard Combos",
+      "notation": "5B/2B \u003e 5C \u003e 236B \u003e 360A \u003e 66C \u003e 236AB \u003e 646C \u003e 5C \u003e 632146C \u003e 2B \u003e 5C \u003e sjc \u003e j.C \u003e jc \u003e j.B \u003e j.214C",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 4619,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Optimized Combos / Standard Combos",
+      "notation": "5B/2B \u003e 5C \u003e 236B \u003e 360A \u003e 66C \u003e 236AB \u003e 646C \u003e 662B \u003e 2C \u003e j.D2A \u003e 665C \u003e 236AAABA \u003e 236B (\u003e 236C)",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 4140,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Optimized Combos / Standard Combos",
+      "notation": "5B/2B \u003e 5C \u003e 236B \u003e 360A \u003e 66C \u003e 236AB \u003e 646C \u003e 5C \u003e 632146C \u003e 2C \u003e j.D2A \u003e 2C \u003e j.D2A \u003e 236B (\u003e 236C)",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 4100,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Optimized Combos / Standard Combos",
+      "notation": "5A/2A \u003e 2B \u003e 5C\u003e 236AAB \u003e 646C \u003e 5C \u003e 632146C \u003e 2B \u003e 5C \u003e sjc \u003e j.C \u003e jc \u003e j.B \u003e j.214C",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 3484,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Optimized Combos / Standard Combos",
+      "notation": "5B/2B \u003e 5C \u003e 236AB \u003e 646C \u003e 5C \u003e 632146C \u003e 5C(1) \u003e 236AAAAA \u003e 66 \u003e 5C/2B \u003e 2C \u003e j.D8A \u003e jc \u003e j.B \u003e j.214C",
+      "starter": "5B",
+      "position": "Midscreen/Corner",
+      "damage": 4464,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Optimized Combos / Standard Combos",
+      "notation": "5A/2A \u003e 2B \u003e 5C\u003e 236AB \u003e 646C \u003e 5C(1) \u003e 236AAAAA \u003e 66 \u003e 2B \u003e 2C \u003e j.D2A \u003e 236B (\u003e 236C)",
+      "starter": "5A",
+      "position": "Corner",
+      "damage": 3266,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Optimized Combos / Standard Combos",
+      "notation": "5B/2B \u003e 5C \u003e 236AB \u003e 646C \u003e 5C \u003e 632146C \u003e 5C(1) \u003e 236AAAAA \u003e 66 \u003e 5C/2B \u003e 2C \u003e j.D2A \u003e 236B (\u003e 236C)",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 4252,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "notation": "5B \u003e 5C \u003e 236B (\u003e 236C)",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 1512,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "notation": "5B \u003e 5C \u003e 3C \u003e 236A",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 2127,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "notation": "5A/2A \u003e 5B \u003e 5C \u003e 3C \u003e (5D) \u003e 236A or 236236A or 236B (\u003e 236C)",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 1596,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "notation": "2C \u003e jc \u003e j.B or j.C \u003e j.214C",
+      "starter": "2C",
+      "position": "Anywhere",
+      "damage": 1996,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "notation": "2C \u003e jc \u003e j.C \u003e j.214B \u003e j.6D \u003e 236A or 236236A or 236B (\u003e 236C)",
+      "starter": "2C",
+      "position": "Anywhere",
+      "damage": 2164,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "notation": "6C (\u003e 5D) \u003e 632146C \u003e 2B \u003e 5C \u003e hjc \u003e j.C \u003e jc \u003e j.C \u003e j.214C",
+      "starter": "6C",
+      "position": "Anywhere",
+      "damage": 3126,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "notation": "5B \u003e 5C (\u003e 5D) \u003e 632146C \u003e 2B \u003e 5C \u003e hjc \u003e j.C \u003e jc \u003e j.C \u003e j.214C",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 3558,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "notation": "5B \u003e 5C \u003e jc \u003e j.6D \u003e 632146C \u003e 2B \u003e 5C \u003e hjc \u003e j.C \u003e jc \u003e j.C \u003e j.214C",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 3638,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "notation": "CH 5C \u003e 5C \u003e 632146C \u003e 2B \u003e 5C \u003e hjc \u003e j.C \u003e jc \u003e j.C \u003e j.214C",
+      "starter": "5C",
+      "position": "Anywhere",
+      "damage": 3883,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "notation": "6A \u003e 632146C \u003e 2B \u003e 5C \u003e hjc \u003e j.C \u003e djc \u003e j.B \u003e j.214C",
+      "starter": "6A",
+      "position": "Anywhere",
+      "damage": 2646,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "notation": "6B \u003e 632146C \u003e 2B \u003e 5C \u003e hjc \u003e j.C \u003e jc \u003e j.C \u003e j.214C",
+      "starter": "6B",
+      "position": "Anywhere",
+      "damage": 3822,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "notation": "6T/4T/j.T \u003e (66) \u003e 5C \u003e 632146C \u003e 2B \u003e 5C \u003e hjc \u003e j.C \u003e jc \u003e j.C \u003e j.214C",
+      "starter": "6T/4T/j.T",
+      "position": "Anywhere",
+      "damage": 3184,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "notation": "5B \u003e 5C \u003e 236B \u003e 360A \u003e 66 \u003e 5C \u003e 632146C \u003e 2B \u003e 5C \u003e hjc \u003e j.C \u003e jc \u003e j.C \u003e j.214C",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 3885,
+      "meter_used": 27,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "notation": "5B \u003e 5C \u003e 236B \u003e 360A \u003e 66 \u003e 2B \u003e 2C \u003e j.D2A \u003e 66 \u003e 2B \u003e 5C(1) \u003e 236B (\u003e 236C)",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 3254,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "notation": "5B \u003e 5C \u003e 236AAAB \u003e 646C \u003e 2B \u003e 5C \u003e sjc \u003e j.C \u003e djc \u003e j.C \u003e j.214C",
+      "starter": "5B",
+      "damage": 3968,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "notation": "5B \u003e 5C \u003e 236AAAB \u003e 646C \u003e 66 \u003e 3C(1) \u003e j.D2A \u003e 66 \u003e 2B \u003e 5C(1) \u003e 236B (\u003e 236C)",
+      "starter": "5B",
+      "damage": 3519,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner",
+      "notation": "(2A \u003e 2A \u003e) 5B \u003e 5C \u003e 3C \u003e 236A \u003e 2B \u003e 5B \u003e 5C(1) \u003e 2C \u003e j.214B \u003e 5B \u003e 5C(1) \u003e 236B (\u003e 236C)",
+      "starter": "2A",
+      "position": "Corner",
+      "damage": 2222,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner",
+      "notation": "5B \u003e 5C \u003e 632146C \u003e 2B \u003e 5C \u003e 236A \u003e 2B \u003e 5B \u003e 5C(1) \u003e 2C \u003e j.214B \u003e 5B \u003e 5C(1) \u003e 236B (\u003e 236C)",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 3692,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner",
+      "notation": "6T/4T/j.T \u003e 5C \u003e 236A \u003e 2B \u003e 5B \u003e 5C(1) \u003e 2C \u003e j.214B \u003e 5B \u003e 5C(1) \u003e 236B (\u003e 236C)",
+      "starter": "6T/4T/j.T",
+      "position": "Corner",
+      "damage": 2956,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner",
+      "notation": "5B \u003e 5C \u003e 236B \u003e 360A \u003e 6C \u003e 236AAAB.dl.A \u003e (4)2C \u003e j.D2A \u003e 236B (\u003e 236C)",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 3873,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner",
+      "notation": "5B \u003e 5C \u003e 236AAAB \u003e 646C \u003e 236AAAB delay A \u003e (4)2C \u003e j.D2A \u003e 236B (\u003e 236C)",
+      "starter": "5B",
+      "damage": 3608,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner",
+      "notation": "Throw/Back throw/Air throw \u003e 5C(1) \u003e 236AB \u003e 646C \u003e 236AAAB delay A \u003e (4)2C \u003e j.D2A \u003e 236B (\u003e 236C)",
+      "starter": "Throw",
+      "damage": 3202,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "Basic Starter Combo (Midscreen)",
+      "notation": "(2A \u003e 2A \u003e) 5B \u003e 5C \u003e 3C (\u003e 5D) \u003e 236B/236236A",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "Basic Starter Combo (Lotus)",
+      "notation": "(2A \u003e 2A \u003e) 5B \u003e 5C \u003e 236AAAA6B (\u003e 236C)",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "Basic Starter Corner Combo",
+      "notation": "Starter \u003e 5B \u003e 5C \u003e 3C \u003e 236A \u003e 2B \u003e 5B \u003e 5C \u003e sjc \u003e j.C \u003e jc \u003e j.C \u003e j.214C",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "Basic Starter Corner Combo (Lotus)",
+      "notation": "Starter \u003e 5B \u003e 5C \u003e 236AAAB \u003e dl.A \u003e 2C \u003e j.D2A \u003e 236B (\u003e 236C)",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "Basic Air Starter Combo (Midscreen)",
+      "notation": "j.B \u003e jc \u003e j.B \u003e j.214C",
+      "starter": "j.B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "Basic Air Side Switch",
+      "notation": "j.B \u003e jc \u003e j.B \u003e j.214B \u003e 6D \u003e Ender",
+      "starter": "j.B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "Basic 2C Anti-Air Combo",
+      "notation": "2C \u003e j.C \u003e j.214C",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "Basic Grab Combo",
+      "notation": "6T/4T/j.T \u003e (66)5C \u003e 632146C \u003e 2B \u003e 5C \u003e hjc \u003e j.C \u003e jc \u003e j.C \u003e j.214C",
+      "starter": "6T/4T/j.T",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / General Routes",
+      "title": "5B/2B Corner BnB",
+      "notation": "Starter \u003e 5B \u003e 5C \u003e 3C \u003e 236A \u003e 2B \u003e 5B \u003e 5C(1) \u003e 2C \u003e j.214B \u003e 5B \u003e 5C(1) \u003e 236B (\u003e 236C)",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / General Routes",
+      "title": "5B/2B Corner Lotus BnB",
+      "notation": "Starter \u003e 5B \u003e 5C \u003e 236AAA5B \u003e 646C \u003e 236AAAB.dl.A \u003e 2C \u003e j.D2A \u003e Ender",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / General Routes",
+      "title": "Damage Oriented Lotus Activation",
+      "notation": "5B \u003e 5C \u003e 236B \u003e 360A \u003e 66 \u003e 5C \u003e 632146C \u003e 2B \u003e 5C \u003e hjc \u003e j.C \u003e jc \u003e j.C \u003e j.214C",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / General Routes",
+      "title": "Lotus Activation with Corner Carry",
+      "notation": "5B \u003e 5C \u003e 236B \u003e 360A \u003e 66 \u003e 2B \u003e 2C \u003e j.D2A \u003e 66 \u003e 2B \u003e 5C(1) \u003e 236B (\u003e 236C)",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / General Routes",
+      "title": "Lotus Corner Carry",
+      "notation": "Starter \u003e 5B \u003e 5C \u003e 236AAAB.646C \u003e 66 \u003e 3C(1) \u003e j.D2A \u003e 66 \u003e 2B \u003e 5C(1) \u003e 236B (\u003e 236C)",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Grab Combos",
+      "title": "Standard Grab Combo",
+      "notation": "T \u003e (66)5C \u003e 632146C \u003e 5C \u003e 632146C \u003e 2B \u003e 5C \u003e sjc \u003e j.C \u003e jc \u003e j.C| \u003e j.214C",
+      "starter": "T",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Grab Combos",
+      "title": "Lotus Activation Grab Combo",
+      "notation": "T/4T \u003e 236B \u003e 360A \u003e 66C \u003e 236AB \u003e 646C \u003e 5C(1) \u003e 236AAAAA \u003e 2B \u003e 2C \u003e j.D2A \u003e 236B (\u003e 236C)",
+      "starter": "T/4T",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Grab Combos",
+      "title": "Lotus Grab Combo",
+      "notation": "T/4T \u003e 236AB.646C \u003e 5C \u003e 632146C \u003e 2B \u003e 5C \u003e sjc \u003e j.C \u003e j.C \u003e j.214C",
+      "starter": "T/4T",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Grab Combos",
+      "title": "Standard Corner Grab Combo",
+      "notation": "T/4T \u003e 5B \u003e 5C(1) \u003e 236A \u003e 2B \u003e 5B \u003e 5C(1) \u003e 2C \u003e j.214B \u003e 5B \u003e 5C(1) \u003e 236B (\u003e 236C)",
+      "starter": "T/4T",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Grab Combos",
+      "title": "Lotus Activation Corner Grab Combo",
+      "notation": "T/4T \u003e 236B \u003e 360A \u003e 6C \u003e 236AB \u003e 646C \u003e 236AAABA \u003e 2C \u003e j.D2A \u003e 236B (\u003e 236C)",
+      "starter": "T/4T",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Grab Combos",
+      "title": "Lotus Corner Grab Combo",
+      "notation": "T/4T \u003e 236AB \u003e 646C \u003e 5C \u003e 632146C \u003e 236AAABA \u003e 2C \u003e j.D2A \u003e 236B (\u003e 236C)",
+      "starter": "T/4T",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / j.A Routes",
+      "title": "Instant Overhead",
+      "notation": "669 \u003e j.A(1) \u003e 236A[2]",
+      "starter": "669",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / j.A Routes",
+      "title": "Instant Overhead (Lotus Activation)",
+      "notation": "669 \u003e j.A(1) \u003e 236A[2] \u003e 360A \u003e 5B \u003e 2C \u003e j.D2A \u003e dl.2B \u003e 2C \u003e j.D2A \u003e 2C \u003e j.D2A \u003e 236B (\u003e 236C)",
+      "starter": "669",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / j.A Routes",
+      "title": "Instant Overhead (Lotus)",
+      "notation": "669 \u003e j.A(1) \u003e j.236AA[2]B.646C \u003e 5C \u003e 632146C \u003e 236AAAAA \u003e 2B \u003e 2C \u003e j.D2A \u003e 236B \u003e 236C",
+      "starter": "669",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / 2C Anti-Air Combos",
+      "title": "Standard Anti-Air (Corner/Near Corner)",
+      "notation": "2C \u003e jc \u003e j.2C \u003e j.236A[2] \u003e 5C \u003e 632146C \u003e 5C \u003e 2C \u003e j.214B \u003e 5B \u003e 5C(1) \u003e 236B (\u003e 236C)",
+      "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / 2C Anti-Air Combos",
+      "title": "Lotus Anti-Air",
+      "notation": "2C \u003e jc \u003e j.C(1) \u003e j.236AAAAB[8].4C",
+      "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / 2C Anti-Air Combos",
+      "title": "Anti-Air (Lotus Activation)",
+      "notation": "2C \u003e jc \u003e j.C \u003e j.214C \u003e 360A \u003e 66 \u003e 5C \u003e 632146C\u003e 2B \u003e 5C \u003e sjc \u003e j.C \u003e jc \u003e j.C \u003e j.214C",
+      "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Parry Combo",
+      "title": "6A Parry Combo",
+      "notation": "6A/6B \u003e 632146C \u003e 2B \u003e 5C \u003e hjc \u003e j.C \u003e jc \u003e j.B \u003e j.214C",
+      "starter": "6A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Parry Combo",
+      "title": "6A Air Hit Combo",
+      "notation": "6A \u003e 632146C \u003e 2B \u003e 5C \u003e hjc \u003e j.C \u003e jc \u003e j.B \u003e j.214C",
+      "starter": "6A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Parry Combo",
+      "title": "6B Parry Combo",
+      "notation": "6B \u003e 632146C \u003e 5C \u003e 632146C \u003e 2B \u003e 5C \u003e hjc \u003e j.C \u003e jc \u003e j.C \u003e j.214C",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    }
+  ]
 }

@@ -1632,427 +1632,386 @@
   ],
   "combo_routes": [
     [
-      "Recipe",
-      "clr"
+      "Back Throw",
+      "(md) 3C(2)",
+      "22C(x6)",
+      "2D~B",
+      "J.5D~C",
+      "J.2D~B",
+      "6C",
+      "5D~A",
+      "2B",
+      "6A",
+      "sjc",
+      "J.236[B](x5)",
+      "J.2D~B",
+      "3C"
     ],
     [
-      "tk",
-      "tk"
+      "...",
+      "5C",
+      "2C",
+      "3C",
+      "236A",
+      "5D~B"
     ],
     [
+      "...",
+      "5C/2C",
+      "6C",
+      "236CC",
+      "2D[6], j.D[6], dl.j.C",
+      "j.2D~B, (6)6C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
+    ],
+    [
+      "(2B)",
+      "5C/2C",
+      "6C",
+      "236CC",
       "sjc9",
-      "tk"
+      "j.D[6], j.4D~C, j.8D[6], j.C",
+      "j.2D~B, 6C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "(s)jc",
-      "7jc, dl"
+      "6A",
+      "(s)jc, j.C",
+      "j.D[6], j.4D~C, j.8D[6], j.C",
+      "j.2D~B",
+      "6C",
+      "236CC",
+      "7jc, dl.j.236B(5), 6C",
+      "4D~B, 3C"
     ],
     [
-      "If",
-      "will"
+      "CH 2C",
+      "6[C]",
+      "[2]8D[6], j.4D~C, j.8D[6], j.C",
+      "j.2D~B, 2C",
+      "6C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "As",
-      "tk",
-      "instead"
+      "5B",
+      "5C",
+      "3C",
+      "236A",
+      "5D~C, j.C",
+      "j.D~B, 5C",
+      "2D[6], j.2D~B",
+      "(6)6C",
+      "236CC",
+      "tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "(",
-      "(",
-      "tk"
-    ],
-    [
-      "jc",
-      "tk"
-    ],
-    [
-      "is",
-      "jc"
-    ],
-    [
-      "Due",
-      "doesn't"
-    ],
-    [
-      "How",
-      "6C"
-    ],
-    [
-      "J.2D",
-      "J.D~6",
-      "J.C",
-      "j.2D"
-    ],
-    [
-      "J.236[B",
-      "6A"
-    ],
-    [
-      "J.8D",
-      "j.B",
-      "j.8D~6",
+      "2A",
+      "2B",
+      "5C",
+      "3C",
+      "236A",
+      "5D~A, 2B",
+      "5C",
+      "2D[6], j.2D~B, (6)6C",
+      "236CC, tk.j.236B(5)",
       "j.2D~B"
     ],
     [
-      "J.C/5C",
-      "J.C",
-      "J.D~B",
+      "5B+C, dl.j.D[6], j.4D~C, j.8D[6], j.C",
+      "j.2D~B, 6C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
+    ],
+    [
+      "j.B+C",
       "5C",
-      "J.D~B",
-      "J.D~A",
-      "J.C"
+      "2D([6]/B/C)",
+      "j.D([6]/C)",
+      "j.2D~B",
+      "2C",
+      "6C",
+      "4D~B",
+      "22C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "djc",
-      "tk"
+      "j.A",
+      "j.C",
+      "jc, j.C",
+      "j.2D~B, 2B",
+      "5C",
+      "2D~C, 8D[6], j.C",
+      "j.2D~B, 6C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "On",
-      "jc"
+      "j.D[6], (dl.)j.4D~C, j.8D[6], j.C",
+      "j.2D~B, 2C",
+      "6C",
+      "4D~B, 22C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "(w)",
-      "tk"
+      "dl.j.C",
+      "djc j.A",
+      "j.C",
+      "j.2D~B, 5B",
+      "5C",
+      "2D~C, 8D[6], j.C",
+      "j.2D~B, (6)6C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "jc",
-      "7jc, dl"
+      "dl.j.C, 669 j.A",
+      "j.C",
+      "j.2D~B, 22C",
+      "2D[6], j.D[6], dl.j.C",
+      "j.2D~B, (6)6C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "dl.7",
-      "tk"
+      "6B",
+      "j.236B(w), 5B",
+      "5C",
+      "6C",
+      "236CC",
+      "2D[6], j.D[6], dl.j.C",
+      "j.2D~B, 6C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "(2)",
-      "tk"
+      "2A",
+      "2B",
+      "5B",
+      "jc, j.A",
+      "j.C",
+      "j.2D~B, 5B",
+      "6A",
+      "2D[6], j.2D~B, 6C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "(5)",
-      "tk"
+      "5B",
+      "5C",
+      "jc, j.C",
+      "j.2D~B, 5B",
+      "5C",
+      "2D~C, 8D[6], j.C",
+      "j.2D~B, 6C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "7",
-      "tk"
+      "5C",
+      "jc, j.C",
+      "j.2D~B, 22C",
+      "2D[6], j.D[6], j.C",
+      "j.2D~B, 6C",
+      "236CC",
+      "7jc, dl.j.236B(5), 6C",
+      "4D~B, 3C"
     ],
     [
-      ")",
-      "tk",
-      "tk"
-    ],
-    [
-      "ODc",
-      "(whiff"
-    ],
-    [
-      "ODc",
-      "jc",
-      "J"
-    ],
-    [
-      "Anything",
-      "ODc",
-      "dash",
-      "jc",
-      "J",
-      "jc",
-      "J",
-      "J",
-      "(2)"
-    ],
-    [
-      "Anything",
-      "ODc",
+      "665C",
+      "2C",
       "3C",
-      "(whiff)"
+      "22C",
+      "2D[6]",
+      "j.D[6], j.C",
+      "j.2D~B, 6C",
+      "236CC",
+      "7jc, dl.j.236B, 6C",
+      "4D~B, 3C"
     ],
     [
-      "jc",
-      "J",
-      "J",
-      "J",
-      "J",
-      "dash",
-      "(x4)",
-      "(dash"
+      "j.236B, 669 j.C, j.D[6], j.4D~C, 8D[6], j.C",
+      "j.2D~B, 2C",
+      "6C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "TrickEdge~6",
-      "J",
-      "J",
-      "J",
-      "sjc",
-      "J",
-      "J"
+      "CH 236A~B, 662B",
+      "5C",
+      "2D~C, 8D[6], j.C",
+      "j.2D~B, (6)6C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "(",
-      ")",
-      "J",
-      "sjc",
-      "J",
-      "J"
+      "5A+B, 665B",
+      "5C",
+      "..."
     ],
     [
-      "jc",
-      "J",
-      "J. ~6",
-      "J",
-      "J",
-      "J",
-      "sjc",
-      "J",
-      "J"
+      "2B",
+      "5C",
+      "3C",
+      "236A",
+      "5D~A, 2B",
+      "5C",
+      "2D~C, j.8D[6], j.C",
+      "j.2D~B, (6)6C",
+      "236CC, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "( )",
-      "sjc",
-      "J",
-      "J. ~6",
-      "J",
-      "jc",
-      "J",
-      "J",
-      "sjc",
-      "J",
-      "J"
+      "5C",
+      "3C",
+      "236A",
+      "5D~C, j.C",
+      "j.D~B, 6A, dl.7j.236B(5), 6C",
+      "4D~B, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "J",
-      "J",
-      "sjc",
-      "J",
-      "J"
+      "3C",
+      "236A",
+      "5D~C, j.C",
+      "j.D~B, 6A, dl.7j.236B(5), 6C",
+      "4D~B, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "(md) (2)",
-      "(x6)",
-      "J",
-      "J",
-      "sjc",
-      "J",
-      "J"
+      "CH 3C, 2C",
+      "6C",
+      "236[C]C, dl.7j.236B(5), 6C, 4D~B, 2B",
+      "6A, tkj.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "J",
-      "J",
-      "land",
-      "back jump",
-      "(delay)",
-      "land",
-      "sjc",
-      "J",
-      "J"
+      "CH 2C",
+      "6[C]",
+      "5D~C, j.C",
+      "j.D~B, 6A, dl.7j.236B(5), 6C",
+      "4D~B, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "CH",
-      "6"
+      "6B",
+      "j.236B(w), 5B",
+      "5C",
+      "6C",
+      "5D~C, j.C",
+      "j.D~B, 5C",
+      "2D[6], j.2D~B, 6C",
+      "236CC, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "sjc",
-      "J. ~6",
-      "J",
-      "J. ~6",
-      "J",
-      "J",
-      "sjc",
-      "J",
-      "J"
+      "6B",
+      "j.236B(2), 5B",
+      "3C",
+      "236A",
+      "5D~A, 2B",
+      "5C",
+      "2D[6], j.2D~B, 6C",
+      "236CC, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "back jump",
-      "(delay)",
-      "land",
-      "sjc",
-      "J",
-      "J"
+      "CH 6A",
+      "6C",
+      "236[C]C",
+      "dl.7j.236B, 6C",
+      "4D~B, 22[C]",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "J. ~6",
-      "J",
-      "J",
-      "sjc",
-      "J",
-      "J"
+      "5B+C",
+      "j.D[6]",
+      "j.236B(5)",
+      "j.4D(2)~C, 8D[6], j.C",
+      "j.2D~B, 6C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "J",
-      "J. ~6",
-      "J",
-      "J. ~6",
-      "J",
-      "J",
-      "sjc",
-      "J",
-      "J"
+      "5B+C",
+      "j.2DB, 6C",
+      "236[C]C, 7j.236B(5), 6C",
+      "4D~B, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "J. ~6",
-      "J",
-      "J. ~6",
-      "J",
-      "J",
-      "sjc",
-      "J",
-      "J"
+      "j.236B(4-5), 6C",
+      "5D~C, j.C",
+      "j.D~B, 5C",
+      "2D~C, 8D[6], j.C",
+      "j.2D~B, 6C",
+      "236CC, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "J. ~C",
-      "J",
-      "sjc",
-      "J",
-      "J"
+      "(IAD j.2B",
+      "j.236D) j.A, 2A",
+      "2B",
+      "2C",
+      "[2]8D~B, 2B",
+      "5C, tk.j.236B(5)",
+      "j.D[6], j.2D~B, (6)6C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "( )",
-      "(x1)~ 6",
-      "J",
-      "J",
-      "J",
-      "Dash",
-      "(2)",
-      "(x6)",
-      "Trick Edge~[1",
-      "Taunt"
+      "CH 236A~B, 2C",
+      "6C",
+      "236[C]C, 7j.236B(5), 6C, 4D~B, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ],
     [
-      "(2)",
-      "is"
+      "5B",
+      "5C",
+      "2C",
+      "[2]8D~B, 2B",
+      "5C, tk.j.236B(5)",
+      "j.D[6], j.2D~B, (6)6C",
+      "236CC, tk.j.236B",
+      "j.2D~B, 3C"
     ],
     [
-      "(x1)",
-      "J",
-      "md",
-      "(x6)",
-      "Trick Edge~[1",
-      "Taunt"
-    ],
-    [
-      "J",
-      "Trick Edge~6",
-      "J",
-      "J",
-      "J",
-      "Dash",
-      "(2)",
-      "(x5)",
-      "Trick Edge~[1",
-      "Taunt"
-    ],
-    [
-      "J",
-      "J. ~6",
-      "J",
-      "J",
-      "md",
-      "(x5)",
-      "Trick Edge~[1",
-      "Taunt"
-    ],
-    [
-      "J. ~6",
-      "J",
-      "J",
-      "J",
-      "(x2)",
-      "Trick Edge~[1",
-      "Taunt"
-    ],
-    [
-      "Throw",
-      "J. ~6",
-      "big",
-      "J",
-      "dash",
-      "(2)",
-      "(6)",
-      "Trick Edge~[1",
-      "Taunt"
-    ],
-    [
-      "md",
-      "(dl)",
-      "TrickEdge~[4",
-      "land",
-      "Taunt"
-    ],
-    [
-      "(x1)~ ~6",
-      "J. ~6",
-      "J",
-      "land",
-      "TrickEdge~[2",
-      "Taunt",
-      "TrickEdge~[1",
-      "Taunt"
-    ],
-    [
-      "(x1)",
-      "(delay)",
-      "J",
-      "land",
-      "(x2)(x3)",
-      "TrickEdge[1",
-      "Taunt"
-    ],
-    [
-      "( )",
-      "(x1)",
-      "jc",
-      "J",
-      "J",
-      "J",
-      "J",
-      "Dash",
-      "(2)",
-      "(delay) (x6)",
-      "TrickEdge~[1",
-      "Taunt"
-    ],
-    [
-      "J",
-      "J",
-      "(x1)~ ~6",
-      "J",
-      "J",
-      "land",
-      "(x1)",
-      "Taunt"
-    ],
-    [
-      "J",
-      "(x1)~ ~6"
-    ],
-    [
-      "(x6)",
-      "6",
-      "J",
-      "(x2)(x3)",
-      "TrickEdge~[1",
-      "Taunt"
-    ],
-    [
-      "Anything",
-      "6",
-      "J",
-      "J",
-      "Taunt"
-    ],
-    [
-      "(x1)",
-      "(x1)~ 6",
-      "J",
-      "land",
-      "(x1)(x3)",
-      "TrickEdge[1",
-      "Taunt"
-    ],
-    [
-      "J",
-      "J",
-      "(x1)(x1)",
-      "TrickEdge[4]~4",
-      "delay",
-      "Taunt"
+      "5C",
+      "2C",
+      "[2]8D~B, 2B",
+      "5C, tk.j.236B(5)",
+      "j.D[6], j.2D~B , (6)6C",
+      "5D~A, 2B",
+      "6A, tk.j.236B(5)",
+      "j.2D~B, 3C"
     ]
   ],
   "blockstrings": [
@@ -2060,5 +2019,413 @@
       "jc",
       "falling"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "Combo List / Extra / Sideswitch",
+      "notation": "Back Throw \u003e (md) 3C(2) \u003e 22C(x6) \u003e 2D~B \u003e J.5D~C \u003e J.2D~B \u003e 6C \u003e 5D~A \u003e 2B \u003e 6A \u003e sjc \u003e J.236[B](x5) \u003e J.2D~B \u003e 3C",
+      "starter": "Throw",
+      "damage": 3008,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Basic Combos / Midscreen",
+      "title": "The Basic Midscreen Combo",
+      "notation": "... \u003e 5C \u003e 2C \u003e 3C \u003e 236A \u003e 5D~B",
+      "starter": "...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Basic Combos / Midscreen",
+      "title": "The Crouch Confirm",
+      "notation": "... \u003e 5C/2C \u003e 6C \u003e 236CC \u003e 2D[6], j.D[6], dl.j.C \u003e j.2D~B, (6)6C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Basic Combos / Midscreen",
+      "title": "The Crouch Confirm",
+      "notation": "(2B) \u003e 5C/2C \u003e 6C \u003e 236CC \u003e sjc9 \u003e j.D[6], j.4D~C, j.8D[6], j.C \u003e j.2D~B, 6C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Basic Combos / Midscreen",
+      "title": "6A Antiair",
+      "notation": "6A \u003e (s)jc, j.C \u003e j.D[6], j.4D~C, j.8D[6], j.C \u003e j.2D~B \u003e 6C \u003e 236CC \u003e 7jc, dl.j.236B(5), 6C \u003e 4D~B, 3C",
+      "starter": "6A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Basic Combos / Midscreen",
+      "title": "Midscreen DP Punish",
+      "notation": "CH 2C \u003e 6[C] \u003e [2]8D[6], j.4D~C, j.8D[6], j.C \u003e j.2D~B, 2C \u003e 6C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Basic Combos / Corner",
+      "title": "Normal Starters",
+      "notation": "5B \u003e 5C \u003e 3C \u003e 236A \u003e 5D~C, j.C \u003e j.D~B, 5C \u003e 2D[6], j.2D~B \u003e (6)6C \u003e 236CC \u003e tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Basic Combos / Corner",
+      "title": "Normal Starters",
+      "notation": "2A \u003e 2B \u003e 5C \u003e 3C \u003e 236A \u003e 5D~A, 2B \u003e 5C \u003e 2D[6], j.2D~B, (6)6C \u003e 236CC, tk.j.236B(5) \u003e j.2D~B",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Basic Combos / Throws",
+      "title": "Throw",
+      "notation": "5B+C, dl.j.D[6], j.4D~C, j.8D[6], j.C \u003e j.2D~B, 6C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Basic Combos / Throws",
+      "title": "Air Throw",
+      "notation": "j.B+C \u003e 5C \u003e 2D([6]/B/C) \u003e j.D([6]/C) \u003e j.2D~B \u003e 2C \u003e 6C \u003e 4D~B \u003e 22C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "j.B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Basic Combos / Air to Air",
+      "title": "Easy Air to Air (when they're about the same height as you)",
+      "notation": "j.A \u003e j.C \u003e jc, j.C \u003e j.2D~B, 2B \u003e 5C \u003e 2D~C, 8D[6], j.C \u003e j.2D~B, 6C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "j.A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Basic Combos / Air to Air",
+      "title": "j.D combo",
+      "notation": "j.D[6], (dl.)j.4D~C, j.8D[6], j.C \u003e j.2D~B, 2C \u003e 6C \u003e 4D~B, 22C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "j.D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Midscreen",
+      "title": "Fuzzies",
+      "notation": "dl.j.C \u003e djc j.A \u003e j.C \u003e j.2D~B, 5B \u003e 5C \u003e 2D~C, 8D[6], j.C \u003e j.2D~B, (6)6C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "dl.j.C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Midscreen",
+      "title": "Fuzzies",
+      "notation": "dl.j.C, 669 j.A \u003e j.C \u003e j.2D~B, 22C \u003e 2D[6], j.D[6], dl.j.C \u003e j.2D~B, (6)6C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "j.A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Midscreen",
+      "title": "Overhead/Throw bait/2A bait",
+      "notation": "6B \u003e j.236B(w), 5B \u003e 5C \u003e 6C \u003e 236CC \u003e 2D[6], j.D[6], dl.j.C \u003e j.2D~B, 6C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Midscreen",
+      "title": "The Midscreen Standing Combos",
+      "notation": "2A \u003e 2B \u003e 5B \u003e jc, j.A \u003e j.C \u003e j.2D~B, 5B \u003e 6A \u003e 2D[6], j.2D~B, 6C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Midscreen",
+      "title": "The Midscreen Standing Combos",
+      "notation": "5B \u003e 5C \u003e jc, j.C \u003e j.2D~B, 5B \u003e 5C \u003e 2D~C, 8D[6], j.C \u003e j.2D~B, 6C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Midscreen",
+      "title": "The Midscreen Standing Combos",
+      "notation": "5C \u003e jc, j.C \u003e j.2D~B, 22C \u003e 2D[6], j.D[6], j.C \u003e j.2D~B, 6C \u003e 236CC \u003e 7jc, dl.j.236B(5), 6C \u003e 4D~B, 3C",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Midscreen",
+      "title": "5C Burst Punish",
+      "notation": "665C \u003e 2C \u003e 3C \u003e 22C \u003e 2D[6] \u003e j.D[6], j.C \u003e j.2D~B, 6C \u003e 236CC \u003e 7jc, dl.j.236B, 6C \u003e 4D~B, 3C",
+      "starter": "665C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Midscreen",
+      "title": "Cat Spirit Two",
+      "notation": "j.236B, 669 j.C, j.D[6], j.4D~C, 8D[6], j.C \u003e j.2D~B, 2C \u003e 6C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "j.236B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Midscreen",
+      "title": "Counterhit Encore",
+      "notation": "CH 236A~B, 662B \u003e 5C \u003e 2D~C, 8D[6], j.C \u003e j.2D~B, (6)6C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "236A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Midscreen",
+      "title": "Uncharged Crush Trigger Midscreen",
+      "notation": "5A+B, 665B \u003e 5C \u003e ...",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Corner",
+      "title": "Long Starters",
+      "notation": "2B \u003e 5C \u003e 3C \u003e 236A \u003e 5D~A, 2B \u003e 5C \u003e 2D~C, j.8D[6], j.C \u003e j.2D~B, (6)6C \u003e 236CC, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Corner",
+      "title": "Long Starters",
+      "notation": "5C \u003e 3C \u003e 236A \u003e 5D~C, j.C \u003e j.D~B, 6A, dl.7j.236B(5), 6C \u003e 4D~B, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Corner",
+      "title": "Long Starters",
+      "notation": "3C \u003e 236A \u003e 5D~C, j.C \u003e j.D~B, 6A, dl.7j.236B(5), 6C \u003e 4D~B, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "3C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Corner",
+      "title": "Long Starters",
+      "notation": "CH 3C, 2C \u003e 6C \u003e 236[C]C, dl.7j.236B(5), 6C, 4D~B, 2B \u003e 6A, tkj.236B(5) \u003e j.2D~B, 3C",
+      "starter": "3C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Corner",
+      "title": "Long Starters",
+      "notation": "CH 2C \u003e 6[C] \u003e 5D~C, j.C \u003e j.D~B, 6A, dl.7j.236B(5), 6C \u003e 4D~B, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Corner",
+      "title": "6B",
+      "notation": "6B \u003e j.236B(w), 5B \u003e 5C \u003e 6C \u003e 5D~C, j.C \u003e j.D~B, 5C \u003e 2D[6], j.2D~B, 6C \u003e 236CC, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Corner",
+      "title": "6B but like way easier at the start",
+      "notation": "6B \u003e j.236B(2), 5B \u003e 3C \u003e 236A \u003e 5D~A, 2B \u003e 5C \u003e 2D[6], j.2D~B, 6C \u003e 236CC, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Corner",
+      "title": "6A Counterhit Optimization",
+      "notation": "CH 6A \u003e 6C \u003e 236[C]C \u003e dl.7j.236B, 6C \u003e 4D~B, 22[C] \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "6A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Corner",
+      "title": "Corner Throw Optimizations",
+      "notation": "5B+C \u003e j.D[6] \u003e j.236B(5) \u003e j.4D(2)~C, 8D[6], j.C \u003e j.2D~B, 6C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Corner",
+      "title": "Corner Throw Optimizations",
+      "notation": "5B+C \u003e j.2DB, 6C \u003e 236[C]C, 7j.236B(5), 6C \u003e 4D~B, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Corner",
+      "title": "Cat Spirit Two!",
+      "notation": "j.236B(4-5), 6C \u003e 5D~C, j.C \u003e j.D~B, 5C \u003e 2D~C, 8D[6], j.C \u003e j.2D~B, 6C \u003e 236CC, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "j.236B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Corner",
+      "title": "Sticky Kitty Mixup",
+      "notation": "(IAD j.2B \u003e j.236D) j.A, 2A \u003e 2B \u003e 2C \u003e [2]8D~B, 2B \u003e 5C, tk.j.236B(5) \u003e j.D[6], j.2D~B, (6)6C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "j.2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Corner",
+      "title": "Encore",
+      "notation": "CH 236A~B, 2C \u003e 6C \u003e 236[C]C, 7j.236B(5), 6C, 4D~B, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "236A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Out of Corner",
+      "title": "Trick Edge",
+      "notation": "5B \u003e 5C \u003e 2C \u003e [2]8D~B, 2B \u003e 5C, tk.j.236B(5) \u003e j.D[6], j.2D~B, (6)6C \u003e 236CC, tk.j.236B \u003e j.2D~B, 3C",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo List / Core Combos / Out of Corner",
+      "title": "Trick Edge",
+      "notation": "5C \u003e 2C \u003e [2]8D~B, 2B \u003e 5C, tk.j.236B(5) \u003e j.D[6], j.2D~B , (6)6C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    }
   ]
 }

@@ -2175,102 +2175,170 @@
   ],
   "combo_routes": [
     [
-      "Recipe",
-      "m",
-      "dl"
+      "(5A/2A)",
+      "5Bm",
+      "2C",
+      "6D(1)",
+      "dl.214B"
     ],
     [
-      "Recipe",
-      "( )",
-      "e",
+      "(BnB Starter)",
+      "236A~236B~63214A~B"
+    ],
+    [
+      "(BnB Starter)",
+      "(BnB Middle)",
+      "6C(1)e",
+      "[D]",
+      "6C",
+      "j.236B+]D[~j.236C",
       "Staff 1",
-      "( hits)",
+      "(j.236C hits)",
       "Staff 2",
-      "dash"
+      "dash 6C(1)",
+      "623D"
     ],
     [
-      "Recipe",
-      "m",
-      "dl",
+      "(5A/2A)",
+      "5Bm",
+      "2C",
+      "6D(1)",
+      "dl.214B, 236A~236B~63214A~B, 6C(1)e",
+      "[D]",
+      "6C",
+      "j.236B+]D[~j.236C",
       "Staff 1",
-      "( hits)",
-      "Staff 2"
+      "(j.236C hits)",
+      "Staff 2",
+      "6C(1)",
+      "623D"
     ],
     [
-      "Recipe",
-      "m",
+      "(5A/2A)",
+      "5Bm",
+      "2C",
+      "41236A, 214B, 6Ce",
+      "236B~63214A~D, dash under 6C(1)",
+      "[D]",
+      "6C",
+      "j.236C+]D[",
       "Staff 1",
-      "( hits)",
-      "Staff 2"
+      "(j.236C hits)",
+      "5B",
+      "Staff 2",
+      "4B",
+      "623D"
     ],
     [
-      "air",
-      "Staff 1"
-    ],
-    [
-      "Corner",
-      "air",
-      "Staff 1"
-    ],
-    [
-      "Recipe=Throw",
-      "dash {{clr"
-    ],
-    [
+      "Midscreen 2D set ender: ...",
+      "air hit 6C(1)e",
+      "[D]",
+      "6C(1)",
+      "236C+]D[",
       "Staff 1",
-      "dash",
-      "Staff 2"
+      "6C(1)",
+      "623D Corner 2D set ender: ...",
+      "air hit 6C(1)e",
+      "[D]",
+      "6C+]D[",
+      "Staff 1",
+      "4B",
+      "623D BnB Damage Increase: ...air hit 214B, 66Ce",
+      "j.236B~63214A... \"Punish\" BnB Starter: 5Bm",
+      "5C(1)",
+      "3C",
+      "214B..."
     ],
     [
-      "dash",
-      "dl"
+      "Throw",
+      "dash 5Bm",
+      "214B",
+      "..."
     ],
     [
-      "Corner",
+      "Midscreen: j.2Dm, 5Be",
+      "3C",
+      "D",
+      "Staff 1",
+      "421C, dash",
+      "Staff 2",
+      "5B/6C(1)",
+      "214B, (6Ce)",
+      "236B~63214A~B, (ender)"
+    ],
+    [
+      "To Corner: 4Dm, dash 3Ce",
+      "421C, dash 6C(1)",
+      "236C~dl.236B~236A, 5B",
+      "6C(1)",
+      "[D]",
+      "6C",
+      "j.236B~j.236C+]D[",
+      "4B",
+      "623D Corner: 4Dm, 6kote, 236A~236C~dl.236B~63214A",
       "(ender)"
     ],
     [
+      "air hit 5D launch/ground hit 2D launch",
+      "j.B",
       "(djc",
-      ")"
+      "j.B)",
+      "j.C",
+      "j.236B~j.236C"
     ],
     [
-      "Staff 2",
-      "( hits)"
+      "anything",
+      "[236A~236B~j.236C]/[421C",
+      "...]"
     ],
     [
-      "Recipe=anything",
-      "clr"
+      "(OD) anything",
+      "236B~j.236C+3D",
+      "[66Ce",
+      "3D]xN",
+      "66A",
+      "(OD ends)",
+      "623D"
     ],
     [
-      "If",
-      "clr"
+      "CH 5Bm",
+      "6C",
+      "2D",
+      "D, dash 6C(1)e",
+      "421[C], dash 5Bm",
+      "214B, 236B~63214A~B",
+      "(ender)"
     ],
     [
-      "Title=Overdrive",
-      "loop"
+      "CH 5B/6Cm",
+      "6C",
+      "2D",
+      "66Ce, 236A~236C~dl.236B~63214A~B, (Corner 2D set ender)"
     ],
     [
-      "Recipe",
-      "clr"
+      "...",
+      "623D",
+      "6C(1)e",
+      "v.632146D, IAD back whiff j.Ce",
+      "OD",
+      "6428C, 66 EA"
     ],
     [
-      "e",
-      "e"
+      "(2D set prepared) ...",
+      "D",
+      "669j.Be",
+      "j.Ce",
+      "dl.j.Bm",
+      "[5B",
+      "623D]/214B..."
     ],
     [
-      "Recipe",
-      "669 e",
-      "e",
-      "dl. m"
-    ],
-    [
-      "After",
-      "e"
-    ],
-    [
-      "e",
-      "dash",
-      "( )"
+      "5Bm",
+      "2C",
+      "41236A, 214B, 6Ce",
+      "236B~63214Ae~D",
+      "dash under 236Be~63214Ae~B",
+      "(corner ender)"
     ]
   ],
   "blockstrings": [
@@ -2306,5 +2374,194 @@
       "delay [e",
       "(Staff 2)"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "For Beginners",
+      "title": "BnB Starter",
+      "notation": "(5A/2A) \u003e 5Bm \u003e 2C \u003e 6D(1) \u003e dl.214B",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "For Beginners",
+      "title": "BnB Middle",
+      "notation": "(BnB Starter) \u003e 236A~236B~63214A~B",
+      "starter": "BnB Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "For Beginners",
+      "title": "BnB Ender",
+      "notation": "(BnB Starter) \u003e (BnB Middle) \u003e 6C(1)e \u003e [D] \u003e 6C \u003e j.236B+]D[~j.236C \u003e Staff 1 \u003e (j.236C hits) \u003e Staff 2 \u003e dash 6C(1) \u003e 623D",
+      "starter": "BnB Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "The BnB",
+      "notation": "(5A/2A) \u003e 5Bm \u003e 2C \u003e 6D(1) \u003e dl.214B, 236A~236B~63214A~B, 6C(1)e \u003e [D] \u003e 6C \u003e j.236B+]D[~j.236C \u003e Staff 1 \u003e (j.236C hits) \u003e Staff 2 \u003e 6C(1) \u003e 623D",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Corner BnB",
+      "notation": "(5A/2A) \u003e 5Bm \u003e 2C \u003e 41236A, 214B, 6Ce \u003e 236B~63214A~D, dash under 6C(1) \u003e [D] \u003e 6C \u003e j.236C+]D[ \u003e Staff 1 \u003e (j.236C hits) \u003e 5B \u003e Staff 2 \u003e 4B \u003e 623D",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Miscellaneous Routing Adjustments",
+      "notation": "Midscreen 2D set ender: ... \u003e air hit 6C(1)e \u003e [D] \u003e 6C(1) \u003e 236C+]D[ \u003e Staff 1 \u003e 6C(1) \u003e 623D Corner 2D set ender: ... \u003e air hit 6C(1)e \u003e [D] \u003e 6C+]D[ \u003e Staff 1 \u003e 4B \u003e 623D BnB Damage Increase: ...air hit 214B, 66Ce \u003e j.236B~63214A... \"Punish\" BnB Starter: 5Bm \u003e 5C(1) \u003e 3C \u003e 214B...",
+      "starter": "2D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Throw Combo",
+      "notation": "Throw \u003e dash 5Bm \u003e 214B \u003e ...",
+      "starter": "Throw",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "IAD j.2D",
+      "notation": "Midscreen: j.2Dm, 5Be \u003e 3C \u003e D \u003e Staff 1 \u003e 421C, dash \u003e Staff 2 \u003e 5B/6C(1) \u003e 214B, (6Ce) \u003e 236B~63214A~B, (ender)",
+      "starter": "j.2D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "4D Combos",
+      "notation": "To Corner: 4Dm, dash 3Ce \u003e 421C, dash 6C(1) \u003e 236C~dl.236B~236A, 5B \u003e 6C(1) \u003e [D] \u003e 6C \u003e j.236B~j.236C+]D[ \u003e 4B \u003e 623D Corner: 4Dm, 6kote, 236A~236C~dl.236B~63214A \u003e (ender)",
+      "starter": "4D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Basic Random Staff Hit Conversion",
+      "notation": "air hit 5D launch/ground hit 2D launch \u003e j.B \u003e (djc \u003e j.B) \u003e j.C \u003e j.236B~j.236C",
+      "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Emergency Staffless Combo",
+      "notation": "anything \u003e [236A~236B~j.236C]/[421C \u003e ...]",
+      "starter": "anything",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Overdrive 6C \u003e 3D loop",
+      "notation": "(OD) anything \u003e 236B~j.236C+3D \u003e [66Ce \u003e 3D]xN \u003e 66A \u003e (OD ends) \u003e 623D",
+      "starter": "OD) anything",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Midscreen CH Confirm",
+      "notation": "CH 5Bm \u003e 6C \u003e 2D \u003e D, dash 6C(1)e \u003e 421[C], dash 5Bm \u003e 214B, 236B~63214A~B \u003e (ender)",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Corner CH Confirm",
+      "notation": "CH 5B/6Cm \u003e 6C \u003e 2D \u003e 66Ce, 236A~236C~dl.236B~63214A~B, (Corner 2D set ender)",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Corner Resource Dump",
+      "notation": "... \u003e 623D \u003e 6C(1)e \u003e v.632146D, IAD back whiff j.Ce \u003e OD \u003e 6428C, 66 EA",
+      "starter": "...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "j.BCB",
+      "notation": "(2D set prepared) ... \u003e D \u003e 669j.Be \u003e j.Ce \u003e dl.j.Bm \u003e [5B \u003e 623D]/214B...",
+      "starter": "2D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Double Riichi",
+      "notation": "5Bm \u003e 2C \u003e 41236A, 214B, 6Ce \u003e 236B~63214Ae~D \u003e dash under 236Be~63214Ae~B \u003e (corner ender)",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    }
   ]
 }

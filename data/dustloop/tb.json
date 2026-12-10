@@ -1794,259 +1794,613 @@
   ],
   "combo_routes": [
     [
-      "Note",
-      "jc",
-      "will",
-      "jc"
+      "5B",
+      "6BB",
+      "236A~214B~22B"
     ],
     [
-      "Recipe",
-      "clr"
+      "(5AA) / (2AA)",
+      "5BB",
+      "5CC",
+      "6BB",
+      "236A~214B~22B"
     ],
     [
-      "This",
-      "route"
+      "(5BB)",
+      "5CC",
+      "623C~dl.j.236Aw, 5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "Example",
-      "dl. w",
-      "9sjc",
-      "9jc",
-      "dl"
+      "(Stuff) / (5BB)",
+      "5CC",
+      "623C~dl. j.236Aw, 5C",
+      "2C",
+      "236C~214B~22B"
     ],
     [
-      "Example",
-      "9sjc",
-      "9jc",
-      "dl"
+      "623C~dl.j.236Aw",
+      "(dl.) 5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl. j.214A"
     ],
     [
-      "Tsubaki's",
-      "22X"
-    ],
-    [
-      "Recipe",
-      "236X~{{clr"
-    ],
-    [
+      "Forward or Back Throw",
+      "214B",
       "5C",
-      "2CC"
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "Title",
-      "2CC Example"
+      "Air Throw ▷ 6C",
+      "jc.",
+      "j.D",
+      "j.C",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl. j.214A"
     ],
     [
-      "As",
-      "is"
+      "[6A",
+      "5CC",
+      "214B] or [22B], 5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl. j.214A"
     ],
     [
-      "Example",
-      "1 stock",
-      "sjc",
-      "dl"
+      "[214B] or [214D",
+      "dl.j.CC], 5C",
+      "2CC",
+      "9sjc.",
+      "BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "Tsubaki’s",
-      "confirm"
+      "(Stuff)",
+      "5BB",
+      "5CC",
+      "236B~214B~22D, (3CC), 5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "Example",
-      "w",
-      "9sjc",
-      "9jc",
-      "dl"
+      "j.BCC",
+      "j.214D",
+      "2B",
+      "5CC",
+      "sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl. j.214A"
     ],
     [
-      "Example",
-      "dl. w",
-      "8sjc",
-      "9jc",
-      "dl"
+      "5BB",
+      "5CC",
+      "236D~214B~(dl).22D, 6C",
+      "jc.",
+      "j.D",
+      "j.C ▷ 5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~j.214A"
     ],
     [
-      "Example",
-      "w",
-      "j",
-      "66",
-      "9sjc",
-      "9jc",
-      "dl"
+      "(...)",
+      "5B/5C(C)",
+      "6BB",
+      "(...)"
     ],
     [
-      "Recipe",
+      "(..)",
+      "5BB",
+      "5CC",
+      "(6BB)",
+      "(...)"
+    ],
+    [
+      "6A",
+      "5CC",
+      "(...)"
+    ],
+    [
+      "(Normals)",
+      "236A~214B~22X",
+      "(...)"
+    ],
+    [
+      "(Normals)",
+      "236B~214B~22X",
+      "(...)"
+    ],
+    [
+      "(Normals)",
+      "236C~214B~22X",
+      "(...)"
+    ],
+    [
+      "(Normals)",
+      "236X~214B~22D",
+      "(3CC)",
+      "[5C",
+      "2CC] or [5CC]",
+      "(Air Combo)"
+    ],
+    [
+      "(...)",
+      "5C",
+      "2CC",
+      "(Air Combo)"
+    ],
+    [
+      "(...)",
+      "5CC",
+      "(Air Combo)"
+    ],
+    [
+      "(Up to ~5 Normals...)",
+      "623C~dl.j.236Aw",
+      "5C",
+      "2CC",
+      "(Air Combo)"
+    ],
+    [
+      "(Up to ~5 Normals...)",
+      "623C~j.214Aw",
+      "5C",
+      "2CC",
+      "(Air Combo)"
+    ],
+    [
+      "(Up to ~5 Normals...)",
+      "623D~dl.j.236Aw",
+      "2CC",
+      "(Air Combo)"
+    ],
+    [
+      "(Up to ~5 Normals...)",
+      "623D",
+      "j.214Aw",
+      "2CC",
+      "(Air Combo)"
+    ],
+    [
+      "(Normals...)",
       "(Launcher)",
-      "(s)jc",
-      "clr"
+      "(s)jc.",
+      "j.BCC/j.BC/j.CC/j.C",
+      "j.236A~j.D",
+      "j.B(B)",
+      "(j.B)",
+      "j.CC",
+      "(Ender...)"
     ],
     [
-      "Example",
-      "dl. w",
-      "9sjc",
-      "9jc",
-      "(3173)"
+      "(...)",
+      "6C",
+      "jc.",
+      "j.D",
+      "j.C",
+      "(...)"
     ],
     [
-      "However",
-      "will"
+      "(Normals)",
+      "623C~dl.j.214A",
+      "2A",
+      "(Launcher)",
+      "(Air Combo)",
+      "j.214C"
     ],
     [
-      "Example",
-      "jc",
-      "9sjc",
-      "9jc",
-      "dl"
+      "(Normals)",
+      "236C~214B~22X",
+      "(...)"
     ],
     [
-      "Example",
-      "dl",
-      "9sjc",
-      "9jc",
-      "(2470)"
+      "(Normals)",
+      "236A~214B~22D",
+      "6BB",
+      "214B",
+      "(Launcher)",
+      "(Air Combo)"
     ],
     [
-      "At",
-      "can"
+      "5B",
+      "6BB",
+      "236A~214B~22B"
     ],
     [
-      "9sjc",
-      "9jc",
-      "dl"
+      "5B",
+      "6BB",
+      "236A~214B~22D",
+      "3CC",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "Recipe",
-      "(dl.) {{clr"
+      "Forward/Back Throw",
+      "(dl.) 214B",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "sjc",
-      "jc",
-      "dl"
+      "Forward/Back Throw",
+      "236B~214B~22D",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "(dl.)",
-      "9sjc",
-      "9jc",
-      "dl"
+      "Air Throw",
+      "6C",
+      "214B",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "dl. w",
-      "9sjc",
-      "9jc",
-      "dl"
+      "Anti-Air 2CC",
+      "sjc.",
+      "j.BB",
+      "jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "w",
-      "9sjc",
-      "9jc",
-      "dl"
+      "6A",
+      "5CC",
+      "214B",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "dl. w",
-      "8sjc",
-      "9jc",
-      "dl"
+      "3CC",
+      "(dl.) 5C",
+      "2C",
+      "214B",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "dl. w",
-      "9sjc",
-      "9jc"
+      "214B",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "w",
-      "9jc",
-      "j",
-      "9jc",
-      "dl"
+      "5BB",
+      "5CC",
+      "623C~dl.j.236Aw",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "dl",
-      "9sjc",
-      "9jc",
-      "dl"
+      "5BB",
+      "5CC",
+      "623C~j.214Aw",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "jc",
-      "9sjc",
-      "9jc",
-      "dl"
+      "5BB",
+      "5CC",
+      "623D~dl.j.236Aw",
+      "2CC",
+      "8sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "9sjc",
-      "9jc",
-      "( )"
+      "5BB",
+      "5CC",
+      "623C~dl.j.236Aw",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.CC",
+      "j.236A~j.D",
+      "j.B",
+      "9jc.",
+      "j.BCC",
+      "j.214C"
     ],
     [
+      "5BB",
+      "5CC",
+      "623D~j.214Aw",
+      "9jc.",
+      "j.CC",
+      "j.236A~j.D",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
+    ],
+    [
+      "CH 5B",
+      "6C",
+      "214B",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
+    ],
+    [
+      "CH 5B",
+      "6CC",
+      "j.Cdl.C",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
+    ],
+    [
+      "CH 5B",
+      "6C",
+      "214D",
+      "j.Cdl.C",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.36A~dl.j.214A"
+    ],
+    [
+      "CH 5B",
+      "6CC",
+      "236D",
+      "6C",
+      "jc.",
+      "j.D",
+      "j.C",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
+    ],
+    [
+      "5B",
+      "6BB",
+      "236B~214B~22D",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.214D",
+      "(6C)",
+      "236236C/236236D/632146B"
+    ],
+    [
+      "5B",
+      "6BB",
+      "236B~214B",
       "Rapid Cancel",
-      "9sjc",
-      "9jc",
-      "dl"
+      "6A",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "9sjc",
-      "9jc",
+      "5B",
+      "6BB",
+      "236B~214B~22D",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.214D",
+      "6C",
       "ODC",
-      "( )"
+      "(6C) 236236C",
+      "236236D"
     ],
     [
-      "sjc",
-      "dl"
+      "623C~dl.j.236Aw",
+      "(dl.) 5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "jcc. [CT",
-      "jc",
-      "9sjc",
-      "9jc",
-      "dl"
+      "5CC",
+      "214214D",
+      "623D~j.236D~j.214D",
+      "3CC",
+      "5CC",
+      "sjc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
     ],
     [
-      "9sjc",
-      "9jc"
+      "5A",
+      "5BB",
+      "5CC",
+      "214214D",
+      "623D~j.236D~j.214D",
+      "236D~214D~22D",
+      "6CC",
+      "623C~j.236A~j.214A"
     ],
     [
-      "9sjc",
+      "5BB",
+      "5CC",
+      "214214D",
+      "623D~j.236D~j.214D",
+      "214D~22D",
+      "421D~236D",
+      "dl.66CC",
+      "623C~j.236A~j.214A"
+    ],
+    [
+      "CH 5B",
+      "6C",
+      "214D",
+      "jcc. [CT]",
+      "6C",
+      "jc.",
+      "j.D",
+      "j.C",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl.j.214A"
+    ],
+    [
+      "Roll Catch 2B",
+      "5C",
+      "2C",
+      "214B",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BCC",
+      "j.236A~j.D",
+      "j.B",
+      "9jc.",
+      "j.BCC",
+      "j.214C"
+    ],
+    [
+      "Back Roll Catch 6BB",
+      "214B",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.236A~dl. j.214A"
+    ],
+    [
+      "5B",
+      "6BB",
+      "236B~214B~22D",
+      "5C",
+      "2CC",
+      "9sjc.",
+      "j.C",
       "ODC",
-      "jc",
-      "( )",
-      "EA"
+      "j.BB",
+      "jc.",
+      "j.BCC",
+      "j.214D",
+      "(6C)",
+      "EA/236236C/236236D"
     ],
     [
-      "can",
-      "EA"
-    ],
-    [
+      "5B",
+      "6BB",
+      "236B~214B~22D",
+      "5C",
+      "2C",
       "80% ODC",
-      "9sjc",
-      "9jc",
-      "( )",
-      "EA"
-    ],
-    [
-      "This",
-      "ODC",
-      "will"
-    ],
-    [
-      "100% ODC",
-      "EA"
-    ],
-    [
-      "jc",
-      "9sjc",
-      "9jc",
-      "dl",
-      "jc",
-      "Can",
-      "if"
-    ],
-    [
-      "sjc",
-      "9jc",
-      "dl"
-    ],
-    [
-      "jc",
-      "9sjc",
-      "9jc"
+      "2CC",
+      "9sjc.",
+      "j.BB",
+      "9jc.",
+      "j.BCC",
+      "j.214D",
+      "(6C)",
+      "EA/236236C/236236D"
     ]
   ],
   "blockstrings": [
@@ -2062,5 +2416,678 @@
       "Naturally, IB",
       "jab"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "Combo List",
+      "notation": "5B \u003e 6BB \u003e 236A~214B~22B",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 1855,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "(5AA) / (2AA) \u003e 5BB \u003e 5CC \u003e 6BB \u003e 236A~214B~22B",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 1748,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "(5BB) \u003e 5CC \u003e 623C~dl.j.236Aw, 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 3107,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "(Stuff) / (5BB) \u003e 5CC \u003e 623C~dl. j.236Aw, 5C \u003e 2C \u003e 236C~214B~22B",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 2579,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "623C~dl.j.236Aw \u003e (dl.) 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl. j.214A",
+      "starter": "623C",
+      "position": "Anywhere",
+      "damage": 2093,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "Forward or Back Throw \u003e 214B \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "Throw",
+      "position": "Anywhere",
+      "damage": 2807,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "Air Throw ▷ 6C \u003e jc. \u003e j.D \u003e j.C \u003e 5C \u003e 2CC \u003e 9sjc. \u003e BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl. j.214A",
+      "starter": "6C",
+      "position": "Anywhere",
+      "damage": 3124,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "[6A \u003e 5CC \u003e 214B] or [22B], 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl. j.214A",
+      "starter": "[6A",
+      "position": "Anywhere",
+      "damage": 3034,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "[214B] or [214D \u003e dl.j.CC], 5C \u003e 2CC \u003e 9sjc. \u003e BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "[214B] or [214D",
+      "position": "Anywhere",
+      "damage": 2727,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "(Stuff) \u003e 5BB \u003e 5CC \u003e 236B~214B~22D, (3CC), 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "Stuff",
+      "position": "Anywhere",
+      "damage": 3498,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "j.BCC \u003e j.214D \u003e \u003e 2B \u003e 5CC \u003e sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl. j.214A",
+      "starter": "j.B",
+      "position": "Anywhere",
+      "damage": 2717,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "5BB \u003e 5CC \u003e 236D~214B~(dl).22D, 6C \u003e jc. \u003e j.D \u003e j.C ▷ 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~j.214A",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 3941,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo Theory / Normal Confirms",
+      "title": "6BB Confirm",
+      "notation": "(...) \u003e 5B/5C(C) \u003e 6BB \u003e (...)",
+      "starter": "...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Normal Confirms",
+      "title": "5BB 5CC Confirm",
+      "notation": "(..) \u003e 5BB \u003e 5CC \u003e (6BB) \u003e (...)",
+      "starter": "..",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Normal Confirms",
+      "title": "6A Confirm",
+      "notation": "6A \u003e 5CC \u003e (...)",
+      "starter": "6A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Rekka Routes",
+      "title": "236A Rekka Starter",
+      "notation": "(Normals) \u003e 236A~214B~22X \u003e (...)",
+      "starter": "Normals",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Rekka Routes",
+      "title": "236B Rekka Starter",
+      "notation": "(Normals) \u003e 236B~214B~22X \u003e (...)",
+      "starter": "Normals",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Rekka Routes",
+      "title": "236C Rekka Starter",
+      "notation": "(Normals) \u003e 236C~214B~22X \u003e (...)",
+      "starter": "Normals",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Rekka Routes",
+      "title": "22D Rekka Ender",
+      "notation": "(Normals) \u003e 236X~214B~22D \u003e (3CC) \u003e [5C \u003e 2CC] or [5CC] \u003e (Air Combo)",
+      "starter": "Normals",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / 5CC vs. 5C \u003e 2CC",
+      "title": "5C \u003e 2CC Example",
+      "notation": "(...) \u003e 5C \u003e 2CC \u003e (Air Combo)",
+      "starter": "...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / 5CC vs. 5C \u003e 2CC",
+      "title": "5CC Example",
+      "notation": "(...) \u003e 5CC \u003e (Air Combo)",
+      "starter": "...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / DP Whiffs",
+      "title": "623C j.236A Whiff",
+      "notation": "(Up to ~5 Normals...) \u003e 623C~dl.j.236Aw \u003e 5C \u003e 2CC \u003e (Air Combo)",
+      "starter": "Up to ~5 Normals...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / DP Whiffs",
+      "title": "623C j.214A Whiff",
+      "notation": "(Up to ~5 Normals...) \u003e 623C~j.214Aw \u003e 5C \u003e 2CC \u003e (Air Combo)",
+      "starter": "Up to ~5 Normals...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / DP Whiffs",
+      "title": "623D j.236A Whiff",
+      "notation": "(Up to ~5 Normals...) \u003e 623D~dl.j.236Aw \u003e 2CC \u003e (Air Combo)",
+      "starter": "Up to ~5 Normals...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / DP Whiffs",
+      "title": "623D j.214A Whiff",
+      "notation": "(Up to ~5 Normals...) \u003e 623D \u003e j.214Aw \u003e 2CC \u003e (Air Combo)",
+      "starter": "Up to ~5 Normals...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Staircase",
+      "title": "Staircase Combos",
+      "notation": "(Normals...) \u003e (Launcher) \u003e (s)jc.\u003e j.BCC/j.BC/j.CC/j.C \u003e j.236A~j.D \u003e j.B(B) \u003e (j.B) \u003e j.CC \u003e (Ender...)",
+      "starter": "Normals...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / j.D Stall",
+      "title": "j.D Stall example",
+      "notation": "(...) \u003e 6C \u003e jc. \u003e j.D \u003e j.C \u003e (...)",
+      "starter": "...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Corner Techniques",
+      "title": "Corner Combo Theory",
+      "notation": "(Normals) \u003e 623C~dl.j.214A \u003e 2A \u003e (Launcher) \u003e (Air Combo) \u003e j.214C",
+      "starter": "Normals",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Sideswaps",
+      "title": "236C Sideswap",
+      "notation": "(Normals) \u003e 236C~214B~22X \u003e (...)",
+      "starter": "Normals",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Sideswaps",
+      "title": "6BB",
+      "notation": "(Normals) \u003e 236A~214B~22D \u003e 6BB \u003e 214B \u003e (Launcher) \u003e (Air Combo)",
+      "starter": "Normals",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Beginner Combos / Bread and Butter",
+      "title": "Beginner Core Combo",
+      "notation": "5B \u003e 6BB \u003e 236A~214B~22B",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Beginner Combos / Bread and Butter",
+      "title": "1 Stock BnB",
+      "notation": "5B \u003e 6BB \u003e 236A~214B~22D \u003e 3CC \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Beginner Combos / Throws",
+      "title": "Basic Throw Combo",
+      "notation": "Forward/Back Throw \u003e (dl.) 214B \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "Throw",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Beginner Combos / Throws",
+      "title": "1 Stock Throw Extension",
+      "notation": "Forward/Back Throw \u003e 236B~214B~22D \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "Throw",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Beginner Combos / Throws",
+      "title": "Basic Air Throw Combo",
+      "notation": "Air Throw \u003e 6C \u003e 214B \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "Throw",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Beginner Combos / Anti-Air",
+      "title": "Basic 2C Anti-Air",
+      "notation": "Anti-Air 2CC \u003e sjc. \u003e j.BB \u003e jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Beginner Combos / Other Starters",
+      "title": "6A Starter",
+      "notation": "6A \u003e 5CC \u003e 214B \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "6A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Beginner Combos / Other Starters",
+      "title": "3CC Starter",
+      "notation": "3CC \u003e (dl.) 5C \u003e 2C \u003e 214B \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "3C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Beginner Combos / Other Starters",
+      "title": "214B Starter",
+      "notation": "214B \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "214B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Core Combos / DP Whiffs",
+      "title": "j.236A Whiff",
+      "notation": "5BB \u003e 5CC \u003e 623C~dl.j.236Aw \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Core Combos / DP Whiffs",
+      "title": "j.214A Whiff",
+      "notation": "5BB \u003e 5CC \u003e 623C~j.214Aw \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Core Combos / DP Whiffs",
+      "title": "623D Whiff",
+      "notation": "5BB \u003e 5CC \u003e 623D~dl.j.236Aw \u003e 2CC \u003e 8sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Core Combos / Staircase Combos",
+      "title": "Staircase Example",
+      "notation": "5BB \u003e 5CC \u003e 623C~dl.j.236Aw \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.CC \u003e j.236A~j.D \u003e j.B \u003e 9jc. \u003e j.BCC \u003e j.214C",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Core Combos / Staircase Combos",
+      "title": "1 Stock Staircase",
+      "notation": "5BB \u003e 5CC \u003e 623D~j.214Aw \u003e 9jc. \u003e j.CC \u003e j.236A~j.D \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Core Combos / Counter Hit",
+      "title": "0 Stock CH punish",
+      "notation": "CH 5B \u003e 6C \u003e 214B \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Core Combos / Counter Hit",
+      "title": "IAD CH Punish",
+      "notation": "CH 5B \u003e 6CC \u003e \u003e j.Cdl.C \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Core Combos / Counter Hit",
+      "title": "214D CH Punish",
+      "notation": "CH 5B \u003e 6C \u003e 214D \u003e j.Cdl.C \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.36A~dl.j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Core Combos / Counter Hit",
+      "title": "236D CH Punish",
+      "notation": "CH 5B \u003e 6CC \u003e 236D \u003e 6C \u003e jc. \u003e j.D \u003e j.C \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Core Combos / Spending Meter",
+      "title": "j.214D Super Ender",
+      "notation": "5B \u003e 6BB \u003e 236B~214B~22D \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.214D \u003e (6C) \u003e 236236C/236236D/632146B",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Core Combos / Spending Meter",
+      "title": "Rapid Cancel Extension",
+      "notation": "5B \u003e 6BB \u003e 236B~214B \u003e Rapid Cancel \u003e 6A \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Core Combos / Spending Meter",
+      "title": "Double Super Ender",
+      "notation": "5B \u003e 6BB \u003e 236B~214B~22D \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.214D \u003e 6C \u003e ODC \u003e (6C) 236236C \u003e 236236D",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Specialized Combos / DP Starter",
+      "title": "DP Starter",
+      "notation": "623C~dl.j.236Aw \u003e (dl.) 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "623C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Specialized Combos / Mugen",
+      "title": "1 Stock Mugen",
+      "notation": "5CC \u003e 214214D \u003e 623D~j.236D~j.214D \u003e 3CC \u003e 5CC \u003e sjc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Specialized Combos / Mugen",
+      "title": "1.75 Stock Mugen",
+      "notation": "5A \u003e 5BB \u003e 5CC \u003e 214214D \u003e 623D~j.236D~j.214D \u003e 236D~214D~22D \u003e 6CC \u003e 623C~j.236A~j.214A",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Specialized Combos / Mugen",
+      "title": "2.5 Stock Mugen",
+      "notation": "5BB \u003e 5CC \u003e 214214D \u003e 623D~j.236D~j.214D \u003e 214D~22D \u003e 421D~236D \u003e dl.66CC \u003e 623C~j.236A~j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Specialized Combos / Crush Trigger",
+      "title": "Crush Trigger Example",
+      "notation": "CH 5B \u003e 6C \u003e 214D \u003e jcc. [CT] \u003e 6C \u003e jc. \u003e j.D \u003e j.C \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl.j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Specialized Combos / Setplay Specific Starters",
+      "title": "Roll Catch 2B",
+      "notation": "Roll Catch 2B \u003e 5C \u003e 2C \u003e 214B \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BCC \u003e j.236A~j.D \u003e j.B \u003e 9jc. \u003e j.BCC \u003e j.214C",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Specialized Combos / Setplay Specific Starters",
+      "title": "Back Roll Catch 6B",
+      "notation": "Back Roll Catch 6BB \u003e 214B \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.236A~dl. j.214A",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Specialized Combos / Overdrive",
+      "title": "j.C ODC Combo",
+      "notation": "5B \u003e 6BB \u003e 236B~214B~22D \u003e 5C \u003e 2CC \u003e 9sjc. \u003e j.C \u003e ODC \u003e j.BB \u003e jc. \u003e j.BCC \u003e j.214D \u003e (6C) \u003e EA/236236C/236236D",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Specialized Combos / Overdrive",
+      "title": "2C ODC Combo",
+      "notation": "5B \u003e 6BB \u003e 236B~214B~22D \u003e 5C \u003e 2C \u003e 80% ODC \u003e 2CC \u003e 9sjc. \u003e j.BB \u003e 9jc. \u003e j.BCC \u003e j.214D \u003e (6C) \u003e EA/236236C/236236D",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Example Combos / Specialized Combos / Overdrive",
+      "title": "6A ODC Combo",
+      "notation": "6A \u003e 100% ODC \u003e 5CC \u003e 6B \u003e 236A~214B~22D \u003e 2C \u003e EA/236236C/236236D",
+      "starter": "6A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    }
   ]
 }

@@ -1578,312 +1578,526 @@
   ],
   "combo_routes": [
     [
-      "Recipe",
-      "clr"
+      "5AAA",
+      "236~C",
+      "j.214C"
     ],
     [
-      ")",
+      "5A[B]5A",
+      "2ABC",
+      "236~C",
+      "j.214C"
+    ],
+    [
+      "5AAB",
+      "CT",
+      "6[6]",
+      "2C",
+      "jBC",
+      "jBC",
+      "j.214C"
+    ],
+    [
+      "5ACA",
+      "5D~D",
       "236",
+      "5B[B]8A",
+      "5B[B]6A",
+      "5AAA",
+      "j.236C",
+      "j.214C"
+    ],
+    [
+      "5AAA",
+      "236B",
+      "5CC",
+      "236A",
+      "5A[B]6A",
+      "5AAA",
+      "j.236C",
+      "j.214C"
+    ],
+    [
+      "5AB",
+      "ODc",
+      "66",
+      "5C",
+      "2DDD",
+      "214C",
+      "[5B[B]6A]x2",
+      "5AAA",
+      "j.236C",
+      "j.214B"
+    ],
+    [
+      "5BC[C](8-12)",
+      "236",
+      "5AAA",
+      "236",
+      "236B",
+      "5CC",
+      "236A",
+      "5AAA",
+      "j.236C",
+      "j.214C"
+    ],
+    [
+      "5BCA",
+      "5D~D",
+      "236",
+      "[5B[B]6A]x3",
+      "5AAA",
+      "j.236C",
+      "j.214C"
+    ],
+    [
+      "5BAA",
+      "236B",
+      "5CC[C](15)",
+      "236A",
+      "5A[B]6A",
+      "5AAA",
+      "236C",
+      "j.214C"
+    ],
+    [
+      "c.5BB",
+      "ODc",
+      "66",
+      "5CC",
+      "2DDD",
+      "214C",
+      "[5B[B]6A]x2",
+      "5AAA",
+      "j.236C",
+      "j.214B"
+    ],
+    [
+      "5B[B]6A",
+      "RC",
+      "6[6]",
+      "5CCA",
+      "5D~D",
+      "236",
+      "[5B[B]6A]x2",
+      "5AAA",
+      "j.236C",
+      "j.214C"
+    ],
+    [
+      "5CC[C]",
+      "236",
+      "2ABC",
+      "236~C",
+      "j.214C"
+    ],
+    [
+      "5CCC(3)",
+      "2D",
+      "236",
+      "2C",
+      "8D~D",
+      "236C!",
+      "214",
+      "2DD",
+      "j.214~C",
+      "5C",
+      "j.BC",
+      "j.BC",
+      "j.214C"
+    ],
+    [
+      "5C",
+      "236B",
+      "5CCA",
+      "5DD",
+      "[5B[B]6A]x2",
+      "5AC[C]",
+      "236C",
+      "j.214A"
+    ],
+    [
+      "5CC",
+      "236B",
+      "2C",
+      "8DD",
+      "214~C",
+      "5B[B]8A",
+      "5B[B]6A",
+      "5AAA",
+      "236C",
+      "214A"
+    ],
+    [
+      "5C FATAL",
+      "236",
+      "5C",
+      "2D~D",
+      "236",
+      "5CC",
+      "236B",
+      "5CCA",
+      "5DD",
+      "214",
+      "2DD",
+      "214~C",
+      "5CC",
+      "236C",
+      "j214C"
+    ],
+    [
+      "5/2Ddl.D",
+      "236",
+      "2C",
+      "8DD",
+      "214",
+      "2DD",
+      "214~C",
+      "5C",
+      "j.BC",
+      "j.BC",
+      "j.214C"
+    ],
+    [
+      "2A",
+      "5A[B]5A",
+      "2ABC",
+      "236~C",
+      "j.214C"
+    ],
+    [
+      "2BC",
+      "236A",
+      "5ACA",
+      "5DD",
+      "[5B[B]6A]x2",
+      "5AC[C]",
+      "236C",
+      "j.214C"
+    ],
+    [
+      "2C",
+      "236C",
+      "j.214~A",
+      "5B[B]8A",
+      "66",
+      "5BA",
+      "j.BC",
+      "j.BC",
+      "j.214C"
+    ],
+    [
+      "2C",
+      "8DD",
+      "214",
+      "j.2DD",
+      "214~C",
+      "66",
+      "5B[B]8A",
+      "5BA",
+      "j.BC",
+      "j.BC",
+      "j.214C"
+    ],
+    [
+      "2C AA",
+      "sj.BC",
+      "j.BC",
+      "j.214~6C",
+      "j.214C"
+    ],
+    [
+      "5x[B]5A",
+      "(66) 2ABC",
+      "236~C",
+      "j.214C"
+    ],
+    [
+      "5x[B]5A",
+      "(66) 2A",
+      "5AAA",
+      "236B",
+      "(66) 5CC",
+      "236~A",
+      "5A[B]6A",
+      "5AX ender"
+    ],
+    [
+      "5x[B]6A",
+      "66 5CCA",
+      "5DD",
+      "66 5B[B]8A",
+      "[5BA] or [66 5C]",
+      "jc",
+      "j.BC",
+      "jc",
+      "j.BC",
+      "214C"
+    ],
+    [
+      "5x[B]6A",
+      "Rapid Cancel",
+      "66 5CCA",
+      "5DD",
+      "66 5B[B]8A",
+      "[5BA] or [66 5C]",
+      "jc",
+      "j.BC",
+      "jc",
+      "j.BC",
+      "214C"
+    ],
+    [
+      "FC 5x[B]6A",
+      "66 5CCA",
+      "5DD",
+      "5CCA",
+      "5DD",
+      "5B[B]8A",
+      "5BA",
+      "236~C",
+      "j.214C"
+    ],
+    [
+      "5x[B]8A",
+      "(66) 5ACA",
+      "5DD",
+      "236",
+      "5B[B]8A",
+      "(66) 5BA",
+      "jc",
+      "j.BC",
+      "jc",
+      "j.BC",
+      "214C"
+    ],
+    [
+      "5xCA",
+      "236A or 236B"
+    ],
+    [
+      "5xCA",
+      "236B",
+      "66 5CC",
+      "236~A",
+      "5A[B]6A",
+      "5AX ender"
+    ],
+    [
+      "5xCA",
+      "Crush Trigger",
+      "66",
+      "2C",
+      "jc",
+      "j.BC",
+      "jc",
+      "j.BC",
+      "214C"
+    ],
+    [
+      "5xCA",
+      "RC",
+      "66 2C",
+      "8DD",
+      "214",
+      "j.2DD",
+      "214~C",
+      "66 5C",
+      "jc",
+      "j.BC",
+      "jc",
+      "j.BC",
+      "214C"
+    ],
+    [
+      "CH 5xCA",
+      "236",
+      "2C",
+      "8DD",
+      "214",
+      "j.2DD",
+      "214~C",
+      "66 5C",
+      "jc",
+      "j.BC",
+      "jc",
+      "j.BC",
+      "214C"
+    ],
+    [
+      "j.C A2A CH",
+      "5CCA",
+      "236",
+      "5B[B]8A",
+      "66",
+      "5BA",
+      "j.BC",
+      "dj.BC",
+      "j.214C"
+    ],
+    [
+      "Throw",
+      "214~C",
+      "66",
+      "5B[B]8A",
+      "66",
+      "5BA",
+      "j.BC",
+      "dj.BC",
+      "j.214C"
+    ],
+    [
+      "Throw",
+      "214~C",
+      "[5B[B]6A]x2",
+      "5AA",
+      "j.BC",
+      "dj.BC",
+      "j.214A"
+    ],
+    [
+      "Air Throw",
+      "[5B[B]6A]x3",
+      "5ACC",
+      "236C",
+      "j.214A"
+    ],
+    [
+      "Variable Arts 3rd Hit",
+      "236B"
+    ],
+    [
+      "... Variable Arts 3rd Hit / [(2A",
+      ") 2BC]",
+      "236(~)C",
       "j.214X"
     ],
     [
+      "... (Jump cancel) j.B",
+      "j.C",
       "double jump",
+      "j.B",
+      "j.C",
       "(j.214",
+      "j.B",
+      "j.C",
       ") j.214X"
     ],
     [
-      "6Yx2",
+      "... 6[6]",
+      "5B[B]8Y, 5BA",
       "staircase"
     ],
     [
+      "(Ground hit) Variable Arts 3rd Hit",
+      "236B, 2BC / 5CC",
+      "236(~)A, (66",
+      ") 5A[B]6Y, 5AA",
+      "staircase"
+    ],
+    [
+      "[(Air hit) Variable Arts 3rd Hit] / [2A",
+      "2BC]",
+      "236A, 5A[B]6Yx2, 5AA",
+      "staircase"
+    ],
+    [
+      "... (5B[B]8/6Y,) 5B(~)[B](~)6Y, 5AC[C]",
+      "236C",
+      "j.214A"
+    ],
+    [
+      "... 5AA~A",
+      "214B"
+    ],
+    [
+      "... 5AAA",
+      "8"
+    ],
+    [
+      "... 5AAA",
       "236",
       "214",
       "j.214"
     ],
     [
-      "clr|D|214",
-      "236"
+      "... 5AAA / 5AC[C]",
+      "236",
+      "236D"
     ],
     [
-      "(",
+      "... 5AAA / 5AC[C]",
+      "{{clr|D|214 {D} }}, 2B(C)",
+      "236",
+      "236D"
+    ],
+    [
+      "... 5AAA / 5AC[C]",
+      "{{clr|D|214 {D} }}, 2C",
+      "236C",
+      "j.214A, 236D"
+    ],
+    [
+      "... 2C",
+      "8DD (",
       "214",
-      ")",
-      "j.214"
+      "j.2DD)",
+      "j.214~C ..."
     ],
     [
-      ")",
-      ")"
+      "... (CH) 2C",
+      "(jump cancel, falling j.C ▷ 5C) 236~C",
+      "j.214~A ..."
     ],
     [
-      "236/6[6",
-      "launcher combo",
-      "staircase"
+      "... 2C",
+      "8DD, 5B[B]6Y, ..."
     ],
     [
+      "... Air hit 5XCA",
+      "5D(~)D",
       "236",
-      "launcher combo"
+      "midscreen extension"
     ],
     [
-      "On",
-      "jump",
-      "j.214"
-    ],
-    [
-      "(jump",
-      "j.214"
-    ],
-    [
-      "content",
-      "clr"
-    ],
-    [
-      "(",
-      "236)"
-    ],
-    [
+      "... [Air hit 5XCA] / 2C",
+      "8DD",
       "236",
-      ")",
-      "6Yx2"
+      "5a[B]6/8Y, ..."
     ],
     [
-      "236",
-      "6/8Y"
-    ],
-    [
-      "dl",
-      "j.214",
+      "... [Air hit 5XCA] / 2C",
+      "8D~D",
+      "dl.236C(!)",
+      "j.214~C, 5C",
       "ender"
     ],
     [
+      "... 236C",
       "RC",
-      "j.214"
+      "j.2DD",
+      "j.214~C ..."
     ],
     [
-      "RC",
+      "... 236C",
+      "RC, j.C ▷ 5C",
       "staircase"
     ],
     [
-      "236",
-      ")",
-      "6Y, 6Y"
+      "5A[B]A, 66",
+      "5AC[C]",
+      "236B, 5CC[C]",
+      "236C",
+      "j.214A"
     ],
     [
-      "236",
-      "214"
-    ],
-    [
-      "This",
-      "66"
-    ],
-    [
-      "8Y, 66",
-      "staircase"
-    ],
-    [
-      "dl",
-      "j.214",
-      "j.214X"
-    ],
-    [
-      "236",
-      "(",
-      "236)"
-    ],
-    [
-      "Recipe",
-      ") {{clr"
-    ],
-    [
-      "OD",
-      ")",
-      "6[6",
-      "dl.214",
-      "staircase"
-    ],
-    [
-      "Recipe",
-      "OD, 66",
-      "clr"
-    ],
-    [
-      "Recipe",
-      "OD, {{clr"
-    ],
-    [
-      "Recipe",
-      "OD, [{{clr"
-    ],
-    [
-      "OD",
-      "j.214"
-    ],
-    [
-      "(",
-      "236)",
-      "66",
-      "j.214",
-      "6Y",
-      "236"
-    ],
-    [
-      "66",
-      "66",
-      "(",
-      "staircase"
-    ],
-    [
-      "An",
-      "RC",
-      "6[6",
-      ")"
-    ],
-    [
-      "236]x2",
-      "214",
-      "j.214"
-    ],
-    [
-      "236",
-      "66]x2"
-    ],
-    [
-      "RC",
-      "8",
-      ")",
-      "EA"
-    ],
-    [
-      "x2",
-      "x2"
-    ],
-    [
-      "clr|D|214",
-      "x2"
-    ],
-    [
-      "CT",
-      "6[6",
-      "j",
-      "j"
-    ],
-    [
-      "ODc",
-      "66",
-      "x2"
-    ],
-    [
-      "236",
-      "236"
-    ],
-    [
-      "236",
-      "x3"
-    ],
-    [
-      "RC",
-      "6[6",
-      "236",
-      "x2"
-    ],
-    [
-      "236",
-      "214",
-      "j.214",
-      "j",
-      "j"
-    ],
-    [
-      "236",
-      "236",
-      "214",
-      "214"
-    ],
-    [
-      "236",
-      "214",
-      "214",
-      "j",
-      "j"
-    ],
-    [
-      "j.214",
-      "66",
-      "j",
-      "j"
-    ],
-    [
-      "214",
-      "214",
-      "66",
-      "j",
-      "j"
-    ],
-    [
-      "sj",
-      "j",
-      "j.214"
-    ],
-    [
-      "(66)",
-      "236"
-    ],
-    [
-      "(66)",
-      "(66)",
-      "236",
-      "X ender"
-    ],
-    [
-      "66",
-      "66",
-      "jc",
-      "jc"
-    ],
-    [
-      "Rapid Cancel",
-      "66",
-      "66",
-      "jc",
-      "jc"
-    ],
-    [
-      "66",
-      "236"
-    ],
-    [
-      "(66)",
-      "236",
-      "(66)",
-      "jc",
-      "jc"
-    ],
-    [
-      "66",
-      "236",
-      "X ender"
-    ],
-    [
-      "Crush Trigger",
-      "66",
-      "jc",
-      "jc"
-    ],
-    [
-      "RC",
-      "66",
-      "214",
-      "214",
-      "66",
-      "jc",
-      "jc"
-    ],
-    [
-      "236",
-      "214",
-      "214",
-      "66",
-      "jc",
-      "jc"
+      "5xcA",
+      "236B, 2BC / 5CC",
+      "236(~)A, (66",
+      ") 5A",
+      "4A[B]6Y, 5A[B]6Y, 5AC[C]",
+      "236C",
+      "j.214A"
     ]
   ],
   "blockstrings": [
@@ -1940,5 +2154,1070 @@
       "One",
       "RC"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "Combo List / 5A Starters",
+      "notation": "5AAA \u003e 236~C \u003e j.214C",
+      "starter": "5A",
+      "damage": 1927,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5A Starters",
+      "notation": "5A[B]5A \u003e 2ABC \u003e 236~C \u003e j.214C",
+      "starter": "5A",
+      "damage": 2281,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5A Starters",
+      "notation": "5AAB \u003e CT \u003e 6[6] \u003e 2C \u003e jBC \u003e jBC \u003e j.214C",
+      "starter": "5A",
+      "damage": 2352,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5A Starters",
+      "notation": "5ACA \u003e 5D~D \u003e 236 \u003e 5B[B]8A \u003e 5B[B]6A \u003e 5AAA \u003e j.236C \u003e j.214C",
+      "starter": "5A",
+      "damage": 3113,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5A Starters",
+      "notation": "5AAA \u003e 236B \u003e 5CC \u003e 236A \u003e 5A[B]6A \u003e 5AAA\u003e j.236C \u003e j.214C",
+      "starter": "5A",
+      "damage": 2939,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5A Starters",
+      "notation": "5AB \u003e ODc \u003e 66 \u003e 5C \u003e 2DDD \u003e 214C \u003e [5B[B]6A]x2 \u003e 5AAA\u003e j.236C \u003e j.214B",
+      "starter": "5A",
+      "damage": 3875,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5B Starters",
+      "notation": "5BC[C](8-12) \u003e 236 \u003e 5AAA \u003e 236 \u003e 236B \u003e 5CC \u003e 236A \u003e 5AAA\u003e j.236C \u003e j.214C",
+      "starter": "5B",
+      "damage": 3278,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5B Starters",
+      "notation": "5BCA \u003e 5D~D \u003e 236 \u003e [5B[B]6A]x3 \u003e 5AAA \u003e j.236C \u003e j.214C",
+      "starter": "5B",
+      "damage": 3921,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5B Starters",
+      "notation": "5BAA \u003e 236B \u003e 5CC[C](15) \u003e 236A \u003e 5A[B]6A \u003e 5AAA \u003e 236C \u003e j.214C",
+      "starter": "5B",
+      "damage": 3437,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5B Starters",
+      "notation": "c.5BB \u003e ODc \u003e 66 \u003e 5CC \u003e 2DDD \u003e 214C \u003e [5B[B]6A]x2 \u003e 5AAA\u003e j.236C \u003e j.214B",
+      "starter": "c.5BB",
+      "damage": 4401,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5B Starters",
+      "notation": "5B[B]6A \u003e RC \u003e 6[6] \u003e 5CCA \u003e 5D~D \u003e 236 \u003e [5B[B]6A]x2 \u003e 5AAA\u003e j.236C \u003e j.214C",
+      "starter": "5B",
+      "damage": 4280,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5C Starters",
+      "notation": "5CC[C] \u003e 236 \u003e 2ABC \u003e 236~C \u003e j.214C",
+      "starter": "5C",
+      "damage": 3356,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5C Starters",
+      "notation": "5CCC(3) \u003e 2D \u003e 236 \u003e 2C \u003e 8D~D \u003e 236C! \u003e 214 \u003e 2DD \u003e j.214~C \u003e 5C \u003e j.BC \u003e j.BC \u003e j.214C",
+      "starter": "5C",
+      "damage": 3464,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5C Starters",
+      "notation": "5C \u003e 236B \u003e 5CCA \u003e 5DD \u003e [5B[B]6A]x2 \u003e 5AC[C] \u003e 236C \u003e j.214A",
+      "starter": "5C",
+      "damage": 4000,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5C Starters",
+      "notation": "5CC \u003e 236B \u003e 2C \u003e 8DD \u003e 214~C \u003e 5B[B]8A \u003e 5B[B]6A \u003e 5AAA \u003e 236C \u003e 214A",
+      "starter": "5C",
+      "damage": 3956,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5C Starters",
+      "notation": "5C FATAL \u003e 236 \u003e 5C \u003e 2D~D \u003e 236 \u003e 5CC \u003e 236B \u003e 5CCA \u003e 5DD \u003e 214 \u003e 2DD \u003e 214~C \u003e 5CC \u003e 236C \u003e j214C",
+      "starter": "5C",
+      "damage": 4736,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / D Starters",
+      "notation": "5/2Ddl.D \u003e 236 \u003e 2C \u003e 8DD \u003e 214 \u003e 2DD \u003e 214~C \u003e 5C \u003e j.BC \u003e j.BC \u003e j.214C",
+      "starter": "2D",
+      "damage": 2841,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 2A Starters",
+      "notation": "2A \u003e 5A[B]5A \u003e 2ABC \u003e 236~C \u003e j.214C",
+      "starter": "2A",
+      "damage": 1767,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 2B Starters",
+      "notation": "2BC \u003e 236A \u003e 5ACA \u003e 5DD \u003e [5B[B]6A]x2 \u003e 5AC[C] \u003e 236C \u003e j.214C",
+      "starter": "2B",
+      "damage": 2800,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 2C Starters",
+      "notation": "2C \u003e 236C \u003e j.214~A \u003e 5B[B]8A \u003e 66 \u003e 5BA \u003e j.BC \u003e j.BC \u003e j.214C",
+      "starter": "2C",
+      "damage": 2973,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 2C Starters",
+      "notation": "2C \u003e 8DD \u003e 214 \u003e j.2DD \u003e 214~C \u003e 66 \u003e 5B[B]8A \u003e 5BA \u003e j.BC \u003e j.BC \u003e j.214C",
+      "starter": "2C",
+      "damage": 3374,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 2C Starters",
+      "notation": "2C AA \u003e sj.BC \u003e j.BC \u003e j.214~6C \u003e j.214C",
+      "starter": "2C",
+      "damage": 1917,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Stance Starters",
+      "notation": "5x[B]5A \u003e (66) 2ABC \u003e 236~C \u003e j.214C",
+      "starter": "5A",
+      "damage": 1924,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Stance Starters",
+      "notation": "5x[B]5A \u003e (66) 2A \u003e 5AAA \u003e 236B \u003e (66) 5CC \u003e 236~A \u003e 5A[B]6A \u003e 5AX ender",
+      "starter": "5A",
+      "damage": 2550,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Stance Starters",
+      "notation": "5x[B]6A \u003e 66 5CCA \u003e 5DD \u003e 66 5B[B]8A \u003e [5BA] or [66 5C] \u003e jc \u003e j.BC \u003e jc \u003e j.BC \u003e 214C",
+      "starter": "6A",
+      "damage": 4190,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Stance Starters",
+      "notation": "5x[B]6A \u003e Rapid Cancel \u003e 66 5CCA \u003e 5DD \u003e 66 5B[B]8A \u003e [5BA] or [66 5C] \u003e jc \u003e j.BC \u003e jc \u003e j.BC \u003e 214C",
+      "starter": "6A",
+      "damage": 4190,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Stance Starters",
+      "notation": "FC 5x[B]6A \u003e 66 5CCA \u003e 5DD \u003e 5CCA \u003e 5DD \u003e 5B[B]8A \u003e 5BA \u003e 236~C \u003e j.214C",
+      "starter": "6A",
+      "damage": 4542,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Stance Starters",
+      "notation": "5x[B]8A \u003e (66) 5ACA \u003e 5DD \u003e 236 \u003e 5B[B]8A \u003e (66) 5BA \u003e jc \u003e j.BC \u003e jc \u003e j.BC \u003e 214C",
+      "starter": "8A",
+      "damage": 2925,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5xCA Starters",
+      "notation": "5xCA \u003e 236A or 236B",
+      "starter": "5xCA",
+      "damage": 1386,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5xCA Starters",
+      "notation": "5xCA \u003e 236B \u003e 66 5CC \u003e 236~A \u003e 5A[B]6A \u003e 5AX ender",
+      "starter": "5xCA",
+      "damage": 2611,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5xCA Starters",
+      "notation": "5xCA \u003e Crush Trigger \u003e 66 \u003e 2C \u003e jc \u003e j.BC \u003e jc \u003e j.BC \u003e 214C",
+      "starter": "5xCA",
+      "damage": 2321,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5xCA Starters",
+      "notation": "5xCA \u003e RC \u003e 66 2C \u003e 8DD \u003e 214 \u003e j.2DD \u003e 214~C \u003e 66 5C \u003e jc \u003e j.BC \u003e jc \u003e j.BC \u003e 214C",
+      "starter": "5xCA",
+      "damage": 3276,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / 5xCA Starters",
+      "notation": "CH 5xCA \u003e 236 \u003e 2C \u003e 8DD \u003e 214 \u003e j.2DD \u003e 214~C \u003e 66 5C \u003e jc \u003e j.BC \u003e jc \u003e j.BC \u003e 214C",
+      "starter": "CH 5xCA",
+      "damage": 3366,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Air Starters",
+      "notation": "j.C A2A CH \u003e 5CCA \u003e 236 \u003e 5B[B]8A \u003e 66 \u003e 5BA \u003e j.BC \u003e dj.BC \u003e j.214C",
+      "starter": "j.C",
+      "damage": 3320,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Throw Starters",
+      "notation": "Throw \u003e 214~C \u003e 66 \u003e 5B[B]8A \u003e 66 \u003e 5BA \u003e j.BC \u003e dj.BC \u003e j.214C",
+      "starter": "Throw",
+      "damage": 3011,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Throw Starters",
+      "notation": "Throw \u003e 214~C \u003e [5B[B]6A]x2 \u003e 5AA \u003e j.BC \u003e dj.BC \u003e j.214A",
+      "starter": "Throw",
+      "damage": 3212,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Throw Starters",
+      "notation": "Air Throw \u003e [5B[B]6A]x3 \u003e \u003e 5ACC \u003e 236C \u003e j.214A",
+      "starter": "Throw",
+      "damage": 3200,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Foundations / Combo Stubs",
+      "title": "Variable Arts Ground Hit Confirm",
+      "notation": "Variable Arts 3rd Hit \u003e 236B",
+      "starter": "Variable Arts 3rd Hit",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Foundations / Combo Stubs",
+      "title": "Basic Launcher Combo",
+      "notation": "... Variable Arts 3rd Hit / [(2A \u003e ) 2BC] \u003e 236(~)C \u003e j.214X",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Foundations / Combo Stubs",
+      "title": "Staircase",
+      "notation": "... (Jump cancel) j.B \u003e j.C \u003e double jump \u003e j.B \u003e j.C \u003e (j.214 \u003e j.B \u003e j.C \u003e ) j.214X",
+      "starter": "j.B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Foundations / Combo Stubs",
+      "title": "Standard Midscreen Extension",
+      "notation": "... 6[6] \u003e 5B[B]8Y, 5BA \u003e staircase",
+      "starter": "... 6[6]",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Foundations / Basic Corner Combos",
+      "title": "Basic Corner Conversion",
+      "notation": "(Ground hit) Variable Arts 3rd Hit \u003e 236B, 2BC / 5CC \u003e 236(~)A, (66 \u003e ) 5A[B]6Y, 5AA \u003e staircase",
+      "starter": "Ground hit) Variable Arts 3rd Hit",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Foundations / Basic Corner Combos",
+      "title": "Basic Corner Float Combo",
+      "notation": "[(Air hit) Variable Arts 3rd Hit] / [2A \u003e 2BC] \u003e 236A, 5A[B]6Yx2, 5AA \u003e staircase",
+      "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Foundations / Basic Corner Combos",
+      "title": "Midscreen to Corner Transition",
+      "notation": "... (5B[B]8/6Y,) 5B(~)[B](~)6Y, 5AC[C] \u003e 236C \u003e j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Foundations / Alternate Corner Enders",
+      "title": "214B Ender",
+      "notation": "... 5AA~A \u003e 214B",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Foundations / Alternate Corner Enders",
+      "title": "Easy Safe Jump Setup",
+      "notation": "... 5AAA \u003e 8",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Foundations / Alternate Corner Enders",
+      "title": "Better Safe Jump Setup",
+      "notation": "... 5AAA \u003e 236 \u003e 214 \u003e j.214",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Foundations / Alternate Corner Enders",
+      "title": "236D Ender",
+      "notation": "... 5AAA / 5AC[C] \u003e 236 \u003e 236D",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Foundations / Alternate Corner Enders",
+      "title": "Double Super (Short)",
+      "notation": "... 5AAA / 5AC[C] \u003e {{clr|D|214 {D} }}, 2B(C) \u003e 236 \u003e 236D",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Foundations / Alternate Corner Enders",
+      "title": "Double Super (Long)",
+      "notation": "... 5AAA / 5AC[C] \u003e {{clr|D|214 {D} }}, 2C \u003e 236C \u003e j.214A, 236D",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Launcher Combo (Close)",
+      "notation": "... 2C \u003e 8DD ( \u003e 214 \u003e j.2DD) \u003e j.214~C ...",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Launcher Combo (Far / Counter Hit)",
+      "notation": "... (CH) 2C \u003e (jump cancel, falling j.C ▷ 5C) 236~C \u003e j.214~A ...",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Launcher Combo (Corner)",
+      "notation": "... 2C \u003e 8DD, 5B[B]6Y, ...",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Air Hit 5XCA",
+      "notation": "... Air hit 5XCA \u003e 5D(~)D \u003e 236 \u003e midscreen extension",
+      "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Launcher Side-Switch",
+      "notation": "... [Air hit 5XCA] / 2C \u003e 8DD \u003e 236 \u003e 5a[B]6/8Y, ...",
+      "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Launcher Combo (Tipper / Near Corner)",
+      "notation": "... [Air hit 5XCA] / 2C \u003e 8D~D \u003e dl.236C(!) \u003e j.214~C, 5C \u003e ender",
+      "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Himeyuri Rapid Cancel",
+      "notation": "... 236C \u003e RC \u003e j.2DD \u003e j.214~C ...",
+      "starter": "236C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Himeyuri Rapid Cancel 2",
+      "notation": "... 236C \u003e RC, j.C ▷ 5C \u003e staircase",
+      "starter": "236C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Corner Combo Variations",
+      "title": "Corner Stance Low",
+      "notation": "5A[B]A, 66 \u003e 5AC[C] \u003e 236B, 5CC[C] \u003e 236C \u003e j.214A",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Corner Combo Variations",
+      "title": "Corner 5xcA Conversion",
+      "notation": "5xcA \u003e 236B, 2BC / 5CC \u003e 236(~)A, (66 \u003e ) 5A \u003e 4A[B]6Y, 5A[B]6Y, 5AC[C] \u003e 236C \u003e j.214A",
+      "starter": "5xcA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Corner Combo Variations",
+      "title": "Corner 5B Conversion",
+      "notation": "(1 hit starter,) ground hit 5BAA \u003e 236B, 5CC[C](11) \u003e 236A, 5A[B]6Y, 5AC[C] \u003e 236C \u003e j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Corner Combo Variations",
+      "title": "Corner Multi-Overhead Conversion",
+      "notation": "j.B \u003e j.C ▷ 5BAA \u003e 236B, 5C \u003e 236A, 5A[B]6Y, 5AC[C] \u003e 236C \u003e j.214A",
+      "starter": "j.B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Corner Combo Variations",
+      "title": "Corner 5CC Hit Confirm",
+      "notation": "[5C / crouching hit 5B]C \u003e 236B, 2C \u003e 8DD \u003e 214~C, 5B[B]6Yx2 \u003e 5AC[C] \u003e 236C \u003e j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Corner Combo Variations",
+      "title": "Corner Ground Throw (Optimal)",
+      "notation": "B+C \u003e 236 \u003e 214 \u003e j.C ▷ dl.5B~[B]6Y, 5B[B]6Yx2, 5AC[C] \u003e 236C \u003e j.214A",
+      "starter": "B+C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Corner Combo Variations",
+      "title": "Corner Air Throw",
+      "notation": "j.B+C ▷ 5B[B]6Yx3, 5AC[C] \u003e 236C \u003e j.214A",
+      "starter": "j.B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Corner Combo Variations",
+      "title": "Stance Loop x4",
+      "notation": "5x[b]6Y, 5B[B]6Yx3, ender",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Crouching Hit Combos",
+      "title": "Simple 2A Link",
+      "notation": "Crouching hit 5XAA / 5CC[C] / Crouching hit 5BC[C] / Crouching hit 5ACC \u003e 236 \u003e 2A ...",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Crouching Hit Combos",
+      "title": "5BA Follow-Up",
+      "notation": "[Crouching hit / ] 5BA, 5BAA/C[C](4) \u003e 236 \u003e 5AAA/C[C] \u003e 236B, 5CC[C](8) \u003e 236C \u003e j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Crouching Hit Combos",
+      "title": "5CC[C] Follow-Up",
+      "notation": "[Close hit 5C / crouching hit 5B]C[C](8) \u003e 236 \u003e 4A5A, 5BAA/C[C](11) \u003e 236B, 5CC[C](8) \u003e 236C \u003e j.214A",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Crouching Hit Combos",
+      "title": "What about air hits?",
+      "notation": "Air hit 5AA, 66 \u003e 5B[B]8Y, 66 \u003e 5BA, 5AB \u003e staircase",
+      "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Fatal Counter",
+      "title": "Ground FC (Half-Stage)",
+      "notation": "Ground FC \u003e 2DD \u003e 236 \u003e 5CC \u003e 236B, 5CCA \u003e 5DD, 5B[B]6Y \u003e 5BC[C](10) \u003e 236C \u003e j.214A",
+      "starter": "Ground FC",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Fatal Counter",
+      "title": "Ground FC (Full-Stage/Side-Switch)",
+      "notation": "Ground FC \u003e 2DD \u003e 236 \u003e 2C \u003e 5/8DD ( \u003e 236) \u003e 5CCA \u003e ...",
+      "starter": "Ground FC",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Fatal Counter",
+      "title": "Low-Altitude FC",
+      "notation": "CH 5C, 5CCA \u003e 236 \u003e 5CCA \u003e 8DD ( \u003e 236) \u003e 5CCA \u003e ...",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Fatal Counter",
+      "title": "High-Altitude FC",
+      "notation": "Air FC, (6[6] \u003e ) 5CCB, 5CCA \u003e 236 \u003e 5CCA \u003e ...",
+      "starter": "Air FC, (6[6]",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Overdrive",
+      "title": "Far Hit OD",
+      "notation": "Long starter 2 hits / 5xcA \u003e OD, (66 \u003e ) 5C(C) \u003e 214C, 6[6] \u003e 5BA \u003e 5DD \u003e dl.214~C, 5BB \u003e staircase",
+      "starter": "Long starter 2 hits / 5xcA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Overdrive",
+      "title": "Close Hit Near Corner OD 1",
+      "notation": "Close hit 5XX \u003e OD, 66 \u003e 5C \u003e 2DD \u003e dl.214C \u003e 5B[B]6Yx2 \u003e 5AC[C] \u003e j.236C \u003e j.214A",
+      "starter": "Close hit 5XX",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Overdrive",
+      "title": "Close Hit Near Corner OD 2",
+      "notation": "Long starter 2 close hits \u003e OD, 5C \u003e 2DD \u003e dl.236 \u003e 2BC \u003e 236B, 5B[B]6Yx2, 5AC[C] \u003e 236C \u003e j.214A",
+      "starter": "Long starter 2 close hits",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Overdrive",
+      "title": "Close Hit Anywhere OD 1",
+      "notation": "Close hit 5XX \u003e OD, 5C \u003e 2DD \u003e dl.236 \u003e 2C \u003e 8DD \u003e dl.214~C \u003e 5C \u003e staircase",
+      "starter": "Close hit 5XX",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Overdrive",
+      "title": "Close Hit Anywhere OD 2",
+      "notation": "Long starter 2 close hits \u003e OD, 5C \u003e 2DD \u003e dl.236 \u003e 2B \u003e 236C \u003e 214C, midscreen to corner transition",
+      "starter": "Long starter 2 close hits",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Overdrive",
+      "title": "OD Low Float Combo",
+      "notation": "1-2 hits \u003e OD, [5BB/5CC \u003e 5D(~)D ( \u003e (dl.)236(236))]x2, 5B[B]6Yx1-2, 5AC[C](11) \u003e j.236C \u003e j.214A",
+      "starter": "1-2 hits",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Overdrive",
+      "title": "2C into OD",
+      "notation": "2C \u003e OD, j.C \u003e j.2DD \u003e j.214C / [j.214 \u003e j.2DD \u003e j.214B], ...",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Overdrive",
+      "title": "OTG Meter Dump",
+      "notation": "Variable Arts 3rd Hit \u003e 236B, 5CC \u003e OD, 5CC \u003e 5DD \u003e {{clr|D|214 {D} }}, 5CCC \u003e 5DD \u003e 236D",
+      "starter": "Variable Arts 3rd Hit",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Overdrive",
+      "title": "Air Hit FC 5C",
+      "notation": "[OD + ~12 Heat + air hit] CH 5C \u003e 5DD ( \u003e 236), 5CCB, 66 \u003e 5C \u003e 5DD, 66 \u003e 5DD \u003e j.214~C, 6[6] \u003e 5B[B]6Y, 5BC[C](7) \u003e 236 \u003e 236D",
+      "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Forced A Tipper",
+      "title": "Forced A Tipper",
+      "notation": "... (2A \u003e) 2B(~)C \u003e 236A!, ...",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Forced A Tipper",
+      "title": "Example 236A! Follow-Up",
+      "notation": "2BC \u003e dl.236A!, 5AСA ...",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Non-Overdrive Tight Microdashes",
+      "title": "Midscreen Stance Low",
+      "notation": "5x[b]A, (66 \u003e ) 5A/2A ...",
+      "starter": "5x[b]A, (66",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Non-Overdrive Tight Microdashes",
+      "title": "Perfect Microdash 5B/C",
+      "notation": "... 236B, 66 \u003e 5C ... ...5aA, 66 \u003e 5B ...",
+      "starter": "236B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Non-Overdrive Tight Microdashes",
+      "title": "Midscreen Stance Mid",
+      "notation": "5x[b]6Y \u003e 66 \u003e 5C(~)C(C) \u003e 236A! \u003e 66 \u003e 5A([B]8Y, 5B)A \u003e staircase",
+      "starter": "5x[b]6Y",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Non-Overdrive Tight Microdashes",
+      "title": "5AA, 2A Link",
+      "notation": "(...) 5AA, (66 \u003e ) 2A ...",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Delayed Drive Loops",
+      "title": "Preface",
+      "notation": "... ND(~)D \u003e 236 (redirect hits) ...",
+      "starter": "... ND(~)D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Delayed Drive Loops",
+      "title": "FC Drive Loop",
+      "notation": "Ground FC \u003e 2D(~)D [\u003e 236 \u003e 4C \u003e 2D~D]x2 \u003e 236 \u003e 4CC[C] \u003e 236B, 5CC[C](9) \u003e 236C \u003e j.214A",
+      "starter": "Ground FC",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Delayed Drive Loops",
+      "title": "Drive Loop x3",
+      "notation": "5C \u003e 236B, 5CCA \u003e 5D~D \u003e 236 \u003e 5D~D \u003e 214 \u003e j.2DD \u003e j.214~B, 66 crossunder \u003e 5BC[C] \u003e 236C \u003e j.214A",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Delayed Drive Loops",
+      "title": "Drive Loop x4",
+      "notation": "Hard knockdown, OTG 5CCA \u003e [5D~D \u003e 236]x2 \u003e 5D~D \u003e 214 \u003e j.2DD \u003e j.214~C, 5BC[C] \u003e 236C \u003e j.214A",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Red Health + Overdrive + Fatal Counter",
+      "title": "FC Drive Loop (Air Hit)",
+      "notation": "[ 5DD \u003e 236 \u003e [5C \u003e 5DD, 66]x2 5CC \u003e 5DD \u003e 236C \u003e j.214C, 5C \u003e 236D",
+      "starter": "5D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Red Health + Overdrive + Fatal Counter",
+      "title": "90 Heat Midscreen FC",
+      "notation": "[ 236 \u003e 236D \u003e RC \u003e 5C \u003e 5DD, 5C \u003e 8 \u003e j.C \u003e j.2DD \u003e j.214C, 5C \u003e 236C \u003e j.214B, 5CCC ( \u003e 5DD) \u003e EA",
+      "starter": "[ 236",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Red Health + Overdrive + Fatal Counter",
+      "title": "60 Heat Corner FC",
+      "notation": "[ {{clr|D|214 {D} }}, [5C \u003e 5DD]x2, [5CC \u003e 5DD]x2 \u003e 236C \u003e j.214C \u003e 5CCC \u003e 236D",
+      "starter": "[ {{clr|D|214 {D} }}, [5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Red Health + Overdrive + Fatal Counter",
+      "title": "90 Heat Corner FC",
+      "notation": "[ 5[A+B], {{clr|D|214 {D} }}, [5CC \u003e 5DD]x3 \u003e 236C \u003e j.214C \u003e 5C(CC) \u003e 236D",
+      "starter": "[ 5[A+B], {{clr|D|214 {D} }}, [5CC",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Red Health + Overdrive + Fatal Counter",
+      "title": "Optimal 90 Heat Corner FC",
+      "notation": "[ 5[A+B], 5C \u003e {{clr|D|214 {D} }}, [5C \u003e 5DD]x2, 5CC \u003e 5DD \u003e 236C \u003e j.214C \u003e 5CC \u003e 236D",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "The Forbidden Tech",
+      "title": "Sample Kara Flip Corner Combo",
+      "notation": "5BA xx 5Cx2 \u003e 236B, 5C xx 5BB6Y, 5BB xx 5BB6Y, 5AC[C](11) \u003e 236C \u003e j.214A",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "The Forbidden Tech",
+      "title": "The Holy Grail: 5C \"Spam\"",
+      "notation": "[5C xx (66)]x12 / [CH 5C xx (66)]x18 2BC \u003e 236C \u003e j.214X",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    }
   ]
 }

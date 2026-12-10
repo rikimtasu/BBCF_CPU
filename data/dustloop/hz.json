@@ -1737,159 +1737,620 @@
       "j.C7"
     ],
     [
-      "jc",
-      "x5"
-    ],
-    [
-      "Recipe",
-      "clr"
-    ],
-    [
-      "Combo",
-      "clr"
-    ],
-    [
-      "whiff",
-      "j.C7"
-    ],
-    [
-      "(66)",
-      "j.C5"
-    ],
-    [
-      "whiff",
-      "dl",
-      "dl",
-      "j.C7"
-    ],
-    [
-      "cOD",
-      "(dl.)",
+      "3CCH",
+      "214D~C, 666C",
+      "5D~A",
+      "666D~A",
+      "214D~66A, 5C",
+      "2C",
+      "4D~A",
+      "j.8D~D",
       "j.C7",
-      "(100% Health)"
-    ],
-    [
-      "This",
-      "for"
-    ],
-    [
-      "jc",
-      "j.C7"
-    ],
-    [
-      "Off",
-      "after"
-    ],
-    [
-      "If",
-      "to"
-    ],
-    [
-      "( )",
-      "j.C7"
-    ],
-    [
-      "(66)",
-      "j.C7"
-    ],
-    [
-      "will",
-      "and"
-    ],
-    [
-      "whiff",
-      "whiff",
-      "j.C7"
-    ],
-    [
-      "(dl.)",
-      "whiff",
-      "j.C7"
+      "j.214B"
     ],
     [
       "3CCH",
-      "clr"
-    ],
-    [
+      "214D~C, 666C",
+      "5D~D",
+      "whiff j.2C ▷ (66)5C",
+      "2D~A",
+      "4D~A",
+      "j.8D~D",
       "j.C7",
-      "is"
+      "j.214B"
     ],
     [
-      "( )",
-      "(66)",
-      "j.C7"
+      "3CCH",
+      "214D~C, 666C",
+      "5D~D",
+      "whiff j.2C ▷ (66)5C",
+      "2D~D",
+      "j.4D~A",
+      "j.8D~A ▷ 4D~D",
+      "j.C7",
+      "j.214B"
     ],
     [
+      "3CCH",
+      "214D~C, 5C",
+      "2C",
+      "623D, (66)5C",
+      "2C",
+      "4D~A",
+      "(66)2D~D",
+      "j.B",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "3CCH",
+      "214D~C, 5C",
+      "2C",
+      "623D, (66)5C",
+      "2C",
+      "4D~A",
+      "(66)2D~D",
+      "j.4D~A",
+      "j.8D~A ▷ 4D~D",
       "j.C5",
-      "j.C7"
+      "j.214B"
     ],
     [
+      "3CCH",
+      "214D~C, 6C",
+      "5D~A",
+      "666D~A",
+      "664D~A",
+      "j.8D~A",
+      "623D, j.6D~D",
+      "214B~C"
+    ],
+    [
+      "3CCH",
+      "214D~C, 6C",
+      "5D~A",
+      "6D~A",
+      "214D~66A, 5C",
+      "2C",
+      "4D~A",
+      "662D~D",
+      "j.B",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "3C",
+      "214B~66B, 665C",
+      "6C",
+      "5D~D",
+      "whiff j.2C, (66)5C",
+      "2D~A, 4D~A, j.8D~D, j.C7",
+      "j.214B"
+    ],
+    [
+      "3C",
+      "214B~66B, (66)5C",
+      "6C, 663C",
+      "236A, 665C",
+      "2C",
+      "4D~A, j.8D~D, j.C7",
+      "j.214B"
+    ],
+    [
+      "5D~D, j.2C ᐅ (66)5C",
+      "3C",
+      "214B~66B ᐅ 665B",
+      "5C",
+      "2C",
+      "4D~A",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "(214B)~A, 2A",
+      "5C",
+      "3C",
+      "214B",
+      "66A"
+    ],
+    [
+      "(214B)~A, 662A",
+      "5C",
+      "214B~66B, 665B",
+      "5C",
+      "2C",
+      "4D~A",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "214D~A, 665C",
+      "6C",
+      "5D~D",
+      "(j.2C)",
+      "(66)5C",
+      "2D~D",
+      "j.4D~A",
+      "j.8D~A",
+      "4D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "214D~C, 6C",
+      "dl.5D~dl.C (crossup), j.C, 665C",
+      "2D",
+      "214D~B, 623D, 665C",
+      "2C",
+      "4D~A",
+      "j.8D~D, j.Cx5",
+      "j.214B"
+    ],
+    [
+      "CH 236A, (IAD) j.6D~D ▷ (dl.) 6C",
+      "5D~D",
+      "whiff j.2C ▷ 665C",
+      "2D~A",
+      "4D~A",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "236C, 665C",
+      "2D~D",
       "j.C5",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "236C, 665C",
+      "2D~D",
+      "j.C5",
+      "j.8D~D",
       "j.C2",
       "vertical jc",
       "j.C5",
-      "j.C5"
+      "j.8D~D",
+      "j.C5",
+      "j.214B"
     ],
     [
-      "A",
-      "( )",
-      "j.C7"
+      "5A/2A",
+      "5B/2B",
+      "3C",
+      "236236B",
+      "214D~66C, (66)5C",
+      "2C",
+      "4D~A",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
     ],
     [
-      "4T/6T",
-      "clr"
+      "5A/2A",
+      "5B/2B",
+      "3C",
+      "236236B",
+      "214D~66C, (66)5C",
+      "2C",
+      "4D~A",
+      "j.8D~D ▷ 623D, 3C",
+      "214B~C"
     ],
     [
+      "214B (block)",
+      "A, 236236B, 6C",
+      "5D~D",
+      "(j.2C), 665C",
+      "2D~A",
+      "4D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "5A/2A",
+      "5B/2B",
+      "3C",
+      "236236B",
+      "214D~66C, (66)5C",
+      "2C",
+      "4D~A",
+      "j.8D~D ▷ 623D, 3C",
+      "214B~C"
+    ],
+    [
+      "2A",
+      "5B",
+      "3C",
       "CT",
-      "j.C7"
+      "665C",
+      "2C",
+      "4D",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "2A/5A",
+      "5B",
+      "5C",
+      "2C",
+      "632146C"
+    ],
+    [
+      "2A/5A",
+      "5B",
+      "5C",
+      "2C",
+      "236A, 632146C"
+    ],
+    [
+      "2A/5A",
+      "5B",
+      "5C",
+      "214B~66B, 665B",
+      "5C",
+      "2C",
+      "4D~A",
+      "j.8D~A (",
+      "214B) ▷ 623D",
+      "632146C"
+    ],
+    [
+      "6T, 5D~B",
+      "j.6D~A",
+      "66D~A",
+      "664D~A",
+      "j.8D~A",
+      "623D",
+      "632146C"
     ],
     [
       "6T/4T",
-      "clr"
+      "236236B, 623D",
+      "632146C"
     ],
     [
-      "cOD",
-      "EA",
-      "(dl.)"
+      "6A",
+      "236236B, 214D~66C, 666C",
+      "5D~A",
+      "66D~A",
+      "664D~A",
+      "j.8D~A ▷ 623D",
+      "632146C"
     ],
     [
-      "cOD",
-      "(dl.)",
-      "j.C7"
+      "6B",
+      "236236B, 214D~66C, 666C",
+      "5D~A",
+      "66D~A",
+      "664D~A",
+      "j.8D~A ▷ 623D",
+      "632146C"
     ],
     [
-      "Combo Filler",
-      "clr"
+      "6A/6B",
+      "236236B, 214D~66C, 666C",
+      "5D",
+      "214D~66A",
+      "665C",
+      "2C",
+      "4D~A",
+      "623D",
+      "632146C"
     ],
     [
-      "(Can",
-      "66",
-      "etc"
+      "5B",
+      "3C cOD, 665C",
+      "6D",
+      "214D~A, (66) 5C",
+      "2D",
+      "EA"
     ],
     [
-      "66",
-      "etc"
+      "5B",
+      "3C",
+      "cOD , 665C",
+      "6D",
+      "214D~A, 5C",
+      "(dl.)2D~A, 6A, 5C",
+      "2C",
+      "4D~A",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
     ],
     [
-      "Between",
-      "(either"
+      "2A or 5A",
+      "5B",
+      "5C",
+      "3C",
+      "236A"
     ],
     [
-      "Grounded",
-      "several",
-      "in",
-      "string"
+      "2A or 5A",
+      "5B",
+      "5C",
+      "2C",
+      "3C",
+      "236A"
     ],
     [
-      "Almost",
-      "j.Cxn",
-      "dash Gashoukyaku",
-      ")",
-      "will"
+      "2A or 5A",
+      "5B",
+      "5C",
+      "3C",
+      "236A, 632146C"
     ],
     [
-      "The",
-      "after"
+      "2A or 5A",
+      "5B",
+      "5C",
+      "3C",
+      "214B",
+      "(66)C"
+    ],
+    [
+      "2A or 5A",
+      "5B",
+      "5C",
+      "3C",
+      "236A, 665C",
+      "214B",
+      "(66)C"
+    ],
+    [
+      "4/6T",
+      "214D~66C, 666C",
+      "5D~D",
+      "whiff j.2C ▷ 2C",
+      "4D~A",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "5A/2A",
+      "5B/2B",
+      "3C",
+      "236236B",
+      "214D~66C, (66)5C",
+      "2C",
+      "4D~A",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "5B",
+      "5C",
+      "3C",
+      "236236B, 214D~66C, 666C",
+      "5D",
+      "whiff j.2C ▷ 2C",
+      "4D~A",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "2A",
+      "5B",
+      "5C",
+      "214B~66B, 665A ▷ 5C",
+      "2C",
+      "4D~A",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "2A",
+      "5B",
+      "5C",
+      "214B~66B, 665B ▷ 5C",
+      "2C",
+      "4D~A",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "2A",
+      "5B",
+      "5C",
+      "214B~66B, 665B ▷ 5C",
+      "2C",
+      "4D~A",
+      "j.8D~D",
+      "623D"
+    ],
+    [
+      "2A or 5A",
+      "5B",
+      "3C",
+      "236A, 665C",
+      "214B~66B ▷ (66)5C",
+      "2C",
+      "4D~A",
+      "662D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "2A",
+      "5B",
+      "5C",
+      "(2C)",
+      "3C",
+      "236A / 214B~C"
+    ],
+    [
+      "2A",
+      "5B",
+      "214B~66B, 665A/665B",
+      "5C",
+      "2C",
+      "4D~A",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "2A",
+      "5B",
+      "5C",
+      "214B~66B, 665B",
+      "5C",
+      "2C",
+      "4D~A",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "2A",
+      "5B",
+      "(5C)",
+      "3C",
+      "236A, 665C",
+      "214B~B , 665C",
+      "214B~C"
+    ],
+    [
+      "2A",
+      "5B",
+      "(5C)",
+      "3C",
+      "236A, 665C",
+      "214B~66B, (66)5C",
+      "2C",
+      "4D~A",
+      "662D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "2A",
+      "5B",
+      "5C",
+      "214B~66B, 665B ▷ 5C",
+      "2C",
+      "4D~A",
+      "(j.8D~A ▷) 623D, 3C",
+      "214B~C"
+    ],
+    [
+      "5A",
+      "5C",
+      "2C",
+      "4D~A",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "5A",
+      "5C",
+      "2C",
+      "4D~A",
+      "j.8D~A ▷ 236D"
+    ],
+    [
+      "5A",
+      "5C",
+      "2C",
+      "4D~A",
+      "j.8D~A ▷ 623D, 5C",
+      "236A, (66)5C",
+      "j.214B~C"
+    ],
+    [
+      "5B",
+      "5C",
+      "214B~66B ᐅ 665B",
+      "5C",
+      "2C",
+      "4D~A",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "2B",
+      "5C",
+      "214B~66B ᐅ 665B",
+      "5C",
+      "2C",
+      "4D~A",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "2B",
+      "3C",
+      "214B~66B ᐅ 665B",
+      "5C",
+      "2C",
+      "4D~A",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "5B",
+      "5C",
+      "214B~66B ᐅ 665B",
+      "5C",
+      "2C",
+      "4D~A",
+      "j.8D~A",
+      "623D"
+    ],
+    [
+      "j.B",
+      "(j.C)",
+      "665B",
+      "5C",
+      "214B~66B ᐅ 665B",
+      "5C",
+      "2C",
+      "4D~A",
+      "j.8D~D",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "5B",
+      "5C",
+      "3C",
+      "236A, 665C",
+      "214B~66B ᐅ 5C",
+      "2C",
+      "4D~A",
+      "662D~D",
+      "j.B",
+      "j.C7",
+      "j.214B"
+    ],
+    [
+      "5B",
+      "3C",
+      "236A, 665C",
+      "6C",
+      "5D~A",
+      "(6D)",
+      "214D~66A, (66)5C",
+      "2C",
+      "4D~A",
+      "662D~D",
+      "j.B",
+      "j.C7",
+      "j.214B"
     ]
   ],
   "blockstrings": [
@@ -1909,5 +2370,1210 @@
       "If",
       "clr"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 3C Starter",
+      "notation": "3CCH \u003e 214D~C, 666C \u003e 5D~A \u003e 666D~A \u003e 214D~66A, 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "3C",
+      "position": "Midscreen",
+      "damage": 4075,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 3C Starter",
+      "notation": "3CCH \u003e 214D~C, 666C \u003e 5D~D \u003e whiff j.2C ▷ (66)5C \u003e 2D~A \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "3C",
+      "position": "Midscreen",
+      "damage": 4163,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 3C Starter",
+      "notation": "3CCH \u003e 214D~C, 666C \u003e 5D~D \u003e whiff j.2C ▷ (66)5C \u003e 2D~D \u003e j.4D~A \u003e j.8D~A ▷ 4D~D \u003e j.C7 \u003e j.214B",
+      "starter": "3C",
+      "position": "Midscreen",
+      "damage": 4230,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 3C Starter",
+      "notation": "3CCH \u003e 214D~C, 5C \u003e 2C \u003e 623D, (66)5C \u003e 2C \u003e 4D~A \u003e (66)2D~D \u003e j.B \u003e j.C7 \u003e j.214B",
+      "starter": "3C",
+      "position": "You in the corner",
+      "damage": 4558,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 3C Starter",
+      "notation": "3CCH \u003e 214D~C, 5C \u003e 2C \u003e 623D, (66)5C \u003e 2C \u003e 4D~A \u003e (66)2D~D \u003e j.4D~A \u003e j.8D~A ▷ 4D~D \u003e j.C5 \u003e j.214B",
+      "starter": "3C",
+      "position": "You in the corner",
+      "damage": 4620,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 3C Starter",
+      "notation": "3CCH \u003e 214D~C, 6C \u003e 5D~A \u003e 666D~A \u003e 664D~A \u003e j.8D~A \u003e 623D, j.6D~D \u003e 214B~C",
+      "starter": "3C",
+      "position": "You near the corner",
+      "damage": 3837,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 3C Starter",
+      "notation": "3CCH \u003e 214D~C, 6C \u003e 5D~A \u003e 6D~A \u003e 214D~66A, 5C \u003e 2C \u003e 4D~A \u003e 662D~D \u003e j.B \u003e j.C7 \u003e j.214B",
+      "starter": "3C",
+      "position": "Corner",
+      "damage": 4161,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 3C Starter",
+      "notation": "3C \u003e 214B~66B, 665C \u003e 6C \u003e 5D~D \u003e whiff j.2C, (66)5C \u003e 2D~A, 4D~A, j.8D~D, j.C7 \u003e j.214B",
+      "starter": "3C",
+      "position": "Not in corner",
+      "damage": 3574,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 3C Starter",
+      "notation": "3C \u003e 214B~66B, (66)5C \u003e 6C, 663C \u003e 236A, 665C \u003e 2C \u003e 4D~A, j.8D~D, j.C7 \u003e j.214B",
+      "starter": "3C",
+      "position": "Corner",
+      "damage": 3485,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Meterless, Chain Starters / 5D Starter",
+      "notation": "5D~D, j.2C ᐅ (66)5C \u003e 3C \u003e 214B~66B ᐅ 665B \u003e 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "5D",
+      "position": "Midscreen",
+      "damage": 3084,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Meterless, Special Starters / Weak Stance (214B)",
+      "notation": "(214B)~A, 2A \u003e 5C \u003e 3C \u003e 214B \u003e 66A",
+      "starter": "214B",
+      "position": "Anywhere",
+      "damage": 1555,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Meterless, Special Starters / Weak Stance (214B)",
+      "notation": "(214B)~A, 662A \u003e 5C \u003e 214B~66B, 665B \u003e 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "214B",
+      "position": "Midscreen",
+      "damage": 2354,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Meterless, Special Starters / Charged Stance (214D)",
+      "notation": "214D~A, 665C \u003e 6C \u003e 5D~D \u003e (j.2C) \u003e (66)5C \u003e 2D~D \u003e j.4D~A \u003e j.8D~A \u003e 4D~D \u003e j.C7 \u003e j.214B",
+      "starter": "214D",
+      "position": "Midscreen",
+      "damage": 3324,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Meterless, Special Starters / Charged Stance (214D)",
+      "notation": "214D~C, 6C \u003e dl.5D~dl.C (crossup), j.C, 665C \u003e 2D \u003e 214D~B, 623D, 665C \u003e 2C \u003e 4D~A \u003e j.8D~D, j.Cx5 \u003e j.214B",
+      "starter": "214D",
+      "position": "Corner",
+      "damage": 4263,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Meterless, Special Starters / Others",
+      "notation": "CH 236A, (IAD) j.6D~D ▷ (dl.) 6C \u003e 5D~D \u003e whiff j.2C ▷ 665C \u003e 2D~A \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "236A",
+      "position": "Midscreen",
+      "damage": 3511,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Meterless, Special Starters / Others",
+      "notation": "236C, 665C \u003e 2D~D \u003e j.C5 \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "236C",
+      "position": "Midscreen",
+      "damage": 2570,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Meterless, Special Starters / Others",
+      "notation": "236C, 665C \u003e 2D~D \u003e j.C5 \u003e j.8D~D \u003e j.C2 \u003e vertical jc \u003e j.C5 \u003e j.8D~D \u003e j.C5 \u003e j.214B",
+      "starter": "236C",
+      "position": "Midscreen",
+      "damage": 2720,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Houtenjin Combos",
+      "notation": "5A/2A \u003e 5B/2B \u003e 3C \u003e 236236B \u003e 214D~66C, (66)5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 3738,
+      "meter_used": 31,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Houtenjin Combos",
+      "notation": "5A/2A \u003e 5B/2B \u003e 3C \u003e 236236B \u003e 214D~66C, (66)5C \u003e 2C \u003e 4D~A \u003e j.8D~D ▷ 623D, 3C \u003e 214B~C",
+      "starter": "5A",
+      "position": "You in the corner",
+      "damage": 3845,
+      "meter_used": 31,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Houtenjin Combos",
+      "notation": "214B (block) \u003e A, 236236B, 6C \u003e 5D~D \u003e (j.2C), 665C \u003e 2D~A \u003e 4D~D \u003e j.C7 \u003e j.214B",
+      "starter": "214B",
+      "position": "Anywhere",
+      "damage": 3368,
+      "meter_used": 33,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Houtenjin Combos",
+      "notation": "5A/2A \u003e 5B/2B \u003e 3C \u003e 236236B \u003e 214D~66C, (66)5C \u003e 2C \u003e 4D~A \u003e j.8D~D ▷ 623D, 3C \u003e 214B~C",
+      "starter": "5A",
+      "position": "You in the corner",
+      "damage": 3845,
+      "meter_used": 31,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Misc. Combos",
+      "notation": "2A \u003e 5B \u003e 3C \u003e CT \u003e 665C \u003e 2C \u003e 4D \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "2A",
+      "position": "Midscreen",
+      "damage": 2431,
+      "meter_used": 20,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Misc. Combos / Mizuchi Rekkazan (632146C) Combos",
+      "notation": "2A/5A \u003e 5B \u003e 5C \u003e 2C \u003e 632146C",
+      "starter": "2A",
+      "position": "Midscreen",
+      "damage": 2922,
+      "meter_used": 39,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Misc. Combos / Mizuchi Rekkazan (632146C) Combos",
+      "notation": "2A/5A \u003e 5B \u003e 5C \u003e 2C \u003e 236A, 632146C",
+      "starter": "2A",
+      "position": "Midscreen",
+      "damage": 2847,
+      "meter_used": 38,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Misc. Combos / Mizuchi Rekkazan (632146C) Combos",
+      "notation": "2A/5A \u003e 5B \u003e 5C \u003e 214B~66B, 665B \u003e 5C \u003e 2C \u003e 4D~A \u003e j.8D~A (\u003e 214B) ▷ 623D \u003e 632146C",
+      "starter": "2A",
+      "position": "Midscreen",
+      "damage": 3624,
+      "meter_used": 32,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Misc. Combos / Mizuchi Rekkazan (632146C) Combos",
+      "notation": "6T, 5D~B \u003e j.6D~A \u003e 66D~A \u003e 664D~A \u003e j.8D~A \u003e 623D \u003e 632146C",
+      "starter": "5D",
+      "position": "Midscreen",
+      "damage": 3683,
+      "meter_used": 31,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Misc. Combos / 100% Combos",
+      "notation": "6T/4T \u003e 236236B, 623D \u003e 632146C",
+      "starter": "6T/4T",
+      "position": "Midscreen",
+      "damage": 3713,
+      "meter_used": 99,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Misc. Combos / 100% Combos",
+      "notation": "6A \u003e 236236B, 214D~66C, 666C \u003e 5D~A \u003e 66D~A \u003e 664D~A \u003e j.8D~A ▷ 623D \u003e 632146C",
+      "starter": "6A",
+      "position": "Midscreen",
+      "damage": 4960,
+      "meter_used": 82,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Misc. Combos / 100% Combos",
+      "notation": "6B \u003e 236236B, 214D~66C, 666C \u003e 5D~A \u003e 66D~A \u003e 664D~A \u003e j.8D~A ▷ 623D \u003e 632146C",
+      "starter": "6B",
+      "position": "Midscreen",
+      "damage": 5134,
+      "meter_used": 80,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Misc. Combos / 100% Combos",
+      "notation": "6A/6B \u003e 236236B, 214D~66C, 666C \u003e 5D \u003e 214D~66A \u003e 665C \u003e 2C \u003e 4D~A \u003e 623D \u003e 632146C",
+      "starter": "6A",
+      "position": "Midscreen",
+      "damage": 5149,
+      "meter_used": 80,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Overdrive Combos",
+      "notation": "5B \u003e 3C cOD, 665C \u003e 6D \u003e 214D~A, (66) 5C \u003e 2D \u003e EA",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 3329,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Full Combo list / Overdrive Combos",
+      "notation": "5B \u003e 3C \u003e cOD , 665C \u003e 6D \u003e 214D~A, 5C \u003e (dl.)2D~A, 6A, 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 4144,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos",
+      "notation": "2A or 5A \u003e 5B \u003e 5C \u003e 3C \u003e 236A",
+      "starter": "2A",
+      "position": "Anywhere",
+      "damage": 1507,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Basic Combos",
+      "notation": "2A or 5A \u003e 5B \u003e 5C \u003e 2C \u003e 3C \u003e 236A",
+      "starter": "2A",
+      "position": "Anywhere",
+      "damage": 1757,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Basic Combos",
+      "notation": "2A or 5A \u003e 5B \u003e 5C \u003e 3C \u003e 236A, 632146C",
+      "starter": "2A",
+      "position": "Anywhere",
+      "damage": 2733,
+      "meter_used": 40,
+      "metered": true,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Basic Combos",
+      "notation": "2A or 5A \u003e 5B \u003e 5C \u003e 3C \u003e 214B \u003e (66)C",
+      "starter": "2A",
+      "position": "Anywhere",
+      "damage": 1807,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Basic Combos",
+      "notation": "2A or 5A \u003e 5B \u003e 5C \u003e 3C \u003e 236A, 665C \u003e 214B \u003e (66)C",
+      "starter": "2A",
+      "position": "Corner",
+      "damage": 2149,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Basic Combos",
+      "notation": "4/6T \u003e 214D~66C, 666C \u003e 5D~D \u003e whiff j.2C ▷ 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "4/6T",
+      "position": "Midscreen You not in the corner (4T)",
+      "damage": 3246,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Basic Combos",
+      "notation": "5A/2A \u003e 5B/2B \u003e 3C \u003e 236236B \u003e 214D~66C, (66)5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 3738,
+      "meter_used": 31,
+      "metered": true,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Basic Combos",
+      "notation": "5B \u003e 5C \u003e 3C \u003e 236236B, 214D~66C, 666C \u003e 5D \u003e whiff j.2C ▷ 2C \u003e 4D~A \u003e j.C7 \u003e j.214B",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 4638,
+      "meter_used": 26,
+      "metered": true,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "2A \u003e 5B \u003e 5C \u003e 214B~66B, 665A ▷ 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "2A",
+      "position": "Midscreen",
+      "damage": 2565,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "2A \u003e 5B \u003e 5C \u003e 214B~66B, 665B ▷ 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "2A",
+      "position": "Midscreen",
+      "damage": 2738,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "2A \u003e 5B \u003e 5C \u003e 214B~66B, 665B ▷ 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e 623D",
+      "starter": "2A",
+      "position": "Not in corner",
+      "damage": 2584,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "2A or 5A \u003e 5B \u003e 3C \u003e 236A, 665C \u003e 214B~66B ▷ (66)5C \u003e 2C \u003e 4D~A \u003e 662D~D \u003e j.C7 \u003e j.214B",
+      "starter": "2A",
+      "position": "Corner",
+      "damage": 2799,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 2A / 5A Starter",
+      "title": "BasicMidscreen",
+      "notation": "2A \u003e 5B \u003e 5C \u003e (2C) \u003e 3C \u003e 236A / 214B~C",
+      "starter": "2A",
+      "position": "Anywhere",
+      "damage": 1507,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 2A / 5A Starter",
+      "title": "JagaiMidscreen",
+      "notation": "2A \u003e 5B \u003e 214B~66B, 665A/665B \u003e 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "2A",
+      "position": "Midscreen",
+      "damage": 2339,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 2A / 5A Starter",
+      "title": "JagaiMidscreen5C",
+      "notation": "2A \u003e 5B \u003e 5C \u003e 214B~66B, 665B \u003e 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "2A",
+      "position": "Midscreen",
+      "damage": 2738,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 2A / 5A Starter",
+      "title": "2ACornerOki",
+      "notation": "2A \u003e 5B \u003e (5C) \u003e 3C \u003e 236A, 665C \u003e 214B~B , 665C \u003e 214B~C",
+      "starter": "2A",
+      "position": "Corner",
+      "damage": 2443,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 2A / 5A Starter",
+      "title": "2ACornerDmg",
+      "notation": "2A \u003e 5B \u003e (5C) \u003e 3C \u003e 236A, 665C \u003e 214B~66B, (66)5C \u003e 2C \u003e 4D~A \u003e 662D~D \u003e j.C7 \u003e j.214B",
+      "starter": "2A",
+      "position": "Corner",
+      "damage": 2987,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 2A / 5A Starter",
+      "title": "2AJakou",
+      "notation": "2A \u003e 5B \u003e 5C \u003e 214B~66B, 665B ▷ 5C \u003e 2C \u003e 4D~A \u003e (j.8D~A ▷) 623D, 3C \u003e 214B~C",
+      "starter": "2A",
+      "position": "Not in corner",
+      "damage": 2804,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 2A / 5A Starter",
+      "title": "AA",
+      "notation": "5A \u003e 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 2586,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 2A / 5A Starter",
+      "title": "AACorner",
+      "notation": "5A \u003e 5C \u003e 2C \u003e 4D~A \u003e j.8D~A ▷ 236D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 2254,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 2A / 5A Starter",
+      "title": "AACornerPlus",
+      "notation": "5A \u003e 5C \u003e 2C \u003e 4D~A \u003e j.8D~A ▷ 623D, 5C \u003e 236A, (66)5C \u003e j.214B~C",
+      "starter": "5A",
+      "position": "You in the corner",
+      "damage": 3101,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5B or 2B Starter",
+      "notation": "5B \u003e 5C \u003e 214B~66B ᐅ 665B \u003e 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 3270,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5B or 2B Starter",
+      "notation": "2B \u003e 5C \u003e 214B~66B ᐅ 665B \u003e 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "2B",
+      "position": "Midscreen",
+      "damage": 2888,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5B or 2B Starter",
+      "notation": "2B \u003e 3C \u003e 214B~66B ᐅ 665B \u003e 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "2B",
+      "position": "Midscreen",
+      "damage": 2878,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5B or 2B Starter",
+      "notation": "5B \u003e 5C \u003e 214B~66B ᐅ 665B \u003e 5C \u003e 2C \u003e 4D~A \u003e j.8D~A \u003e 623D",
+      "starter": "5B",
+      "position": "Not in the corner",
+      "damage": 3077,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5B or 2B Starter",
+      "notation": "j.B \u003e (j.C) \u003e 665B \u003e 5C \u003e 214B~66B ᐅ 665B \u003e 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "j.B",
+      "position": "Midscreen",
+      "damage": 2669,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5B or 2B Starter",
+      "notation": "5B \u003e 5C \u003e 3C \u003e 236A, 665C \u003e 214B~66B ᐅ 5C \u003e 2C \u003e 4D~A \u003e 662D~D \u003e j.B \u003e j.C7 \u003e j.214B",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 3606,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5B or 2B Starter",
+      "notation": "5B \u003e 3C \u003e 236A, 665C \u003e 6C \u003e 5D~A \u003e (6D) \u003e 214D~66A, (66)5C \u003e 2C \u003e 4D~A \u003e 662D~D \u003e j.B \u003e j.C7 \u003e j.214B",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 3727,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5B or 2B Starter",
+      "notation": "5B \u003e 5C \u003e 214B~66B ᐅ 665B \u003e 5C \u003e 2C \u003e 4D~A \u003e j.8D~A \u003e 623D, j.6D~D \u003e 2C \u003e 2D~D \u003e j.C5 \u003e j.214B",
+      "starter": "5B",
+      "position": "You in the corner",
+      "damage": 3603,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5B or 2B Starter",
+      "notation": "5B \u003e 5C \u003e 214B~66B ᐅ 665B \u003e 5C \u003e 2C \u003e 4D~A \u003e j.8D~A \u003e 623D, 3C \u003e 214B~C",
+      "starter": "5B",
+      "position": "You in the corner",
+      "damage": 3352,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5B or 2B Starter",
+      "notation": "CH 5B, 665A/662A \u003e ~",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5B or 2B Starter",
+      "notation": "CH 5B \u003e 6C \u003e ~",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5C and 2C Starter",
+      "notation": "5C \u003e 3C \u003e 214B~66B, 665B \u003e 665C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "5C",
+      "position": "Midscreen",
+      "damage": 3495,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5C and 2C Starter",
+      "notation": "5C \u003e 3C \u003e 214B~66B ᐅ 665C \u003e 2C \u003e 6D~A \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "5C",
+      "position": "Midscreen",
+      "damage": 3565,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5C and 2C Starter",
+      "notation": "5C \u003e 3C \u003e 214B~66B ᐅ 665C \u003e 2C \u003e 6D~A \u003e 4D~A \u003e j.8D~A \u003e 623D",
+      "starter": "5C",
+      "position": "Not in the corner",
+      "damage": 3358,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5C and 2C Starter",
+      "notation": "6C \u003e 5D~D \u003e j.2C \u003e 665C \u003e 3C \u003e 214B~66B ᐅ 665C \u003e 2C \u003e 6D~A \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "6C",
+      "position": "Midscreen",
+      "damage": 4037,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5C and 2C Starter",
+      "notation": "5C \u003e 6C \u003e 5D \u003e j.2C \u003e 665C \u003e 3C \u003e 214B~66B ᐅ 665C \u003e 2C \u003e 6D~A \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "5C",
+      "position": "Midscreen",
+      "damage": 4223,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5C and 2C Starter",
+      "notation": "5C \u003e 3C \u003e 236A, 665C \u003e 214B~66B ᐅ (66)5C \u003e 2C \u003e 4D~A \u003e 662D~D \u003e j.B \u003e j.C7 \u003e j.214B",
+      "starter": "5C",
+      "position": "Corner",
+      "damage": 3616,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5C and 2C Starter",
+      "notation": "5C \u003e 3C \u003e 236A, 665C \u003e 6C \u003e 5D, (6D) \u003e 214D~66A, (66)5C \u003e 2C \u003e 4D~A \u003e 662D~D \u003e j.B \u003e j.C7 \u003e j.214B",
+      "starter": "5C",
+      "position": "Corner",
+      "damage": 3982,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5C and 2C Starter",
+      "notation": "5C \u003e 6C \u003e 5D \u003e j.2C \u003e 665C \u003e 3C \u003e 214B~66B ᐅ 665C \u003e 2C \u003e 6D~A \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "5C",
+      "position": "Midscreen",
+      "damage": 4292,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5C and 2C Starter",
+      "notation": "2C \u003e 665B \u003e 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e jC7 \u003e 214B",
+      "starter": "2C",
+      "position": "Midscreen",
+      "damage": 3181,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5C and 2C Starter",
+      "notation": "2C \u003e 623D, (66)5C \u003e 2C \u003e 4D~A \u003e (66)2D~D \u003e j.B \u003e j.C7 \u003e j.214B",
+      "starter": "2C",
+      "position": "You in the corner",
+      "damage": 3842,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 5C and 2C Starter",
+      "notation": "2C \u003e 214D~C \u003e ~",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / Throw Starter",
+      "notation": "6T \u003e 623D",
+      "starter": "6T",
+      "position": "Anywhere",
+      "damage": 2100,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / Throw Starter",
+      "notation": "6T \u003e 214D~66C, 666C \u003e 5D~D \u003e whiff j.2C ▷ 665C \u003e 2D~A \u003e (walk back) 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "6T",
+      "position": "Midscreen",
+      "damage": 3451,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / Throw Starter",
+      "notation": "6T \u003e 214D~66C, 666C \u003e 5D~B \u003e j.5D~A ▷ 66D~A \u003e 664D~A \u003e j.8D~A \u003e 623D",
+      "starter": "6T",
+      "position": "Midscreen",
+      "damage": 3110,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / Throw Starter",
+      "notation": "6T \u003e 214D~C, 666C \u003e 5D~A \u003e 6D \u003e 214D~66A, 665C \u003e 2C \u003e 2D~D \u003e j.B \u003e j.C7 \u003e j.214B",
+      "starter": "6T",
+      "position": "Corner",
+      "damage": 3413,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / Throw Starter",
+      "notation": "6T \u003e 214D~C, 666C \u003e 5D~A \u003e 666D~A \u003e 623D, 3C \u003e 214B~C",
+      "starter": "6T",
+      "position": "You in the corner",
+      "damage": 3144,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / Throw Starter",
+      "notation": "6T \u003e 214D~C, 666C \u003e 5D~A \u003e 666D~A \u003e 623D, 5C \u003e 2C \u003e hjc \u003e j.C7 \u003e j.214B",
+      "starter": "6T",
+      "position": "You in the corner",
+      "damage": 3513,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / Throw Starter",
+      "notation": "6T \u003e 623D, 5C \u003e 2C \u003e 4D~A \u003e (66)2D~D \u003e j.B \u003e j.C7 \u003e j.214B",
+      "starter": "6T",
+      "position": "You in the corner",
+      "damage": 3345,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / Throw Starter",
+      "notation": "6T \u003e 623D, 5C \u003e 2C \u003e 4D~A \u003e (66)2D~D \u003e j.4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "6T",
+      "position": "You in the corner",
+      "damage": 3462,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / Throw Starter",
+      "notation": "4T \u003e 214D~66C, 666C \u003e 5D~D \u003e whiff j.2C ▷ 665C \u003e 2D~A \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "4T",
+      "position": "Not in the corner",
+      "damage": 3451,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / Throw Starter",
+      "notation": "4T \u003e 214D~66B ▷ 2C \u003e 4D~A, 662D~D \u003e j.B \u003e j.C7 \u003e j.214B",
+      "starter": "4T",
+      "position": "You in the corner",
+      "damage": 2978,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / Throw Starter",
+      "notation": "4T \u003e 214D~66B ▷ 665C \u003e 2D~D \u003e j.4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "4T",
+      "position": "You in the corner",
+      "damage": 3106,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / Throw Starter",
+      "notation": "4T \u003e 214B~66B ▷ (66)5C \u003e 2C \u003e 4D~A \u003e 662D~D \u003e j.C7 \u003e j.214B",
+      "starter": "4T",
+      "position": "You in the corner",
+      "damage": 2934,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / Throw Starter",
+      "notation": "j.T ▷ 666C \u003e 5D~A \u003e 666D \u003e 214D~66A, 665C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "666C",
+      "position": "Midscreen",
+      "damage": 3176,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / Throw Starter",
+      "notation": "j.T ▷ 666C \u003e 5D~D \u003e whiff j.2C ▷ 665C \u003e 2D~A \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "666C",
+      "position": "Midscreen",
+      "damage": 3234,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / Throw Starter",
+      "notation": "j.T ▷ 6C \u003e 5D~A \u003e (66)6D \u003e 214D~66A, 665C \u003e 2C \u003e 4D~A \u003e 2D~D \u003e j.B \u003e j.C7 \u003e j.214B",
+      "starter": "6C",
+      "position": "Corner",
+      "damage": 3232,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / Throw Starter",
+      "notation": "j.T ▷ 666C \u003e 5D~A \u003e 666D \u003e 623D, 5C \u003e 2C \u003e 4D~A, (66)2D~D \u003e j.C7 \u003e j.214B",
+      "starter": "666C",
+      "position": "You in the corner",
+      "damage": 3461,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 6A Counter Starter",
+      "notation": "CH 6A, 2A \u003e ~",
+      "starter": "6A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 6B Fatal Starter",
+      "notation": "6B, 214D~A/214D~C \u003e ~",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 6B Fatal Starter",
+      "notation": "6B, 5C \u003e 6C \u003e 5D \u003e j.2C \u003e 665C \u003e 3C \u003e 214B~66B ᐅ 665C \u003e 2C \u003e 6D~A \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "6B",
+      "position": "Midscreen",
+      "damage": 4116,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 6B Fatal Starter",
+      "notation": "6B, 214D~C, 6C \u003e 5D~D \u003e whiff j.2C ᐅ 66 6A \u003e 5C \u003e 6C \u003e 5DD \u003e whiff j.2C ᐅ 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "6B",
+      "position": "Midscreen",
+      "damage": 4233,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Full Combo list / Meterless, Normals Starters / 6B Fatal Starter",
+      "notation": "6B, 214D~C, (66) 5C \u003e (dl.) 2D \u003e 214D~A, \u003e 5C \u003e 6C \u003e 5DD \u003e whiff j.2C ᐅ 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "6B",
+      "position": "Midscreen",
+      "damage": 4365,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "ComboCardCustom"
+    },
+    {
+      "section": "Basic Combos",
+      "title": "Universal BnB Combo",
+      "notation": "2A or 5A \u003e 5B \u003e 5C \u003e 3C \u003e Ender",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Basic Combos",
+      "title": "Combos after launch",
+      "notation": "Launchers \u003e 214D~C, 666C \u003e 5D~D \u003e whiff j.2C ▷ 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "Launchers",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "The Midscreen Standing Jagai",
+      "notation": "2A \u003e 5B \u003e 5C \u003e 214B~66B, 665B ▷ 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Standard Launch Combo",
+      "notation": "6A \u003e 236236B \u003e 214D~66C, 666C \u003e 5D~A \u003e 66D \u003e 214D~66A \u003e (66)5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C5 \u003e j.214B",
+      "starter": "6A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Standard Launch Combo",
+      "notation": "6T \u003e 214D~66C, 666C \u003e 5D~D \u003e whiff j.2C ▷ 665C \u003e 2D~A \u003e walk back slightly 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "6T",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Optimal Combos",
+      "title": "Maximal punish under Charged Ressenga",
+      "notation": "214D~A, 665C \u003e 6C \u003e 5D~D \u003e whiff dl.j.2C ▷ (66)5C \u003e 2D~D \u003e dl.j.4D~A \u003e dl.j.8D~A ▷ 4D~D \u003e j.C7 \u003e j.214B",
+      "starter": "214D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Optimal Combos",
+      "title": "Overdrive Meterless Extension",
+      "notation": "5B \u003e 3C \u003e cOD, 665C \u003e 6D \u003e 214D~A, 5C \u003e (dl.)2D~A, (66)6A, 5C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B (100% Health)",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Optimal Combos",
+      "title": "3C Jagai Extension",
+      "notation": "5C \u003e 3C \u003e 214B~66B ᐅ 665C, 2C \u003e 6D, 4D~A, j.8D~D, j.C7 \u003e j.214B",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Optimal Combos",
+      "title": "j.2C Confirm",
+      "notation": "j.2C \u003e jc (direction is situational) \u003e j.4D~D \u003e 665C \u003e 3C \u003e 214B~66B ᐅ 665C \u003e 2C \u003e 4D~A \u003e j.8D~D \u003e j.C7 \u003e j.214B",
+      "starter": "j.2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Optimal Combos",
+      "title": "Corner 5D~C Extension",
+      "notation": "Air Throw, 6C \u003e dl.5D~dl.C, j.C, 5C \u003e 4D \u003e 214D~D, 623D, 665C \u003e 2C \u003e 2D~A, j.8D~D, j.Cx5 \u003e j.214B",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Optimal Combos",
+      "title": "9j.2C Routing",
+      "notation": "5B \u003e 5C, 9j.2C, 9j.4D~D ▷ 665C \u003e 3C \u003e 214B~66B, 665C \u003e 2C \u003e (6D~A), 4D~A, j.8D~D, j.C7 \u003e j.214B",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Optimal Combos",
+      "title": "OD 5D \u003e Zaneiga Corner Routes",
+      "notation": "5B \u003e 5C \u003e 3C \u003e ODc, (66)5D \u003e 214D~66C, 665C (crossup) \u003e 2D \u003e 214D~B, 623D, 665C \u003e 2C \u003e 4D~A, j.8D~D, j.Cx5 \u003e j.214B",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Optimal Combos",
+      "title": "4D~D, j.4D~D Carry",
+      "notation": "5B \u003e 5C \u003e 3C \u003e ODc, 665D~A, 66A, 665C \u003e 4D~D, j.4D~D \u003e 623D \u003e 665C \u003e 2C \u003e 2D/4D, j.8D~D, j.Cx5 \u003e j.214B",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    }
   ]
 }

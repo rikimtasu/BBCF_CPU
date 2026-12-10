@@ -1254,348 +1254,478 @@
   ],
   "combo_routes": [
     [
+      "5A",
+      "5BB",
+      "236C~6C~6C"
+    ],
+    [
+      "AA 5A/5B/6B sjc j.B",
+      "j.C",
+      "jc j.D/j.2D"
+    ],
+    [
+      "5A",
+      "5BB",
+      "236C~6C~6C, 5B",
+      "jc j.A",
+      "j.B",
+      "j.C",
+      "jc j.D"
+    ],
+    [
+      "5A",
+      "5B",
+      "2C",
+      "6D"
+    ],
+    [
+      "5A",
+      "5B",
+      "2C, 5B",
+      "236C~6C~6C, 6B",
+      "sjc j.B",
+      "j.C",
+      "jc j.D"
+    ],
+    [
+      "Crouching Hit 5A",
+      "5B",
+      "3C~22C, 5C",
+      "236C~6C",
+      "236D/214D"
+    ],
+    [
+      "Crouching Hit 5A",
+      "5B",
+      "3C~22C, 5C",
+      "236C~6C~6C, dl. 6B",
+      "sjc j.B",
+      "j.C",
+      "jc j.D"
+    ],
+    [
+      "5A",
+      "5B",
+      "2C",
+      "6D!~6, dl. 2B",
+      "236C~6C",
+      "236D/214D"
+    ],
+    [
+      "5D!, (5B)",
+      "2C",
+      "6D"
+    ],
+    [
+      "2D!, 2B",
+      "236C~6C",
+      "236D/214D"
+    ],
+    [
+      "5D!/2D!, 2C, 5B",
+      "236C~6C~6C, 6B",
+      "sjc j.B",
+      "j.C",
+      "jc j.D"
+    ],
+    [
+      "Far 5D!, 236C~6C~6C, 5B",
+      "jc j.A",
+      "j.B",
+      "j.C",
+      "jc j.D"
+    ],
+    [
+      "6D!/3D!, 5C/dl. 5C",
+      "236C~6C",
+      "236D/214D"
+    ],
+    [
+      "6D!, 5C",
+      "236C~6C~6C, 6B",
+      "sjc j.B",
+      "j.C",
+      "jc j.D"
+    ],
+    [
+      "3D!, 6A, dl. 5B",
+      "236C~6C~6C, 6B",
+      "sjc j.B",
+      "j.C",
+      "jc j.D"
+    ],
+    [
+      "5A",
+      "5B",
+      "2C",
+      "6D/3D"
+    ],
+    [
+      "5A",
+      "5BB",
+      "2D"
+    ],
+    [
+      "5A",
+      "5BB",
+      "TCL"
+    ],
+    [
+      "5A",
+      "5B",
+      "3C",
+      "22C",
+      "5C",
+      "TC",
+      "236D/214D"
+    ],
+    [
+      "5A",
+      "5BB",
+      "5D"
+    ],
+    [
+      "5A",
+      "5B",
+      "3C",
+      "22C",
+      "5C",
+      "TCL",
+      "22C",
+      "TC dl. L",
+      "2C",
+      "6D"
+    ],
+    [
+      "AA 5A",
       "jc",
-      "jc"
+      "j.A",
+      "j.B",
+      "j.C",
+      "j.D/j.2D"
     ],
     [
+      "AA CH 5A",
+      "6A",
+      "IAD",
+      "j.C",
+      "6A",
+      "66",
+      "dl. 5B",
+      "TC",
+      "236D/214D"
+    ],
+    [
+      "5A",
+      "5B",
+      "2C",
+      "5B",
+      "TC dl. L",
+      "6A",
+      "6B",
       "sjc",
-      "jc"
+      "j.C",
+      "j.D"
     ],
     [
-      "Recipe",
-      "clr"
-    ],
-    [
-      "Recipe",
-      "Air"
-    ],
-    [
-      "Recipe",
-      "ODC, {{clr"
-    ],
-    [
-      "Fatal",
-      "clr"
-    ],
-    [
+      "5A",
+      "5BB",
       "TCL",
-      "TC"
+      "dl. 5A",
+      "5B",
+      "sjc",
+      "j.C",
+      "j.D"
     ],
     [
-      "AA",
+      "2A",
+      "2D"
+    ],
+    [
+      "2A",
+      "5A",
+      "5B",
+      "2C",
+      "6D/3D"
+    ],
+    [
+      "2A",
+      "5A",
+      "5BB",
+      "TCL"
+    ],
+    [
+      "CH 2A",
+      "5D"
+    ],
+    [
+      "AA 2A",
+      "5A",
+      "5B",
       "jc",
-      "is",
-      "or"
+      "j.B",
+      "j.C",
+      "j.D/j.2D"
     ],
     [
-      "IAD",
-      "66",
-      "dl",
-      "TC"
-    ],
-    [
+      "AA 2A",
       "TC",
-      "sjc"
+      "236D/214D"
     ],
     [
-      "TCL",
-      "dl",
+      "2A",
+      "5A",
+      "5B",
+      "2C",
+      "5B",
+      "TC dl. L",
+      "6A",
+      "6B",
       "sjc",
-      "into"
+      "j.C",
+      "j.D"
     ],
     [
-      "CH",
-      "in",
-      "and"
-    ],
-    [
-      "AA",
-      "jc"
-    ],
-    [
-      "AA",
-      "TC"
-    ],
-    [
-      "TC",
+      "2A",
+      "2B",
+      "TCL",
+      "dl. 5A",
+      "5B",
       "sjc",
-      "than"
+      "j.C",
+      "j.D"
     ],
     [
-      "TCL",
-      "dl",
-      "sjc"
-    ],
-    [
+      "6A",
       "66",
-      "TK"
+      "TK TCL"
     ],
     [
-      "CH",
+      "CH 6A",
       "66",
-      "TC"
-    ],
-    [
-      "CH",
-      "IAD",
-      "T",
+      "5A",
       "TC",
-      "works"
+      "236D/214D"
     ],
     [
+      "CH 6A",
+      "66",
+      "5B",
       "TC",
-      "can"
+      "236D/214D"
     ],
     [
+      "CH 6A",
       "IAD",
-      "IAD",
-      "jc"
-    ],
-    [
-      "IAD",
-      "IAD",
-      "TC"
-    ],
-    [
-      "TCL",
+      "j.A",
+      "j.C",
+      "T(w)C",
+      "2B",
       "TC",
-      "sjc"
+      "236D/214D"
     ],
     [
-      "CH",
-      "TCL",
-      "sjc"
-    ],
-    [
-      "AA",
+      "6A",
+      "5B",
+      "2C",
+      "2C",
+      "5B",
+      "TC dl. L",
+      "6A",
+      "6B",
       "sjc",
-      "from"
+      "j.C",
+      "j.D"
     ],
     [
-      "AA",
-      "T",
-      "6",
-      "6",
-      "6",
-      "6"
+      "6A",
+      "2C",
+      "5B",
+      "2C",
+      "2C",
+      "5B",
+      "TC dl. L",
+      "6A",
+      "6B",
+      "sjc",
+      "j.C",
+      "j.D"
     ],
     [
-      "CH",
-      "T",
-      "6",
-      "6",
-      "6",
-      "6"
+      "5B",
+      "2C",
+      "6D/3D"
     ],
     [
+      "5BB",
+      "2D"
+    ],
+    [
+      "5BB",
+      "TCL"
+    ],
+    [
+      "(CH) 5B",
+      "3C",
+      "22C",
+      "5C",
+      "TC",
+      "236D/214D"
+    ],
+    [
+      "5BB",
+      "5B",
+      "3C",
+      "22C",
+      "5C",
+      "TC",
+      "236D/214D"
+    ],
+    [
+      "AA 5B",
+      "jc",
+      "j.A",
+      "j.B",
+      "j.C",
+      "j.D/j.2D"
+    ],
+    [
+      "AA CH 5B",
+      "6A",
+      "IAD",
+      "j.C",
+      "6A",
+      "IAD",
+      "j.C",
+      "214D",
+      "5A",
+      "jc",
+      "j.A",
+      "j.B",
+      "j.C",
+      "j.D"
+    ],
+    [
+      "AA CH 5B",
+      "6A",
+      "IAD",
+      "j.C",
+      "6A",
+      "IAD",
+      "j.C",
+      "214D",
+      "5A",
+      "TC",
+      "236D"
+    ],
+    [
+      "2B",
+      "TCL"
+    ],
+    [
+      "CH 2B",
+      "2C",
+      "6D/3D"
+    ],
+    [
+      "2B",
+      "TCL",
+      "2C",
+      "5B",
+      "TC dl. L",
+      "6A",
+      "6B",
+      "sjc",
+      "j.C",
+      "j.D"
+    ],
+    [
+      "CH 2B",
+      "2C",
+      "5B",
+      "2C",
+      "2C",
+      "5B",
+      "TCL",
+      "6A",
+      "6B",
+      "sjc",
+      "j.C",
+      "j.D"
+    ],
+    [
+      "6B",
+      "sjc",
+      "j.B",
+      "j.C",
+      "j.D/j.2D"
+    ],
+    [
+      "6B",
+      "sjc",
+      "j.C",
+      "j.D"
+    ],
+    [
+      "AA 6B",
+      "sjc",
+      "j.B",
+      "j.C",
+      "j.D/j.2D"
+    ],
+    [
+      "CH 6B",
+      "236D",
+      "5B",
+      "T dl. C",
+      "236D",
+      "6",
+      "5C",
+      "6",
+      "6C",
+      "6",
+      "j.B",
+      "j.D/j.2D",
+      "214B",
+      "6",
+      "623B",
+      "6A",
+      "2C",
+      "6D/3D"
+    ],
+    [
+      "AA CH 6B",
       "(dl.) IAD",
+      "j.C",
+      "6A",
       "IAD",
-      "TC"
-    ],
-    [
-      "T",
-      "sjc",
-      "route"
-    ],
-    [
-      "CH",
-      "TC"
-    ],
-    [
-      "CH",
-      "8sjc",
-      "dl. Airdash",
-      "dl",
-      "IAD",
-      "IAD",
-      "whiffs",
-      "whiffs"
-    ],
-    [
-      "CH",
-      "dl",
-      "dl",
-      "IAD",
-      "66",
-      "T",
-      "6",
-      "sjc"
-    ],
-    [
-      "dl",
-      "TC"
-    ],
-    [
-      "66",
-      "sjc",
-      "and"
-    ],
-    [
-      "TCL",
-      "TCL",
-      "sjc"
-    ],
-    [
-      "CH",
-      "TCL",
-      "IAD",
-      "short dl",
-      "TCL",
-      "sjc",
-      "IAD",
-      "loops",
-      "which"
-    ],
-    [
-      "TCL",
-      "sjc"
-    ],
-    [
+      "j.C",
+      "214D",
+      "5A",
       "TC",
-      "or"
+      "236D"
     ],
     [
-      "FC",
-      "dl",
-      "IAD",
-      "IAD",
-      "TC",
-      "sjc"
+      "6B",
+      "T dl. C dl. L",
+      "6A",
+      "6B",
+      "sjc",
+      "j.C",
+      "j.D"
     ],
     [
-      "IAD",
-      "IAD",
-      "IAD",
+      "5C",
+      "236A"
+    ],
+    [
+      "5C",
       "TCL"
     ],
     [
-      "FC",
-      "dl",
-      "IAD",
-      "dl",
-      "TCL",
-      "sjc",
-      "oki"
-    ],
-    [
-      "AA",
+      "CH 5C",
       "TC",
-      "sjc"
-    ],
-    [
-      "T",
-      "6",
-      "6",
-      "6",
-      "6"
-    ],
-    [
-      "CH",
-      "TC",
-      "8",
-      "IAD",
-      "(w)",
-      "jc"
-    ],
-    [
-      "CH",
-      "TC",
-      "8",
-      "(w)"
-    ],
-    [
-      "CH",
-      "6",
-      "TC",
-      "8",
-      "IAD",
-      "(w)",
-      "jc"
-    ],
-    [
-      "CH",
-      "dl",
-      "TC",
-      "8",
-      "IAD",
-      "(w)"
-    ],
-    [
-      "CH",
-      "6",
-      "T",
-      "6",
-      "6",
-      "6",
-      "6"
-    ],
-    [
-      "CH",
-      "TCL"
-    ],
-    [
-      "CH",
-      "TCL",
-      "dl",
-      "sjc"
-    ],
-    [
-      "66",
-      "TK",
-      "TK TCL",
-      "BHS"
-    ],
-    [
-      "66",
-      "TK TCL",
-      "sjc"
-    ],
-    [
-      "6",
-      "TCL",
-      "sjc"
-    ],
-    [
-      "T",
-      "6",
-      "6]x4"
-    ],
-    [
-      "CH",
-      "T",
-      "6",
-      "6",
-      "6",
-      "TCL"
-    ],
-    [
-      "CH",
-      "TC",
-      "8",
-      "IAD",
-      "(w)",
-      "jc",
-      "TCL"
-    ],
-    [
-      "TC",
-      "sjc",
-      "is"
-    ],
-    [
-      "4",
-      "TC"
-    ],
-    [
-      "4",
-      "dl",
-      "TC",
-      "sjc"
-    ],
-    [
-      "HW",
-      "6",
-      "TC"
+      "236D"
     ]
   ],
   "blockstrings": [
@@ -1617,5 +1747,1783 @@
       "Use",
       "Ax)"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "notation": "5A \u003e 5BB \u003e 236C~6C~6C",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2046,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "notation": "AA 5A/5B/6B sjc j.B \u003e j.C \u003e jc j.D/j.2D",
+      "starter": "AA",
+      "position": "Anywhere",
+      "damage": 1508,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "notation": "5A \u003e 5BB \u003e 236C~6C~6C, 5B \u003e jc j.A \u003e j.B \u003e j.C \u003e jc j.D",
+      "starter": "5A",
+      "position": "Corner",
+      "damage": 2720,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "notation": "5A \u003e 5B \u003e 2C \u003e 6D",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 1575,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "notation": "5A \u003e 5B \u003e 2C, 5B \u003e 236C~6C~6C, 6B \u003e sjc j.B \u003e j.C \u003e jc j.D",
+      "starter": "5A",
+      "position": "Corner",
+      "damage": 2972,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "notation": "Crouching Hit 5A \u003e 5B \u003e 3C~22C, 5C \u003e 236C~6C \u003e 236D/214D",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2795,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "notation": "Crouching Hit 5A \u003e 5B \u003e 3C~22C, 5C \u003e 236C~6C~6C, dl. 6B \u003e sjc j.B \u003e j.C \u003e jc j.D",
+      "starter": "5A",
+      "position": "Near Corner",
+      "damage": 3413,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Beginner Combos",
+      "notation": "5A \u003e 5B \u003e 2C \u003e 6D!~6, dl. 2B \u003e 236C~6C \u003e 236D/214D",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2717,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Basic Weakpoint Drive Combos",
+      "notation": "5D!, (5B) \u003e 2C \u003e 6D",
+      "starter": "5D",
+      "position": "Anywhere",
+      "damage": 2057,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Basic Weakpoint Drive Combos",
+      "notation": "2D!, 2B \u003e 236C~6C \u003e 236D/214D",
+      "starter": "2D",
+      "position": "Anywhere",
+      "damage": 2252,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Basic Weakpoint Drive Combos",
+      "notation": "5D!/2D!, 2C, 5B \u003e 236C~6C~6C, 6B \u003e sjc j.B \u003e j.C \u003e jc j.D",
+      "starter": "5D",
+      "position": "Corner",
+      "damage": 3587,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Basic Weakpoint Drive Combos",
+      "notation": "Far 5D!, 236C~6C~6C, 5B \u003e jc j.A \u003e j.B \u003e j.C \u003e jc j.D",
+      "starter": "5D",
+      "position": "Corner",
+      "damage": 3172,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Basic Weakpoint Drive Combos",
+      "notation": "6D!/3D!, 5C/dl. 5C \u003e 236C~6C \u003e 236D/214D",
+      "starter": "6D",
+      "position": "Anywhere",
+      "damage": 2844,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Basic Weakpoint Drive Combos",
+      "notation": "6D!, 5C \u003e 236C~6C~6C, 6B \u003e sjc j.B \u003e j.C \u003e jc j.D",
+      "starter": "6D",
+      "position": "Corner",
+      "damage": 3671,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Basic Weakpoint Drive Combos",
+      "notation": "3D!, 6A, dl. 5B \u003e 236C~6C~6C, 6B \u003e sjc j.B \u003e j.C \u003e jc j.D",
+      "starter": "3D",
+      "position": "Corner",
+      "damage": 3805,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "5A \u003e 5B \u003e 2C \u003e 6D/3D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 1575,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "5A \u003e 5BB \u003e 2D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 1304,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "5A \u003e 5BB \u003e TCL",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 2046,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "5A \u003e 5B \u003e 3C \u003e 22C \u003e 5C \u003e TC \u003e 236D/214D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 2795,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "5A \u003e 5BB \u003e 5D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 1385,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "5A \u003e 5B \u003e 3C \u003e 22C \u003e 5C \u003e TCL \u003e 22C \u003e TC dl. L \u003e 2C \u003e 6D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 3187,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "AA 5A \u003e jc \u003e j.A \u003e j.B \u003e j.C \u003e j.D/j.2D",
+      "starter": "AA",
+      "position": "Midscreen",
+      "damage": 1555,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "AA CH 5A \u003e 6A \u003e IAD \u003e j.C \u003e 6A \u003e 66 \u003e dl. 5B \u003e TC \u003e 236D/214D",
+      "starter": "AA",
+      "position": "Midscreen",
+      "damage": 2904,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "5A \u003e 5B \u003e 2C \u003e 5B \u003e TC dl. L \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "5A",
+      "position": "Corner",
+      "damage": 3047,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "5A \u003e 5BB \u003e TCL \u003e dl. 5A \u003e 5B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "5A",
+      "position": "Corner",
+      "damage": 2572,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "2A \u003e 2D",
+      "starter": "2A",
+      "position": "Midscreen",
+      "damage": 621,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "2A \u003e 5A \u003e 5B \u003e 2C \u003e 6D/3D",
+      "starter": "2A",
+      "position": "Midscreen",
+      "damage": 1411,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "2A \u003e 5A \u003e 5BB \u003e TCL",
+      "starter": "2A",
+      "position": "Midscreen",
+      "damage": 2046,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 2A \u003e 5D",
+      "starter": "2A",
+      "position": "Midscreen",
+      "damage": 742,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "AA 2A \u003e 5A \u003e 5B \u003e jc \u003e j.B \u003e j.C \u003e j.D/j.2D",
+      "starter": "AA",
+      "position": "Midscreen",
+      "damage": 1551,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "AA 2A \u003e TC \u003e 236D/214D",
+      "starter": "AA",
+      "position": "Midscreen",
+      "damage": 1429,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "2A \u003e 5A \u003e 5B \u003e 2C \u003e 5B \u003e TC dl. L \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "2A",
+      "position": "Corner",
+      "damage": 2537,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "2A \u003e 2B \u003e TCL \u003e dl. 5A \u003e 5B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "2A",
+      "position": "Corner",
+      "damage": 2211,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "6A \u003e 66 \u003e TK TCL",
+      "starter": "6A",
+      "position": "Midscreen",
+      "damage": 2321,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 6A \u003e 66 \u003e 5A \u003e TC \u003e 236D/214D",
+      "starter": "6A",
+      "position": "Midscreen",
+      "damage": 2351,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 6A \u003e 66 \u003e 5B \u003e TC \u003e 236D/214D",
+      "starter": "6A",
+      "position": "Midscreen",
+      "damage": 2625,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 6A \u003e IAD \u003e j.A \u003e j.C \u003e T(w)C \u003e 2B \u003e TC \u003e 236D/214D",
+      "starter": "6A",
+      "position": "Midscreen",
+      "damage": 2938,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "6A \u003e 5B \u003e 2C \u003e 2C \u003e 5B \u003e TC dl. L \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "6A",
+      "position": "Corner",
+      "damage": 3775,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "6A \u003e 2C \u003e 5B \u003e 2C \u003e 2C \u003e 5B \u003e TC dl. L \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "6A",
+      "position": "Corner",
+      "damage": 3816,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "5B \u003e 2C \u003e 6D/3D",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 1800,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "5BB \u003e 2D",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 1482,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "5BB \u003e TCL",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 2355,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "(CH) 5B \u003e 3C \u003e 22C \u003e 5C \u003e TC \u003e 236D/214D",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 3236,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "5BB \u003e 5B \u003e 3C \u003e 22C \u003e 5C \u003e TC \u003e 236D/214D",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 3473,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "AA 5B \u003e jc \u003e j.A \u003e j.B \u003e j.C \u003e j.D/j.2D",
+      "starter": "AA",
+      "position": "Midscreen",
+      "damage": 2016,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "AA CH 5B \u003e 6A \u003e IAD \u003e j.C \u003e 6A \u003e IAD \u003e j.C \u003e 214D \u003e 5A \u003e jc \u003e j.A \u003e j.B \u003e j.C \u003e j.D",
+      "starter": "AA",
+      "position": "Midscreen",
+      "damage": 3763,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "AA CH 5B \u003e 6A \u003e IAD \u003e j.C \u003e 6A \u003e IAD \u003e j.C \u003e 214D \u003e 5A \u003e TC \u003e 236D",
+      "starter": "AA",
+      "position": "Midscreen",
+      "damage": 3762,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "2B \u003e TCL",
+      "starter": "2B",
+      "position": "Midscreen",
+      "damage": 2105,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 2B \u003e 2C \u003e 6D/3D",
+      "starter": "2B",
+      "position": "Midscreen",
+      "damage": 1875,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "2B \u003e TCL \u003e 2C \u003e 5B \u003e TC dl. L \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "2B",
+      "position": "Corner",
+      "damage": 3272,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 2B \u003e 2C \u003e 5B \u003e 2C \u003e 2C \u003e 5B \u003e TCL \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "2B",
+      "position": "Corner",
+      "damage": 3791,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "6B \u003e sjc \u003e j.B \u003e j.C \u003e j.D/j.2D",
+      "starter": "6B",
+      "position": "Midscreen",
+      "damage": 2150,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "6B",
+      "position": "Midscreen",
+      "damage": 1892,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "AA 6B \u003e sjc \u003e j.B \u003e j.C \u003e j.D/j.2D",
+      "starter": "AA",
+      "position": "Midscreen",
+      "damage": 2150,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 6B \u003e 236D \u003e 5B \u003e T dl. C \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 6C \u003e 6 \u003e j.B \u003e j.D/j.2D \u003e 214B \u003e 6 \u003e 623B \u003e 6A \u003e 2C \u003e 6D/3D",
+      "starter": "6B",
+      "position": "Midscreen",
+      "damage": 3440,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "AA CH 6B \u003e (dl.) IAD \u003e j.C \u003e 6A \u003e IAD \u003e j.C \u003e 214D \u003e 5A \u003e TC \u003e 236D",
+      "starter": "AA",
+      "position": "Midscreen",
+      "damage": 3347,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "6B \u003e T dl. C dl. L \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "6B",
+      "position": "Corner",
+      "damage": 3086,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "5C \u003e 236A",
+      "starter": "5C",
+      "position": "Midscreen",
+      "damage": 1491,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "5C \u003e TCL",
+      "starter": "5C",
+      "position": "Midscreen",
+      "damage": 2452,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 5C \u003e TC \u003e 236D",
+      "starter": "5C",
+      "position": "Midscreen",
+      "damage": 2513,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 5C \u003e 6C \u003e 5A \u003e 5B \u003e 8sjc \u003e dl. Airdash \u003e j.A \u003e j.A \u003e j.B/j.C \u003e 3C \u003e 22C \u003e dl. 6B \u003e IAD \u003e j.C \u003e 6A \u003e IAD \u003e j.C \u003e 6A \u003e 6A \u003e 2C \u003e 6D",
+      "starter": "5C",
+      "position": "Cornered to Midscreen",
+      "damage": 4731,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 5C \u003e dl. 6C \u003e 5A \u003e 5B \u003e 3C \u003e 22C \u003e dl. 6B \u003e IAD \u003e j.C \u003e 6A \u003e 66 \u003e 5C \u003e T dl. C dl. L \u003e 66B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "5C",
+      "position": "Midscreen",
+      "damage": 5235,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "AA CH 5C \u003e dl. 6C \u003e 5A \u003e TC \u003e 236D/214D",
+      "starter": "AA",
+      "position": "Midscreen",
+      "damage": 3206,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "AA CH 5C \u003e 66 \u003e sjc \u003e j.A \u003e j.C \u003e j.C \u003e j.D/j.2D",
+      "starter": "AA",
+      "position": "Midscreen",
+      "damage": 2514,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "5C \u003e TCL \u003e 2C \u003e 5B \u003e TCL \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "5C",
+      "position": "Corner",
+      "damage": 3658,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 5C \u003e TCL \u003e 6B \u003e IAD \u003e j.C \u003e short dl. 6B \u003e 214D \u003e 5B \u003e TCL \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "5C",
+      "position": "Corner",
+      "damage": 4046,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "2C \u003e 6D/3D",
+      "starter": "2C",
+      "position": "Midscreen",
+      "damage": 1569,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "2C \u003e 5B \u003e 2C \u003e 2C \u003e 5B \u003e TC dl. L \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "2C",
+      "position": "Corner",
+      "damage": 3504,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "3C \u003e 22C \u003e 5C \u003e TC \u003e 236D/214D",
+      "starter": "3C",
+      "position": "Midscreen",
+      "damage": 3030,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "3C \u003e 22C \u003e 2C \u003e 5B \u003e TCL \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "3C",
+      "position": "Corner",
+      "damage": 3872,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "6C \u003e 5B \u003e 3C \u003e 22C \u003e 5C \u003e TC \u003e 236D/214D",
+      "starter": "6C",
+      "position": "Midscreen",
+      "damage": 3805,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "FC 6C \u003e 3C \u003e 22C \u003e dl. 6B \u003e IAD \u003e j.C \u003e 6A \u003e IAD \u003e j.C \u003e 214D \u003e 5A \u003e TC dl. L \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "6C",
+      "position": "Midscreen",
+      "damage": 4670,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "AA 6C \u003e 5A \u003e TC \u003e 236D/214D",
+      "starter": "AA",
+      "position": "Midscreen",
+      "damage": 2460,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "AA FC 6C \u003e 6B \u003e IAD \u003e j.C \u003e 6A \u003e IAD \u003e j.C \u003e 6A \u003e IAD \u003e j.C \u003e 214D \u003e 5A \u003e TCL \u003e 6A \u003e 2C \u003e 6D",
+      "starter": "AA",
+      "position": "Midscreen",
+      "damage": 4541,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "6C \u003e 5B \u003e 3C \u003e 22C \u003e 5C \u003e TCL \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "6C",
+      "position": "Corner",
+      "damage": 4332,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "FC 6C \u003e 3C \u003e 22C \u003e dl. 6B \u003e IAD \u003e j.C \u003e dl. 6B \u003e 214D \u003e 5B \u003e TCL \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "6C",
+      "position": "Corner",
+      "damage": 4542,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "AA 6C \u003e 5A \u003e TC dl. L \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "AA",
+      "position": "Corner",
+      "damage": 3296,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "AA CH 6C \u003e 6A \u003e 5B \u003e TCL \u003e 6B \u003e 214D \u003e 5B \u003e TCL \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "AA",
+      "position": "Corner",
+      "damage": 4164,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 5D \u003e 3C \u003e 22C \u003e 5C \u003e T dl. C \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 6C \u003e 6 \u003e j.B \u003e j.D/j.2D \u003e 214B \u003e 6 \u003e 623B \u003e 6A \u003e 2C \u003e 6D/3D",
+      "starter": "5D",
+      "position": "Midscreen",
+      "damage": 4857,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "AA CH 5D \u003e 2B \u003e T dl. C \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 6C \u003e 6 \u003e j.B \u003e j.D/j.2D \u003e 214B \u003e 6 \u003e 623B \u003e 6A \u003e 2C \u003e 6D/3D",
+      "starter": "AA",
+      "position": "Midscreen",
+      "damage": 4288,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 5D \u003e 3C \u003e 22C \u003e 5C \u003e T dl. C \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 6C \u003e 6 \u003e j.B \u003e j.D/j.2D \u003e 214B \u003e 6 \u003e 623B \u003e 6A \u003e 2C \u003e 6D/3D",
+      "starter": "5D",
+      "position": "Corner",
+      "damage": 4857,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 2D \u003e 2B \u003e TC \u003e 214D \u003e 8 \u003e j.C \u003e j.C \u003e IAD \u003e j.2C \u003e j.C(w) \u003e 214D \u003e 5A \u003e jc \u003e j.A \u003e j.B \u003e j.C \u003e j.D",
+      "starter": "2D",
+      "position": "Midscreen",
+      "damage": 3228,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 2D \u003e 2C \u003e 5B \u003e TC \u003e 214D \u003e 8 \u003e j.C \u003e j.C \u003e j.2C \u003e j.C(w) \u003e 214D \u003e 5A \u003e j.A \u003e j.B \u003e j.C \u003ej.D",
+      "starter": "2D",
+      "position": "Corner",
+      "damage": 3433,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 3D \u003e 65C \u003e TC \u003e 214D \u003e 8 \u003e j.C \u003e j.C \u003e IAD \u003e j.2C \u003e j.C(w) \u003e 214D \u003e 5A \u003e jc \u003e j.A \u003e j.B \u003e j.C \u003e j.D",
+      "starter": "3D",
+      "position": "Midscreen",
+      "damage": 3865,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 6D \u003e 65B/5C \u003e T dl. C \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 6C \u003e 6 \u003e j.B \u003e j.D/j.2D \u003e 214B \u003e 6 \u003e 623B \u003e 6A \u003e 2C \u003e 6D/3D",
+      "starter": "6D",
+      "position": "Midscreen",
+      "damage": 4648,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 6D \u003e 6A \u003e 2C \u003e 5B \u003e T dl. C \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 6C \u003e 6 \u003e j.B \u003e j.D/j.2D \u003e 214B \u003e 6 \u003e 623B \u003e 6A \u003e 2C \u003e6D/3D",
+      "starter": "6D",
+      "position": "Corner",
+      "damage": 4674,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 236A \u003e 5BB \u003e 2D",
+      "starter": "236A",
+      "position": "Midscreen",
+      "damage": 1721,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 236A \u003e 5B \u003e 2C \u003e 6D/3D",
+      "starter": "236A",
+      "position": "Midscreen",
+      "damage": 1947,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 236A \u003e 2B \u003e TCL",
+      "starter": "236A",
+      "position": "Midscreen",
+      "damage": 2164,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 236A \u003e TCL",
+      "starter": "236A",
+      "position": "Midscreen",
+      "damage": 1963,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 236A \u003e 2C \u003e 5B \u003e 2C \u003e 5B \u003e TCL \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "236A",
+      "position": "Corner",
+      "damage": 3221,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 236A \u003e 2B \u003e TCL \u003e dl. 5A \u003e 5B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "236A",
+      "position": "Corner",
+      "damage": 2658,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "236B \u003e 66 \u003e TK 236A",
+      "starter": "236B",
+      "position": "Midscreen",
+      "damage": 1341,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "236B \u003e 66 \u003e TK TCL \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "236B",
+      "position": "Corner",
+      "damage": 3015,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "236B \u003e 65C \u003e TCL \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "236B",
+      "position": "Corner",
+      "damage": 3309,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH Cobra \u003e 3C \u003e 5C \u003e TC \u003e 236D/214D",
+      "starter": "CH Cobra",
+      "position": "Midscreen",
+      "damage": 3165,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH Cobra \u003e [236D] \u003e 5A \u003e T dl. C \u003e 236D \u003e 6 \u003e [5C \u003e 6]x4 \u003e 214C \u003e 623B \u003e 6A \u003e 2C \u003e 6D/3D",
+      "starter": "CH Cobra",
+      "position": "Midscreen",
+      "damage": 3646,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH Cobra \u003e 3C \u003e 22C \u003e 2C \u003e 5B \u003e TCL \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "CH Cobra",
+      "position": "Corner",
+      "damage": 4030,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "214C \u003e dl. 5C \u003e TC \u003e 236D/214D",
+      "starter": "214C",
+      "position": "Midscreen",
+      "damage": 2768,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "214C \u003e 2C \u003e 5B \u003e 2C \u003e 2C \u003e 5B \u003e TCL \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "214C",
+      "position": "Corner",
+      "damage": 3966,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 236D \u003e 5A \u003e T dl. C \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 5C/5BB \u003e 2D \u003e 214B \u003e 6 \u003e 6A \u003e TCL \u003e 2C \u003e 6D/3D",
+      "starter": "236D",
+      "position": "Midscreen",
+      "damage": 3277,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "CH 214D \u003e TC \u003e 214D \u003e 8 \u003e j.C \u003e j.C \u003e IAD \u003e j.2C \u003e j.C(w) \u003e 214D \u003e 5A \u003e jc \u003e j.A \u003e j.B \u003e j.C \u003e j.D",
+      "starter": "214D",
+      "position": "Midscreen",
+      "damage": 3044,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "BC \u003e 6A \u003e 22C \u003e 5C \u003e TC \u003e 236D/214D",
+      "starter": "BC",
+      "position": "Midscreen",
+      "damage": 2877,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "BC \u003e 6B \u003e 214D \u003e 5B \u003e TC dl. L \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "BC",
+      "position": "Corner",
+      "damage": 2937,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "4BC \u003e TC \u003e 236D/214D",
+      "starter": "4B",
+      "position": "Midscreen",
+      "damage": 2238,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / No Weakpoints",
+      "notation": "4BC \u003e 5B \u003e 2C \u003e dl. 5B \u003e TC dl. L \u003e 6A \u003e 6B \u003e sjc \u003e j.C \u003e j.D",
+      "starter": "4B",
+      "position": "Corner",
+      "damage": 3113,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "HW 5A \u003e 5B \u003e 2C \u003e 6D \u003e 62B \u003e TC \u003e 236D/214D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 2717,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "LW 5A \u003e 5B \u003e 2C \u003e 3D \u003e 62B \u003e TC \u003e 236D/214D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 2717,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "HW 5A \u003e 5B \u003e 2C \u003e 6D \u003e 6A \u003e 66 \u003e 5B \u003e TC \u003e 236D/214D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 3017,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "LW 5A \u003e 5B \u003e 2C \u003e 3D \u003e 6A \u003e IAD \u003e j.C \u003e 6A \u003e 66 \u003e 5B \u003e TC \u003e 236D/214D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 3482,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "DW 5A \u003e 5B \u003e 2C \u003e 3D \u003e 6A \u003e IAD \u003e j.C \u003e 6A \u003e 66 \u003e 5B \u003e TC \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 6C \u003e 6 \u003e j.B \u003e j.D/j.2D \u003e 214B \u003e 6 \u003e 623B \u003e 6A \u003e 2C \u003e6D/3D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 4144,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "HW 5A \u003e 5B \u003e 3C \u003e 22C \u003e 5C \u003e T. dl C \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 6C \u003e 6 \u003e j.B \u003e j.D/j.2D \u003e 214B \u003e 6 \u003e 623B \u003e 6A \u003e 2C \u003e6D/3D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 4218,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "LW 5A \u003e 5B \u003e 3C \u003e 22C \u003e 2C \u003e 3D \u003e 6A \u003e 66 \u003e 5B \u003e TCL \u003e 6D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 3632,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "HW AA 5A \u003e jc \u003e j.A \u003e j.C \u003e dl. j.D \u003e 66 \u003e TK TCL",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 2245,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "LW AA 5A \u003e sjc \u003e j.A \u003e j.C \u003e dl. j.2D \u003e 6A \u003e 66 \u003e 5B \u003e TC \u003e 236D/214D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 2663,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "DW AA 5A \u003e sjc \u003e j.A \u003e j.C \u003e dl. j.2D \u003e 6A \u003e 66 \u003e 5B \u003e T dl. C \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 5C/5BB \u003e 2D \u003e 214B \u003e 6 \u003e 6A \u003e TCL \u003e 2C \u003e 6D/3D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 3595,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "HW CH 5A \u003e 6A \u003e IAD \u003e j.C \u003e 6A \u003e 66 \u003e 5B \u003e TC \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 6C \u003e 6 \u003e j.B \u003e j.D/j.2D \u003e 214B \u003e 6 \u003e 623B \u003e 6A \u003e 2C \u003e6D/3D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 4344,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "LW AA CH 5A \u003e 6A \u003e 66 \u003e 2B/5C \u003e TC \u003e 214D \u003e 8 \u003e j.C \u003e IAD \u003e j.2C \u003e j.C(w) \u003e 214D \u003e 5A \u003e jc \u003e j.A \u003e j.B \u003e j.C \u003e j.D",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 3128,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "HW 2A \u003e 5A \u003e 5B \u003e 2C \u003e 6D \u003e 62B \u003e TC \u003e 236D/214D",
+      "starter": "2A",
+      "position": "Midscreen",
+      "damage": 2284,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "LW 2A \u003e 2D \u003e 2B \u003e TC \u003e 236D/214D",
+      "starter": "2A",
+      "position": "Midscreen",
+      "damage": 1884,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "DW 2A \u003e 2D \u003e 2B \u003e T dl. C \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 6C \u003e 6 \u003e j.B \u003e j.D/j.2D \u003e 214B \u003e 6 \u003e 623B \u003e 6A \u003e 2C \u003e6D/3D",
+      "starter": "2A",
+      "position": "Midscreen",
+      "damage": 3218,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "LW CH 6A \u003e 66 \u003e 5A \u003e TC \u003e 214D \u003e 8 \u003e j.C \u003e j.C \u003e IAD \u003e j.2C \u003e j.C(w) \u003e 214D \u003e 5A \u003e jc \u003e j.A \u003e j.B \u003e j.C \u003e j.D",
+      "starter": "6A",
+      "position": "Midscreen",
+      "damage": 3383,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "LW CH 6A \u003e 66 \u003e 5A \u003e TC \u003e 214D \u003e 8 \u003e j.C \u003e IAD \u003e j.C \u003e 236D \u003e 5B \u003e TC \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 5C/5BB \u003e 2D \u003e 214B \u003e 6 \u003e 6A \u003e TCL \u003e 2C \u003e 6D/3D",
+      "starter": "6A",
+      "position": "Midscreen",
+      "damage": 3522,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "HW/LW 5B \u003e 2C \u003e 6D/3D\u003e 62B \u003e TC \u003e 236D/214D",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 3145,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "HW/LW Close 5B \u003e 2C \u003e 6D/3D \u003e [6A \u003e IAD \u003e j.C]*N \u003e 6A \u003e IAD \u003e j.C \u003e 214D \u003e 5A \u003e jc \u003e j.A \u003e j.B \u003e j.C \u003e jc \u003e j.D",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 4241,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "DW 5B \u003e 2C \u003e 6D \u003e 62B \u003e TC \u003e 214D \u003e 8 \u003e j.C \u003e j.C \u003e 66 \u003e j.2C \u003e j.C(w) \u003e 214D \u003e 5A \u003e jc \u003e j.A \u003e j.B \u003e j.C \u003e jc \u003e j.D",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 4076,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "DW 5B \u003e 2C \u003e 3D \u003e 62B \u003e TC \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 6C \u003e 6 \u003e j.B \u003e j.D/j.2D \u003e 214B \u003e 6 \u003e 623B \u003e 6A \u003e 2C \u003e6D/3D",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 4464,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "DW close 5B \u003e 2C \u003e 3D \u003e [6A \u003e IAD \u003e j.C]*N \u003e 6A \u003e 66 \u003e 5B/5C \u003e TC \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 6C \u003e 6 \u003e j.B \u003e j.D/j.2D \u003e 214B \u003e 6 \u003e 623B \u003e 6A \u003e 2C \u003e6D/3D",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 4897,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "HW 5B \u003e 3C \u003e 22C \u003e 5C \u003e T (dl.) C \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 6C \u003e 6 \u003e j.B \u003e j.D/j.2D \u003e 214B \u003e 6 \u003e 623B \u003e 6A \u003e 2C \u003e6D/3D",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 4712,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "HW AA 5B \u003e jc \u003e (j.A \u003e j.C)/(j.B \u003e j.C) \u003e jc \u003e dl. j.D \u003e 66 \u003e TK TCL",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 3046,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "LW AA 5B \u003e sjc \u003e (j.A \u003e j.C) / (j.B \u003e j.C) \u003e dl. j.2D \u003e 6A \u003e 66 \u003e 5B \u003e TC \u003e 236D/214D",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 3506,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "HW AA CH 5B \u003e 6A \u003e IAD \u003e j.C \u003e [6A \u003e IAD \u003e j.C]*N \u003e 6A \u003e 66 \u003e 5B/5C \u003e TC \u003e 236D \u003e 6 \u003e 5C \u003e 6 \u003e 6C \u003e 6 \u003e j.B \u003e j.D/j.2D \u003e 214B \u003e 6 \u003e 623B \u003e 6A \u003e 2C \u003e6D/3D",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 5025,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / With Weakpoints",
+      "notation": "LW AA CH 5B \u003e 6A \u003e 66 \u003e 2B \u003e TC \u003e 214D \u003e 8 \u003e j.C \u003e j.C \u003e IAD \u003e j.2C \u003e j.C(w) \u003e 214D \u003e 5A \u003e jc \u003e j.A \u003e j.B \u003e j.C \u003e j.D",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 3902,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "requires": "Weakpoint",
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos / Basic Weakpoint Drive Combos",
+      "title": "Basic Grounded Hit Valiant",
+      "notation": "Starter \u003e 236D!~6 [5C~6]x3 5C 214B~6 623B(~[6]), Ender",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Basic Combos / Basic Weakpoint Drive Combos",
+      "title": "Basic Air Hit Valiant",
+      "notation": "Route \u003e 236D!~6 [5C~6]x3 5C 214C~6 623B(~[6]), Ender",
+      "starter": "Route",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / No Weakpoints",
+      "title": "Corner Delayed Leopard",
+      "notation": "Route \u003e Air Hit 236C~6C~dl.6C, 6A, 6B \u003e Ender",
+      "starter": "Route",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / No Weakpoints",
+      "title": "6D Rapid Cancel",
+      "notation": "Starter \u003e 2C 6D RC, 5B 236C~6C 236D \u003e Route",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Upper Weakpoint",
+      "title": "Overdrive Cancel into 2C",
+      "notation": "Starter \u003e ODC, 2C 6D!, 5D! 236[D]! \u003e Route",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Lower Weakpoint",
+      "title": "Midscreen j.2D! Extensions",
+      "notation": "Air String \u003e j.2D!, 6 dl.2B or j.2D!, 6A, 66, 5B \u003e Ender",
+      "starter": "Air String",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Lower Weakpoint",
+      "title": "2C into delayed 3D!",
+      "notation": "Starter \u003e 2C dl.3D, 6A, 66, 5B/5C or 2C dl.3D, (dl.)6A, (dl.)5B/(dl.)5C \u003e Route",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Double Weakpoint Valiant Routes",
+      "title": "Valiant into j.D",
+      "notation": "Route \u003e 236D!~(dl.)6 5C~6 6C~j.6 j.B j.D/j.2D, 214B~6 623B(~[6]), Ender",
+      "starter": "Route",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Double Weakpoint Valiant Routes",
+      "title": "Valiant into 2D",
+      "notation": "Route \u003e 236D!~6 5C~6 5BB 2D, 214B~6 623B(~[6]), Ender",
+      "starter": "Route",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Double Weakpoint Hornet Routes",
+      "title": "Hornet into j.2C into Hornet",
+      "notation": "Route \u003e 214D!~8 (dl.)j.C j.C~adc j.2C j.C(w), 214D, 5A/5B \u003e Ender",
+      "starter": "Route",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Double Weakpoint Hornet Routes",
+      "title": "Hornet into j.C into Hornet",
+      "notation": "Route \u003e 214D!~8 dl.j.C~adc dl.j.C, 214D, 5A/5B \u003e Ender",
+      "starter": "Route",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / Double Weakpoint Hornet Routes",
+      "title": "Hornet into j.C into Valiant",
+      "notation": "Route \u003e 214D!~8 j.C~adc dl.j.C, 236D, 5B 236C~6C 214D",
+      "starter": "Route",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Weakpoint",
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Valiant into j.C 623B",
+      "notation": "Route \u003e 6C~dl.j.6 j.C or 3C~dl.j.6 j.C \u003e Ender",
+      "starter": "Route",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Valiant into 214[D]",
+      "notation": "Route \u003e 236D!~6 \u003e Variation \u003e 214[D], Ender",
+      "starter": "Route",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "6B into dash Barrier cancel",
+      "notation": "Starter \u003e 6B~dc 4AB dl.2C/6A \u003e Route",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "6B into 6B 214D",
+      "notation": "Starter \u003e 6B~dc 4AB, 6 dl.6B 214D, 5B/5A \u003e Ender",
+      "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    }
   ]
 }

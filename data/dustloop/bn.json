@@ -1364,351 +1364,678 @@
   ],
   "combo_routes": [
     [
-      "If",
-      "jc",
-      "etc)"
+      "(5A)",
+      "5B",
+      "2B",
+      "3C/2C"
     ],
     [
-      "7",
-      "into"
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "j.D",
+      "5B",
+      "2B",
+      "jc j.B",
+      "j.C",
+      "jc j.B",
+      "(j.C",
+      ") j.2C/j.623B"
     ],
     [
-      "8",
-      "66"
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "j.D",
+      "j.236C",
+      "66 5C",
+      "5D",
+      "jc B|j.B",
+      "j.C",
+      "j.623B"
     ],
     [
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "j.D",
+      "j.236C",
+      "66 5C",
+      "5D",
+      "IAD (j.C",
+      ") j.2C"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "j.D",
+      "j.236C",
+      "66 5C",
+      "2D",
+      "jc j.B",
+      "j.C",
+      "jc j.B",
+      "j.C",
+      "j.2C/j.623B"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "jc j.D",
+      "j.236C",
+      "66 5C",
+      "2D",
+      "jc j.D",
+      "j.236C",
+      "66 5C",
+      "[6D]/[5D",
+      "IAD (j.C",
+      ") j.2C]"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "jc j.D",
+      "j.22A",
+      "j.B",
+      "j.C",
+      "9 j.B",
+      "j.C",
+      "IAD (j.C",
+      ") j.2C"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "j.D",
+      "j.236C",
+      "66 5B",
+      "2B",
+      "jump back j.B",
+      "j.C",
+      "IAD j.C",
+      "j.2C/j.623B"
+    ],
+    [
+      "5C",
+      "5D",
+      "jc j.B",
+      "j.2C/j.C",
+      "j.623B"
+    ],
+    [
+      "5C",
+      "5D",
+      "jc j.B",
+      "j.C",
+      "IAD j.C",
+      "[j.2C]/j.623B]"
+    ],
+    [
+      "5C",
+      "2C",
+      "623B"
+    ],
+    [
+      "5C",
+      "6A",
+      "5B",
+      "2B",
+      "3C"
+    ],
+    [
+      "(Air hit) 2B",
+      "5D",
+      "jc j.B",
+      "j.C",
+      "jc j.B",
+      "j.2C/j.C",
+      "j.623B"
+    ],
+    [
+      "(Air hit) 2B",
+      "j.A",
+      "j.B",
+      "j.C",
+      "jc j.B",
+      "j.2C/j.C",
+      "j.623B"
+    ],
+    [
+      "5D",
+      "jc j.B",
+      "j.C",
+      "jc j.B",
+      "j.C",
+      "IAD j.C",
+      "j.2C"
+    ],
+    [
+      "2D",
+      "jc j.D",
+      "Delay j.236C",
+      "5C",
+      "5D/6D…"
+    ],
+    [
+      "2D",
+      "jc (j.A",
+      ") j.B",
+      "j.C",
+      "jc j.C",
+      "j.2C/j.C",
+      "j.623B"
+    ],
+    [
+      "6D",
+      "214D/623B"
+    ],
+    [
+      "j.D",
+      "j.236C",
+      "5D",
+      "jc j.B",
+      "j.C",
+      "IAD j.C",
+      "j.2C"
+    ],
+    [
+      "Guardpoint from any drive",
+      "Drive explosion (Hit D again)",
+      "(66) 5C route"
+    ],
+    [
+      "Grab (B+C)",
+      "j.236B (whiff)",
+      "66 5C",
+      "5C routes"
+    ],
+    [
+      "Grab (B+C)",
+      "j.623C (Whiff)",
+      "2B",
+      "5D",
+      "9jc j.C…"
+    ],
+    [
+      "CH 3C",
+      "2B",
+      "2D",
+      "jc j.B",
+      "j.C",
+      "j.D",
+      "(Delay) j.236C",
+      "66 5C",
+      "5D",
+      "9jc j.B",
+      "j.C",
+      "jc j.B",
+      "j.2C/j.C",
+      "j.623B"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "j.623B",
+      "5A",
+      "5B",
+      "2B",
+      "jc j.B",
+      "j.C (",
+      "jc j.B",
+      "j.C",
+      ") j.623B"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "j.D",
+      "j.236C",
+      "5C",
+      "2D",
+      "jc j.D",
+      "(delay) j.236C",
+      "5C",
+      "5D",
+      "8/9jump (delay) j.236C",
+      "5C",
+      "6D",
+      "623B"
+    ],
+    [
+      "5B",
+      "2B",
+      "6C",
+      "j.623B",
+      "5B",
+      "2B",
+      "jc j.B",
+      "j.C",
+      "jc j.B",
+      "j.C",
+      "j.623B"
+    ],
+    [
+      "5C",
+      "5D",
+      "jc j.D",
+      "j.236C",
+      "5C",
+      "2D",
+      "jc j.C",
+      "j.623B"
+    ],
+    [
+      "Guardpoint from any drive",
+      "Drive explosion (Hit D again)",
+      "(66) 5C route"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "2C (",
+      "623B)"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "3C (",
+      "66 2A...)"
+    ],
+    [
+      "...66 2A",
+      "5B",
+      "jc j.D",
+      "j.236C",
+      "5C",
+      "5D",
+      "(DL) IAD j.B",
+      "j.C",
+      "6C",
+      "jc j.C",
+      "j.2C/j.623B"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "IAD j.C",
+      "(Delay) j.2C",
+      "5A",
+      "5B",
+      "6C",
+      "jc j.D",
+      "j.22A (buffered during j.D)",
+      "j.B",
+      "j.C",
+      "9 j.B",
+      "j.C",
       "IAD",
-      "delay",
-      "66"
+      "(j.C",
+      ") j.2C"
     ],
     [
-      "Anchor",
-      "jc"
-    ],
-    [
-      "A",
-      "jc"
-    ],
-    [
-      "Note",
-      "jc",
-      "won’t"
-    ],
-    [
-      "jc",
-      "jc",
-      "(",
-      ")"
-    ],
-    [
-      "66",
-      "jc",
-      "jc",
-      "( )"
-    ],
-    [
-      "66",
-      "jc"
-    ],
-    [
-      "66",
-      "IAD",
-      ")"
-    ],
-    [
-      "66",
-      "jc",
-      "jc",
-      "jc"
-    ],
-    [
-      "jc",
-      "66",
-      "jc",
-      "66",
-      "IAD",
-      ")",
-      "jc"
-    ],
-    [
-      "jc",
-      "9",
-      "IAD",
-      ")",
-      "jc"
-    ],
-    [
-      "66",
-      "jump back",
-      "IAD"
-    ],
-    [
-      "IAD",
-      "(Delay)",
-      "jc",
-      "(buffered",
-      "9",
-      "IAD",
-      "(",
-      ")"
-    ],
-    [
-      "(Delay) IAD",
-      "66",
-      "jc",
-      "(Delay)",
-      "66",
-      "( )",
-      ") OR",
-      "IAD delay",
-      "(land)",
-      "9"
-    ],
-    [
-      "To",
-      "jc",
-      "OR",
-      "jc"
-    ],
-    [
-      "jc",
-      "IAD"
-    ],
-    [
-      "jc",
-      "jc"
-    ],
-    [
-      "jc",
-      "jc",
-      "IAD"
-    ],
-    [
-      "jc",
-      "Delay"
-    ],
-    [
-      "jc",
-      ")",
-      "jc"
-    ],
-    [
-      "(Hit again)",
-      "(66)"
-    ],
-    [
-      "Grab",
-      "(whiff)",
-      "66",
-      "routes",
-      "to"
-    ],
-    [
-      "Grab",
-      "(Whiff)",
-      "9jc"
-    ],
-    [
-      "CH",
-      "jc",
-      "(Delay)",
-      "66",
-      "9jc",
-      "jc"
-    ],
-    [
-      "jc",
-      "(",
-      "jc",
-      ")"
-    ],
-    [
-      "jc",
-      "(delay)",
-      "8/9jump"
-    ],
-    [
-      "(66)",
-      "jc"
-    ],
-    [
+      "5A",
+      "5B",
+      "2B",
+      "6C",
       "delay IAD",
-      "66",
+      "j.C",
+      "j.2C",
+      "j.236A",
+      "665A",
+      "5B",
+      "6C",
       "jc",
-      "Delay",
-      "66",
+      "j.D",
+      "Delay j.236C",
+      "665C",
+      "5D",
       "jump",
+      "IAD j.2C"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "3C/2C"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "j.D",
+      "5B",
+      "2B",
+      "jc j.B",
+      "j.C",
+      "jc j.B",
+      "(j.C",
+      ") j.2C/j.623B"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "j.D",
+      "j.236C",
+      "66 5C",
+      "5D",
+      "jc j.B",
+      "j.C",
+      "jc j.B",
+      "(j.C)",
+      "j.2C/j.623B"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "IAD j.C",
+      "(Delay) j.2C",
+      "5A",
+      "5B",
+      "6C",
+      "jc j.D",
+      "j.22A (buffered during j.D)",
+      "j.B",
+      "j.C",
+      "9 j.B",
+      "j.C",
       "IAD",
-      ")"
+      "(j.C",
+      ") j.2C"
     ],
     [
-      "One",
-      "jc",
-      "will"
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "(Delay) IAD j.C",
+      "j.2C",
+      "j.236A",
+      "66 5A",
+      "5B",
+      "6C",
+      "jc j.D",
+      "(Delay) j.236C",
+      "[66 5C",
+      "5D",
+      "(j.C)",
+      ") j.2C] OR [(66)5D",
+      "IAD delayj.B",
+      "j.C",
+      "(land) 6C",
+      "9 j.C",
+      "j.2C]"
     ],
     [
-      "IAD",
-      "Delay",
-      "jc",
-      "jump",
-      "IAD"
-    ],
-    [
-      "IAD",
-      "jc",
-      "IAD"
-    ],
-    [
-      "IAD",
-      "66",
-      ")",
-      "jc",
-      "jump",
-      "IAD",
-      "(",
-      ")"
-    ],
-    [
-      "jc",
-      "Bumper set"
-    ],
-    [
-      "Alternative",
-      "Bumper"
-    ],
-    [
-      "delay",
-      "delay",
-      "66",
-      "Bumper set"
-    ],
-    [
-      "delay",
-      "delay",
-      "jc",
-      "66",
-      "jc",
-      "(whiff)"
-    ],
-    [
-      "delay",
-      "delay",
-      "66",
-      "jc",
-      "delay",
-      "9jc"
-    ],
-    [
-      "66",
-      "jc",
-      "66",
-      "Bumper set"
-    ],
-    [
-      "TK",
-      "66",
-      "Bumper set"
-    ],
-    [
-      "tk",
-      "jc",
-      "Bumper set"
-    ],
-    [
-      "Only",
-      "works"
-    ],
-    [
-      "(",
-      ")"
-    ],
-    [
-      "(",
-      "66"
-    ],
-    [
-      "66",
-      "jc",
-      "(DL) IAD",
-      "jc",
-      "will"
-    ],
-    [
-      "IAD",
-      "(Delay)",
-      "jc",
-      "(buffered",
-      "9",
-      "IAD",
-      "(",
-      ")",
-      "to"
-    ],
-    [
+      "5A",
+      "5B",
+      "2B",
+      "6C",
       "delay IAD",
-      "66",
+      "j.C",
+      "j.2C",
+      "j.236A",
+      "665A",
+      "5B",
+      "6C",
       "jc",
-      "Delay",
-      "66",
+      "j.D",
+      "Delay j.236C",
+      "665C",
+      "5D",
       "jump",
-      "IAD",
-      "will"
+      "IAD (j.C",
+      ") j.2C"
     ],
     [
-      "Do",
-      "66",
-      "or"
-    ],
-    [
-      "The",
-      "and",
-      "to"
-    ],
-    [
-      "In",
-      "66",
-      "etc"
-    ],
-    [
-      "Anywhere but",
-      "66",
-      "sj",
-      "etc",
-      "IAD",
-      "pickup"
-    ],
-    [
-      "He",
-      "66",
-      "TK",
-      "etc"
-    ],
-    [
-      "Now",
-      "and"
-    ],
-    [
-      "IAD",
-      "clr"
-    ],
-    [
-      "Becomes",
-      "character",
-      "etc"
-    ],
-    [
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "IAD j.C",
+      "Delay j.2C",
+      "5A",
+      "5B",
+      "6C",
       "jc",
+      "j.D",
+      "j.22A",
+      "j.B",
+      "j.C",
+      "jump",
+      "j.B",
+      "j.C",
       "IAD",
-      "66"
+      "j.2C"
     ],
     [
-      "In",
-      "x2",
-      "etc"
+      "5B",
+      "2B",
+      "6C",
+      "IAD j.B",
+      "j.C",
+      "j.D",
+      "5B",
+      "2B",
+      "jc",
+      "j.B",
+      "j.C",
+      "IAD",
+      "j.C",
+      "j.2C"
     ],
     [
-      "There",
-      "for"
+      "5A",
+      "5B",
+      "2B",
+      "2C"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "3C"
+    ],
+    [
+      "5C",
+      "5D",
+      "j.B",
+      "j.C",
+      "IAD",
+      "j.C",
+      "j.2C",
+      "j.236A",
+      "66 (5A",
+      ") 5B",
+      "6C",
+      "jc",
+      "j.D",
+      "j.22A",
+      "j.B",
+      "j.C",
+      "jump",
+      "j.B",
+      "j.C",
+      "IAD",
+      "(j.C",
+      ") j.2C"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "j.623B",
+      "5A",
+      "5B",
+      "6C",
+      "jc",
+      "j.D",
+      "j.236C",
+      "5C",
+      "5D",
+      "j.D",
+      "j.236C",
+      "5C",
+      "6D",
+      "623B",
+      "Bumper set"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "6C",
+      "delay",
+      "j.22A",
+      "j.C",
+      "delay",
+      "j.623B",
+      "2B",
+      "623B",
+      "665C",
+      "5D",
+      "j.D",
+      "j.236C",
+      "5C",
+      "6D",
+      "623B",
+      "Bumper set"
+    ],
+    [
+      "5B",
+      "2B",
+      "6C",
+      "delay",
+      "j.22A",
+      "j.C",
+      "delay",
+      "j.623B",
+      "5B",
+      "2B",
+      "jc",
+      "j.C",
+      "j.22A",
+      "j.C",
+      "j.22A",
+      "j.2C",
+      "j.236B",
+      "5A",
+      "5C",
+      "6D",
+      "623B",
+      "662B",
+      "6C",
+      "jc",
+      "j.C",
+      "j.2C",
+      "j.236B (whiff)"
+    ],
+    [
+      "5B",
+      "2B",
+      "6C",
+      "j.22A",
+      "delay",
+      "j.C",
+      "delay",
+      "j.623B",
+      "2B",
+      "623B",
+      "662D",
+      "jc",
+      "j.D",
+      "delay j.236C",
+      "5C",
+      "5D",
+      "9jc j.236C",
+      "5C",
+      "6D",
+      "623B"
+    ],
+    [
+      "5A",
+      "5B",
+      "2B",
+      "2C",
+      "623B",
+      "66",
+      "2B",
+      "5B",
+      "6C",
+      "jc",
+      "j.D",
+      "j.22A",
+      "j.B",
+      "j.C",
+      "623B",
+      "66",
+      "5D",
+      "623B",
+      "2C Bumper set"
+    ],
+    [
+      "5C",
+      "5D",
+      "TK j.22A",
+      "j.C",
+      "j.22A",
+      "j.C",
+      "j.623B",
+      "2B",
+      "623B",
+      "665C",
+      "5D",
+      "j.D",
+      "j.236C",
+      "5C",
+      "6D",
+      "623B",
+      "Bumper set"
+    ],
+    [
+      "5C",
+      "5D",
+      "tkj.22A",
+      "j.C",
+      "j.22A",
+      "j.C",
+      "j.623B",
+      "5B",
+      "6C",
+      "jc",
+      "j.D",
+      "j.236C",
+      "5C",
+      "2D",
+      "623B",
+      "6D",
+      "623B",
+      "Bumper set"
     ]
   ],
   "blockstrings": [
@@ -1846,5 +2173,569 @@
       "Sometimes",
       "is"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "Beginner combos",
+      "notation": "(5A) \u003e 5B \u003e 2B \u003e 3C/2C",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 1308,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e j.D \u003e 5B \u003e 2B \u003e jc j.B \u003e j.C \u003e jc j.B \u003e (j.C \u003e) j.2C/j.623B",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2537,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e j.D \u003e j.236C \u003e 66 5C \u003e 5D \u003e jc B|j.B \u003e j.C \u003ej.623B",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2702,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e j.D \u003e j.236C \u003e 66 5C \u003e 5D \u003e IAD (j.C \u003e) j.2C",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2378,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e j.D \u003e j.236C \u003e 66 5C \u003e 2D \u003e jc j.B \u003e j.C \u003e jc j.B \u003e j.C \u003e j.2C/j.623B",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2883,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e jc j.D \u003e j.236C \u003e 66 5C \u003e 2D \u003e jc j.D \u003e j.236C \u003e 66 5C \u003e [6D]/[5D \u003e IAD (j.C \u003e) j.2C]",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2682,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e jc j.D \u003e j.22A \u003e j.B \u003e j.C \u003e 9 j.B \u003e j.C \u003e IAD (j.C \u003e) j.2C",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 2582,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e j.D \u003e j.236C \u003e 66 5B \u003e 2B \u003e jump back j.B \u003e j.C \u003e IAD j.C \u003e j.2C/j.623B",
+      "starter": "5A",
+      "position": "Cornered",
+      "damage": 2479,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "5C \u003e 5D \u003e jc j.B \u003e j.2C/j.C \u003e j.623B",
+      "starter": "5C",
+      "position": "Anywhere",
+      "damage": 2018,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "5C \u003e 5D \u003e jc j.B \u003e j.C \u003e IAD j.C \u003e [j.2C]/j.623B]",
+      "starter": "5C",
+      "position": "Anywhere",
+      "damage": 2591,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "5C \u003e 2C \u003e 623B",
+      "starter": "5C",
+      "position": "Anywhere",
+      "damage": 1829,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "5C \u003e 6A \u003e 5B \u003e 2B \u003e 3C",
+      "starter": "5C",
+      "position": "Anywhere",
+      "damage": 2075,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "(Air hit) 2B \u003e 5D \u003e jc j.B \u003e j.C \u003e jc j.B \u003e j.2C/j.C \u003e j.623B",
+      "starter": "AA",
+      "position": "Anywhere",
+      "damage": 2534,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "(Air hit) 2B \u003e j.A \u003e j.B \u003e j.C \u003e jc j.B \u003e j.2C/j.C \u003e j.623B",
+      "starter": "AA",
+      "position": "Anywhere",
+      "damage": 2077,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "5D \u003e jc j.B \u003e j.C \u003e jc j.B \u003e j.C \u003e IAD j.C \u003e j.2C",
+      "starter": "5D",
+      "position": "Anywhere",
+      "damage": 2218,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "2D \u003e jc j.D \u003e Delay j.236C \u003e 5C \u003e 5D/6D…",
+      "starter": "2D",
+      "position": "Anywhere",
+      "damage": 2560,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "2D \u003e jc (j.A \u003e) j.B \u003e j.C \u003e jc j.C \u003e j.2C/j.C \u003e j.623B",
+      "starter": "2D",
+      "position": "Anywhere",
+      "damage": 2443,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "6D \u003e 214D/623B",
+      "starter": "6D",
+      "position": "Anywhere",
+      "damage": 1275,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "j.D \u003e j.236C \u003e 5D \u003e jc j.B \u003e j.C \u003e IAD j.C \u003e j.2C",
+      "starter": "j.D",
+      "position": "Anywhere",
+      "damage": 2548,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "Guardpoint from any drive \u003e Drive explosion (Hit D again) \u003e (66) 5C route",
+      "starter": "Guardpoint from any drive",
+      "position": "Anywhere",
+      "damage": 1355,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "Grab (B+C) \u003e j.236B (whiff) \u003e 66 5C \u003e 5C routes",
+      "starter": "Grab (B+C",
+      "position": "Midscreen",
+      "damage": 1843,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "Grab (B+C) \u003e j.623C (Whiff) \u003e 2B \u003e 5D \u003e 9jc j.C…",
+      "starter": "Grab (B+C",
+      "position": "(Almost) Anywhere",
+      "damage": 2240,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "CH 3C \u003e 2B \u003e 2D \u003e jc j.B \u003e j.C \u003e j.D \u003e (Delay) j.236C \u003e 66 5C \u003e 5D \u003e 9jc j.B \u003e j.C \u003e jc j.B \u003e j.2C/j.C \u003e j.623B",
+      "starter": "3C",
+      "position": "Anywhere",
+      "damage": 3960,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e j.623B \u003e 5A \u003e 5B \u003e 2B \u003e jc j.B \u003e j.C (\u003e jc j.B \u003e j.C \u003e) j.623B",
+      "starter": "5A",
+      "position": "Corner",
+      "damage": 2360,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e j.D \u003e j.236C \u003e 5C \u003e 2D \u003e jc j.D \u003e (delay) j.236C \u003e 5C \u003e 5D \u003e 8/9jump (delay) j.236C \u003e 5C \u003e 6D \u003e 623B",
+      "starter": "5A",
+      "position": "Corner",
+      "damage": 3047,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "5B \u003e 2B \u003e 6C \u003e j.623B \u003e 5B \u003e 2B \u003e jc j.B \u003e j.C \u003e jc j.B \u003e j.C \u003e j.623B",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 2897,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "5C \u003e 5D \u003e jc j.D \u003e j.236C \u003e 5C \u003e 2D \u003e jc j.C \u003e j.623B",
+      "starter": "5C",
+      "position": "Corner",
+      "damage": 3348,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "notation": "Guardpoint from any drive \u003e Drive explosion (Hit D again) \u003e (66) 5C route",
+      "starter": "Guardpoint from any drive",
+      "position": "Corner/ Near corner/ Cornered",
+      "damage": 1355,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo list / Standing",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 2C (\u003e 623B)",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 1251,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo list / Standing",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 3C (\u003e 66 2A...)",
+      "starter": "5A",
+      "position": "Anywhere",
+      "damage": 1308,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo list / Standing",
+      "notation": "...66 2A \u003e 5B \u003e jc j.D \u003e j.236C \u003e 5C \u003e 5D \u003e (DL) IAD j.B \u003e j.C \u003e 6C \u003e jc j.C \u003e j.2C/j.623B",
+      "starter": "2A",
+      "position": "Fullscreen/Midscreen",
+      "damage": 2520,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo list / Standing",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e IAD j.C \u003e (Delay) j.2C \u003e 5A \u003e 5B \u003e 6C \u003e jc j.D \u003e j.22A (buffered during j.D) \u003e j.B \u003e j.C \u003e 9 j.B \u003e j.C \u003e IAD \u003e (j.C \u003e) j.2C",
+      "starter": "5A",
+      "position": "Fullscreen/Midscreen",
+      "damage": 2752,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo list / Standing",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e delay IAD \u003e j.C \u003e j.2C \u003e j.236A \u003e 665A \u003e 5B \u003e 6C \u003e jc \u003e j.D \u003e Delay j.236C \u003e 665C \u003e 5D \u003e jump \u003e IAD j.2C",
+      "starter": "5A",
+      "position": "Fullscreen/Midscreen",
+      "damage": 3106,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos",
+      "title": "Crouch confirm",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 3C/2C",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner combos",
+      "title": "Basic beginner combo",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e j.D \u003e 5B \u003e 2B \u003e jc j.B \u003e j.C \u003e jc j.B \u003e (j.C \u003e) j.2C/j.623B",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner combos",
+      "title": "j.D \u003e j.236C \u003e 66 5C Routing",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e j.D \u003e j.236C \u003e 66 5C \u003e 5D \u003e jc j.B \u003e j.C \u003e jc j.B \u003e (j.C) \u003e j.2C/j.623B",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "title": "Nailess BnB",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e IAD j.C \u003e (Delay) j.2C \u003e 5A \u003e 5B \u003e 6C \u003e jc j.D \u003e j.22A (buffered during j.D) \u003e j.B \u003e j.C \u003e 9 j.B \u003e j.C \u003e IAD \u003e (j.C \u003e) j.2C",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner combos / BnB's",
+      "title": "Poison Nail BnB",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e (Delay) IAD j.C \u003e j.2C \u003e j.236A \u003e 66 5A \u003e 5B \u003e 6C \u003e jc j.D \u003e \u003e (Delay) j.236C \u003e [66 5C \u003e 5D \u003e (j.C) \u003e) j.2C] OR [(66)5D \u003e IAD delayj.B \u003e j.C \u003e (land) 6C \u003e 9 j.C \u003e j.2C]",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core combos / Midscreen",
+      "title": "5A BnB",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e delay IAD \u003e j.C \u003e j.2C \u003e j.236A \u003e 665A \u003e 5B \u003e 6C \u003e jc \u003e j.D \u003e Delay j.236C \u003e 665C \u003e 5D \u003e jump \u003e IAD (j.C \u003e) j.2C",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core combos / Midscreen",
+      "title": "Nailess BnB",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e IAD j.C \u003e Delay j.2C \u003e 5A \u003e 5B \u003e 6C \u003e jc \u003e j.D \u003e j.22A \u003e j.B \u003e j.C \u003e jump \u003e j.B \u003e j.C \u003e IAD \u003e j.2C",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core combos / Midscreen",
+      "title": "5B Nailess BnB",
+      "notation": "5B \u003e 2B \u003e 6C \u003e IAD j.B \u003e j.C \u003e j.D \u003e 5B \u003e 2B \u003e jc \u003e j.B \u003e j.C \u003e IAD \u003e j.C \u003e j.2C",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core combos / Crouching",
+      "title": "Crouch combo",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 2C",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core combos / Crouching",
+      "title": "Crouch combo",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 3C",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core combos / Crouching",
+      "title": "5C combo",
+      "notation": "5C \u003e 5D \u003e j.B \u003e j.C \u003e IAD \u003e j.C \u003e j.2C \u003e j.236A \u003e 66 (5A \u003e) 5B \u003e 6C \u003e jc \u003e j.D \u003e j.22A \u003e j.B \u003e j.C \u003e jump \u003e j.B \u003e j.C \u003e IAD \u003e (j.C \u003e) j.2C",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo list / Standing",
+      "title": "5A basic BnB",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e j.623B \u003e 5A \u003e 5B \u003e 6C \u003e jc \u003e j.D \u003e j.236C \u003e 5C \u003e 5D \u003e j.D \u003e j.236C \u003e 5C \u003e 6D \u003e 623B \u003e Bumper set",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo list / Standing",
+      "title": "5A BnB",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e delay \u003e j.22A \u003e j.C \u003e delay \u003e j.623B \u003e 2B \u003e 623B \u003e 665C \u003e 5D \u003e j.D \u003e j.236C \u003e 5C \u003e 6D \u003e 623B \u003e Bumper set",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo list / Standing",
+      "title": "5B BnB",
+      "notation": "5B \u003e 2B \u003e 6C \u003e delay \u003e j.22A \u003e j.C \u003e delay \u003e j.623B \u003e 5B \u003e 2B \u003e jc \u003e j.C \u003e j.22A \u003e j.C \u003e j.22A \u003e j.2C \u003e j.236B \u003e 5A \u003e 5C \u003e 6D \u003e 623B \u003e 662B \u003e 6C \u003e jc \u003e j.C \u003e j.2C \u003e j.236B (whiff)",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo list / Standing",
+      "title": "5B 4 Seal combo",
+      "notation": "5B \u003e 2B \u003e 6C \u003e j.22A \u003e delay \u003e j.C \u003e delay \u003e j.623B \u003e 2B \u003e 623B \u003e 662D \u003e jc \u003e j.D \u003e delay j.236C \u003e 5C \u003e 5D \u003e 9jc j.236C \u003e 5C \u003e 6D \u003e 623B",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Seal",
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo list / Standing",
+      "title": "5A crouch BnB",
+      "notation": "5A \u003e 5B \u003e 2B \u003e 2C \u003e 623B \u003e 66 \u003e 2B \u003e 5B \u003e 6C \u003e jc \u003e j.D \u003e j.22A \u003e j.B \u003e j.C \u003e 623B \u003e 66 \u003e 5D \u003e 623B \u003e 2C Bumper set",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo list / Standing",
+      "title": "5C Combo 1",
+      "notation": "5C \u003e 5D \u003e TK j.22A \u003e j.C \u003e j.22A \u003e j.C \u003e j.623B \u003e 2B \u003e 623B \u003e 665C \u003e 5D \u003e j.D \u003e j.236C \u003e 5C \u003e \u003e 6D \u003e 623B \u003e Bumper set",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo list / Standing",
+      "title": "5C Combo 2",
+      "notation": "5C \u003e 5D \u003e tkj.22A \u003e j.C \u003e j.22A \u003e j.C \u003e j.623B \u003e 5B \u003e 6C \u003e jc \u003e j.D \u003e j.236C \u003e 5C \u003e 2D \u003e 623B \u003e 6D \u003e 623B \u003e Bumper set",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    }
   ]
 }

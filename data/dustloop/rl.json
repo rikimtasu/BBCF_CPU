@@ -1609,304 +1609,793 @@
   ],
   "combo_routes": [
     [
+      "2A",
+      "2A",
+      "3C",
+      "22A"
+    ],
+    [
+      "Airdash",
+      "j.B",
+      "j.C",
+      "6B",
+      "41236B",
       "delay",
-      "(1)",
-      "sj"
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
     ],
     [
-      "delay",
-      "sj"
+      "2A",
+      "6B",
+      "5A+B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
     ],
     [
-      "wait",
-      "sj"
-    ],
-    [
-      "Recipe",
-      "clr"
-    ],
-    [
+      "2A",
+      "5B",
+      "236C",
       "Rapid",
-      "66",
-      "sj"
-    ],
-    [
-      "content",
       "IAD",
-      "clr"
+      "j.C",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
     ],
     [
-      "A",
-      "sj"
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
     ],
     [
-      "jump",
-      "xN"
+      "22A",
+      "5B",
+      "2C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
     ],
     [
-      "It",
-      "follow-up"
+      "Meaty 22A",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
     ],
     [
-      "As",
-      "throw",
-      "jump"
+      "CH 3C",
+      "662C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
     ],
     [
-      "delay",
-      "delay",
-      "delay"
+      "CH 6B",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
     ],
     [
-      "empty jump",
-      "Vinumblockable"
+      "FC 6C",
+      "41236B",
+      "[5B",
+      "2C",
+      "6C",
+      "41236B]x2",
+      "3C",
+      "22A"
     ],
     [
-      "This",
-      "or"
+      "FC 41236B",
+      "5B",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
     ],
     [
-      "content",
-      "clr"
+      "Forward or backward throw",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
     ],
     [
-      "Because",
-      "becomes",
-      "this",
-      "(2)",
-      "doesn't",
-      "(2)",
-      "sj"
-    ],
-    [
-      "content=What",
-      "doesn't",
-      "TK",
-      "TK",
-      "or"
-    ],
-    [
-      "Depending",
-      "or",
-      "allows"
-    ],
-    [
-      "As",
-      "is"
-    ],
-    [
-      "With",
-      "to"
-    ],
-    [
-      "content=In",
+      "41236B",
       "Rapid",
-      "and OD",
-      "as",
-      "can"
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
     ],
     [
-      "content=Note",
-      "if"
-    ],
-    [
-      "Combos",
-      "for",
-      "(Gad",
-      "sj"
-    ],
-    [
-      "Rapid",
-      "IAD"
-    ],
-    [
+      "5B",
+      "3C",
       "ODc",
+      "2C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
+    ],
+    [
+      "5B",
+      "3C",
+      "ODc",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
       "EA"
     ],
     [
-      "TKj",
+      "2363214C",
+      "22A",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
+    ],
+    [
+      "CH 5B",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "2363214C",
+      "TKj.236C",
+      "6C",
+      "2363214C",
+      "236C",
+      "3C"
+    ],
+    [
+      "CH 5B",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "2363214C",
+      "TKj.236C",
+      "6C",
       "ODc",
-      "(2)",
+      "2363214C",
+      "5C(2)",
+      "6C",
       "EA"
     ],
     [
-      "(2)",
-      "TKj",
-      "IAD",
-      "safejump"
+      "Crouching hit 2A",
+      "5C(2)",
+      "6C",
+      "41236B",
+      "3C",
+      "22A *"
     ],
     [
+      "Crouching hit 2A",
+      "5C(2)",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "5A+B",
+      "TKj.236C",
+      "IAD",
+      "safejump j.B"
+    ],
+    [
+      "Crouching hit Airdash",
+      "j.B",
+      "j.C",
+      "5C(1)",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
+    ],
+    [
+      "Airhit 5A/2A",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
+    ],
+    [
+      "Airhit 5B",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
+    ],
+    [
+      "Airhit 2C",
       "jump forward",
-      "delay",
-      "d",
-      "d",
-      "d"
+      "delay j.[A]",
+      "j.B",
+      "dj.B",
+      "dj.C",
+      "dj.236C"
     ],
     [
+      "Airhit CH 2C",
       "forward jump",
-      "delay"
+      "delay j.[A](whiff)",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
     ],
     [
-      "HKD",
+      "Airhit 2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
+    ],
+    [
+      "Airhit CH 5B",
+      "662C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
+    ],
+    [
+      "Airhit CH 2C",
+      "22A/22B",
+      "665B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
+    ],
+    [
+      "Airhit CH j.B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A *"
+    ],
+    [
+      "Airhit CH j.C",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
+    ],
+    [
+      "Airhit CH 6B (All Heights)",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A *"
+    ],
+    [
+      "Low Airthrow",
+      "5C(2)",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
+    ],
+    [
+      "High Airthrow",
+      "j.C",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "22A"
+    ],
+    [
+      "2A",
+      "2A",
+      "3C",
+      "236C~214B"
+    ],
+    [
+      "Close 2A",
+      "5B",
+      "236C~214C",
+      "66C",
+      "41236B",
+      "3C"
+    ],
+    [
+      "Close 2A",
+      "5B",
+      "236C~214C",
+      "66C",
+      "41236B",
+      "665B",
+      "2C",
+      "sj",
+      "j.B",
+      "j.C",
+      "j.236C~j.214B"
+    ],
+    [
+      "5B",
+      "2C",
+      "236C~214C",
+      "66C",
+      "41236B",
+      "3C",
+      "2363214C",
       "empty jump",
+      "236D",
+      "2363214C",
+      "2A",
       "Vinumblockable"
     ],
     [
+      "CH 5B",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "HKD214A",
+      "663C",
+      "2363214C",
+      "empty jump",
+      "236D",
+      "2363214C",
+      "2C",
+      "Vinumblockable"
+    ],
+    [
+      "5B+C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "3C",
+      "HKD214A",
+      "663C",
+      "2363214C",
+      "empty jump",
+      "236D",
+      "2363214C",
+      "2C",
+      "Vinumblockable"
+    ],
+    [
+      "Airdash",
+      "j.B",
+      "j.C",
+      "6B",
+      "41236B",
+      "2C",
+      "6C",
       "ODc",
+      "662C",
       "neutral jump",
-      "delay ~OD",
-      "OD",
+      "j.B",
+      "j.C",
+      "j.236C delay ~OD214A",
+      "OD236D",
       "66",
-      "Vinumblockable"
+      "2363214C",
+      "2A",
+      "Vinumblockable *"
     ],
     [
+      "2A",
+      "5B",
+      "3C",
       "ODc",
+      "2C",
+      "236C~214C",
+      "j.D",
+      "j.B",
+      "2C",
       "neutral jump",
+      "j.B",
+      "j.C",
+      "j.236C",
       "delay",
-      "OD",
+      "~ODj.214A",
+      "236D",
       "66",
-      "Vinumblockable"
+      "2363214C",
+      "2A",
+      "Vinumblockable *"
     ],
     [
+      "2A",
+      "5B",
       "ODc",
+      "665B",
+      "6B",
+      "236C~214C",
+      "j.D",
+      "j.B",
+      "2C",
       "neutral jump",
-      "delay~OD",
+      "j.B",
+      "j.C",
+      "j.236C",
+      "delay~OD j.214A",
+      "236D",
       "66",
+      "2363214C",
+      "2A",
       "Vinumblockable"
     ],
     [
+      "Standing or Crouching CH 2C",
+      "236236D",
+      "66A",
+      "662C",
+      "j.C",
+      "2C",
       "crossover",
-      "delay",
-      "sj"
+      "delay j.C",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "sj",
+      "j.B",
+      "j.C",
+      "j.236C~j.214B"
     ],
     [
-      "HKD",
-      "66IAD"
+      "Standing or Crouching CH 5C(1)",
+      "236236D",
+      "66A",
+      "662C",
+      "j.C",
+      "2C",
+      "crossover",
+      "delay j.C",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "sj",
+      "j.B",
+      "j.C",
+      "j.236C~j.214B"
     ],
     [
-      "HKD",
+      "2A",
+      "5B",
+      "6D",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "sj",
+      "j.B",
+      "j.C",
+      "j.236C~j.214B"
+    ],
+    [
+      "2A",
+      "3C",
+      "HKD214A",
       "66IAD",
-      "sj"
+      "j.C",
+      "2C",
+      "6C",
+      "41236B",
+      "3C"
     ],
     [
-      "jump",
-      "falling",
-      "sj"
+      "2A",
+      "3C",
+      "HKD214A",
+      "66IAD",
+      "j.C",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "sj",
+      "j.B",
+      "j.C",
+      "j.236C~j.214B"
     ],
     [
-      "(1)",
-      "sj"
+      "2B",
+      "2C",
+      "jump+6D",
+      "falling j.C",
+      "6B",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "sj",
+      "j.B",
+      "j.C",
+      "j.236C~j.214B"
     ],
     [
-      "jump",
-      "(1)",
-      "sj"
+      "6A",
+      "6D",
+      "665C(1)",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "sj",
+      "j.B",
+      "j.C",
+      "j.236C~j.214B"
     ],
     [
-      "jump",
-      "sj"
+      "3C",
+      "6D",
+      "662C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "sj",
+      "j.B",
+      "j.C",
+      "j.236C~j.214B"
     ],
     [
-      "(2)",
-      "(3rd hit)",
-      "( Hits)",
-      "sj"
+      "2B",
+      "2C",
+      "jump+6D",
+      "j.C",
+      "5C(1)",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "sj",
+      "j.B",
+      "j.C",
+      "j.236C~j.214B"
     ],
     [
+      "2B",
+      "2C",
+      "jump+6D",
+      "j.C",
+      "2C",
+      "6D",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "sj",
+      "j.B",
+      "j.C",
+      "j.236C~j.214B"
+    ],
+    [
+      "Airhit CH2C",
+      "214C(2)",
+      "66A",
+      "22A",
+      "214C(3rd hit)",
+      "(22A Hits)",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "sj",
+      "j.B",
+      "j.C",
+      "j.236C~j.214B"
+    ],
+    [
+      "CH4D",
+      "662C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "sj.B",
+      "j.C",
+      "j.236C~j.214B"
+    ],
+    [
+      "214A",
+      "22C"
+    ],
+    [
+      "214B",
+      "665B",
+      "2C",
+      "214A",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "sj",
+      "j.B",
+      "j.C",
+      "j.236C~j.214B"
+    ],
+    [
+      "214C(3)",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "sj",
+      "j.B",
+      "j.C",
+      "j.236C~j.214B"
+    ],
+    [
+      "Close 236D",
       "44",
-      "sj"
-    ],
-    [
-      "OD",
-      "OD",
-      "sj"
-    ],
-    [
-      "Guardcrush",
-      "(2)",
-      "sj"
-    ],
-    [
-      "jump over",
-      "delay"
-    ],
-    [
-      "Rapid",
-      "sj"
-    ],
-    [
-      "ODc",
-      "d"
-    ],
-    [
-      "ODc",
-      "sj"
-    ],
-    [
-      "TK",
-      "TKj"
-    ],
-    [
-      "delay",
-      "TK ]x2"
-    ],
-    [
-      "TK",
-      "TK"
-    ],
-    [
-      "Last Frame",
-      "TK"
-    ],
-    [
-      "Rapid",
-      "TK"
-    ],
-    [
-      "Rapid",
-      "TK",
-      "TK"
-    ],
-    [
-      "TK",
-      "(2)"
-    ],
-    [
-      "(1)",
-      "TK",
-      "(2)"
-    ],
-    [
-      "jump",
-      "TK"
-    ],
-    [
+      "22A",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
       "sj",
-      "delay",
-      "66 cross-under",
-      "whiff",
-      "66",
-      "slight"
+      "j.B",
+      "j.C",
+      "j.236C~j.214B"
     ],
     [
-      "TK",
+      "Far 236D",
+      "66C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
       "sj",
-      "delay",
-      "66 cross-under",
-      "(whiff)",
-      "66",
-      "slight delay"
+      "j.B",
+      "j.C",
+      "j.236C~j.214B"
     ],
     [
-      "66 cross-under",
-      "(whiff)",
-      "66",
-      "slight delay"
-    ],
-    [
-      "HKD",
-      "66IAD",
-      "(2)"
+      "j.214B",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "6C",
+      "41236B",
+      "5B",
+      "2C",
+      "sj",
+      "j.B",
+      "j.C",
+      "j.236C~j.214B"
     ]
   ],
   "blockstrings": [
@@ -1950,5 +2439,1993 @@
       "Throwing",
       "Unlike"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "2A \u003e 2A \u003e 3C \u003e 22A",
+      "starter": "2A",
+      "damage": 712,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Airdash \u003e j.B \u003e j.C \u003e 6B \u003e 41236B \u003e delay \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "Airdash",
+      "damage": 2285,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "2A \u003e 6B \u003e 5A+B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "2A",
+      "damage": 1887,
+      "meter_used": 19,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "2A \u003e 5B \u003e 236C \u003e Rapid \u003e IAD \u003e j.C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "2A",
+      "damage": 2414,
+      "meter_used": 41,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "6C",
+      "damage": 2671,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "22A \u003e 5B \u003e 2C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "22A",
+      "damage": 3029,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Meaty 22A \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C\u003e 22A",
+      "starter": "22A",
+      "damage": 3167,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "CH 3C \u003e 662C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "3C",
+      "damage": 2626,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "CH 6B \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "6B",
+      "damage": 2411,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "FC 6C \u003e 41236B \u003e [5B \u003e 2C \u003e 6C \u003e 41236B]x2 \u003e 3C \u003e 22A",
+      "starter": "6C",
+      "damage": 3184,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "FC 41236B \u003e 5B \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "41236B",
+      "damage": 2850,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Forward or backward throw \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "Throw",
+      "damage": 2556,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "41236B \u003e Rapid \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "41236B",
+      "damage": 2633,
+      "meter_used": 40,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "5B \u003e 3C \u003e ODc \u003e 2C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "5B",
+      "damage": 2633,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "5B \u003e 3C \u003e ODc \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e EA",
+      "starter": "5B",
+      "damage": 2874,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "2363214C \u003e 22A \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "2363214C",
+      "damage": 2135,
+      "meter_used": 43,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "CH 5B \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 2363214C \u003e TKj.236C \u003e 6C \u003e 2363214C \u003e 236C \u003e 3C",
+      "starter": "5B",
+      "damage": 3524,
+      "meter_used": 99,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "CH 5B \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 2363214C \u003e TKj.236C \u003e 6C \u003e ODc \u003e 2363214C \u003e 5C(2) \u003e 6C \u003e EA",
+      "starter": "5B",
+      "damage": 4310,
+      "meter_used": 99,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Crouching hit 2A \u003e 5C(2) \u003e 6C \u003e 41236B \u003e 3C \u003e 22A *",
+      "starter": "2A",
+      "damage": 1811,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Crouching hit 2A \u003e 5C(2) \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 5A+B \u003e TKj.236C \u003e IAD \u003e safejump j.B",
+      "starter": "2A",
+      "damage": 2501,
+      "meter_used": 10,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Crouching hit Airdash \u003e j.B \u003e j.C \u003e 5C(1) \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "Crouching hit Airdash",
+      "damage": 2440,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Airhit 5A/2A \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "5A",
+      "damage": 1791,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Airhit 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "5B",
+      "damage": 2927,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Airhit 2C \u003e jump forward \u003e delay j.[A] \u003e j.B \u003e dj.B \u003e dj.C \u003e dj.236C",
+      "starter": "2C",
+      "damage": 1903,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Airhit CH 2C \u003e forward jump \u003e delay j.[A](whiff) \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "2C",
+      "damage": 2494,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Airhit 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "2C",
+      "damage": 2720,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Airhit CH 5B \u003e 662C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "5B",
+      "damage": 2987,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Airhit CH 2C \u003e 22A/22B \u003e 665B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "2C",
+      "damage": 2719,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Airhit CH j.B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A *",
+      "starter": "j.B",
+      "damage": 2030,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Airhit CH j.C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "j.C",
+      "damage": 2738,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Airhit CH 6B (All Heights) \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A *",
+      "starter": "6B",
+      "damage": 2335,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "Low Airthrow \u003e 5C(2) \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "Throw",
+      "damage": 2574,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, without Ignis available",
+      "notation": "High Airthrow \u003e j.C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "Throw",
+      "damage": 2567,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, Ignis not summoned",
+      "notation": "2A \u003e 2A \u003e 3C \u003e 236C~214B",
+      "starter": "2A",
+      "position": "Anywhere",
+      "damage": 1402,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, Ignis not summoned",
+      "notation": "Close 2A \u003e 5B \u003e 236C~214C \u003e 66C \u003e 41236B \u003e 3C",
+      "starter": "2A",
+      "position": "Anywhere",
+      "damage": 2139,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, Ignis not summoned",
+      "notation": "Close 2A \u003e 5B \u003e 236C~214C \u003e 66C \u003e 41236B \u003e 665B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "2A",
+      "position": "Anywhere",
+      "damage": 2788,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, Ignis not summoned",
+      "notation": "5B \u003e 2C \u003e 236C~214C \u003e 66C \u003e 41236B \u003e 3C \u003e 2363214C \u003e empty jump \u003e 236D \u003e 2363214C \u003e 2A \u003e Vinumblockable",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 3493,
+      "meter_used": 97,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, Ignis not summoned",
+      "notation": "CH 5B \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e HKD214A \u003e 663C \u003e 2363214C \u003e empty jump \u003e 236D \u003e 2363214C \u003e 2C \u003e Vinumblockable",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 3655,
+      "meter_used": 99,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, Ignis not summoned",
+      "notation": "5B+C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e HKD214A \u003e 663C \u003e 2363214C \u003e empty jump \u003e 236D \u003e 2363214C \u003e 2C \u003e Vinumblockable",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 3267,
+      "meter_used": 99,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, Ignis not summoned",
+      "notation": "Airdash \u003e j.B \u003e j.C \u003e 6B \u003e 41236B \u003e 2C \u003e 6C \u003e ODc \u003e 662C \u003e neutral jump \u003e j.B \u003e j.C \u003e j.236C delay ~OD214A \u003e OD236D \u003e 66 \u003e 2363214C \u003e 2A \u003e Vinumblockable *",
+      "starter": "Airdash",
+      "position": "Anywhere",
+      "damage": 3009,
+      "meter_used": 31,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, Ignis not summoned",
+      "notation": "2A \u003e 5B \u003e 3C \u003e ODc \u003e 2C \u003e 236C~214C \u003e j.D \u003e j.B \u003e 2C \u003e neutral jump \u003e j.B \u003e j.C \u003e j.236C\u003e delay \u003e ~ODj.214A \u003e 236D \u003e 66 \u003e 2363214C \u003e 2A \u003e Vinumblockable *",
+      "starter": "2A",
+      "position": "Anywhere",
+      "damage": 2878,
+      "meter_used": 32,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, Ignis not summoned",
+      "notation": "2A \u003e 5B \u003e ODc \u003e 665B \u003e 6B \u003e 236C~214C \u003e j.D \u003e j.B \u003e 2C \u003e neutral jump \u003e j.B \u003e j.C \u003e j.236C \u003e delay~OD j.214A \u003e 236D \u003e 66 \u003e 2363214C \u003e 2A \u003e Vinumblockable",
+      "starter": "2A",
+      "position": "Anywhere",
+      "damage": 2979,
+      "meter_used": 24,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, Ignis not summoned",
+      "notation": "Standing or Crouching CH 2C \u003e 236236D \u003e 66A \u003e 662C \u003e j.C \u003e 2C \u003e crossover \u003e delay j.C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "2C",
+      "position": "Anywhere",
+      "damage": 4752,
+      "meter_used": 30,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, Ignis not summoned",
+      "notation": "Standing or Crouching CH 5C(1) \u003e 236236D \u003e 66A \u003e 662C \u003e j.C \u003e 2C \u003e crossover \u003e delay j.C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "5C",
+      "position": "Anywhere",
+      "damage": 5009,
+      "meter_used": 29,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "2A \u003e 5B \u003e 6D \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "2A",
+      "damage": 2715,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "2A \u003e 3C \u003e HKD214A \u003e 66IAD \u003e j.C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C",
+      "starter": "2A",
+      "damage": 2232,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "2A \u003e 3C \u003e HKD214A \u003e 66IAD \u003e j.C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "2A",
+      "damage": 2847,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "2B \u003e 2C \u003e jump+6D \u003e falling j.C \u003e 6B \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "2B",
+      "damage": 2975,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "6A \u003e 6D \u003e 665C(1) \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "6A",
+      "damage": 3171,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "3C \u003e 6D \u003e 662C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "3C",
+      "damage": 2905,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "2B \u003e 2C \u003e jump+6D \u003e j.C \u003e 5C(1) \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "2B",
+      "damage": 3054,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "2B \u003e 2C \u003e jump+6D \u003e j.C \u003e 2C \u003e 6D \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "2B",
+      "damage": 3032,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "Airhit CH2C \u003e 214C(2) \u003e 66A \u003e 22A \u003e 214C(3rd hit) \u003e (22A Hits) \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "Airhit CH2C",
+      "damage": 4221,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "CH4D \u003e 662C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "CH4D",
+      "damage": 3167,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "214A \u003e 22C",
+      "starter": "214A",
+      "damage": 1453,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "214B \u003e 665B \u003e 2C \u003e 214A \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "214B",
+      "damage": 4076,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "214C(3) \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "214C",
+      "damage": 3985,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "Close 236D \u003e 44 \u003e 22A \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "236D",
+      "damage": 2903,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "Far 236D \u003e 66C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "236D",
+      "damage": 2837,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "j.214B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "j.214B",
+      "damage": 3051,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "CH 214A \u003e 665C(1) \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "214A",
+      "damage": 3675,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "CH 214A \u003e 662B \u003e 6D \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "214A",
+      "damage": 3344,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "FC 214B \u003e 665B \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "214B",
+      "damage": 3924,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "OD \u003e OD214A \u003e OD214C \u003e 662C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "OD",
+      "damage": 4001,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "Quick CT Guardcrush \u003e 6D \u003e 66C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "Quick CT Guardcrush",
+      "damage": 2572,
+      "meter_used": 17,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "Quick CT \u003e Guardcrush \u003e 6D \u003e 665C(2) \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "Quick CT",
+      "damage": 2635,
+      "meter_used": 17,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "236236D \u003e 66A \u003e 662C \u003e j.C \u003e 2C \u003e jump over \u003e delay \u003e j.C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e j.C \u003e j.236C~j.214B",
+      "starter": "236236D",
+      "damage": 3992,
+      "meter_used": 37,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen, with Ignis",
+      "notation": "632146D \u003e Rapid \u003e 665B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j,236C~j.214B",
+      "starter": "632146D",
+      "damage": 4515,
+      "meter_used": 93,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "2A \u003e 2A \u003e 3C \u003e 2363214C \u003e 5D \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "2A",
+      "damage": 2209,
+      "meter_used": 37,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "2A \u003e 5B \u003e 2363214C \u003e 5D \u003e 22A \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "2A",
+      "damage": 2793,
+      "meter_used": 34,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "2A \u003e 5B \u003e 6D \u003e 6C \u003e ODc \u003e 236C~214C \u003e 5D \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e j.B \u003e dj.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "2A",
+      "damage": 2813,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "2B \u003e 5B \u003e 6D \u003e 6C \u003e 2363214C \u003e 5D \u003e 22A \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "2B",
+      "damage": 2895,
+      "meter_used": 32,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "Throw \u003e 2363214C \u003e 5D \u003e 22A \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "Throw",
+      "damage": 3042,
+      "meter_used": 31,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "Low j.B+C \u003e j.D \u003e 2C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "j.B",
+      "damage": 3072,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "Full Jump \u003e j.B+C \u003e j.D \u003e j.B \u003e 2C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "Full Jump",
+      "damage": 3019,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "Double jump \u003e j.B+C \u003e j.D \u003e j.C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "Double jump",
+      "damage": 3112,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "236D \u003e 6C \u003e ODc \u003e 236C~214C \u003e 5D \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "236D",
+      "damage": 2905,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "CH 3C \u003e 5D \u003e 662C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "3C",
+      "damage": 3088,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "Air Hit CH 2C \u003e 5D \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "AA",
+      "damage": 3490,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "Air Hit CH 5B \u003e 5D \u003e 665B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "AA",
+      "damage": 3561,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "Air Hit CH 5C(2) \u003e 5D \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "AA",
+      "damage": 3610,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "Rising Air Hit CH j.C \u003e j.D \u003e j.B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "AA",
+      "damage": 3009,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "Air Hit CH j.B \u003e j.D \u003e j.A(1) \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "AA",
+      "damage": 2652,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "Fatal 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 5D \u003e 5A \u003e 2C \u003e 6C \u003e 41236B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e TKj.236C~j.214B",
+      "starter": "6C",
+      "damage": 3361,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen Ignis Regen",
+      "notation": "Charged CT guardcrush (close) \u003e 5D \u003e 5B+C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "Charged CT guardcrush (close",
+      "damage": 2693,
+      "meter_used": 16,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "2A \u003e 2A \u003e 6B \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "2A",
+      "damage": 1992,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "2B \u003e 6B \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 6B \u003e TKj.236C \u003e 3C \u003e 22A",
+      "starter": "2B",
+      "damage": 2561,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "airdash \u003e j.B \u003e j.C \u003e 6B \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "airdash",
+      "damage": 2446,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "6C \u003e 41236B \u003e 5B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "6C",
+      "damage": 3070,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "22A \u003e 5B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "22A",
+      "damage": 3250,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "5B+C \u003e 41236B \u003e 5B \u003e [2C \u003e TKj.236C]x2 \u003e 3C \u003e 22A",
+      "starter": "5B",
+      "damage": 2676,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "Quick CT Guardcrush \u003e 5B+C \u003e 41236B \u003e 5B \u003e [2C \u003e delay \u003e TK j.236C]x2 \u003e 3C \u003e 22A",
+      "starter": "Quick CT Guardcrush",
+      "damage": 2439,
+      "meter_used": 19,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "CH5B \u003e 6C \u003e 41236B \u003e 5B \u003e [2C \u003e delay \u003e TK j.236C]x2 \u003e 3C \u003e 22A",
+      "starter": "CH5B",
+      "damage": 2971,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "CH3C \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 6B \u003e TK j.236C \u003e 3C \u003e 22A",
+      "starter": "CH3C",
+      "damage": 2739,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "Grounded CH2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "Grounded CH2C",
+      "damage": 2959,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "Air Hit CH 2C \u003e 22A \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "AA",
+      "damage": 3090,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "FC6C \u003e 41236B \u003e 665B \u003e 2C \u003e Last Frame 236C \u003e 665B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "FC6C",
+      "damage": 3639,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "Standing FC 41236B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "41236B",
+      "damage": 3575,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "Crouching FC 41236B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 6B \u003e TK j.236C \u003e 3C \u003e 22A",
+      "starter": "41236B",
+      "damage": 3374,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "2A \u003e 5B \u003e 236C \u003e Rapid \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "2A",
+      "damage": 2530,
+      "meter_used": 40,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "5B \u003e 2C \u003e 236C \u003e Rapid \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C \u003e 22A",
+      "starter": "5B",
+      "damage": 3349,
+      "meter_used": 36,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner without Ignis available",
+      "notation": "41236B \u003e Rapid \u003e 66B \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 6B \u003e TK j.236C \u003e 663C \u003e 22A",
+      "starter": "41236B",
+      "damage": 2924,
+      "meter_used": 39,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "6C \u003e 41236B \u003e 5B \u003e 2C \u003e j.C \u003e j.236C~j.214A \u003e airdash j.B \u003e j.C \u003e j.236C \u003e 4D \u003e 6A",
+      "starter": "6C",
+      "damage": 3348,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "5B \u003e 2C \u003e 236C~214A \u003e 665B \u003e 214A \u003e 662C \u003e TK j.236C \u003e 2C \u003e TK j.236C \u003e 3C",
+      "starter": "5B",
+      "damage": 3342,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "5B \u003e 2C \u003e 236C~214A \u003e 665B \u003e 214A \u003e 662C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "5B",
+      "damage": 3950,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "5B \u003e 2C \u003e 236C~214A \u003e 665B \u003e [2C \u003e delay \u003e TK j.236C]x2 \u003e 3C",
+      "starter": "5B",
+      "damage": 3116,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "5B \u003e 2C \u003e 236C~214A \u003e 665B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "5B",
+      "damage": 3799,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "2A \u003e 5B \u003e 236C~214A \u003e [2C \u003e TK j.236C]x2 \u003e 3C",
+      "starter": "2A",
+      "damage": 2381,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "2A \u003e 5B \u003e 236C~214A \u003e 662C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "2A",
+      "damage": 3070,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "2A \u003e 5B \u003e 236C~214A \u003e 665B \u003e 2C \u003e TK j.236C~j.214B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "2A",
+      "damage": 3454,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "5B \u003e 2C \u003e 236C~214A \u003e 662C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C",
+      "starter": "5B",
+      "damage": 3450,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "5B \u003e 2C \u003e 236C~214A \u003e 662C \u003e TK j.236C \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "5B",
+      "damage": 3825,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "6A \u003e 236C~214A \u003e 2C \u003e TK j.236C \u003e 2C \u003e 41236B \u003e 3C",
+      "starter": "6A",
+      "damage": 2996,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "6A \u003e 236C~214A \u003e 2C \u003e TK j.236C \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "6A",
+      "damage": 3563,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "airdash \u003e j.B \u003e j.C \u003e 6B \u003e 236C~214B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C",
+      "starter": "airdash",
+      "damage": 2868,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "airdash \u003e j.B \u003e j.C \u003e 6B \u003e 236C~214B \u003e 5B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "airdash",
+      "damage": 3352,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "6C \u003e 236C~214B \u003e 5B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C",
+      "starter": "6C",
+      "damage": 3866,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "6C \u003e 236C~214B \u003e 5B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "6C",
+      "damage": 4179,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "5B+C \u003e 236C~214A \u003e 662C \u003e TK j.236C \u003e 2C \u003e 41236B \u003e 3C",
+      "starter": "5B",
+      "damage": 2901,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "5B+C \u003e 236C~214A \u003e 2C \u003e TK j.236C \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "5B",
+      "damage": 3265,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "4B+C \u003e 236C~214B \u003e 665B \u003e [2C \u003e delay \u003e TK j.236C]x2 \u003e 663C",
+      "starter": "4B",
+      "damage": 3090,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "4B+C \u003e 236C~214B \u003e 665B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "4B",
+      "damage": 3574,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "22A \u003e 5B \u003e 2C \u003e 236C~214B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 41236B \u003e 3C",
+      "starter": "22A",
+      "damage": 4022,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "22A \u003e 5B \u003e 2C \u003e 236C~214B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "22A",
+      "damage": 4561,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "TK j.236C \u003e 5B \u003e 2C \u003e 236C \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "j.236C",
+      "damage": 4039,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "5B \u003e 5C(1) \u003e 6C \u003e 236C~214B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C",
+      "starter": "5B",
+      "damage": 3578,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "5B \u003e 5C(1) \u003e 6C \u003e 236C~214B \u003e 5B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "5B",
+      "damage": 4202,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "CH 5B \u003e 6C \u003e 236C~214B \u003e 66B \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C",
+      "starter": "5B",
+      "damage": 3857,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "CH 5B \u003e 6C \u003e 236C~214B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C",
+      "starter": "5B",
+      "damage": 3608,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "CH 5B \u003e 6C \u003e 236C~214B \u003e 5B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "5B",
+      "damage": 4288,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "CH 3C \u003e 5B \u003e 2C \u003e 236C~214B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 41236B \u003e 3C",
+      "starter": "3C",
+      "damage": 3312,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "CH 3C \u003e 22A \u003e 5B \u003e 2C \u003e 236C~214B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "3C",
+      "damage": 3776,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "Airhit CH 2C \u003e jump \u003e j.236C~j.214B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 3C",
+      "starter": "2C",
+      "damage": 3826,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "Airhit CH 2C \u003e jump \u003e j.236C~j.214B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 236C \u003e 4D \u003e 6A",
+      "starter": "2C",
+      "damage": 4431,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "FC 41236B \u003e 2C \u003e 6C \u003e 236C~214B \u003e 5B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C",
+      "starter": "41236B",
+      "damage": 4084,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "FC 41236B \u003e 2C \u003e 6C \u003e 236C~214B \u003e 5B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "41236B",
+      "damage": 4338,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "2A \u003e 5B \u003e 236C~214A \u003e 665B \u003e 2C \u003e sj \u003e delay \u003e j.B \u003e j.C \u003e j.236C \u003e 4D \u003e 66 cross-under \u003e 5A whiff \u003e 236C \u003e 4D \u003e 236D \u003e 66 \u003e 2363214C \u003e slight delay 2A",
+      "starter": "2A",
+      "damage": 3259,
+      "meter_used": 29,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "5B \u003e 2C \u003e 236C~214A \u003e 662C \u003e TK j.236C \u003e 5B \u003e 2C \u003e sj \u003e delay \u003e j.C \u003e j.236C \u003e 4D \u003e 66 cross-under \u003e 5A(whiff) \u003e 236C \u003e 4D \u003e 236D \u003e 66 \u003e 2363214C \u003e slight delay \u003e 2A",
+      "starter": "5B",
+      "damage": 4119,
+      "meter_used": 23,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner, Ignis not summoned",
+      "notation": "2A \u003e 3C \u003e 236C~214C \u003e 66C \u003e 214A \u003e 662C \u003e j.C \u003e j.236C \u003e 4D \u003e 66 cross-under \u003e 5A(whiff) \u003e 236C \u003e 4D \u003e 236D \u003e 66 \u003e 2363214C \u003e slight delay \u003e 2A",
+      "starter": "2A",
+      "damage": 3018,
+      "meter_used": 31,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "2A \u003e 5B \u003e 6D \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e j.C \u003e j.236C~j.214A \u003e airdash \u003e j.B \u003e j.C \u003e j.236C \u003e 4D \u003e 6A",
+      "starter": "2A",
+      "damage": 2729,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "2A \u003e 3C \u003e HKD214A \u003e 66IAD \u003e j.C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "2A",
+      "damage": 2577,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "2A \u003e 5B \u003e 236C \u003e 4D \u003e TK j.236C \u003e 2C \u003e 41236B \u003e 3C",
+      "starter": "2A",
+      "damage": 2485,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "2A \u003e 5B \u003e 236C \u003e 4D \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "2A",
+      "damage": 3168,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "214A \u003e 662C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C",
+      "starter": "214A",
+      "damage": 3081,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "214A \u003e 662C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "214A",
+      "damage": 3679,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "214A \u003e 665B \u003e 236C \u003e 4D \u003e 662C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 4D \u003e 6A",
+      "starter": "214A",
+      "damage": 4022,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "214B \u003e 66B \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C",
+      "starter": "214B",
+      "damage": 3204,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "214B \u003e 66B \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 236C \u003e 4D \u003e 66A",
+      "starter": "214B",
+      "damage": 3795,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "214C \u003e 6A \u003e 22A \u003e 5B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C",
+      "starter": "214C",
+      "damage": 4098,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "214C \u003e 6A \u003e 22A \u003e 5B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "214C",
+      "damage": 4453,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "214C \u003e 6A \u003e 22A \u003e 5B \u003e 2C \u003e 236C~214B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 41236B \u003e 665B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "214C",
+      "damage": 5120,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "214C \u003e Empty jump \u003e 6C \u003e 236C~214B \u003e 665B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "214C",
+      "damage": 4763,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "236D \u003e 6B \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 3C",
+      "starter": "236D",
+      "damage": 2501,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "236D \u003e 22A \u003e 5B \u003e 2C \u003e 236C~214B \u003e 2C \u003e TK j.236C \u003e 3C",
+      "starter": "236D",
+      "damage": 2867,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "236D \u003e 22A \u003e 5B \u003e 2C \u003e 236C~214B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 665B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "236D",
+      "damage": 3364,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "214D hits \u003e 2B \u003e 2C \u003e 236C~214B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "214D",
+      "damage": 3854,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "214D hits\u003e2B\u003e2C\u003e236C~214A\u003e2C\u003eTK j.236C\u003e2C\u003e6C\u003e41236B\u003e5B\u003e5C(2)\u003e4D\u003e6A",
+      "starter": "214D",
+      "damage": 3405,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "2B \u003e 214D hits \u003e 2C \u003e 236C~214B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "2B",
+      "damage": 3578,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "2B \u003e 214D hits \u003e 2C \u003e 236C~214A \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "2B",
+      "damage": 3213,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "214D+2B \u003e 2C \u003e 236C~214A \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "214D",
+      "damage": 3405,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "j.214B \u003e 5B \u003e 2C \u003e 236C~214B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C(2) \u003e 4D \u003e 6A",
+      "starter": "j.214B",
+      "damage": 3849,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "632146D \u003e Rapid \u003e jump \u003e j.236C~j.214B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 236C \u003e 4D \u003e 6A",
+      "starter": "632146D",
+      "damage": 5334,
+      "meter_used": 92,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner with Ignis",
+      "notation": "5B \u003e 632146D \u003e Rapid \u003e jump \u003e j.236C~j.214B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 236C \u003e 4D \u003e 6A",
+      "starter": "5B",
+      "damage": 5958,
+      "meter_used": 91,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "2A \u003e 5B \u003e 236C \u003e Rapid \u003e 5D \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "2A",
+      "damage": 3147,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "2A \u003e 6B \u003e 4D \u003e 66 cross-under \u003e 5C(1) \u003e jump back+4D \u003e 5D \u003e 6B \u003e TK j.236C \u003e 2C \u003e 41236B \u003e 5B \u003e 2C \u003e jump \u003e slight delay \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "2A",
+      "damage": 2589,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "2B \u003e 6B \u003e 4D \u003e 66 cross-under \u003e 5C(1) \u003e jump back+4D \u003e 5D \u003e 6B \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e jump \u003e slight delay \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "2B",
+      "damage": 2801,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "5B+C \u003e 4D \u003e 66 cross-under \u003e 5C(1) \u003e jump back+4D \u003e 5D \u003e 6B \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e jump \u003e slight delay \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "5B",
+      "damage": 3019,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "2A \u003e 6B \u003e 4D \u003e 66 under and hold [66] \u003e 4+B to get 6B out of the corner \u003e 4D~jump forward \u003e 5D \u003e 6B \u003e TK j.236C \u003e 2C \u003e 41236B \u003e 5B \u003e 2C \u003e 9 \u003e delay \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "2A",
+      "damage": 2447,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "Full Jump \u003e j.B+C \u003e j.D \u003e j.B \u003e 5B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e delay \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "Full Jump",
+      "damage": 3060,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "Double Jump \u003e j.B+C \u003e j.D \u003e j.C \u003e j.236C \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e delay \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "Double Jump",
+      "damage": 3184,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "airdash \u003e j.B \u003e j.C \u003e 6B \u003e 4D \u003e 66 cross-under \u003e 5C(1) \u003e jump back+4D \u003e 5D \u003e 6B \u003e TK j.236C \u003e 2C \u003e 41236B \u003e 5B \u003e 2C \u003e jump \u003e slight delay \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "airdash",
+      "damage": 2654,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "Charged CT guardcrush \u003e 5D \u003e 5B+C \u003e 41236B \u003e 5B \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "Charged CT guardcrush",
+      "damage": 2769,
+      "meter_used": 15,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "2A \u003e 5B \u003e ODc \u003e 665B \u003e 214A \u003e 5D \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e jump \u003e slight delay \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "2A",
+      "damage": 3077,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "5B \u003e 2C \u003e 236C~214A \u003e 662C \u003e ODc \u003e 214A \u003e 5D \u003e 2C \u003e TK j.236C \u003e 2C \u003e 41236B \u003e 5B \u003e 2C \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "5B",
+      "damage": 3934,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "Air CH 5B \u003e 5D \u003e 5B \u003e 2C \u003e Last Frame 236C \u003e 665B \u003e 2C \u003e delay \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "5B",
+      "damage": 3892,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "Air CH 2C \u003e 5D \u003e 2C \u003e Last Frame 236C \u003e 665B \u003e 2C \u003e Delay \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "2C",
+      "damage": 3825,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "CH 3C \u003e 5D \u003e 5C(2) \u003e [2C \u003e Delay \u003e TK j.236C]x2 \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "3C",
+      "damage": 3206,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "FC 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 5D \u003e 665A \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "6C",
+      "damage": 3450,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "FC 6C \u003e 236C~214B \u003e 5B \u003e 2C \u003e 5D \u003e 5A \u003e 2C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "6C",
+      "damage": 4207,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "2A \u003e 5B \u003e ODc \u003e 665B \u003e 236C \u003e ~214A \u003e jump forward \u003e j.D \u003e j.B \u003e 2C \u003e neutral jump \u003e j.B \u003e j.C \u003e j.236C \u003e Delay \u003e ~214A \u003e 236D \u003e 2363214C \u003e 2A",
+      "starter": "2A",
+      "damage": 3017,
+      "meter_used": 31,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Corner Ignis Regen",
+      "notation": "236D \u003e 6C \u003e delay \u003e ODc \u003e 236C~214A \u003e jump forward \u003e j.D \u003e j.B \u003e 2C \u003e neutral jump \u003e j.B \u003e j.C \u003e j.236C \u003e Delay \u003e ~214A \u003e 236D \u003e 2363214C \u003e 2A",
+      "starter": "236D",
+      "damage": 2946,
+      "meter_used": 32,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Basic Combos",
+      "title": "Summoning Ignis",
+      "notation": "2A \u003e 2A \u003e 3C \u003e 5D",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Basic Combos",
+      "title": "Basic BnB",
+      "notation": "2B \u003e 5B \u003e 6D \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Basic Combos",
+      "title": "Corner BnB",
+      "notation": "2B \u003e 5B \u003e 236C~214A \u003e 661C \u003e TK j.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 5C \u003e 4D \u003e 6A",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Basic Combos",
+      "title": "Unsummoning Ignis",
+      "notation": "2B \u003e 5B \u003e 6D \u003e 6C \u003e 41236B \u003e 3C \u003e 5D",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Basic Combos",
+      "title": "Throw Combo",
+      "notation": "5B+C or 4B+C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "6A Starter",
+      "notation": "6A \u003e delay \u003e 6D \u003e 665C(1) \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "6A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "3C Starter",
+      "notation": "3C \u003e delay \u003e 6D \u003e 662C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "3C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Ignis Regeneration Combo",
+      "notation": "5B \u003e 6D \u003e 665B \u003e 3C \u003e 2363214C \u003e 5D \u003e wait as long as possible \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Corner Combo with Ignis Regen",
+      "notation": "XX \u003e 236C \u003e Rapid \u003e 5D \u003e 2C \u003e TKj.236C \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e j.C \u003e j.236C~j.214A \u003e 3C",
+      "starter": "XX",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Dealing damage without Ignis available",
+      "notation": "2B \u003e 5B \u003e 236C \u003e Rapid \u003e 66 \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e sj \u003e j.B \u003e j.C \u003e j.236C~j.214B",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Basic Blockstring",
+      "notation": "5B \u003e [6D \u003e 665B]xN",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Catching jump-outs",
+      "notation": "5B \u003e [6D \u003e 662B \u003e 5B]xN",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "More efficient blockstring",
+      "notation": "5B \u003e [2C \u003e jump+6D \u003e j.C]xN",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Gad Leis Loops",
+      "notation": "[...] \u003e 5B \u003e 6D \u003e 6C \u003e 41236B \u003e 5B \u003e 2C \u003e 6C \u003e 41236B \u003e 5B \u003e [...]",
+      "starter": "[...]",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "\"Vinumblockable\"",
+      "notation": "5B \u003e 2C \u003e 236C~214C \u003e 66C \u003e 41236B \u003e 3C \u003e 2363214C \u003e empty jump \u003e 236D \u003e 2363214C \u003e 2A \u003e Vinumblockable",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    }
   ]
 }

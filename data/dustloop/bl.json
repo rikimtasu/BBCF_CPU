@@ -1554,110 +1554,429 @@
   ],
   "combo_routes": [
     [
-      "jc",
-      "jc"
+      "2A",
+      "2B",
+      "5B",
+      "5C",
+      "2C",
+      "623B"
     ],
     [
-      "sjc",
-      "jc"
-    ],
-    [
-      "(66)",
-      "jc"
-    ],
-    [
-      "You",
-      "3C",
-      "41236C",
-      "41236C"
-    ],
-    [
-      "delay",
-      "microdash",
-      "jc"
-    ],
-    [
-      "jc",
-      "whiffs"
-    ],
-    [
-      "ODC",
-      "jc"
-    ],
-    [
-      "delay",
-      "jc"
-    ],
-    [
-      "airdash",
-      "sjc",
-      "6B"
-    ],
-    [
-      "66",
-      "jc"
-    ],
-    [
-      "jc",
-      "( )"
-    ],
-    [
-      "jc",
-      "jc",
-      "jc"
-    ],
-    [
-      "jc",
-      "delay",
-      "jc"
-    ],
-    [
-      "sjc",
-      "jc",
-      "loop"
-    ],
-    [
-      "RC",
-      "jc"
-    ],
-    [
-      "Air Throw",
       "6B",
-      "sjc j.C",
+      "jc",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.D",
+      "623B"
+    ],
+    [
+      "4B+C",
+      "236[A]",
+      "2B/5B",
+      "6B",
+      "sjc",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.D",
+      "623B"
+    ],
+    [
+      "5B",
+      "5C",
+      "2C",
+      "623B~22D",
+      "(66)",
+      "6C",
+      "jc",
+      "j.D",
+      "623B"
+    ],
+    [
+      "5B",
+      "5C",
+      "2C",
+      "41236C~236D",
+      "6D",
+      "623B"
+    ],
+    [
+      "6D, 2B",
+      "5B",
+      "6B",
+      "jc",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.D",
+      "623B"
+    ],
+    [
+      "5B",
+      "5C",
+      "2C",
+      "41236C",
+      "5B",
+      "6B",
+      "jc",
+      "j.C",
       "j.D",
       "623C",
-      "623D",
+      "6623C",
+      "66C",
+      "jc",
+      "j.D",
+      "623B"
+    ],
+    [
+      "5B",
+      "5C",
+      "2C",
+      "41236C~236D",
+      "(6A)",
+      "6C",
+      "delay sideswap jc",
+      "(j.C)",
+      "j.D",
+      "623C",
+      "microdash 6C",
+      "jc",
+      "j.D",
+      "623B"
+    ],
+    [
+      "5B",
+      "5C",
+      "2C",
+      "41236C~236D",
+      "6D",
+      "236[A]",
+      "623C",
+      "6623C",
+      "66C",
+      "jc",
+      "j.D",
+      "623B"
+    ],
+    [
+      "FC 5C",
+      "6D",
+      "j.623C~623D",
+      "66A",
+      "236[A]",
+      "66A",
+      "6C",
+      "jc",
+      "j.D",
+      "623B~22D",
+      "(3C)",
       "2363214C"
     ],
     [
-      "Wadcutter",
-      "Snap",
-      "Miquelet",
-      "Sheer"
+      "FC 5C",
+      "ODC",
+      "6D~D",
+      "66C",
+      "j.623C~623D",
+      "66A",
+      "6C",
+      "jc",
+      "j.D",
+      "623B~22D",
+      "2363214C"
     ],
     [
-      "These",
-      "Wadcutter"
+      "360B~63214D",
+      "66B",
+      "623C",
+      "66C",
+      "jc",
+      "j.D",
+      "623B"
     ],
     [
-      "Snap/Miquelet",
-      "Remaining Special",
-      "Sheer"
+      "360B~63214D",
+      "d.623C",
+      "66C",
+      "delay sideswap jc",
+      "j.D",
+      "623C",
+      "66C",
+      "jc",
+      "j.D",
+      "623B"
     ],
     [
-      "Additionally",
-      "Afterburner",
-      "instead"
+      "5B",
+      "5C",
+      "2C",
+      "5A+B",
+      "665B",
+      "6B",
+      "sjc",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.D",
+      "623B"
     ],
     [
-      "(1) airhit",
-      "and",
-      "are",
-      "Afterburner"
+      "5B cr.",
+      "5C",
+      "6C",
+      "jc",
+      "j.D",
+      "623C~623D",
+      "66A",
+      "6C",
+      "jc",
+      "j.D",
+      "623B"
     ],
     [
-      "66",
-      "66"
+      "j.B+C",
+      "airdash",
+      "j.623C",
+      "623D",
+      "5B",
+      "6B",
+      "sjc",
+      "j.C",
+      "j.D",
+      "623B"
+    ],
+    [
+      "6B",
+      "623C",
+      "623D",
+      "66A",
+      "236[A]",
+      "66A",
+      "6C",
+      "j.D",
+      "623B"
+    ],
+    [
+      "360B~63214D",
+      "665B",
+      "6B",
+      "jc",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.D",
+      "623B"
+    ],
+    [
+      "360B~63214D",
+      "66A",
+      "236[A]",
+      "66A",
+      "6C",
+      "jc",
+      "j.D",
+      "623B"
+    ],
+    [
+      "5B/2B",
+      "5C",
+      "2C",
+      "623B~22D",
+      "66 6A",
+      "6C",
+      "jc",
+      "j.D",
+      "623B"
+    ],
+    [
+      "5B/2B",
+      "5C",
+      "2C",
+      "5A+B",
+      "665C",
+      "3C, 41236C, 5B, 6B",
+      "623C, 6623C, 66C",
+      "jc",
+      "j.D",
+      "623B"
+    ],
+    [
+      "5B/2B",
+      "5C",
+      "2C",
+      "41236C~236D, 6D",
+      "236[A], 623C, 6623C, 66C",
+      "jc",
+      "j.D",
+      "623B"
+    ],
+    [
+      "FC 5C",
+      "6D",
+      "j.623C~623D",
+      "66A",
+      "236[A]",
+      "66A",
+      "6C",
+      "jc",
+      "j.D",
+      "623B~22D",
+      "(3C)",
+      "2363214C"
+    ],
+    [
+      "FC 5C/3C",
+      "6D~D, 66A",
+      "236[A], 66A",
+      "41236C, 665B",
+      "6B",
+      "sjc",
+      "j.B",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.D",
+      "623B"
+    ],
+    [
+      "6D, 2B",
+      "5B",
+      "6B",
+      "jc",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.D",
+      "623C~623D, 66A",
+      "6C",
+      "jc",
+      "j.D",
+      "623B"
+    ],
+    [
+      "6D/2D~D, 66A",
+      "236[A], 66A",
+      "6C",
+      "jc",
+      "j.D",
+      "623B"
+    ],
+    [
+      "B+C , 662B",
+      "5B",
+      "6B",
+      "sjc",
+      "j.B",
+      "j.C",
+      "jc",
+      "j.C j.D",
+      "623B"
+    ],
+    [
+      "B+C, 5C",
+      "6C",
+      "jc",
+      "delay j.C, land 5C",
+      "3C",
+      "623C, 6623C, 66C",
+      "jc",
+      "j.D",
+      "623B"
+    ],
+    [
+      "B+C, 6A",
+      "236[A], 6A",
+      "6C, delay j.C, land 6B",
+      "623C, 6623C, 66A",
+      "6C",
+      "jc",
+      "j.D",
+      "623B"
+    ],
+    [
+      "4B+C",
+      "236[A]",
+      "2B",
+      "5B",
+      "6B",
+      "sjc",
+      "j.B",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.D",
+      "623B"
+    ],
+    [
+      "j.B+C, 66A",
+      "236[A], 66A",
+      "236[A], 66A",
+      "6C",
+      "jc",
+      "j.D",
+      "623B"
+    ],
+    [
+      "j.B+C, 66A",
+      "236[A], 66A",
+      "236[A], 66A",
+      "6C",
+      "jc",
+      "j.D",
+      "623B~22D, 3C",
+      "623C, 2363214C"
+    ],
+    [
+      "j.B+C, 2B",
+      "5B",
+      "6B",
+      "sjc",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.D",
+      "623C~623D, 2B",
+      "5B",
+      "6B",
+      "623C, 2363214C"
+    ],
+    [
+      "j.B+C, 6B",
+      "sjc",
+      "j.C",
+      "j.D",
+      "623C~623D, 66A",
+      "6C",
+      "jc",
+      "j.D",
+      "623B~22D, 2363214C"
+    ],
+    [
+      "360B ~ 63214D, 5B",
+      "6B",
+      "sjc",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.D",
+      "623B"
+    ],
+    [
+      "360B ~ 63214D, 6A",
+      "236[A], 66 6A",
+      "6C",
+      "jc",
+      "j.D",
+      "623B"
+    ],
+    [
+      "360B",
+      "RC, 6A",
+      "236[A], 6C",
+      "jc",
+      "j.D",
+      "41236C"
     ]
   ],
   "blockstrings": [
@@ -1696,5 +2015,414 @@
       "Barrier Brake",
       "clr"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "Beginner Combos",
+      "notation": "2A \u003e 2B \u003e 5B \u003e 5C \u003e 2C \u003e 623B",
+      "starter": "2A",
+      "position": "Anywhere",
+      "damage": 1941,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner Combos",
+      "notation": "6B \u003e jc \u003e j.C \u003e jc \u003e j.C \u003e j.D \u003e 623B",
+      "starter": "6B",
+      "position": "Anywhere",
+      "damage": 2104,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner Combos",
+      "notation": "4B+C \u003e 236[A] \u003e 2B/5B \u003e 6B \u003e sjc \u003e j.C \u003e jc \u003e j.C \u003e j.D \u003e 623B",
+      "starter": "4B",
+      "position": "Anywhere",
+      "damage": 3305,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner Combos",
+      "notation": "5B \u003e 5C \u003e 2C \u003e 623B~22D \u003e (66) \u003e 6C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 2104,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner Combos",
+      "notation": "5B \u003e 5C \u003e 2C \u003e 41236C~236D \u003e 6D \u003e 623B",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 3305,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner Combos",
+      "notation": "6D, 2B \u003e 5B \u003e 6B \u003e jc \u003e j.C \u003e jc \u003e j.C \u003e j.D \u003e 623B",
+      "starter": "6D",
+      "position": "Anywhere",
+      "damage": 2549,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "5B \u003e 5C \u003e 2C \u003e 41236C \u003e 5B \u003e 6B \u003e jc \u003e j.C \u003e j.D \u003e 623C \u003e 6623C \u003e 66C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 3358,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "5B \u003e 5C \u003e 2C \u003e 41236C~236D \u003e (6A) \u003e 6C \u003e delay sideswap jc \u003e (j.C) \u003e j.D \u003e 623C \u003e microdash 6C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 4323,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "5B \u003e 5C \u003e 2C \u003e 41236C~236D \u003e 6D \u003e 236[A] \u003e 623C \u003e 6623C \u003e 66C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 4478,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "FC 5C \u003e 6D \u003e j.623C~623D \u003e 66A \u003e 236[A] \u003e 66A \u003e 6C \u003e jc \u003e j.D \u003e 623B~22D \u003e (3C) \u003e 2363214C",
+      "starter": "5C",
+      "position": "Anywhere",
+      "damage": 7371,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "FC 5C \u003e ODC \u003e 6D~D \u003e 66C \u003e j.623C~623D \u003e 66A \u003e 6C \u003e jc \u003e j.D \u003e 623B~22D \u003e 2363214C",
+      "starter": "5C",
+      "position": "Midscreen",
+      "damage": 7933,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "360B~63214D \u003e 66B \u003e 623C \u003e 66C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "360B",
+      "position": "Corner",
+      "damage": 2868,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "360B~63214D \u003e d.623C \u003e 66C \u003e delay sideswap jc \u003e j.D \u003e 623C \u003e 66C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "360B",
+      "position": "Corner",
+      "damage": 3453,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "5B \u003e 5C \u003e 2C \u003e 5A+B \u003e 665B \u003e 6B \u003e sjc \u003e j.C \u003e jc \u003e j.C \u003e j.D \u003e 623B",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 2735,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "5B cr. \u003e 5C \u003e 6C \u003e jc \u003e j.D \u003e 623C~623D \u003e 66A \u003e 6C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "5B",
+      "position": "Anywhere",
+      "damage": 3988,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "j.B+C \u003e airdash \u003e j.623C \u003e 623D \u003e 5B \u003e 6B \u003e sjc \u003e j.C \u003e j.D \u003e 623B",
+      "starter": "j.B",
+      "position": "Anywhere",
+      "damage": 3265,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "6B \u003e 623C \u003e 623D \u003e 66A \u003e 236[A] \u003e 66A \u003e 6C \u003e j.D \u003e 623B",
+      "starter": "6B",
+      "position": "Anywhere",
+      "damage": 4043,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "360B~63214D \u003e 665B \u003e 6B \u003e jc \u003e j.C \u003e jc \u003e j.C \u003e j.D \u003e 623B",
+      "starter": "360B",
+      "position": "Midscreen",
+      "damage": 2719,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Core Combos",
+      "notation": "360B~63214D \u003e 66A \u003e 236[A] \u003e 66A \u003e 6C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "360B",
+      "position": "Midscreen",
+      "damage": 3427,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "5B/2B \u003e 5C \u003e 2C \u003e 623B~22D \u003e 66 6A \u003e 6C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 3398,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "5B/2B \u003e 5C \u003e 2C \u003e 5A+B \u003e 665C \u003e 3C, 41236C, 5B, 6B \u003e 623C, 6623C, 66C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "5B",
+      "position": "3/4th from Corner",
+      "damage": 3083,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "5B/2B \u003e 5C \u003e 2C \u003e 41236C~236D, 6D \u003e 236[A], 623C, 6623C, 66C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 4478,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "FC 5C \u003e 6D \u003e j.623C~623D \u003e 66A \u003e 236[A] \u003e 66A \u003e 6C \u003e jc \u003e j.D \u003e 623B~22D \u003e (3C) \u003e 2363214C",
+      "starter": "5C",
+      "position": "Anywhere",
+      "damage": 7371,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "FC 5C/3C \u003e 6D~D, 66A \u003e 236[A], 66A \u003e 41236C, 665B \u003e 6B \u003e sjc \u003e j.B \u003e j.C \u003e jc \u003e j.C \u003e j.D \u003e 623B",
+      "starter": "5C",
+      "position": "Midscreen",
+      "damage": 5733,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "6D, 2B \u003e 5B \u003e 6B \u003e jc \u003e j.C \u003e jc \u003e j.C \u003e j.D \u003e 623C~623D, 66A \u003e 6C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "6D",
+      "position": "Anywhere",
+      "damage": 3418,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "6D/2D~D, 66A \u003e 236[A], 66A \u003e 6C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "6D",
+      "position": "Midscreen",
+      "damage": 4360,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "B+C , 662B \u003e 5B \u003e 6B \u003e sjc \u003e j.B \u003e j.C \u003e jc \u003e j.C j.D \u003e 623B",
+      "starter": "662B",
+      "position": "Midscreen",
+      "damage": 2597,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "B+C, 5C \u003e 6C \u003e jc \u003e delay j.C, land 5C \u003e 3C \u003e 623C, 6623C, 66C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "5C",
+      "position": "Corner",
+      "damage": 3171,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "B+C, 6A \u003e 236[A], 6A \u003e 6C, delay j.C, land 6B \u003e 623C, 6623C, 66A \u003e 6C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "6A",
+      "position": "Corner",
+      "damage": 3274,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "4B+C \u003e 236[A] \u003e 2B \u003e 5B \u003e 6B \u003e sjc \u003e j.B \u003e j.C \u003e jc \u003e j.C \u003e j.D \u003e 623B",
+      "starter": "4B",
+      "position": "Anywhere",
+      "damage": 2780,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "j.B+C, 66A \u003e 236[A], 66A \u003e 236[A], 66A \u003e 6C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "j.B",
+      "position": "Midscreen",
+      "damage": 3006,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "j.B+C, 66A \u003e 236[A], 66A \u003e 236[A], 66A \u003e 6C \u003e jc \u003e j.D \u003e 623B~22D, 3C \u003e 623C, 2363214C",
+      "starter": "j.B",
+      "position": "Midscreen",
+      "damage": 4198,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "j.B+C, 2B \u003e 5B \u003e 6B \u003e sjc \u003e j.C \u003e jc \u003e j.C \u003e j.D \u003e 623C~623D, 2B \u003e 5B \u003e 6B \u003e 623C, 2363214C",
+      "starter": "j.B",
+      "position": "Anywhere",
+      "damage": 3773,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "j.B+C, 6B \u003e sjc \u003e j.C \u003e j.D \u003e 623C~623D, 66A \u003e 6C \u003e jc \u003e j.D \u003e 623B~22D, 2363214C",
+      "starter": "j.B",
+      "position": "Anywhere",
+      "damage": 4214,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "360B ~ 63214D, 5B \u003e 6B \u003e sjc \u003e j.C \u003e jc \u003e j.C \u003e j.D \u003e 623B",
+      "starter": "360B",
+      "position": "Midscreen",
+      "damage": 2719,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "360B ~ 63214D, 6A \u003e 236[A], 66 6A \u003e 6C \u003e jc \u003e j.D \u003e 623B",
+      "starter": "360B",
+      "position": "Midscreen",
+      "damage": 3427,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Intermediate Combos",
+      "notation": "360B \u003e RC, 6A \u003e 236[A], 6C \u003e jc \u003e j.D \u003e 41236C",
+      "starter": "360B",
+      "position": "Anywhere",
+      "damage": 2666,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    }
   ]
 }

@@ -1300,34 +1300,296 @@
       "jump"
     ],
     [
-      "sort",
-      "loop",
-      "ender"
+      "5A",
+      "5B",
+      "5C",
+      "5D",
+      "6DD",
+      "5DDD"
     ],
     [
-      "Title",
-      "j,C",
-      "6B Link"
-    ],
-    [
+      "5B",
+      "2C",
+      "5D",
+      "214B",
+      "6C",
       "jc",
-      "delay"
+      "delay j.C",
+      "6B",
+      "6D"
     ],
     [
+      "B+C",
+      "5B",
+      "6B",
+      "3C",
+      "6D",
+      "6DD",
+      "214B",
+      "3C",
+      "6D"
+    ],
+    [
+      "j.B+C",
+      "6C",
+      "jc",
+      "delay j.C",
+      "6B",
+      "3C",
+      "6D"
+    ],
+    [
+      "Anti Air 6B",
+      "2C",
+      "sjc",
+      "j.B",
+      "j.C",
+      "j.D",
+      "6DD",
+      "6DDD"
+    ],
+    [
+      "2A",
+      "5B",
+      "2C",
+      "5D",
+      "214B",
       "dash",
-      "backfire]x2"
+      "[6B",
+      "5C",
+      "5D",
+      "214C backfire]x2",
+      "5B",
+      "6B",
+      "3C",
+      "6D"
+    ],
+    [
+      "6A",
+      "66",
+      "2B",
+      "5B",
+      "6B",
+      "2C",
+      "j.B",
+      "j.C",
+      "j.B",
+      "j.C",
+      "j.214A"
+    ],
+    [
+      "214B",
+      "5B",
+      "6B",
+      "5C",
+      "5D",
+      "214B",
+      "5B",
+      "6B",
+      "3C",
+      "6D",
+      "214B",
+      "5B",
+      "6B",
+      "3C",
+      "6D"
+    ],
+    [
+      "6A",
+      "2B(1) 5B",
+      "6B",
+      "3C",
+      "6D",
+      "j.214A"
+    ],
+    [
+      "B+C",
+      "6B",
+      "5D",
+      "214B",
+      "6C",
+      "jc",
+      "delay j.C",
+      "6B",
+      "3C",
+      "6D",
+      "214C",
+      "3C",
+      "6D",
+      "j.214A"
     ],
     [
       "Throw",
-      "clr"
+      "236[C]",
+      "5B",
+      "6B",
+      "5C",
+      "5D",
+      "214[B]",
+      "5B",
+      "6B",
+      "3C",
+      "2D~5D~5D",
+      "236B (whiff)"
     ],
     [
+      "5B",
+      "2C",
+      "6C",
       "jc",
-      "delay",
-      "(bf)",
-      "(bf)",
-      "microdash"
+      "delay j.C",
+      "6B",
+      "2C",
+      "5D",
+      "214C(bf)",
+      "6B",
+      "5C",
+      "5D",
+      "214C(bf)",
+      "5B",
+      "6B",
+      "3C",
+      "6D",
+      "214B",
+      "microdash",
+      "3C",
+      "6D",
+      "j.214A"
     ]
   ],
-  "blockstrings": null
+  "blockstrings": null,
+  "combo_table": [
+    {
+      "section": "Combo List",
+      "notation": "5A \u003e 5B \u003e 5C \u003e 5D \u003e 6DD \u003e 5DDD",
+      "starter": "5A",
+      "position": "Midscreen",
+      "damage": 1827,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "5B \u003e 2C \u003e 5D \u003e 214B \u003e 6C \u003e jc \u003e delay j.C \u003e 6B \u003e 6D",
+      "starter": "5B",
+      "position": "Midscreen",
+      "damage": 2911,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "B+C \u003e 5B \u003e 6B \u003e 3C \u003e 6D \u003e 6DD \u003e 214B \u003e 3C \u003e 6D",
+      "starter": "B+C",
+      "position": "Midscreen",
+      "damage": 2464,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "j.B+C \u003e 6C \u003e jc \u003e delay j.C \u003e 6B \u003e 3C \u003e 6D",
+      "starter": "j.B",
+      "position": "Midscreen",
+      "damage": 2429,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "Anti Air 6B \u003e 2C \u003e sjc \u003e j.B \u003e j.C \u003e j.D \u003e 6DD \u003e 6DDD",
+      "starter": "6B",
+      "position": "Midscreen",
+      "damage": 2645,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "2A \u003e 5B \u003e 2C \u003e 5D \u003e 214B \u003e dash \u003e [6B \u003e 5C \u003e 5D \u003e 214C backfire]x2 \u003e 5B \u003e 6B \u003e 3C \u003e 6D",
+      "starter": "2A",
+      "position": "Midscreen",
+      "damage": 2897,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "6A \u003e 66 \u003e 2B \u003e 5B \u003e 6B \u003e 2C \u003e j.B \u003e j.C \u003e j.B \u003e j.C \u003e j.214A",
+      "starter": "6A",
+      "position": "Midscreen",
+      "damage": 2703,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "214B \u003e 5B \u003e 6B \u003e 5C \u003e 5D \u003e 214B \u003e 5B \u003e 6B \u003e 3C \u003e 6D \u003e 214B \u003e 5B \u003e 6B \u003e 3C \u003e 6D",
+      "starter": "214B",
+      "position": "Corner",
+      "damage": 2994,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "6A \u003e 2B(1) 5B \u003e 6B \u003e 3C \u003e 6D \u003e j.214A",
+      "starter": "6A",
+      "position": "Corner",
+      "damage": 2097,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "B+C \u003e 6B \u003e 5D \u003e 214B \u003e 6C \u003e jc \u003e delay j.C \u003e 6B \u003e 3C \u003e 6D \u003e 214C \u003e 3C \u003e 6D \u003e j.214A",
+      "starter": "B+C",
+      "position": "Corner",
+      "damage": 2976,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "Throw \u003e 236[C] \u003e 5B \u003e 6B \u003e 5C \u003e 5D \u003e 214[B] \u003e 5B \u003e 6B \u003e 3C \u003e 2D~5D~5D \u003e 236B (whiff)",
+      "starter": "Throw",
+      "position": "Corner",
+      "damage": 3050,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "5B \u003e 2C \u003e 6C \u003e jc \u003e delay j.C \u003e 6B \u003e 2C \u003e 5D \u003e 214C(bf) \u003e 6B \u003e 5C \u003e 5D \u003e 214C(bf) \u003e 5B \u003e 6B \u003e 3C \u003e 6D \u003e 214B \u003e microdash \u003e 3C \u003e 6D \u003e j.214A",
+      "starter": "5B",
+      "position": "Corner",
+      "damage": 4371,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    }
+  ]
 }

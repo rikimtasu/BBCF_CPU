@@ -1226,240 +1226,138 @@
   ],
   "combo_routes": [
     [
-      "Ground starter",
-      "(Cantabile)",
-      "hard",
-      "Ender"
+      "5A",
+      "5A",
+      "5B",
+      "5C",
+      "6B",
+      "623C"
     ],
     [
-      "CT",
-      "can connect"
+      "5A",
+      "5A",
+      "5B",
+      "6B",
+      "2C"
     ],
     [
+      "j.2C",
+      "j.214C (whiff)",
+      "6A"
+    ],
+    [
+      "5C",
+      "9sjc.",
+      "j.B",
+      "j.2C",
+      "j.B",
+      "jc.",
+      "j.B",
+      "j.C"
+    ],
+    [
+      "9sj.",
+      "j.B",
+      "jc.",
+      "j.B",
+      "j.2C",
+      "j.C"
+    ],
+    [
+      "5A",
+      "5B",
+      "5C",
+      "623C",
+      "6D",
+      "5C",
       "9sjc",
-      "jc"
+      "j.B",
+      "j.2C",
+      "j.B",
+      "9jc.",
+      "j.B",
+      "j.C"
     ],
     [
-      "dl",
-      "CT"
+      "(With Ada behind you) 5A",
+      "5B",
+      "5C",
+      "623C",
+      "4D",
+      "jc.",
+      "dl. j.2C",
+      "j.214C",
+      "sideswap 6A",
+      "9sjc.",
+      "j.B",
+      "9jc.",
+      "j.B",
+      "j.2C",
+      "j.C"
     ],
     [
-      "Note",
-      "Crush Trigger"
-    ],
-    [
-      "Recipe",
-      "clr"
-    ],
-    [
-      "9sj",
-      "dl.{{clr"
-    ],
-    [
-      "9sj",
-      "clr"
-    ],
-    [
-      "jc",
-      "dl",
-      "9sjc",
-      "jc",
-      "variant"
-    ],
-    [
-      "9sjc",
-      "dl",
-      "jc"
-    ],
-    [
-      "Forward",
+      "5A",
+      "5B",
+      "5C",
+      "623C",
+      "623D",
       "9jc",
-      "clr"
+      "dl. j.2C",
+      "j.B",
+      "9jc.",
+      "j.B",
+      "j.2C",
+      "j.C"
     ],
     [
-      "CT",
-      "9jc",
-      "(whiff)",
-      "9sjc",
-      "9jc"
+      "(Antiair, with Ada in front of the opponent) 6A",
+      "9sjc.",
+      "dl. j.B",
+      "9jc.",
+      "j.B",
+      "j.2C",
+      "j.C",
+      "8D",
+      "9jc.",
+      "j.2C",
+      "j.B",
+      "9jc.",
+      "j.B",
+      "j.2C",
+      "j.214C"
     ],
     [
-      "RC",
-      "walk forward",
-      "9sjc",
-      "dl",
-      "jc"
+      "5A",
+      "5B",
+      "5C",
+      "623C",
+      "623D",
+      "9jc.",
+      "dl. j.2C",
+      "j.214C",
+      "421D",
+      "j.2C",
+      "j.214C(whiff)",
+      "6A",
+      "9sjc.",
+      "j.B",
+      "9jc.",
+      "j.B",
+      "j.C"
     ],
     [
-      "CT",
-      "9sjc",
-      "9jc",
-      "to"
-    ],
-    [
-      "Forward Throw",
-      "9jc",
-      "clr"
-    ],
-    [
-      "Low airdash",
-      "clr"
-    ],
-    [
-      "9sjc",
-      "9jc"
-    ],
-    [
-      "(whiff)",
-      "9sjc",
-      "jc"
-    ],
-    [
-      "(whiff)",
-      "CT",
-      "9jc",
-      "(whiff)",
-      "9sjc",
-      "9jc"
-    ],
-    [
-      "9sjc",
-      "dl",
-      "9jc",
-      "9sjc",
-      "9jc"
-    ],
-    [
-      "jc",
-      "dl",
-      "sideswap",
-      "9sjc",
-      "9jc"
-    ],
-    [
-      "(whiff)",
-      "9sjc",
-      "9jc"
-    ],
-    [
-      "9jc",
-      "dl",
-      "9jc"
-    ],
-    [
-      "CT",
-      "dl",
-      "9sjc",
-      "dl",
-      "9jc"
-    ],
-    [
-      "dash",
-      "9sjc",
-      "9jc"
-    ],
-    [
-      "9jc",
-      "dl",
-      "9sjc"
-    ],
-    [
-      "Your",
-      "quite"
-    ],
-    [
-      "9sjc",
-      "dl",
-      "9jc",
-      "9jc",
-      "9jc"
-    ],
-    [
-      "9sjc",
-      "9jc",
-      "CT",
-      "9sjc",
-      "9jc"
-    ],
-    [
-      "9jc",
-      "dl",
-      "(whiff)",
-      "9sjc",
-      "9jc"
-    ],
-    [
-      "CT",
-      "microdash",
-      "9sjc",
-      "9jc"
-    ],
-    [
-      "9sjc",
-      "dl",
-      "9jc"
-    ],
-    [
-      "CH",
-      "OD Cancel",
-      "9sjc",
-      "9sjc",
-      "9jc"
-    ],
-    [
-      "OD Cancel",
-      "7jc",
-      "(Fuocco hits)",
-      "9jc",
-      "(whiff)",
-      "9sjc",
-      "9jc"
-    ],
-    [
-      "9jc",
-      "dl",
-      "9sjc",
-      "8jc"
-    ],
-    [
-      "9jc",
-      "9jc",
-      "9sjc",
-      "9jc"
-    ],
-    [
-      "8jc",
-      "low airdash",
-      "dl"
-    ],
-    [
-      "CT",
-      "8jc",
-      "low airdash",
-      "dl"
-    ],
-    [
-      "RC",
-      "8jc",
-      "low airdash",
-      "dl"
-    ],
-    [
-      "9jc",
-      "9jc",
-      "dash forward",
-      "9sjc",
-      "8djc",
-      "land",
-      "EA"
-    ],
-    [
-      "For",
-      "Super"
-    ],
-    [
-      "Once",
-      "which"
+      "5A",
+      "5B",
+      "5C",
+      "623C",
+      "41236D",
+      "9sjc.",
+      "dl. j.2C",
+      "j.B",
+      "9jc.",
+      "j.B",
+      "j.2C",
+      "j.C"
     ]
   ],
   "blockstrings": [
@@ -1471,5 +1369,128 @@
       "For",
       "RC"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "Carl Combo Theory / Grounded Starters",
+      "title": "Basic 5A confirm",
+      "notation": "5A \u003e 5A \u003e 5B \u003e 5C \u003e 6B \u003e 623C",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Carl Combo Theory / Grounded Starters",
+      "title": "Basic 5A Confirm Without Ada",
+      "notation": "5A \u003e 5A \u003e 5B \u003e 6B \u003e 2C",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Carl Combo Theory / Hard-Knockdown Extensions",
+      "title": "Allegretto Cancel (Allecan)",
+      "notation": "j.2C \u003e j.214C (whiff) \u003e \u003e 6A",
+      "starter": "j.2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Carl Combo Theory / Hard-Knockdown Extensions",
+      "title": "Basic 5C Pickup",
+      "notation": "5C \u003e 9sjc. \u003e j.B \u003e j.2C \u003e j.B \u003e jc. \u003e j.B \u003e j.C",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Carl Combo Theory / Launcher/Antiair Extensions",
+      "title": "Basic Launcher Extension",
+      "notation": "9sj. \u003e j.B \u003e jc. \u003e j.B \u003e j.2C \u003e j.C",
+      "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Carl Combo Theory / Doll Extensions / 6D",
+      "title": "Basic 6D combo",
+      "notation": "5A \u003e 5B \u003e 5C \u003e 623C \u003e 6D \u003e 5C \u003e 9sjc \u003e j.B \u003e j.2C \u003e j.B \u003e 9jc. \u003e j.B \u003e j.C",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Carl Combo Theory / Doll Extensions / 4D",
+      "title": "4D Sideswap Route",
+      "notation": "(With Ada behind you) 5A \u003e 5B \u003e 5C \u003e 623C \u003e 4D \u003e jc. \u003e dl. j.2C \u003e j.214C \u003e sideswap 6A \u003e 9sjc. \u003e j.B \u003e 9jc. \u003e j.B \u003e j.2C \u003e j.C",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Carl Combo Theory / Doll Extensions / 623D (Brio)",
+      "title": "BnB Corner route",
+      "notation": "5A \u003e 5B \u003e 5C \u003e 623C \u003e 623D \u003e 9jc \u003e dl. j.2C \u003e j.B \u003e 9jc. \u003e j.B \u003e j.2C \u003e j.C",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Carl Combo Theory / Doll Extensions / 8D",
+      "title": "Routing into 8D from an anti-air",
+      "notation": "(Antiair, with Ada in front of the opponent) 6A \u003e 9sjc. \u003e dl. j.B \u003e 9jc. \u003e j.B \u003e j.2C \u003e j.C \u003e 8D \u003e 9jc. \u003e j.2C \u003e j.B \u003e 9jc. \u003e j.B \u003e j.2C \u003e j.214C",
+      "starter": "6A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Carl Combo Theory / Doll Extensions / 421D (Volante)",
+      "title": "Extended Corner route using Volante",
+      "notation": "5A \u003e 5B \u003e 5C \u003e 623C \u003e 623D \u003e 9jc. \u003e dl. j.2C \u003e j.214C \u003e 421D \u003e \u003e j.2C \u003e j.214C(whiff) \u003e 6A \u003e 9sjc. \u003e j.B \u003e 9jc. \u003e j.B \u003e j.C",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Carl Combo Theory / Doll Extensions / 41236D (Fuocco)",
+      "title": "41236D Corner Carry Route",
+      "notation": "5A \u003e 5B \u003e 5C \u003e 623C \u003e 41236D \u003e 9sjc. \u003e dl. j.2C \u003e j.B \u003e 9jc. \u003e j.B \u003e j.2C \u003e j.C",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    }
   ]
 }

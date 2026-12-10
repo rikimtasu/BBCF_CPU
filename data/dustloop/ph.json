@@ -1815,311 +1815,736 @@
       "Ender"
     ],
     [
-      "Note",
-      "9)"
-    ],
-    [
-      "Recipe",
-      "clr"
-    ],
-    [
-      "RC",
-      "sjc",
-      "Ender"
-    ],
-    [
-      "cancels",
-      "and"
-    ],
-    [
-      "delay",
-      "Ender"
-    ],
-    [
-      "While",
-      "after",
-      "instead"
-    ],
-    [
-      "land",
-      "Ender"
-    ],
-    [
-      "66",
-      "Ender"
-    ],
-    [
-      "Some",
-      "to"
-    ],
-    [
-      "After",
-      "9"
-    ],
-    [
-      "5X",
-      "RC",
-      "Ender"
-    ],
-    [
-      "9sjc.X",
-      "j.X",
-      "(jc",
-      "j.X",
-      "j.X)"
-    ],
-    [
-      "5X",
-      "214A",
-      "RC",
-      "4C",
-      "5A",
-      "6A",
-      "9sj.2A",
-      "j.D [WWW",
-      "Ender"
-    ],
-    [
-      "Recipe",
-      "(5X)",
-      "clr"
-    ],
-    [
-      "Any",
-      "5X",
-      "and"
-    ],
-    [
-      "Recipe",
-      "5X",
-      "clr"
-    ],
-    [
-      "Sometimes",
-      "5A",
-      "6A",
-      "j.2A",
-      "etc"
-    ],
-    [
-      "RC",
-      "6A",
-      "8j.D [WFF",
-      "5A",
-      "9sj.A",
-      "j.2A",
-      "etc"
-    ],
-    [
-      "5B 5C",
-      "214A",
-      "RC",
-      "5A 6C",
-      "j.D [WFF",
-      "etc"
-    ],
-    [
-      "(jc)",
-      "WFF",
-      "falling",
-      "Ender"
-    ],
-    [
-      "The",
-      "could"
-    ],
-    [
-      "falling",
-      "Ender"
-    ],
-    [
-      "jc",
-      "falling",
-      "Ender"
-    ],
-    [
-      "As",
-      "could"
-    ],
-    [
-      "Nine",
-      "jc"
-    ],
-    [
-      "Recipe",
-      "(5X)",
-      "6C",
-      "j.X",
-      "clr"
-    ],
-    [
-      "If",
-      "6C"
-    ],
-    [
-      "You",
-      "(jc)"
-    ],
-    [
-      "Any",
-      "land",
-      "Ender"
-    ],
-    [
-      "Any",
-      "falling",
-      "Ender"
-    ],
-    [
-      "There",
-      "Air"
-    ],
-    [
-      "Air",
-      "land",
-      "jc",
-      "etc"
-    ],
-    [
-      "Air",
-      "land",
-      "etc"
-    ],
-    [
-      "Low",
-      "jc",
-      "etc"
-    ],
-    [
-      "Low",
-      "etc"
-    ],
-    [
-      "Recipe",
-      "({{clr"
-    ],
-    [
-      "As",
-      "Ender"
-    ],
-    [
-      "Falling j.X",
-      "5X"
-    ],
-    [
-      "100",
-      "has"
-    ],
-    [
-      "WWW",
-      "Ender"
-    ],
-    [
-      "Unlike",
-      "after"
-    ],
-    [
-      "delay",
-      "land"
-    ],
-    [
-      "W",
-      "Ender"
-    ],
-    [
-      "First",
-      "W] as"
-    ],
-    [
-      "This",
-      "in"
-    ],
-    [
-      "Recipe",
-      ") {{clr"
-    ],
-    [
-      "Anything",
-      "5X",
-      "6X",
-      "9sjc.2X",
-      "falling j.X"
-    ],
-    [
-      "Launcher",
-      "j.X",
-      "j.X",
-      "jc",
-      "j.X",
-      "sjc",
-      "Ender",
-      "jc",
-      "jc"
-    ],
-    [
-      "9sjc",
-      "falling"
-    ],
-    [
-      "jc",
-      "(1)",
-      "jc",
-      "sjc",
-      "j.D",
-      "Ender"
-    ],
-    [
-      "jc",
-      "sjc",
-      "jc",
-      "sjc",
-      "Ender"
-    ],
-    [
-      "jc",
-      "sjc",
-      "jc",
-      "Drop"
-    ],
-    [
-      "sjc",
-      "djc",
-      "sjc",
-      "Ender"
-    ],
-    [
-      "This",
-      "djc",
-      "is",
-      "jc",
-      "to"
-    ],
-    [
-      "All",
-      "4X",
+      "4A/5A",
+      "5C",
       "3C",
+      "5D [WFF]",
+      "5A",
+      "9sjc.A",
+      "j.2A",
+      "j.D [WWW]",
+      "falling j.A",
       "5A",
       "3C"
     ],
     [
-      "Recipe",
-      "3C",
-      "clr"
+      "Throw",
+      "5A",
+      "9sj.A",
+      "j.2A",
+      "j.D [WWW]",
+      "Ender"
     ],
     [
-      "Recipe",
+      "5B",
+      "214A",
+      "RC",
+      "5A",
+      "6A",
+      "sjc j.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "4A/5A",
+      "5C",
+      "3C",
+      "5D [WFF]",
       "6C",
-      "9sj",
+      "delay 214A",
+      "4C",
+      "5A",
+      "6A",
+      "j.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "4A/5A",
+      "5C",
+      "3C",
+      "5D [WFF]",
+      "6C",
+      "214A",
+      "4C",
+      "5A",
+      "6A",
+      "9sj.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "3C",
+      "5D [F] x1-3",
+      "9sj.A",
+      "j.2C",
+      "j.D [WF]",
+      "land (5A)",
+      "9sj.A",
+      "j.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "3C",
+      "5D [F] x1-3",
+      "9sj.A",
+      "j.2C",
+      "j.D [WF]",
+      "66",
+      "j.2A",
+      "5A",
+      "6A",
+      "j.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "5X",
+      "(5X)",
+      "214A",
+      "RC",
+      "5A",
+      "6A",
+      "j.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "5X",
+      "5X",
+      "214A",
+      "RC",
+      "walk/delay 6C",
+      "236DD",
+      "214A",
+      "4C",
+      "5A",
+      "6A",
+      "j.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "6A",
+      "j.A",
+      "j.C (jc) j.C",
+      "j.D [WFF]",
+      "falling j.A",
+      "6A",
+      "9sjc.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "6B",
+      "j.A j.C (jc) j.C",
+      "j.D [WFF]",
+      "falling j.A",
+      "6A",
+      "9sjc.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "6C",
+      "9sjc.A",
+      "j.2C",
+      "j.D [WFF]",
+      "falling j.A",
+      "6A",
+      "9sjc.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "214B CH",
+      "5A",
+      "6A",
+      "sj.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "j.A (jc)",
+      "j.C jc j.C",
+      "j.D [WFF]",
+      "falling j.A",
+      "6A",
+      "9sjc.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "j.X",
+      "(5X)",
+      "6C",
+      "j.X as needed",
+      "j.D [WFF]",
+      "falling j.A",
+      "6A",
+      "9sjc.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "Throw",
+      "(236D)",
+      "2C",
+      "5C",
+      "6A",
+      "9sj.D [WFF]",
+      "land 5A",
+      "9sj.A",
+      "j.2A",
+      "9sj.D [WWW]",
+      "Ender"
+    ],
+    [
+      "Throw",
+      "6C",
+      "(236D)",
+      "214A",
+      "4C",
+      "5A",
+      "6A",
+      "9sjc.2A j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "xA",
+      "5C",
+      "6C",
+      "236D",
+      "214A",
+      "4C",
+      "5A",
+      "6A",
+      "9sj.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "4A/5A",
+      "5C",
+      "3C",
+      "5D [WFF]",
+      "6C",
+      "delay 214A",
+      "4C",
+      "6A",
+      "5D [WFF]",
+      "6A",
+      "9jc.D [W]",
+      "j.A",
+      "land 5A",
+      "5A",
+      "3C",
+      "5D"
+    ],
+    [
+      "6A counter hit",
+      "236D",
+      "5C",
+      "6C",
+      "9sj.2A",
+      "j.236D",
+      "j.D [W]",
+      "Ender"
+    ],
+    [
+      "(Anything",
+      ") 5D [WFF]",
+      "5X",
+      "6X",
+      "9sjc.2X",
+      "j.236DD [W]",
+      "Ender"
+    ],
+    [
+      "(Anything",
+      ") 5D [WFF]",
+      "6C",
+      "delay 214A",
+      "4X",
+      "6X",
+      "9jc.236DD [W]",
+      "Ender"
+    ],
+    [
+      "(Anything",
+      ") 5D [WFF]",
+      "6C",
+      "236D~214A",
+      "4C",
+      "5A",
+      "6A",
+      "9sjc.2A",
+      "j.D [W]",
+      "j.236D",
+      "falling j.2C",
+      "5A",
+      "5D [WFF]"
+    ],
+    [
+      "(Anything",
+      ") 5D [WFF]",
+      "5B",
+      "6C",
+      "9sjc.2C",
+      "j.236DD",
+      "j.236DD [AFF]",
+      "falling j.2A"
+    ],
+    [
+      "5A",
+      "5D [W]",
+      "delay 214A",
+      "4C",
+      "5A",
+      "6C",
+      "9sjc.D [WFF]",
+      "5B",
+      "6C",
+      "j.2C",
+      "j.236DD",
+      "j.236DD [AFF]"
+    ],
+    [
+      "6C",
+      "jc",
+      "j.2A",
+      "j.D [W|F], 6C",
+      "214A (1), 4C",
+      "6A",
+      "jc",
+      "j.D [WFF], 5A",
+      "sjc",
+      "j.A",
+      "j.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "6C",
+      "jc",
+      "j.2A",
+      "j.D [W|F], 6A",
+      "sjc",
+      "j.A",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.236DD",
+      "j.236DD [WFF], j.A",
+      "6A",
+      "sjc",
+      "j.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "6C",
+      "jc",
+      "j.2A",
+      "j.D [W|F], 6A",
+      "sjc",
+      "j.A",
+      "j.C",
+      "jc",
+      "j.C",
+      "j.D [WFF]",
+      "Drop"
+    ],
+    [
+      "5A",
+      "5C",
+      "3C",
+      "5D [WFF], dl.6C",
+      "sjc",
+      "j.A",
+      "j.C",
+      "djc",
+      "j.A",
+      "j.C",
+      "j.236DD",
+      "j.236DD [WFF], j.A, 6A",
+      "sjc",
+      "j.2A",
+      "j.D [WWW]",
+      "Ender"
+    ],
+    [
+      "(Any sequence that leads into Kunzite)",
+      "3C",
+      "5D [WFF]",
+      "microwalk 5A",
+      "slight delay 9sjc.",
+      "slight delay j.2A",
+      "slight delay",
+      "j.D [WWW]",
+      "falling j.A",
+      "4A",
+      "3C",
+      "5D [WWF]"
+    ],
+    [
+      "5B",
+      "6C",
+      "9sj delay j.C",
       "j.A",
       "Kunzite",
       "Fairy hit",
       "land",
-      "walk",
-      "9sjc.D [W",
+      "walk forward 6A",
+      "9sjc.D [W]",
       "falling j.A",
       "4A",
       "3C"
     ]
   ],
-  "blockstrings": null
+  "blockstrings": null,
+  "combo_table": [
+    {
+      "section": "Beginner Combos",
+      "title": "Beginner Combo",
+      "notation": "4A/5A \u003e 5C \u003e 3C \u003e 5D [WFF] \u003e 5A \u003e 9sjc.A \u003e j.2A \u003e j.D [WWW] \u003e falling j.A \u003e 5A \u003e 3C",
+      "starter": "4A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "Universal Throw Combo",
+      "notation": "Throw \u003e 5A \u003e 9sj.A \u003e j.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "Throw",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "5B Starter",
+      "notation": "5B \u003e 214A \u003e RC \u003e 5A \u003e 6A \u003e sjc j.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "The Nine BnB",
+      "title": "Crimson raider BnB",
+      "notation": "4A/5A \u003e 5C \u003e 3C \u003e 5D [WFF] \u003e 6C \u003e delay 214A \u003e 4C \u003e 5A \u003e 6A \u003e j.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "4A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "The Nine BnB",
+      "title": "Switch Side BnB",
+      "notation": "4A/5A \u003e 5C \u003e 3C \u003e 5D [WFF] \u003e 6C \u003e 214A \u003e 4C \u003e 5A \u003e 6A \u003e 9sj.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "4A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "The Nine BnB",
+      "title": "3C Starter",
+      "notation": "3C \u003e 5D [F] x1-3 \u003e 9sj.A \u003e j.2C \u003e j.D [WF] \u003e land (5A) \u003e 9sj.A \u003e j.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "3C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "The Nine BnB",
+      "title": "3C Side Switch",
+      "notation": "3C \u003e 5D [F] x1-3 \u003e 9sj.A \u003e j.2C \u003e j.D [WF] \u003e 66 \u003e j.2A \u003e 5A \u003e 6A \u003e j.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "3C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "5B (5X) into Crimson Raider Routes",
+      "title": "5X Starter",
+      "notation": "5X \u003e (5X) \u003e 214A \u003e RC \u003e 5A \u003e 6A \u003e j.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "5X",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "5B (5X) into Crimson Raider Routes",
+      "title": "5X Starter",
+      "notation": "5X \u003e 5X \u003e 214A \u003e RC \u003e walk/delay 6C \u003e 236DD \u003e 214A \u003e 4C \u003e 5A \u003e 6A \u003e j.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "5X",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Anti Air and Air to Air Combos / Anti Air",
+      "title": "6A Anti Air",
+      "notation": "6A \u003e j.A \u003e j.C (jc) j.C \u003e j.D [WFF] \u003e falling j.A \u003e 6A \u003e 9sjc.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "6A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Anti Air and Air to Air Combos / Anti Air",
+      "title": "6B Anti Air",
+      "notation": "6B \u003e j.A j.C (jc) j.C \u003e j.D [WFF] \u003e falling j.A \u003e 6A \u003e 9sjc.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Anti Air and Air to Air Combos / Anti Air",
+      "title": "6C Antiair",
+      "notation": "6C \u003e 9sjc.A \u003e j.2C \u003e j.D [WFF] \u003e falling j.A \u003e 6A \u003e 9sjc.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Anti Air and Air to Air Combos / Anti Air",
+      "title": "214B Counter Hit",
+      "notation": "214B CH \u003e 5A \u003e 6A \u003e sj.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "214B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Anti Air and Air to Air Combos / Air To Air",
+      "title": "Air to Air j.A",
+      "notation": "j.A (jc) \u003e j.C jc j.C \u003e j.D [WFF] \u003e falling j.A \u003e 6A \u003e 9sjc.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "j.A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Anti Air and Air to Air Combos / Air To Air",
+      "title": "Air to Air Counter Hit",
+      "notation": "j.X \u003e (5X) \u003e 6C \u003e j.X as needed \u003e j.D [WFF] \u003e falling j.A \u003e 6A \u003e 9sjc.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "j.X",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Throw Combos",
+      "title": "Ground Throw",
+      "notation": "Throw \u003e (236D) \u003e 2C \u003e 5C \u003e 6A \u003e 9sj.D [WFF] \u003e land 5A \u003e 9sj.A \u003e j.2A \u003e 9sj.D [WWW] \u003e Ender",
+      "starter": "Throw",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Throw Combos",
+      "title": "Corner Ground Throw",
+      "notation": "Throw \u003e 6C \u003e (236D) \u003e 214A \u003e 4C \u003e 5A \u003e 6A \u003e 9sjc.2A j.D [WWW] \u003e Ender",
+      "starter": "Throw",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Resource Routes",
+      "title": "Basic Kunzite Store Route",
+      "notation": "xA \u003e 5C \u003e 6C \u003e 236D \u003e 214A \u003e 4C \u003e 5A \u003e 6A \u003e 9sj.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "xA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Resource Routes",
+      "title": "Double Kunzite Combo",
+      "notation": "4A/5A \u003e 5C \u003e 3C \u003e 5D [WFF] \u003e 6C \u003e delay 214A \u003e 4C \u003e 6A \u003e 5D [WFF] \u003e 6A \u003e 9jc.D [W] \u003e j.A \u003e land 5A \u003e 5A \u003e 3C \u003e 5D",
+      "starter": "4A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Resource Routes",
+      "title": "6A Counter Hit",
+      "notation": "6A counter hit \u003e 236D \u003e 5C \u003e 6C \u003e 9sj.2A \u003e j.236D \u003e j.D [W] \u003e Ender",
+      "starter": "6A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Using Stocks in Combos / Water Stock",
+      "title": "Simple Ice Stock Usage",
+      "notation": "(Anything \u003e) 5D [WFF] \u003e 5X \u003e 6X \u003e 9sjc.2X \u003e j.236DD [W] \u003e Ender",
+      "starter": "Anything",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Using Stocks in Combos / Water Stock",
+      "title": "Standard Ice Stock Route",
+      "notation": "(Anything \u003e) 5D [WFF] \u003e 6C \u003e delay 214A \u003e 4X \u003e 6X \u003e 9jc.236DD [W] \u003e Ender",
+      "starter": "Anything",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Using Stocks in Combos / Fire Stock",
+      "title": "Basic Kunzite Reset with Fire Stock",
+      "notation": "(Anything \u003e) 5D [WFF] \u003e 6C \u003e 236D~214A \u003e 4C \u003e 5A\u003e 6A \u003e 9sjc.2A \u003e j.D [W] \u003e j.236D \u003e falling j.2C \u003e 5A \u003e 5D [WFF]",
+      "starter": "Anything",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "j.236DD in Combos / j.236DD Oki Routing",
+      "title": "Corner Safejump with Morganite [AFF]",
+      "notation": "(Anything \u003e) 5D [WFF] \u003e 5B \u003e 6C \u003e 9sjc.2C \u003e j.236DD \u003e j.236DD [AFF] \u003e falling j.2A",
+      "starter": "Anything",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "j.236DD in Combos / j.236DD Oki Routing",
+      "title": "5A into Freeze",
+      "notation": "5A \u003e 5D [W] \u003e delay 214A \u003e 4C \u003e 5A \u003e 6C \u003e 9sjc.D [WFF] \u003e 5B \u003e 6C \u003e j.2C \u003e j.236DD \u003e j.236DD [AFF]",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "j.236DD in Combos / j.236DD [WFF] Routing Example",
+      "title": "6C AA in corner",
+      "notation": "6C \u003e jc \u003e j.2A \u003e j.D [W|F], 6C \u003e 214A (1), 4C \u003e 6A \u003e jc \u003e j.D [WFF], 5A \u003e sjc \u003e j.A \u003e j.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "j.236DD in Combos / j.236DD [WFF] Routing Example",
+      "title": "6C AA using Schorl",
+      "notation": "6C \u003e jc \u003e j.2A \u003e j.D [W|F], 6A \u003e sjc \u003e j.A \u003e j.C \u003e jc \u003e j.C \u003e j.236DD \u003e j.236DD [WFF], j.A \u003e 6A \u003e sjc \u003e j.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "j.236DD in Combos / j.236DD [WFF] Routing Example",
+      "title": "6C AA without using Schorl",
+      "notation": "6C \u003e jc \u003e j.2A \u003e j.D [W|F], 6A \u003e sjc \u003e j.A \u003e j.C \u003e jc \u003e j.C \u003e j.D [WFF] \u003e Drop",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "j.236DD in Combos / j.236DD [WFF] Routing Example",
+      "title": "BnB Optimization",
+      "notation": "5A \u003e 5C \u003e 3C \u003e 5D [WFF], dl.6C \u003e sjc \u003e j.A \u003e j.C \u003e djc \u003e j.A \u003e j.C \u003e j.236DD \u003e j.236DD [WFF], j.A, 6A \u003e sjc \u003e j.2A \u003e j.D [WWW] \u003e Ender",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Rollcatch Routes / Easy Combo",
+      "title": "Rollcatch Combo",
+      "notation": "(Any sequence that leads into Kunzite) \u003e 3C \u003e 5D [WFF] \u003e microwalk 5A \u003e slight delay 9sjc. \u003e slight delay j.2A \u003e slight delay \u003e j.D [WWW] \u003e falling j.A \u003e 4A \u003e 3C \u003e 5D [WWF]",
+      "starter": "Any sequence that leads into Kunzite",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Rollcatch Routes / Easy Combo / Followup Combo",
+      "title": "5B Rollcatch Combo",
+      "notation": "5B \u003e 6C \u003e 9sj delay j.C \u003e j.A \u003e Kunzite \u003e Fairy hit \u003e land \u003e walk forward 6A \u003e 9sjc.D [W] \u003e falling j.A \u003e 4A \u003e 3C",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    }
+  ]
 }

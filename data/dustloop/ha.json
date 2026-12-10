@@ -1534,311 +1534,728 @@
       "is"
     ],
     [
-      "Alternative",
-      "and CH"
+      "2Ax3",
+      "3C"
     ],
     [
-      "hjc",
-      "jc"
-    ],
-    [
-      "IAD",
-      "hjc",
-      "jc"
-    ],
-    [
-      "Recipe",
-      "clr"
-    ],
-    [
-      "Falling",
-      "hjc",
-      "jc"
-    ],
-    [
-      "Airthrow",
-      "is"
-    ],
-    [
-      "hjc",
-      "clr"
-    ],
-    [
-      "jc",
-      "clr"
-    ],
-    [
-      "Walk forward",
-      "hjc",
-      "jc"
-    ],
-    [
-      "With",
-      "is"
-    ],
-    [
-      "leaves",
-      "hjc",
-      "jc",
-      "for okizeme"
-    ],
-    [
-      "Walk back",
-      "hjc",
-      "jc"
-    ],
-    [
-      "With",
-      "IAD",
-      "has"
-    ],
-    [
-      "An",
-      "Delay"
-    ],
-    [
-      "Delay",
-      "66",
-      "hjc",
-      "jc"
-    ],
-    [
-      "The",
-      "Delay",
-      "will"
-    ],
-    [
-      "Slight Delay",
-      "66",
-      "hjc",
-      "jc"
-    ],
-    [
-      "66",
-      "AD",
-      "hjc",
-      "jc"
-    ],
-    [
-      "9jc",
-      "AD",
-      "hjc",
-      "jc"
-    ],
-    [
-      "Delay AD",
-      "is"
-    ],
-    [
-      "This",
-      "instead"
-    ],
-    [
-      "In",
-      "deals"
-    ],
-    [
-      "Land",
+      "2Ax2",
       "6A",
       "6B"
     ],
     [
-      "IAD",
-      "Land"
+      "2C",
+      "hjc",
+      "j.B2A",
+      "jc j.B2A",
+      "j.214A"
     ],
     [
+      "2B",
+      "2A",
+      "6A",
+      "6B"
+    ],
+    [
+      "[Standing] 2A",
+      "2B",
+      "214A",
+      "2A",
+      "5A",
+      "3C"
+    ],
+    [
+      "2B",
+      "214A",
+      "2A",
+      "6A",
+      "6B"
+    ],
+    [
+      "Forward Throw",
+      "Walk forward",
+      "2C",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "2A",
+      "2B",
+      "623AA",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "[Crouching] 2A",
+      "2B",
+      "214A",
+      "2C",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "5C",
+      "214A",
+      "2C",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "Forward Throw",
+      "Walk back",
+      "2C",
+      "623AA",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "4C CH",
+      "623AA",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "5D/2D",
+      "623AA",
+      "5B",
+      "j.B2A",
+      "jc",
+      "j.2AC"
+    ],
+    [
+      "2B",
+      "623AA",
+      "Delay 5B",
+      "214A",
+      "66",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "2A",
+      "2B",
+      "236B",
+      "IAD j.2C",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "2A",
+      "2B",
+      "236B",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "4CCH",
+      "623AA",
+      "Slight Delay 214A",
+      "66",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "5D/2D",
+      "236B",
+      "2C",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "Forward throw",
+      "66 j.214B",
+      "AD",
+      "j.2C",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "[Crouching] 2B",
+      "214A",
+      "2C",
+      "9jc",
+      "TK j.214B",
+      "AD j.2C",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "4CCH",
+      "214A",
+      "236B",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "41236C",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "2A",
+      "2B",
+      "623AA",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "9hjc",
+      "j.B2AC",
+      "9jc",
+      "j.2AC",
+      "j.214A"
+    ],
+    [
+      "2A",
+      "2B",
+      "623AA",
+      "6A",
+      "6B",
+      "5A",
+      "j.B2AC",
+      "Land",
+      "9jc",
+      "j.2AC",
+      "9jc",
+      "j.2AC",
+      "j.214A"
+    ],
+    [
+      "2A",
+      "2B",
+      "623AA",
+      "6A",
+      "6B",
+      "5A",
+      "j.B2AC",
+      "Land",
+      "623AA",
+      "6C",
+      "5C"
+    ],
+    [
+      "2A",
+      "2B",
+      "236B",
+      "IAD j.2A",
+      "j.C",
+      "5C",
+      "6A",
+      "6B"
+    ],
+    [
+      "2B",
+      "236B",
+      "IAD j.2A",
+      "j.C",
+      "5C",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "9hjc",
+      "j.B2AC",
+      "9jc",
+      "j.2AC",
+      "j.214A"
+    ],
+    [
+      "2B",
+      "236B",
+      "IAD j.2A",
+      "j.C",
+      "5C",
+      "6A",
+      "6B",
+      "5A",
+      "j.B2AC",
+      "Land",
+      "9jc",
+      "j.2AC",
+      "9jc",
+      "j.2AC",
+      "j.214A"
+    ],
+    [
+      "5C",
       "ODc",
-      "(1)",
+      "214A",
+      "41236C (1)",
+      "623A",
+      "6A",
+      "6B",
+      "214D",
       "EA"
     ],
     [
+      "2A",
+      "2B",
+      "236B",
+      "5C",
       "ODc",
-      "(1)",
-      "EA",
-      "can"
-    ],
-    [
-      "ODc",
+      "5C",
+      "214A",
+      "623A",
+      "6A",
+      "6B",
+      "214D",
       "EA"
     ],
     [
+      "2D/5D",
+      "ODc",
+      "5C",
+      "41236C (1)",
+      "623A",
+      "6A",
+      "6B",
+      "214D",
+      "EA"
+    ],
+    [
+      "Forward Throw",
       "ODc",
       "66",
+      "j.214C",
+      "6A",
+      "6B",
+      "5A",
       "EA"
     ],
     [
+      "5C",
+      "ODc",
+      "5C",
+      "41236C (1)",
+      "214A",
+      "6C",
+      "632146C",
+      "623A",
+      "5C",
+      "EA"
+    ],
+    [
+      "[Corner] 6B",
       "RC",
       "ODc",
+      "6C",
+      "6A",
+      "6B",
+      "214D",
+      "214A",
       "EA"
     ],
     [
-      "TK",
-      "AD",
-      "hjc",
-      "jc"
+      "2B",
+      "214A",
+      "5B",
+      "2A",
+      "3C"
     ],
     [
-      "(",
-      ")",
-      "hjc",
-      "jc"
-    ],
-    [
-      "( )",
-      "Delay",
-      "66",
-      "hjc"
-    ],
-    [
-      "(",
-      ")",
-      "TK",
-      "Delay AD",
-      "hjc"
-    ],
-    [
-      "236B",
-      "IAD"
-    ],
-    [
-      "(",
-      ")",
-      "IAD",
-      "hjc"
-    ],
-    [
-      "(",
-      ")",
-      "IAD",
-      "jc"
-    ],
-    [
-      "Delay",
-      "hjc"
-    ],
-    [
-      "(",
-      ")",
-      "IAD",
-      "66",
-      "hjc"
-    ],
-    [
-      "IAD",
-      "66",
-      "hjc"
-    ],
-    [
-      "(",
-      ")",
-      "IAD",
-      "IAD",
-      "jc"
-    ],
-    [
-      "(",
-      ")",
-      "IAD",
-      "TK",
-      "AD"
-    ],
-    [
-      "236B",
+      "2B",
+      "214A",
+      "2A",
       "6A",
       "6B"
     ],
     [
-      "(",
-      ")",
-      "hjc"
+      "(2A)",
+      "2B",
+      "214A",
+      "5B",
+      "623AA",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
     ],
     [
-      "(",
-      ")",
-      "jc"
+      "[Crouching] (2A)",
+      "2B",
+      "214A",
+      "2C",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
     ],
     [
+      "[Crouching] 2B",
+      "214A",
+      "2C",
+      "TK j.214B",
+      "AD j.2C",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "(2A)",
+      "2B",
+      "(214A",
+      "5B",
+      ") 623AA",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "jc",
+      "j.C"
+    ],
+    [
+      "(2A)",
+      "2B",
+      "623AA",
+      "6A",
+      "6B",
+      "5A",
+      "j.B2A",
+      "jc",
+      "j.B2A",
+      "j.214A"
+    ],
+    [
+      "(2A)",
+      "2B",
+      "623AA",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "j.B2A",
+      "jc",
+      "j.B2A",
+      "j.214A"
+    ],
+    [
+      "Max range 5C",
+      "623AA",
+      "(5B)",
+      "Delay 214A",
+      "66",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "9jc",
+      "j.C"
+    ],
+    [
+      "2B",
+      "(214A",
+      "5B",
+      ") 623AA",
+      "5B",
+      "TK j.214B",
+      "Delay AD j.2C",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "9jc",
+      "j.C"
+    ],
+    [
+      "(2A)",
+      "2B",
+      "(214A",
+      ") 236B",
+      "IAD j.2C",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "9jc",
+      "j.C"
+    ],
+    [
+      "2B",
+      "(214A",
+      ") 236B",
+      "IAD j.2C",
+      "2B",
+      "5A",
+      "5B",
+      "j.B2A",
+      "jc",
+      "j.2AC"
+    ],
+    [
+      "2B",
+      "236B",
+      "Delay j.2C",
+      "5A",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "9jc",
+      "j.C"
+    ],
+    [
+      "2B",
+      "(214A",
+      ") 236B",
+      "IAD j.2C",
+      "2B",
+      "214A",
+      "66",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "9jc",
+      "j.C"
+    ],
+    [
+      "2B",
+      "(214A",
+      ") 236B",
+      "IAD j.2C",
+      "2B",
+      "214A",
+      "66",
+      "5B",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "9jc",
+      "j.C"
+    ],
+    [
+      "2B",
+      "236B",
+      "IAD j.2C",
+      "2B",
+      "214A",
+      "66",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "9jc",
+      "j.C"
+    ],
+    [
+      "2B",
+      "(214A",
+      ") 236B",
+      "IAD j.2C",
+      "2B",
+      "214A",
+      "IAD j.B",
+      "j.2A",
+      "5C",
+      "5C",
+      "623AA",
+      "5B",
+      "j.B2A",
+      "jc",
+      "j.2AC"
+    ],
+    [
+      "2B",
+      "(214A",
+      ") 236B",
+      "IAD j.2C",
+      "5A",
+      "5B",
+      "TK j.214B",
+      "AD",
+      "j.2C",
+      "6A",
+      "6B"
+    ],
+    [
+      "(2A)",
+      "2B",
+      "(214A",
+      ") 236B",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
+      "9jc",
+      "j.C"
+    ],
+    [
+      "(2A)",
+      "2B",
+      "(214A",
+      ") 236B",
+      "6A",
+      "6B",
+      "2B",
+      "5A",
+      "j.B2A",
+      "jc",
+      "j.2AC"
+    ],
+    [
+      "2B",
+      "(214A",
+      ") 236B",
+      "6A",
+      "6B",
+      "2B",
+      "214A",
+      "IAD j.B",
+      "j.2A",
+      "5C",
+      "623AA",
+      "5B",
+      "j.B2A",
+      "jc",
+      "j.2AC"
+    ],
+    [
+      "(2A)",
+      "2B",
+      "(214A",
+      ") 236B",
+      "IAD j.B",
+      "j.2A",
+      "2C",
+      "hjc",
+      "j.B2A",
+      "8jc",
+      "j.C"
+    ],
+    [
+      "(2A)",
+      "2B",
+      "(214A",
+      ") 236B",
+      "IAD j.B",
+      "j.2A",
+      "5C",
+      "2C",
+      "623AA",
+      "6A",
+      "6B"
+    ],
+    [
+      "(2A)",
+      "2B",
+      "(214A",
+      ") 236B",
+      "IAD j.B",
+      "j.2A",
+      "5C",
+      "5C",
+      "623AA",
+      "5B",
+      "JB2A",
+      "jc",
+      "j.2AC"
+    ],
+    [
+      "2B",
       "236B",
       "IAD j.B",
-      "j.2A"
-    ],
-    [
-      "IAD",
-      "is"
-    ],
-    [
-      "(",
-      ")",
-      "IAD",
+      "j.2A",
+      "5C",
+      "623A",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
       "hjc",
-      "IAD",
-      "route"
+      "j.B2AC",
+      "9jc",
+      "j.C"
     ],
     [
-      "(",
-      ")",
-      "IAD"
-    ],
-    [
-      "IAD",
-      "hjc"
-    ],
-    [
-      "The",
-      "IAD"
-    ],
-    [
-      "While",
-      "routes"
-    ],
-    [
-      "It",
+      "6BCH",
+      "6A",
+      "6B",
+      "5A",
+      "5B",
+      "hjc",
+      "j.B2AC",
       "jc",
-      "as"
-    ],
-    [
-      "IAD",
-      "jc"
-    ],
-    [
-      "IAD",
-      "jc",
-      "j.2A"
-    ],
-    [
-      "66",
-      "hjc",
-      "jc"
-    ],
-    [
-      "IAD",
-      "hjc",
-      "9jc"
-    ],
-    [
-      "IAD",
-      "AD",
-      "hjc",
-      "jc"
-    ],
-    [
-      "66",
-      "8jc",
-      "AD",
-      "hjc",
-      "jc"
-    ],
-    [
-      "Slight Delay",
-      "IAD",
-      "jc",
-      "jc"
-    ],
-    [
-      "or",
-      "IAD",
-      "hjc",
-      "jc"
+      "j.C"
     ]
   ],
   "blockstrings": [
@@ -1899,5 +2316,1933 @@
       "okizeme",
       "whiff"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "Bread and butter",
+      "notation": "2Ax3 \u003e 3C",
+      "starter": "2A",
+      "damage": 927,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "2Ax2 \u003e 6A \u003e 6B",
+      "starter": "2A",
+      "damage": 1125,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "2C \u003e hjc \u003e j.B2A \u003e jc j.B2A \u003e j.214A",
+      "starter": "2C",
+      "damage": 2320,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "2B \u003e 2A \u003e 6A \u003e 6B",
+      "starter": "2B",
+      "damage": 1475,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "[Standing] 2A \u003e 2B \u003e 214A \u003e 2A \u003e 5A \u003e 3C",
+      "starter": "2A",
+      "damage": 1529,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "2B \u003e 214A \u003e 2A \u003e 6A \u003e 6B",
+      "starter": "2B",
+      "damage": 1864,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "Forward Throw \u003e Walk forward \u003e 2C \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "Throw",
+      "damage": 2499,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "2A \u003e 2B \u003e 623AA \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "2A",
+      "damage": 2050,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "[Crouching] 2A \u003e 2B \u003e 214A \u003e 2C \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "2A",
+      "damage": 2327,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "5C \u003e 214A \u003e 2C \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "5C",
+      "damage": 3317,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "Forward Throw \u003e Walk back \u003e 2C \u003e 623AA \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "Throw",
+      "damage": 2841,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "4C CH \u003e 623AA \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "4C",
+      "damage": 2789,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "5D/2D \u003e 623AA \u003e 5B \u003e j.B2A \u003e jc \u003e j.2AC",
+      "starter": "5D",
+      "damage": 2382,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "2B \u003e 623AA \u003e Delay 5B \u003e 214A \u003e 66 \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "2B",
+      "damage": 2932,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "2A \u003e 2B \u003e 236B \u003e IAD j.2C \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "2A",
+      "damage": 2620,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "2A \u003e 2B \u003e 236B \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "2A",
+      "damage": 2788,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "4CCH \u003e 623AA \u003e Slight Delay 214A \u003e 66 \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "4C",
+      "damage": 3457,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "5D/2D \u003e 236B \u003e 2C \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "5D",
+      "damage": 2872,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "Forward throw \u003e 66 j.214B \u003e AD \u003e j.2C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "Throw",
+      "damage": 3382,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "[Crouching] 2B \u003e 214A \u003e 2C \u003e 9jc \u003e TK j.214B \u003e AD j.2C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "2B",
+      "damage": 3841,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "4CCH \u003e 214A \u003e 236B \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "4C",
+      "damage": 3998,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "41236C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "41236C",
+      "damage": 4092,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "2A \u003e 2B \u003e 623AA \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e 9hjc \u003e j.B2AC \u003e 9jc \u003e j.2AC \u003e j.214A",
+      "starter": "2A",
+      "damage": 2595,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "2A \u003e 2B \u003e 623AA \u003e 6A \u003e 6B \u003e 5A \u003e j.B2AC \u003e Land \u003e 9jc \u003e j.2AC \u003e 9jc \u003e j.2AC \u003e j.214A",
+      "starter": "2A",
+      "damage": 2712,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "2A \u003e 2B \u003e 623AA \u003e 6A \u003e 6B \u003e 5A \u003e j.B2AC \u003e Land \u003e 623AA \u003e 6C \u003e 5C",
+      "starter": "2A",
+      "damage": 2491,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "2A \u003e 2B \u003e 236B \u003e IAD j.2A \u003e j.C \u003e 5C \u003e 6A \u003e 6B",
+      "starter": "2A",
+      "damage": 2617,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "2B \u003e 236B \u003e IAD j.2A \u003e j.C \u003e 5C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e 9hjc \u003e j.B2AC \u003e 9jc \u003e j.2AC \u003e j.214A",
+      "starter": "2B",
+      "damage": 3781,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "2B \u003e 236B \u003e IAD j.2A \u003e j.C \u003e 5C \u003e 6A \u003e 6B \u003e 5A \u003e j.B2AC \u003e Land \u003e 9jc \u003e j.2AC \u003e 9jc \u003e j.2AC \u003e j.214A",
+      "starter": "2B",
+      "damage": 3884,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "5C \u003e ODc \u003e 214A \u003e 41236C (1) \u003e 623A \u003e 6A \u003e 6B \u003e 214D \u003e EA",
+      "starter": "5C",
+      "damage": 5412,
+      "meter_used": 4,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "2A \u003e 2B \u003e 236B \u003e 5C \u003e ODc \u003e 5C \u003e 214A \u003e 623A \u003e 6A \u003e 6B \u003e 214D \u003e EA",
+      "starter": "2A",
+      "damage": 3754,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "2D/5D \u003e ODc \u003e 5C \u003e 41236C (1) \u003e 623A \u003e 6A \u003e 6B \u003e 214D \u003e EA",
+      "starter": "2D",
+      "damage": 4438,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "Forward Throw \u003e ODc \u003e 66 \u003e j.214C \u003e 6A \u003e 6B \u003e 5A \u003e EA",
+      "starter": "Throw",
+      "damage": 3354,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "5C \u003e ODc \u003e 5C \u003e 41236C (1) \u003e 214A \u003e 6C \u003e 632146C \u003e 623A \u003e 5C \u003e EA",
+      "starter": "5C",
+      "damage": 6271,
+      "meter_used": 5,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Bread and butter",
+      "notation": "[Corner] 6B \u003e RC \u003e ODc \u003e 6C \u003e 6A \u003e 6B \u003e 214D \u003e 214A \u003e EA",
+      "starter": "6B",
+      "damage": 4223,
+      "meter_used": 4,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 214A routes",
+      "notation": "2B \u003e 214A \u003e 5B \u003e 2A \u003e 3C",
+      "starter": "2B",
+      "damage": 1922,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 214A routes",
+      "notation": "2B \u003e 214A \u003e 2A \u003e 6A \u003e 6B",
+      "starter": "2B",
+      "damage": 1864,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 214A routes",
+      "notation": "(2A) \u003e 2B \u003e 214A \u003e 5B \u003e 623AA \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "2A",
+      "damage": 2752,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 214A routes",
+      "notation": "[Crouching] (2A) \u003e 2B \u003e 214A \u003e 2C \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "2A",
+      "damage": 2579,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 214A routes",
+      "notation": "[Crouching] 2B \u003e 214A \u003e 2C \u003e TK j.214B \u003e AD j.2C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "2B",
+      "damage": 3841,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 623AA routes",
+      "notation": "(2A) \u003e 2B \u003e (214A \u003e 5B \u003e) 623AA \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "2A",
+      "damage": 2267,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 623AA routes",
+      "notation": "(2A) \u003e 2B \u003e 623AA \u003e 6A \u003e 6B \u003e 5A \u003e j.B2A \u003e jc \u003e j.B2A \u003e j.214A",
+      "starter": "2A",
+      "damage": 2578,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 623AA routes",
+      "notation": "(2A) \u003e 2B \u003e 623AA \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e j.B2A \u003e jc \u003e j.B2A \u003e j.214A",
+      "starter": "2A",
+      "damage": 2686,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 623AA routes",
+      "notation": "Max range 5C \u003e 623AA \u003e (5B) \u003e Delay 214A \u003e 66 \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e 9jc \u003e j.C",
+      "starter": "5C",
+      "damage": 3649,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 623AA routes",
+      "notation": "2B \u003e (214A \u003e 5B \u003e) 623AA \u003e 5B \u003e TK j.214B \u003e Delay AD j.2C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e 9jc \u003e j.C",
+      "starter": "2B",
+      "damage": 3342,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 236B routes",
+      "notation": "(2A) \u003e 2B \u003e (214A \u003e) 236B \u003e IAD j.2C \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e 9jc \u003e j.C",
+      "starter": "2A",
+      "damage": 2911,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 236B routes",
+      "notation": "2B \u003e (214A \u003e) 236B \u003e IAD j.2C \u003e 2B \u003e 5A \u003e 5B \u003e j.B2A \u003e jc \u003e j.2AC",
+      "starter": "2B",
+      "damage": 2966,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 236B routes",
+      "notation": "2B \u003e 236B \u003e Delay j.2C \u003e 5A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e 9jc \u003e j.C",
+      "starter": "2B",
+      "damage": 3216,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 236B routes",
+      "notation": "2B \u003e (214A \u003e) 236B \u003e IAD j.2C \u003e 2B \u003e 214A \u003e 66 \u003e 5B \u003e hjc \u003e j.B2AC \u003e 9jc \u003e j.C",
+      "starter": "2B",
+      "damage": 3330,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 236B routes",
+      "notation": "2B \u003e (214A \u003e) 236B \u003e IAD j.2C \u003e 2B \u003e 214A \u003e 66 \u003e 5B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e 9jc \u003e j.C",
+      "starter": "2B",
+      "damage": 3347,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 236B routes",
+      "notation": "2B \u003e 236B \u003e IAD j.2C \u003e 2B \u003e 214A \u003e 66 \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e 9jc \u003e j.C",
+      "starter": "2B",
+      "damage": 3639,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 236B routes",
+      "notation": "2B \u003e (214A \u003e) 236B \u003e IAD j.2C \u003e 2B \u003e 214A \u003e IAD j.B \u003e j.2A \u003e 5C \u003e 5C \u003e 623AA \u003e 5B \u003e j.B2A \u003e jc \u003e j.2AC",
+      "starter": "2B",
+      "damage": 3838,
+      "meter_used": 4,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 236B routes",
+      "notation": "2B \u003e (214A \u003e) 236B \u003e IAD j.2C \u003e 5A \u003e 5B \u003e TK j.214B \u003e AD \u003e j.2C \u003e 6A \u003e 6B",
+      "starter": "2B",
+      "damage": 3222,
+      "meter_used": 4,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 236B routes",
+      "notation": "(2A) \u003e 2B \u003e (214A \u003e) 236B \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e 9jc \u003e j.C",
+      "starter": "2A",
+      "damage": 3099,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 236B routes",
+      "notation": "(2A) \u003e 2B \u003e (214A \u003e) 236B \u003e 6A \u003e 6B \u003e 2B \u003e 5A \u003e j.B2A \u003e jc \u003e j.2AC",
+      "starter": "2A",
+      "damage": 3049,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 236B routes",
+      "notation": "2B \u003e (214A \u003e) 236B \u003e 6A \u003e 6B \u003e 2B \u003e 214A \u003e IAD j.B \u003e j.2A \u003e 5C \u003e 623AA \u003e 5B \u003e j.B2A \u003e jc \u003e j.2AC",
+      "starter": "2B",
+      "damage": 3844,
+      "meter_used": 4,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 236B routes",
+      "notation": "(2A) \u003e 2B \u003e (214A \u003e) 236B \u003e IAD j.B \u003e j.2A \u003e 2C \u003e hjc \u003e j.B2A \u003e 8jc \u003e j.C",
+      "starter": "2A",
+      "damage": 2780,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 236B routes",
+      "notation": "(2A) \u003e 2B \u003e (214A \u003e) 236B \u003e IAD j.B \u003e j.2A \u003e 5C \u003e 2C \u003e 623AA \u003e 6A \u003e 6B",
+      "starter": "2A",
+      "damage": 3079,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 236B routes",
+      "notation": "(2A) \u003e 2B \u003e (214A \u003e) 236B \u003e IAD j.B \u003e j.2A \u003e 5C \u003e 5C \u003e 623AA \u003e 5B \u003e JB2A \u003e jc \u003e j.2AC",
+      "starter": "2A",
+      "damage": 3362,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 236B routes",
+      "notation": "2B \u003e 236B \u003e IAD j.B \u003e j.2A \u003e 5C \u003e 623A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e 9jc \u003e j.C",
+      "starter": "2B",
+      "damage": 3442,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Counter hit",
+      "notation": "6BCH \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "6B",
+      "damage": 2937,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Counter hit",
+      "notation": "6BCH \u003e 2B \u003e 214A \u003e IAD j.B \u003e j.2A \u003e 5C \u003e 5C \u003e 623AA \u003e 5B \u003e j.B2A \u003e jc \u003e j.2AC",
+      "starter": "6B",
+      "damage": 3708,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Counter hit",
+      "notation": "6BCH \u003e 5C \u003e 214A \u003e 623A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "6B",
+      "damage": 3591,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Counter hit",
+      "notation": "Close range 3CCH \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "3C",
+      "damage": 3481,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Counter hit",
+      "notation": "Close range 3CCH \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e TK j.214B \u003e AD \u003e j.2C \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "3C",
+      "damage": 4284,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Counter hit",
+      "notation": "3CCH \u003e 2B \u003e 214A \u003e IAD j.B \u003e j.2A \u003e 5C \u003e 5C \u003e 623AA \u003e 5B \u003e j.B2A \u003e jc \u003e j.2AC",
+      "starter": "3C",
+      "damage": 4128,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Counter hit",
+      "notation": "3CCH \u003e 2B \u003e 214A \u003e 66 \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003eC",
+      "starter": "3C",
+      "damage": 3226,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Counter hit",
+      "notation": "3CCH \u003e 2B \u003e 214A \u003e IAD j.B \u003e j.2A \u003e 2C \u003e hjc \u003e j.2A \u003e jc \u003e j.2AC",
+      "starter": "3C",
+      "damage": 3472,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Counter hit",
+      "notation": "3CCH \u003e 2B \u003e 214A \u003e IAD j.B \u003e j.2A \u003e 2C \u003e hjc \u003e j.2AC \u003e 9jc \u003e j.2AC",
+      "starter": "3C",
+      "damage": 3677,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Counter hit",
+      "notation": "3CCH \u003e 2B \u003e 214A \u003e 623A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "3C",
+      "damage": 3831,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Counter hit",
+      "notation": "3CCH \u003e 2B \u003e 214A \u003e IAD j.B \u003e j.2A \u003e j.214B \u003e AD \u003e j.2C \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "3C",
+      "damage": 4290,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Counter hit",
+      "notation": "6A CH \u003e 66 \u003e 2C \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "6A",
+      "damage": 2572,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Counter hit",
+      "notation": "6A CH \u003e 66 \u003e 5C \u003e 214A \u003e 2C \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "6A",
+      "damage": 3351,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Counter hit",
+      "notation": "6A CH \u003e 66 2C \u003e 8jc \u003e j.2C \u003e j.214B \u003e AD j.2C \u003e \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "6A",
+      "damage": 4404,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 4C routes",
+      "notation": "4C \u003e 632146C",
+      "starter": "4C",
+      "damage": 2769,
+      "meter_used": 4,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 4C routes",
+      "notation": "4CCH \u003e 3C",
+      "starter": "4C",
+      "damage": 1630,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 4C routes",
+      "notation": "4CCH \u003e 214A \u003e 3C",
+      "starter": "4C",
+      "damage": 2086,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 4C routes",
+      "notation": "4CCH \u003e 623AA \u003e Slight Delay 214A \u003e 66 \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "4C",
+      "damage": 3457,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 4C routes",
+      "notation": "4CCH \u003e 623AA \u003e Slight Delay 214A \u003e IAD j.B \u003e j.2A \u003e 5C \u003e 5C \u003e 623AA \u003e 5B \u003e jc \u003e j.B2A \u003e jc \u003e j.2AC",
+      "starter": "4C",
+      "damage": 3539,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 6C routes",
+      "notation": "6C \u003e 632146C",
+      "starter": "6C",
+      "damage": 3474,
+      "meter_used": 4,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 6C routes",
+      "notation": "Close range 6CFC \u003e 5C \u003e 214A \u003e 2C \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "6C",
+      "damage": 4353,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 6C routes",
+      "notation": "Far range 6CFC \u003e 214A \u003e 2C \u003e 623AA \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "6C",
+      "damage": 4508,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 6C routes",
+      "notation": "6CFC \u003e 214A or 5C \u003e 236B \u003e IAD j.2C \u003e 5A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "6C",
+      "damage": 4662,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 6C routes",
+      "notation": "6CFC \u003e 66 j.214B \u003e AD \u003e j.2C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "6C",
+      "damage": 5193,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 6C routes",
+      "notation": "6CFC \u003e 66 2B \u003e 214A \u003e 2C \u003e jc \u003e j.214B \u003e Delay AD j.2C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "6C",
+      "damage": 5352,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Throws",
+      "notation": "Forward Throw \u003e Walk forward \u003e 6A \u003e 6B",
+      "starter": "Throw",
+      "damage": 2032,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Throws",
+      "notation": "Forward Throw \u003e Walk forward \u003e 2C \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "Throw",
+      "damage": 2499,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Throws",
+      "notation": "Forward Throw \u003e Walk back \u003e 2C \u003e 623AA \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "Throw",
+      "damage": 2811,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Throws",
+      "notation": "Forward Throw \u003e 66 j.214B \u003e Delay AD j.2C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "Throw",
+      "damage": 3382,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Throws",
+      "notation": "Back Throw \u003e 623A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "Throw",
+      "damage": 2803,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Throws",
+      "notation": "Back Throw \u003e Delay 214A \u003e 66 \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "Throw",
+      "damage": 2981,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Throws",
+      "notation": "Air Throw \u003e j.B or j.2A \u003e 5C \u003e 623A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e j.B2A \u003e jc \u003e j.2AC",
+      "starter": "Throw",
+      "damage": 3054,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Throws",
+      "notation": "(High height) Air Throw \u003e j.2C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "Throw",
+      "damage": 3056,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Throws",
+      "notation": "(Close to the ground) Air Throw \u003e 2A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "Throw",
+      "damage": 2631,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Drives",
+      "notation": "5D/2D \u003e 623AA \u003e 5B \u003e j.B2A \u003e jc \u003e j.2AC",
+      "starter": "5D",
+      "damage": 2382,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Drives",
+      "notation": "5D/2D \u003e 236B \u003e 2C \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "5D",
+      "damage": 2872,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Drives",
+      "notation": "6D \u003e 623A \u003e 623AA \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "6D",
+      "damage": 2454,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Drives",
+      "notation": "6D \u003e Delay 623A~A \u003e 214A \u003e 66 \u003e 5B \u003e hjc \u003e j.B2AC \u003e 9jc \u003e j.C",
+      "starter": "6D",
+      "damage": 2970,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Drives",
+      "notation": "j.D \u003e j.2A \u003e jc \u003e j.2AC",
+      "starter": "j.D",
+      "damage": 1849,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Drives",
+      "notation": "j.D \u003e j.214C \u003e 2C \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "j.D",
+      "damage": 3237,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Drives",
+      "notation": "214D \u003e 623A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "214D",
+      "damage": 3379,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Drives",
+      "notation": "236236DFC \u003e 623A \u003e 6B \u003e 5A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "236236D",
+      "damage": 4374,
+      "meter_used": 5,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Specials",
+      "notation": "623AACH \u003e 5C \u003e 623A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "623A",
+      "damage": 3367,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Specials",
+      "notation": "623AA \u003e Slight delay 214A \u003e 66 \u003e 5A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "623A",
+      "damage": 2967,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Specials",
+      "notation": "236B \u003e IAD j.2C \u003e 5A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "236B",
+      "damage": 3343,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Specials",
+      "notation": "41236C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "41236C",
+      "damage": 4092,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Specials",
+      "notation": "214D \u003e 623A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "214D",
+      "damage": 3379,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Specials",
+      "notation": "j.214ACH \u003e j.B \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "j.214A",
+      "damage": 2696,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Specials",
+      "notation": "j.214ACH \u003e j.2A \u003e 5C \u003e 623A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "j.214A",
+      "damage": 3068,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Specials",
+      "notation": "66 j.214ACH \u003e 2B \u003e 5A \u003e jc \u003e j.B2A \u003e jc \u003e j.2AC",
+      "starter": "j.214A",
+      "damage": 2091,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Specials",
+      "notation": "TK/66 j.214B \u003e Delay AD j.2C \u003e 5B \u003e j.B2A \u003e jc \u003e j.2AC",
+      "starter": "j.214B",
+      "damage": 3238,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Specials",
+      "notation": "66 or TK j.214C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "j.214C",
+      "damage": 4661,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Specials",
+      "notation": "j.214C Guard Crush \u003e 66 \u003e 2C \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "j.214C",
+      "damage": 1936,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Specials",
+      "notation": "j.214C Guard Crush \u003e 66 \u003e 5C \u003e 214A \u003e 2C \u003e j.B2A \u003e jc \u003e j.2AC",
+      "starter": "j.214C",
+      "damage": 2653,
+      "meter_used": 4,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Anti-air",
+      "notation": "AA 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "AA",
+      "damage": 1686,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Anti-air",
+      "notation": "AA 5ACH \u003e 5C \u003e 623A \u003e 6A 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "AA",
+      "damage": 2531,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Anti-air",
+      "notation": "AA 5A \u003e 5B \u003e TK j.214B \u003e Delay AD j.2C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "AA",
+      "damage": 3029,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Anti-air",
+      "notation": "AA 2C \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "AA",
+      "damage": 2284,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Anti-air",
+      "notation": "AA 2CCH \u003e Falling j.2C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "AA",
+      "damage": 3456,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Anti-air",
+      "notation": "AA 2C \u003e hjc \u003e j.2A \u003e j.214B \u003e Delay AD j.2C \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "AA",
+      "damage": 3835,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Anti-air",
+      "notation": "AA 2C \u003e hjc \u003e j.2A \u003e j.214B \u003e Delay AD j.2C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "AA",
+      "damage": 3835,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Anti-air",
+      "notation": "AA 2C \u003e hjc \u003e j.B2A \u003e jc \u003e j.B2A \u003e j.214C \u003e Falling j.2C \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "AA",
+      "damage": 3727,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Air-to-air",
+      "notation": "Air-to-air j.A \u003e j.B \u003e j.214B \u003e Delay AD j.2C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "j.A",
+      "damage": 2664,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Air-to-air",
+      "notation": "Air-to-air j.A \u003e j.B \u003e j.214C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "j.A",
+      "damage": 2769,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Air-to-air",
+      "notation": "Air-to-air j.A \u003e j.B \u003e j.214C \u003e 2B \u003e 5A \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "j.A",
+      "damage": 2213,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Air-to-air",
+      "notation": "Air-to-air j.B/j.2A CH \u003e 5C \u003e 623A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "j.B",
+      "damage": 2891,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Air-to-air",
+      "notation": "Air-to-air j.2C \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "j.2C",
+      "damage": 2465,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Air-to-air",
+      "notation": "Air-to-air j.2C \u003e 5A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "j.2C",
+      "damage": 2867,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Corner / 6B enders",
+      "notation": "(2A) \u003e 2B \u003e 236B \u003e IAD j.2A \u003e j.C \u003e 5C \u003e 6A \u003e 6B",
+      "starter": "2A",
+      "damage": 2906,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Corner / 6B enders",
+      "notation": "(2A) \u003e 2B \u003e 236B \u003e IAD j.2A \u003e j.C \u003e 5C \u003e 2C \u003e hjc \u003e j.B2AC \u003e jc \u003e j.2AC \u003e j.214A",
+      "starter": "2A",
+      "damage": 3555,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Corner / 6B enders",
+      "notation": "[Crouching] (2A) \u003e 2B \u003e 214A \u003e 2C \u003e j.C \u003e j.214B \u003e jc/AD \u003e j.C \u003e 5C \u003e 6A \u003e 6B",
+      "starter": "2A",
+      "damage": 3505,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Corner / 6B enders",
+      "notation": "Forward Throw \u003e 2C \u003e j.C \u003e j.214B \u003e ADor9jc \u003e j.C \u003e 5C \u003e 6A \u003e 6B",
+      "starter": "Throw",
+      "damage": 3129,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Corner / 6B enders",
+      "notation": "Air Throw \u003e j.C \u003e 6C (level 2) \u003e 5C \u003e 214A \u003e 6A \u003e 6B",
+      "starter": "Throw",
+      "damage": 3168,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Corner / 6B enders",
+      "notation": "41236C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e TK j.214B \u003e AD \u003e j.C \u003e 6C (level 1) \u003e 6A \u003e 6B",
+      "starter": "41236C",
+      "damage": 4623,
+      "meter_used": 5,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Corner / 6B enders",
+      "notation": "41236C (1) \u003e 623A  \u003e 6C (level 2) \u003e 2C  \u003e TK j.214B \u003e AD \u003e j.C \u003e 6C (level 1) \u003e 6A \u003e 6B",
+      "starter": "41236C",
+      "damage": 5552,
+      "meter_used": 6,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Corner / 6B enders",
+      "notation": "6BCH \u003e 6C (level 2) \u003e 2C \u003e 9jc \u003e j.C \u003e j.214B \u003e jc/AD \u003e j.C \u003e 5C \u003e 6A \u003e 6B",
+      "starter": "6B",
+      "damage": 4254,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Corner / 6B enders",
+      "notation": "3CCH \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e TK j.214B \u003e AD \u003e j.C \u003e 5C \u003e 6A \u003e 6B",
+      "starter": "3C",
+      "damage": 4085,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Corner / 6B enders",
+      "notation": "6D \u003e 5A \u003e 5B \u003e TK j.214B \u003e AD \u003e j.2C \u003e 6A \u003e 6B",
+      "starter": "6D",
+      "damage": 3241,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Corner / 6B enders",
+      "notation": "2B \u003e 623AA \u003e Delay 5B \u003e 9jc \u003e Delay j.2A \u003e j.C \u003e 5C \u003e 6A \u003e 6B",
+      "starter": "2B",
+      "damage": 2586,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Corner / 2C \u003e j.C \u003e 9jc \u003e Delay j.2AC",
+      "notation": "[Crouching] (2A) \u003e 2B \u003e 214A \u003e 2C \u003e j.C \u003e 9jc \u003e Delay j.2AC \u003e Land \u003e 9jc \u003e j.C \u003e 9jc \u003e j.2AC \u003e j.214A",
+      "starter": "2A",
+      "damage": 3326,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Corner / 2C \u003e j.C \u003e 9jc \u003e Delay j.2AC",
+      "notation": "Forward Throw \u003e 2C \u003e j.C \u003e 9jc \u003e Delay j.2AC \u003e Land \u003e 9jc \u003e j.C \u003e 9jc \u003e j.2AC \u003e j.214A",
+      "starter": "Throw",
+      "damage": 3005,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen to corner",
+      "notation": "(2A) \u003e 2B \u003e 236B \u003e IAD j.2A \u003e j.C \u003e 5C \u003e 6A \u003e 6B",
+      "starter": "2A",
+      "damage": 2764,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen to corner",
+      "notation": "(2A) \u003e 2B \u003e 236B \u003e IAD j.2C \u003e 2B \u003e 214A \u003e IAD j.B \u003e j.2A \u003e 5C \u003e 6A \u003e 6B",
+      "starter": "2A",
+      "damage": 3338,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen to corner",
+      "notation": "(2A) \u003e 2B \u003e 236B \u003e 6A \u003e 6B \u003e 2B \u003e 214A \u003e IAD j.B \u003e j.2A \u003e 5C \u003e 6A \u003e 6B",
+      "starter": "2A",
+      "damage": 3557,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen to corner",
+      "notation": "(2A) \u003e 2B \u003e 214A \u003e 5B \u003e 623AA \u003e 5B \u003e 214A \u003e IAD j.B \u003e j.2A \u003e 5C \u003e 6A \u003e 6B",
+      "starter": "2A",
+      "damage": 2673,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen to corner",
+      "notation": "(2A) \u003e 2B \u003e 623AA \u003e 5B \u003e 214A \u003e 66 \u003e 6A \u003e 6B \u003e 5A \u003e j.B2AC \u003e 9jc \u003e j.2AC \u003e jc \u003e j.2AC \u003e j.214A",
+      "starter": "2A",
+      "damage": 3220,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen to corner",
+      "notation": "Air Throw \u003e j.2A \u003e 5C \u003e 2B \u003e 214A \u003e IAD j.B \u003e j.2A \u003e 5C \u003e 6A \u003e 6B",
+      "starter": "Throw",
+      "damage": 3040,
+      "meter_used": 0,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Midscreen to corner",
+      "notation": "3CCH \u003e 2B \u003e 214A \u003e IAD j.B \u003e j.2A \u003e j.214B \u003e AD \u003e j.C \u003e 6C (level 2) \u003e 6A \u003e 6B",
+      "starter": "3C",
+      "damage": 4273,
+      "meter_used": 3,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Back to corner",
+      "notation": "5D/2D \u003e 623AA \u003e 5B \u003e hjc \u003e j.B2AC \u003e 9jc \u003e j.2AC \u003e j.214A",
+      "starter": "5D",
+      "damage": 2573,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Back to corner",
+      "notation": "5D/2D \u003e 236B \u003e IAD j.2AC \u003e 5C \u003e 5C",
+      "starter": "5D",
+      "damage": 2865,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Back to corner",
+      "notation": "5D/2D \u003e 236B \u003e 7jc/8jc \u003e ADj.2AC \u003e 5C \u003e 6A \u003e 6B",
+      "starter": "5D",
+      "damage": 3030,
+      "meter_used": 2,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Overdrive / Miscellaneous OD combos",
+      "notation": "[90%~82%]Forward Throw \u003e ODc \u003e 66 \u003e 2C \u003e 8jc \u003e j.2C \u003e j.214B \u003e IAD j.2C \u003e 5C \u003e EA",
+      "starter": "Throw",
+      "damage": 3364,
+      "meter_used": 0,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Overdrive / Miscellaneous OD combos",
+      "notation": "[100%~91%] Forward Throw \u003e ODc \u003e 6C (level 2) \u003e 5C \u003e 214A \u003e EA",
+      "starter": "Throw",
+      "damage": 3184,
+      "meter_used": 0,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Overdrive / Miscellaneous OD combos",
+      "notation": "[72%~63%] Forward Throw \u003e ODc \u003e 6C (level 2) \u003e 5C \u003e 214A \u003e 6A \u003e 6B \u003e 5A \u003e EA",
+      "starter": "Throw",
+      "damage": 3495,
+      "meter_used": 0,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Overdrive / Miscellaneous OD combos",
+      "notation": "[53%~45%] Forward Throw \u003e ODc \u003e 6C (level 2) \u003e 5C \u003e 214A \u003e 5B \u003e TK j.214B \u003e AD \u003e j.C \u003e 5C \u003e EA",
+      "starter": "Throw",
+      "damage": 3879,
+      "meter_used": 0,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Overdrive / Miscellaneous OD combos",
+      "notation": "[100%] OD \u003e 2B \u003e 236B \u003e 623A \u003e 6C \u003e 5C \u003e 214A \u003e 5B \u003e j.214B \u003e IAD j.C \u003e 5C \u003e EA",
+      "starter": "[100%] OD",
+      "damage": 4321,
+      "meter_used": 1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Beginner combos",
+      "title": "Basic 0 Magatama confirm",
+      "notation": "2B \u003e 2A \u003e 3C",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner combos",
+      "title": "Basic 4C CH combo",
+      "notation": "4C CH \u003e 214A \u003e 3C",
+      "starter": "4C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner combos",
+      "title": "1 Magatama: 623AA",
+      "notation": "2A \u003e 2B \u003e 623AA \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner combos",
+      "title": "236B \u003e IAD j.2C",
+      "notation": "2A \u003e 2B \u003e 236B \u003e IAD j.2C \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner combos",
+      "title": "Basic Throw combo",
+      "notation": "Forward Throw \u003e 2C \u003e 9hjc \u003ej.B2AC \u003e jc \u003e j.C",
+      "starter": "Throw",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner combos",
+      "title": "Basic 5D/2D combo",
+      "notation": "2D \u003e 623AA \u003e 5B \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "2D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner combos",
+      "title": "Basic j.214A CH combo",
+      "notation": "j.214ACH \u003e Falling j.2A \u003e 5C \u003e 623A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "j.214A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Bread and butter",
+      "title": "2B \u003e 214A \u003e 2A \u003e 6A \u003e 6B",
+      "notation": "2B \u003e 214A \u003e 2A \u003e 6A \u003e 6B",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Bread and butter",
+      "title": "623AA \u003e 5B",
+      "notation": "2A \u003e 2B \u003e 623AA \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Bread and butter",
+      "title": "236B \u003e IAD j.2C",
+      "notation": "2A \u003e 2B \u003e 236B \u003e IAD j.2C \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Bread and butter",
+      "title": "236B \u003e 6A \u003e 6B",
+      "notation": "2A \u003e 2B \u003e 236B \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Bread and butter",
+      "title": "j.214B \u003e Delay j.2C",
+      "notation": "5C \u003e 214A \u003e 2C \u003e 9jc \u003e TK j.214B \u003e AD j.2C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Bread and butter",
+      "title": "Universal: Air ender",
+      "notation": "2A \u003e 2B \u003e 623AA \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e 9hjc \u003e j.B2AC \u003e 9jc \u003e j.2AC \u003e j.214A",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Bread and butter",
+      "title": "Universal: 6B ender",
+      "notation": "2A \u003e 2B \u003e 236B \u003e IAD j.2A \u003e j.C \u003e 5C \u003e 6A \u003e 6B",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Bread and butter",
+      "title": "Overdrive",
+      "notation": "5C \u003e ODc \u003e 5C \u003e 41236C(1) \u003e 623A \u003e 6A \u003e 6B \u003e 214D \u003e EA",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Counter hit",
+      "title": "214A \u003e IAD j.B \u003e j.2A \u003e",
+      "notation": "3CCH \u003e 2B \u003e 214A \u003e IAD j.B \u003e j.2A \u003e 5C \u003e 5C \u003e 623AA \u003e 5B \u003e j.B2A \u003e jc \u003e j.2AC",
+      "starter": "3C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 4C routes",
+      "title": "4CCH \u003e 623AA \u003e Slight Delay 214A",
+      "notation": "4CCH \u003e 623AA \u003e Slight Delay 214A \u003e 66 \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "4C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Midscreen/Anywhere: / 6C routes",
+      "title": "6CCH \u003e 623AA \u003e Slight Delay 214A",
+      "notation": "6CFC \u003e 214A \u003e 2C \u003e 623AA \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Throws",
+      "title": "Basic Forward Throw combo",
+      "notation": "Forward Throw \u003e Walk back \u003e 2C \u003e 623AA \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "Throw",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Throws",
+      "title": "Basic Back Throw combo",
+      "notation": "Back Throw \u003e 623A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "Throw",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Throws",
+      "title": "Basic Air Throw combo",
+      "notation": "Air Throw \u003e j.2A \u003e 5C \u003e 623A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e j.B2A \u003e jc \u003e j.2AC",
+      "starter": "Throw",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Drives",
+      "title": "Basic 2D combo",
+      "notation": "2D \u003e 623AA \u003e 5B \u003e j.B2A \u003e jc \u003e j.2AC",
+      "starter": "2D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Specials",
+      "title": "Basic j.214A CH combo",
+      "notation": "j.214ACH \u003e j.2A \u003e 5C \u003e 623A \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "j.214A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Anti-air",
+      "title": "Basic 2C CH combo",
+      "notation": "AA 2CCH \u003e Falling j.2C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Midscreen/Anywhere: / Air-to-air",
+      "title": "j.A \u003e j.B \u003e j.214B",
+      "notation": "Air-to-air j.A \u003e j.B \u003e j.214B \u003e Delay AD j.2C \u003e 6A \u003e 6B \u003e 5A \u003e 5B \u003e hjc \u003e j.B2AC \u003e jc \u003e j.C",
+      "starter": "j.A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Corner / Combo enders",
+      "title": "Character specific: 5A \u003e j.B2AC",
+      "notation": "2A \u003e 2B \u003e 623AA \u003e 6A \u003e 6B \u003e 5A \u003e j.B2AC \u003e Land \u003e 9jc \u003e j.2AC \u003e 9jc \u003e j.2AC \u003e j.214A",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "CharSpecific",
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Corner / Combo enders",
+      "title": "Character specific: 5A \u003e j.B2AC \u003e 623AA",
+      "notation": "2A \u003e 2B \u003e 623AA \u003e 6A \u003e 6B \u003e 5A \u003e j.B2AC \u003e Land \u003e 623AA \u003e 6C \u003e 5C",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "CharSpecific",
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Corner / 2C \u003e j.C \u003e 9jc \u003e Delay j.2AC",
+      "title": "2C \u003e j.C \u003e 9jc \u003e Delay j.2AC",
+      "notation": "Forward Throw \u003e 2C \u003e j.C \u003e 9jc \u003e Delay j.2AC \u003e Land \u003e 9jc \u003e j.C \u003e 9jc \u003e j.2AC \u003e j.214A",
+      "starter": "Throw",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Midscreen to corner",
+      "title": "236B midscreen to corner route.",
+      "notation": "2B \u003e 236B \u003e IAD Delay j.2C \u003e 2B \u003e 214A \u003e IAD j.B \u003e j.2A \u003e 5C \u003e 6A \u003e 6B",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Back to corner",
+      "title": "Basic 236B back to corner route",
+      "notation": "2A \u003e 2B \u003e 236B \u003e 623A \u003e 6A \u003e 6B \u003e 5A \u003e j.B2AC \u003e Land \u003e 9jc \u003e 2AC \u003e 2AC \u003e j.214A",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Overdrive",
+      "title": "Raw overdrive",
+      "notation": "OD \u003e 5C \u003e 41236C(1) \u003e CT(charged) \u003e 6C \u003e 632146C(wave) \u003e 623A \u003e 6A \u003e 6B \u003e 214D \u003e EA",
+      "starter": "OD",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Overdrive / Miscellaneous OD combos",
+      "title": "Throw overdrive cancel",
+      "notation": "Forward Throw \u003e ODc \u003e 6C (level 2) \u003e 5C \u003e 214A \u003e 5B \u003e TK j.214B \u003e AD \u003e j.C \u003e 5C \u003e EA",
+      "starter": "Throw",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Overdrive / ODc as combo ender",
+      "title": "Overdrive ender",
+      "notation": "2B \u003e 236B \u003e IAD j.2A \u003e j.C \u003e 5C \u003e ODc \u003e 6C \u003e 6A \u003e 6B \u003e 214D \u003e 632146C \u003e 623A \u003e EA",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Mugen",
+      "title": "Mugen",
+      "notation": "6A CH \u003e 214214B \u003e 236B \u003e (41236C \u003e 623A)x8 \u003e 41236C \u003e 632146C \u003e 623A \u003e 632146C",
+      "starter": "6A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    }
   ]
 }

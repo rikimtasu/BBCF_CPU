@@ -2590,114 +2590,139 @@
       "(2D(3))... )"
     ],
     [
-      "Title",
-      "clr"
+      "2A",
+      "5B",
+      "5C",
+      "6C",
+      "5D(3)",
+      "66",
+      "2B",
+      "6A",
+      "2D(3)",
+      "2C",
+      "214A~D(3)",
+      "66",
+      "236A"
     ],
     [
-      "Does",
-      "2"
+      "2A",
+      "5B",
+      "5C",
+      "6C",
+      "5D(2)",
+      "236A~D(3)",
+      "66",
+      "5CC",
+      "2C",
+      "214A~D(3)",
+      "66",
+      "236A"
     ],
     [
-      "The",
-      "is"
+      "2A",
+      "5B",
+      "5C",
+      "6C",
+      "236A~D(2)",
+      "5CC",
+      "2C",
+      "236A~D(3",
+      "6A",
+      "5D(3)",
+      "2C",
+      "214A~D(3)",
+      "66",
+      "236A"
     ],
     [
-      "Just",
-      "66"
+      "5B",
+      "5C",
+      "6C",
+      "5D(3)",
+      "214A~C",
+      "5CC",
+      "2C",
+      "2D(3)",
+      "5D(3)",
+      "2C",
+      "214A~D(3)",
+      "66",
+      "214A"
     ],
     [
+      "2B",
+      "5C",
+      "6C",
+      "5D(3)",
+      "66",
+      "2B",
+      "6A",
+      "2D(3)",
+      "2C",
+      "236A~D(3)",
+      "66",
+      "6A",
+      "5D(3)",
+      "66",
+      "236A"
+    ],
+    [
+      "6B",
+      "6A",
+      "6C",
+      "236A~D(2)",
+      "66",
+      "5CC",
+      "2C",
+      "2D(3)",
+      "2C",
+      "5D(3)",
+      "2C",
+      "214A~D(3)",
+      "66",
+      "214A"
+    ],
+    [
+      "41236C",
+      "6A",
+      "6B~C",
+      "2C",
+      "236A~D(3)",
+      "delay 6A",
+      "5D(3)",
+      "66",
+      "2B",
+      "5CC",
       "jc",
-      "jc"
+      "j.B",
+      "j.623C~D(3)"
     ],
     [
+      "5B+C",
+      "214A~D(3)",
+      "5CC",
+      "2C",
+      "2D(3)",
+      "6B",
+      "6A",
+      "5D(3)",
       "66",
+      "236A"
+    ],
+    [
+      "6A",
       "jc",
-      "jc"
-    ],
-    [
-      "66",
-      "66",
+      "j.B",
+      "j.D(3) ▷ 66",
       "jc",
-      "jc"
+      "j.B",
+      "delay j.B",
+      "j.623C~D(3)"
     ],
     [
-      "66",
-      "66",
-      "jc"
-    ],
-    [
-      "RC",
-      "66",
-      "jc",
-      "jc"
-    ],
-    [
-      "RC",
-      "66",
-      "jc"
-    ],
-    [
-      "RC",
-      "jc",
-      "jc"
-    ],
-    [
-      "jc",
-      "( )",
-      "jc"
-    ],
-    [
-      "66",
-      "jc"
-    ],
-    [
-      "CT",
-      "66",
-      "jc",
-      "jc"
-    ],
-    [
-      "For",
-      "in"
-    ],
-    [
-      "66",
-      "66"
-    ],
-    [
-      "66",
-      "66",
-      "66"
-    ],
-    [
-      "delay",
-      "66",
-      "jc"
-    ],
-    [
-      "jc",
-      "66",
-      "jc",
-      "delay"
-    ],
-    [
-      "Example",
-      "jc",
-      "ODC"
-    ],
-    [
-      "In",
-      "oki"
-    ],
-    [
-      "Example: Stuff",
-      "66",
-      "jc",
-      "jc"
-    ],
-    [
-      "Example: Stuff",
-      "66"
+      "5CC",
+      "5D(2)",
+      "214A~C"
     ]
   ],
   "blockstrings": [
@@ -2706,5 +2731,108 @@
       "as",
       "to"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "Combo List",
+      "notation": "2A \u003e 5B \u003e 5C \u003e 6C \u003e 5D(3) \u003e 66 \u003e 2B \u003e 6A \u003e 2D(3) \u003e 2C \u003e 214A~D(3) \u003e 66 \u003e 236A",
+      "starter": "2A",
+      "damage": 2405,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "2A \u003e 5B \u003e 5C \u003e 6C \u003e 5D(2) \u003e 236A~D(3) \u003e 66 \u003e 5CC \u003e 2C \u003e 214A~D(3) \u003e 66 \u003e 236A",
+      "starter": "2A",
+      "damage": 2596,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "2A \u003e 5B \u003e 5C \u003e 6C \u003e 236A~D(2) \u003e 5CC \u003e 2C \u003e 236A~D(3 \u003e 6A \u003e 5D(3) \u003e 2C \u003e 214A~D(3) \u003e 66 \u003e 236A",
+      "starter": "2A",
+      "damage": 3020,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "5B \u003e 5C \u003e 6C \u003e 5D(3) \u003e 214A~C \u003e 5CC \u003e 2C \u003e 2D(3) \u003e 5D(3) \u003e 2C \u003e 214A~D(3) \u003e 66 \u003e 214A",
+      "starter": "5B",
+      "damage": 3486,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "2B \u003e 5C \u003e 6C \u003e 5D(3) \u003e 66 \u003e 2B \u003e 6A \u003e 2D(3) \u003e 2C \u003e 236A~D(3) \u003e 66 \u003e 6A \u003e 5D(3) \u003e 66 \u003e 236A",
+      "starter": "2B",
+      "damage": 2322,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "6B \u003e 6A \u003e 6C \u003e 236A~D(2) \u003e 66 \u003e 5CC \u003e 2C \u003e 2D(3) \u003e 2C \u003e 5D(3) \u003e 2C \u003e 214A~D(3) \u003e 66 \u003e 214A",
+      "starter": "6B",
+      "damage": 3573,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "41236C \u003e 6A \u003e 6B~C \u003e 2C \u003e 236A~D(3) \u003e delay 6A \u003e 5D(3) \u003e 66 \u003e 2B \u003e 5CC \u003e jc \u003ej.B \u003e j.623C~D(3)",
+      "starter": "41236C",
+      "damage": 3677,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "5B+C \u003e 214A~D(3) \u003e 5CC \u003e 2C \u003e 2D(3) \u003e 6B \u003e 6A \u003e 5D(3) \u003e 66 \u003e 236A",
+      "starter": "5B",
+      "damage": 2968,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List",
+      "notation": "6A \u003e jc \u003e j.B \u003e j.D(3) ▷ 66 \u003e jc \u003e j.B \u003e delay j.B \u003e j.623C~D(3)",
+      "starter": "6A",
+      "damage": 2272,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "wikitable"
+    },
+    {
+      "section": "Combo List / Midscreen",
+      "title": "... \u003e 5CC \u003e 5D(2) \u003e 214A~C \u003e ...",
+      "notation": "5CC \u003e 5D(2) \u003e 214A~C",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    }
   ]
 }
