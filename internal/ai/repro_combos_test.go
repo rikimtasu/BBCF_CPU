@@ -38,6 +38,29 @@ func TestGroundWindowStagger(t *testing.T) {
 	}
 }
 
+// TestDecayStunDustloop pins BBCF's documented flat decay deductions and
+// starter-rating consumption (Long 0 / Normal 60 / Short 120 / Very Short
+// 240), calibrated against Dustloop frame data (Hakumen 5A raw 2 = Normal,
+// Tager 5A raw 1 = Short).
+func TestDecayStunDustloop(t *testing.T) {
+	cases := []struct{ base, at, want int }{
+		{20, 0, 20}, {20, 119, 20}, {20, 120, 18}, {20, 299, 18},
+		{20, 300, 15}, {20, 479, 15}, {20, 480, 10}, {20, 659, 10}, {20, 660, 1},
+		{12, 480, 2}, {12, 660, 1},
+	}
+	for _, tc := range cases {
+		if got := decayStun(tc.base, tc.at); got != tc.want {
+			t.Errorf("decayStun(%d, %d) = %d, want %d", tc.base, tc.at, got, tc.want)
+		}
+	}
+	ratings := map[int]int{0: 0, 2: 60, 1: 120, 3: 240}
+	for raw, want := range ratings {
+		if got := starterConsumed(raw); got != want {
+			t.Errorf("starterConsumed(%d) = %d, want %d", raw, got, want)
+		}
+	}
+}
+
 // TestCounterOverrides pins CH starter property application: CH reaction,
 // stagger/crumple durations and knockdown swap the normal-hit properties,
 // absent CH ops fall back to the normal values.

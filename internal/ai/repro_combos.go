@@ -449,17 +449,42 @@ func applyCounterOverrides(mv *GameMove) *GameMove {
 	return &cp
 }
 
+// decayStun applies BBCF's documented hitstun/untechable decay (Dustloop
+// BBCF/Damage): flat frame deductions once the combo-time clock passes
+// 120F/300F/480F, collapsing to 1F at 660F. The caller folds the starter's
+// rating consumption (Long 0 / Normal 60 / Short 120 / Very Short 240) into
+// the clock. This replaces the previous percentage curve, which was more
+// lenient late in long combos than the real engine (e.g. 20f stun at 500F
+// of combo time keeps 14f under the old curve, 10f under the real one).
 func decayStun(base int, comboFrames int) int {
-	pct := 100
 	switch {
-	case comboFrames >= 420:
-		pct = 70
+	case comboFrames >= 660:
+		return 1
+	case comboFrames >= 480:
+		return max(0, base-10)
 	case comboFrames >= 300:
-		pct = 80
-	case comboFrames >= 180:
-		pct = 90
+		return max(0, base-5)
+	case comboFrames >= 120:
+		return max(0, base-2)
 	}
-	return (base * pct) / 100
+	return base
+}
+
+// starterConsumed maps the script StarterRating enum to the combo-time
+// frames instantly consumed when that move starts a combo (Dustloop:
+// Long 0F, Normal 60F, Short 120F, Very Short 240F). Calibrated against
+// Dustloop frame data: raw 2 = Normal (Hakumen 5A), raw 1 = Short
+// (Tager 5A), raw 0 = Long (the unrated default).
+func starterConsumed(rating int) int {
+	switch rating {
+	case 2:
+		return 60
+	case 1:
+		return 120
+	case 3:
+		return 240
+	}
+	return 0
 }
 
 func groundPushbackFor(m *GameMove) int {
@@ -576,8 +601,12 @@ func verifyReproducibleCombo(
 	selfY := 0
 	selfVelY := 0
 
-	// Conservative initial contact separation (mid-reach, never assuming point-blank 0),
-	// tracked as absolute signed positions so a puppet actor can be modeled:
+	// Conservative initial contact separation (60% of reach: openers are
+	// pressed inside exported reach, but the opponent closes during startup
+	// and the starter itself steps forward, neither of which the model
+	// charges; proving from 80% breaks nearly every gatling because the
+	// starter's own pushback then exceeds the follow-up's safe reach).
+	// Tracked as absolute signed positions so a puppet actor can be modeled:
 	// distX = oppAbs - actorAbs.
 	initDist := min(first.reachMaxX*60/100, 120000)
 	if initDist < first.reachMinX {
@@ -595,6 +624,10 @@ func verifyReproducibleCombo(
 	carlFreeAt := totalOf(first) - first.startup
 
 	comboFrames := 0
+	// Decay clock offset: the starter's rating consumption counts from the
+	// first hit; comboFrames itself starts at the starter's startup, which
+	// precedes the hit and must not count.
+	decayOffset := starterConsumed(first.mv.StarterRating) - first.startup
 	oppCarry := 0 // opponent displacement toward the facing side (corner carry)
 	heatSpent := first.mv.HeatCost
 	if heatSpent > maxHeat {
@@ -870,12 +903,12 @@ func verifyReproducibleCombo(
 		}
 
 		if !oppAirborne {
-			availStun := decayStun(groundWindow(cur.mv), comboFrames)
+			availStun := decayStun(groundWindow(cur.mv), max(0, comboFrames+decayOffset))
 			if dt+margin > availStun {
 				return 0, 0, false
 			}
 		} else {
-			availUntech := decayStun(cur.mv.AirUntechable, comboFrames)
+			availUntech := decayStun(cur.mv.AirUntechable, max(0, comboFrames+decayOffset))
 			if dt+margin > availUntech {
 				return 0, 0, false
 			}
