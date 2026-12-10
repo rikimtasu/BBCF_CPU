@@ -393,7 +393,10 @@ bool QueueComboMotion(CpuTacticalState& st, bool facingRight, const ComboStep& s
     for (char ch : m) {
         if (ch < '1' || ch > '9') return false;
         const uint16_t d = RelDir(static_cast<uint16_t>(ch - '0'), facingRight);
-        if (len > 0 && st.macroSteps[len - 1] == d) {
+        // Repeated directions stay consecutive: strict motions (e.g. 22C
+        // Sekkajin, INPUT_STRICT_22) reject a neutral frame between them.
+        // Only the 66 double-tap dash needs the release between taps.
+        if (m == "66" && len > 0 && st.macroSteps[len - 1] == d) {
             if (len >= 11) return false;
             st.macroSteps[len++] = 5;
         }
@@ -1749,6 +1752,9 @@ uint16_t EnhanceCpuInput(
                 }
                 if (!reached) break;
                 st.comboStepIdx++;
+                if (st.replayPlaying && st.activeCombo == st.replayPlaying) {
+                    st.replayLastStepIdx = st.comboStepIdx;
+                }
                 if (st.comboStepIdx < st.activeCombo->stepDamage.size()) {
                     st.comboDealtDamage += st.activeCombo->stepDamage[st.comboStepIdx];
                 }
@@ -1855,17 +1861,18 @@ uint16_t EnhanceCpuInput(
                     ready = (StartsWithA(selfAct, "CmnActFDash") && selfActionTime >= 8) ||
                             IsSelfNeutralIdle(selfAct);
                 } else {
-                    // Motion steps (specials/supers) start during hitstop:
-                    // the input sequence takes several frames, and waiting
-                    // for hitstop to end lands the button after short
-                    // cancel windows have closed. BBCF buffers motion
-                    // inputs during hitstop. Normal steps keep the
-                    // hitstop<=2 gate (their 1-frame pulse is enough).
+                    // Motion steps (specials/supers) start during hitstop
+                    // on replay-owned slots: the input sequence takes
+                    // several frames, and waiting for hitstop to end lands
+                    // the button after short cancel windows have closed.
+                    // BBCF buffers motion inputs during hitstop. Normal
+                    // steps keep the hitstop<=2 gate (their 1-frame pulse
+                    // is enough), as do all steps in regular matches.
                     const bool motionStep = step.motion != "N" && !stepIsJump;
                     ready = isAirborneJump
                         ? (selfY > 0 && selfActionTime >= step.minFrame)
                         : (st.confirmedThisAction &&
-                           (selfHitstop <= 2 || (motionStep && st.comboStepIdx > 0)) &&
+                           (selfHitstop <= 2 || (motionStep && st.comboStepIdx > 0 && replayOwnsSlot)) &&
                            selfActionTime >= step.minFrame);
                 }
                 if (!ready) {

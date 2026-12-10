@@ -335,7 +335,9 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
             }
             for (char ch : step.motion) {
                 const uint16_t d = RelDir(static_cast<uint16_t>(ch - '0'), facingRight);
-                if (!expected.empty() && expected.back() == d) expected.push_back(5);
+                // Loader inserts a neutral release only for 66 double-taps;
+                // strict motions (22C) stay consecutive.
+                if (step.motion == "66" && !expected.empty() && expected.back() == d) expected.push_back(5);
                 expected.push_back(d);
             }
             expected.back() |= static_cast<uint16_t>(step.button);
@@ -1629,7 +1631,7 @@ bool TestPriorityGamePlans(int slot) {
     ok &= sequence("rm", "CmnActStand", 900000, 0, 0, {5 | kBtnD});        // 5D sword
     ok &= sequence("rm", "CmnActAirFDash", 550000, 600000, 0, {2 | kBtnD}); // high 2D sword
     ok &= sequence("am", "CmnActBDownLoop", 500000, 0, 0, {2, 1, 4 | kBtnC}); // 214C Ginga setup
-    ok &= sequence("rl", "CmnActFDownLoop", 1100000, 0, 0, {2, 5, 2 | kBtnC}); // 22C Ignis gear
+    ok &= sequence("rl", "CmnActFDownLoop", 1100000, 0, 0, {2, 2 | kBtnC}); // 22C Ignis gear (strict 22: consecutive, no neutral)
     return ok;
 }
 
