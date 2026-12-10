@@ -314,6 +314,34 @@ void DrawConfigWindow(DWORD now) {
             }
         }
 
+        if (ImGui::CollapsingHeader("Combo Replay (Training)", ImGuiTreeNodeFlags_DefaultOpen)) {
+            ComboReplayControl& rep = g_replayControl;
+            changed |= ImGui::Checkbox("Replay verified routes on the dummy CPU", &rep.enabled);
+            ImGui::SameLine();
+            changed |= ImGui::Checkbox("Paused", &rep.paused);
+            ImGui::SameLine();
+            changed |= ImGui::Checkbox("Loop", &rep.loop);
+            if (rep.active) {
+                ImGui::Text("Route %d/%d (%s): %s", rep.routeIndex + 1, rep.routeTotal, rep.charAbbr, rep.routeDesc);
+                ImGui::TextColored(ImVec4(0.45f, 0.90f, 1.0f, 1.0f), "%s", rep.status);
+                ImGui::Text("Completed %d | Dropped %d | No-confirm %d", rep.completed, rep.dropped, rep.whiffed);
+            } else {
+                ImGui::TextColored(ImVec4(0.72f, 0.80f, 0.90f, 1.0f),
+                                   tel.gameMode == 6 ? "Waiting for the dummy CPU slot..." : "Enable in Training mode with the dummy set to CPU.");
+            }
+            if (ImGui::Button("Prev Route")) rep.requestPrev++;
+            ImGui::SameLine();
+            if (ImGui::Button("Next Route")) rep.requestNext++;
+            ImGui::SameLine();
+            if (ImGui::Button("Restart")) rep.requestRestart++;
+            ImGui::TextWrapped(
+                "Training: set the dummy (P2) to CPU and hold still as the dummy "
+                "(stand = target 0, hold Down = target 1, jump = target 2). "
+                "Set Heat and Overdrive gauges to MAX in training options for full "
+                "route coverage. The replay walks to nominal range, hits the "
+                "starter, then plays the exact queued route.");
+        }
+
         if (ImGui::CollapsingHeader("Safety, Hotkey & INI")) {
             static const int kHotkeys[] = {VK_F9, VK_F8, VK_F10, VK_INSERT, VK_HOME};
             static const char* kHotkeyLabels[] = {"F9 (Default)", "F8", "F10", "Insert", "Home"};

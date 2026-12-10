@@ -1720,6 +1720,70 @@ bool TestCounterLatchWindow() {
     return ok;
 }
 
+// Training combo replay: the driver picks the first posture-matching route,
+// emits its starter, and the confirm plays exactly that queued route.
+bool TestComboReplay() {
+    const FighterPlan* plan = FindFighterPlan("rg");
+    if (!plan || plan->combos.empty()) return false;
+    const GeneratedCombo* expected = nullptr;
+    int expectedIdx = -1;
+    for (size_t i = 0; i < plan->combos.size(); ++i) {
+        if (plan->combos[i].target == 0) { expected = &plan->combos[i]; expectedIdx = static_cast<int>(i); break; }
+    }
+    if (!expected || expected->counter) return false;
+    const FighterMove* starterMove = plan->Move(expected->starter.c_str());
+    if (!starterMove || starterMove->motion != "N") return false;
+
+    g_replayControl.enabled = true;
+    g_replayControl.paused = false;
+    g_replayControl.loop = true;
+    g_replayControl.requestNext = 0;
+    g_replayControl.requestPrev = 0;
+    g_replayControl.requestRestart = 0;
+    g_replayControl.active = false;
+
+    Match match("rg");
+    match.cpu.Set(kOffPosX, 0);
+    match.cpu.Set(kOffHeatMeter, 10000);
+    match.cpu.Set(kOffOverdriveMeter, 100000);
+    match.cpu.Set(kOffHitstun, 0);
+    match.cpu.Set(kOffBlockstun, 0);
+    match.cpu.SetAction("CmnActStand", 1, 1);
+    match.opponent.Set(kOffPosX, 50000);
+    match.opponent.Set(kOffHitstun, 0);
+    match.opponent.Set(kOffHitCount, 0);
+    match.opponent.Set(kOffBlockstun, 0);
+    match.opponent.SetAction("CmnActStand", 10, 1);
+    const auto frame = [&]() {
+        return EnhanceCpuInput(1, kGameModeTraining, kRoleModded, false,
+                               match.cpu.data, match.opponent.data, 5);
+    };
+    const uint16_t want = static_cast<uint16_t>(starterMove->dir | starterMove->button);
+    bool ok = ExpectInput("replay starter press", frame(), want);
+
+    // Confirm the starter: the queued route must be the one that plays.
+    match.cpu.SetAction(expected->starter.c_str(), starterMove->startup, 2);
+    match.cpu.Set(kOffHitstop, 8);
+    match.opponent.SetAction("CmnActDamageLv3", 1, 2);
+    match.opponent.Set(kOffHitstun, 24);
+    match.opponent.HitBy(expected->starter.c_str(), 1);
+    frame();
+    ok &= g_cpuState[1].activeCombo == expected;
+    if (g_cpuState[1].activeCombo != expected) {
+        fprintf(stderr, "rg replay: confirm played %s, want queued %s\n",
+                g_cpuState[1].activeCombo ? g_cpuState[1].activeCombo->starter.c_str() : "(null)",
+                expected->starter.c_str());
+    }
+    ok &= g_replayControl.active && g_replayControl.routeIndex == expectedIdx;
+
+    g_replayControl.enabled = false;
+    g_replayControl.requestNext = 0;
+    g_replayControl.requestPrev = 0;
+    g_replayControl.requestRestart = 0;
+    g_replayControl.active = false;
+    return ok;
+}
+
 } // namespace
 
 int wmain(int argc, wchar_t** argv) {
@@ -1738,6 +1802,7 @@ int wmain(int argc, wchar_t** argv) {
         ok &= duelOK;
     }
     ok &= TestCounterLatchWindow();
+    ok &= TestComboReplay();
     ok &= TestCanonicalComboDirections();
     ok &= TestRosterConversions();
     ok &= TestComboGuards();

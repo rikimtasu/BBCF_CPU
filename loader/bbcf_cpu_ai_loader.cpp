@@ -26,6 +26,10 @@
 #include <cwchar>
 #include <mutex>
 
+// Training combo-replay control/status (declared in ai_config.h; the
+// overlay UI toggles it from another translation unit).
+ComboReplayControl g_replayControl;
+
 namespace {
 
 // Verified BBCF.exe (Steam x86) static singleton RVAs:
@@ -257,6 +261,22 @@ struct CpuTacticalState {
     int comboDealtDamage = 0;
     char lastStepFiredAct[32] = {};
     uint32_t lastStepFiredTick = 0;
+
+    // Training combo-replay driver state (see g_replayControl).
+    const GeneratedCombo* replayDesired = nullptr;
+    const GeneratedCombo* replayPlaying = nullptr;
+    int replayDesiredIdx = -1;
+    int replayNextIdx = 0;
+    bool replaySentStarter = false;
+    int replayWaitFrames = 0;
+    int replayCooldown = 0;
+    int replayApproachFrames = 0;
+    size_t replayLastStepIdx = 0;
+    int replayCompleted = 0;
+    int replayDropped = 0;
+    int replayWhiffed = 0;
+    char replayRouteDesc[96] = {};
+    char replayOutcome[64] = {};
 
     bool wasDllOverride = false;
     bool prevSentBack = false;
@@ -935,6 +955,38 @@ void SetTelMode(const char* modeStr) {
 
 void LogInitOnce();
 
+// --- Training combo-replay helpers -------------------------------------------
+bool ReplayRouteAffordable(const GeneratedCombo& c, int32_t heat, int32_t odMeter, bool puppetReady) {
+    if (c.heat * 100 > heat) return false;
+    if (FighterPlan::RouteUsesOD(c) && odMeter < 80000) return false;
+    if (FighterPlan::RouteUsesPuppet(c) && !puppetReady) return false;
+    return true;
+}
+
+int ReplayRouteIndexOf(const FighterPlan& plan, const GeneratedCombo* c) {
+    if (!c) return -1;
+    for (size_t i = 0; i < plan.combos.size(); ++i) {
+        if (&plan.combos[i] == c) return static_cast<int>(i);
+    }
+    return -1;
+}
+
+// "5B > 2C > 236B ... | 1234dmg 50H CH" (truncated to the buffer).
+void ReplayDescribeRoute(char* buf, size_t cap, const GeneratedCombo& c) {
+    if (!buf || cap == 0) return;
+    buf[0] = '\0';
+    char tail[48];
+    sprintf_s(tail, " | %d dmg %dH%s", c.damage, c.heat, c.counter ? " CH" : "");
+    const size_t room = cap - 1 - strlen(tail);
+    strncat_s(buf, cap, c.starter.c_str(), room);
+    for (const auto& s : c.steps) {
+        if (strlen(buf) >= room) break;
+        strncat_s(buf, cap, " > ", room - strlen(buf));
+        strncat_s(buf, cap, s.state.c_str(), room - strlen(buf));
+    }
+    strncat_s(buf, cap, tail, _TRUNCATE);
+}
+
 uint16_t EnhanceCpuInput(
     int playerIndex,
     int gameMode,
@@ -1053,6 +1105,19 @@ uint16_t EnhanceCpuInput(
     if (st.fighterPlan != selfPlan) {
         st.fighterPlan = selfPlan;
         ClearActiveCombo(st);
+        st.replayDesired = nullptr;
+        st.replayPlaying = nullptr;
+        st.replayDesiredIdx = -1;
+        st.replayNextIdx = 0;
+        st.replaySentStarter = false;
+        st.replayWaitFrames = 0;
+        st.replayCooldown = 0;
+        st.replayApproachFrames = 0;
+        st.replayCompleted = 0;
+        st.replayDropped = 0;
+        st.replayWhiffed = 0;
+        st.replayRouteDesc[0] = '\0';
+        st.replayOutcome[0] = '\0';
         st.flowODBuffer = 0;
         st.iadFrames = 0;
         st.shimmyFrames = 0;
@@ -1601,9 +1666,26 @@ uint16_t EnhanceCpuInput(
             int target = st.startedVsAir ? 2 : static_cast<int>(st.startedVsCrouch);
             if (target == 1 && selfMove->whiffsCrouching) target = 0;
             const bool counterHit = EnemyCounterableAtConfirm(enemyPlan, prevFrameEnemyAct, prevFrameEnemyActTime);
+            const bool puppetReadyNow = SelfPuppetReady(self, enemyX);
             st.activeCombo = selfPlan->SelectCombo(
                 selfMove->state, target, selfHeat, enemyHP, buildingFlow, flowActive, flowPoints, lowHPFlowBoost,
-                SelfPuppetReady(self, enemyX), selfOD >= 80000, counterHit);
+                puppetReadyNow, selfOD >= 80000, counterHit);
+            // Training replay: play the exact route the checker queued
+            // (when the confirm actually matches it) instead of the
+            // tactical pick, so the user sees that route's real behavior.
+            if (gameMode == kGameModeTraining && g_replayControl.enabled && !g_replayControl.paused &&
+                st.replayDesired && st.replayDesired->starter == selfMove->state &&
+                st.replayDesired->target == target && st.replayDesired->heat * 100 <= selfHeat &&
+                (!st.replayDesired->counter || counterHit) &&
+                ReplayRouteAffordable(*st.replayDesired, selfHeat, selfOD, puppetReadyNow)) {
+                st.activeCombo = st.replayDesired;
+            }
+            if (st.replaySentStarter && st.activeCombo) {
+                st.replayPlaying = st.activeCombo;
+                st.replayLastStepIdx = 0;
+                st.replaySentStarter = false;
+                st.replayWaitFrames = 0;
+            }
             if (st.activeCombo) {
                 st.comboStepIdx = 0;
                 st.comboDealtDamage = (st.activeCombo->stepDamage.size() > 1) ? st.activeCombo->stepDamage[0] : st.activeCombo->damage;
@@ -1771,6 +1853,159 @@ uint16_t EnhanceCpuInput(
                 return finishOverride(5, "COMBO FINISH");
             }
         }
+    }
+
+    // -------------------------------------------------------------------------
+    // TRAINING COMBO REPLAY: drive this slot through queued route attempts
+    // (approach -> starter -> confirmed route -> outcome) so the user can
+    // watch verified routes play out in training. The combo-execution
+    // block above owns playback while a route is active; this driver owns
+    // everything between attempts. Training + modded CPU slot only.
+    // -------------------------------------------------------------------------
+    if (gameMode == kGameModeTraining && g_replayControl.enabled && !cpuVsCpuActive && selfPlan && !selfPlan->combos.empty()) {
+        const int replayTotal = static_cast<int>(selfPlan->combos.size());
+        const auto publishReplay = [&](const char* status) {
+            g_replayControl.active = true;
+            strncpy_s(g_replayControl.charAbbr, selfAbbr, 4);
+            g_replayControl.routeIndex = st.replayDesiredIdx;
+            g_replayControl.routeTotal = replayTotal;
+            strncpy_s(g_replayControl.routeDesc, st.replayRouteDesc, _TRUNCATE);
+            strncpy_s(g_replayControl.status, status, _TRUNCATE);
+            g_replayControl.completed = st.replayCompleted;
+            g_replayControl.dropped = st.replayDropped;
+            g_replayControl.whiffed = st.replayWhiffed;
+        };
+        char statusBuf[96];
+
+        // Overlay transport: abort the current attempt immediately.
+        if (g_replayControl.requestRestart > 0 || g_replayControl.requestNext > 0 || g_replayControl.requestPrev > 0) {
+            const int reqNext = g_replayControl.requestNext;
+            const int reqPrev = g_replayControl.requestPrev;
+            g_replayControl.requestRestart = 0;
+            g_replayControl.requestNext = 0;
+            g_replayControl.requestPrev = 0;
+            ClearActiveCombo(st);
+            ClearMacro(st);
+            st.replayPlaying = nullptr;
+            st.replayDesired = nullptr;
+            st.replaySentStarter = false;
+            st.replayWaitFrames = 0;
+            if (reqNext > 0) {
+                st.replayNextIdx = st.replayDesiredIdx >= 0 ? st.replayDesiredIdx + 1 : st.replayNextIdx + 1;
+                if (st.replayNextIdx >= replayTotal) st.replayNextIdx = 0;
+            } else if (reqPrev > 0) {
+                st.replayNextIdx = st.replayDesiredIdx > 0 ? st.replayDesiredIdx - 1 : 0;
+            } else {
+                st.replayDesiredIdx = -1;
+                st.replayNextIdx = 0;
+            }
+            st.replayCooldown = 15;
+        }
+
+        // Outcome tracking for the route that was playing.
+        if (st.replayPlaying) {
+            if (st.activeCombo == st.replayPlaying) {
+                st.replayLastStepIdx = st.comboStepIdx;
+                sprintf_s(statusBuf, "playing step %zu/%zu", st.comboStepIdx, st.replayPlaying->steps.size());
+                publishReplay(statusBuf);
+                return finishOverride(5, "REPLAY PLAYING");
+            }
+            if (st.replayLastStepIdx >= st.replayPlaying->steps.size()) {
+                st.replayCompleted++;
+                sprintf_s(st.replayOutcome, "COMPLETED (%d dmg)", st.replayPlaying->damage);
+            } else {
+                st.replayDropped++;
+                sprintf_s(st.replayOutcome, "DROPPED at step %zu/%zu", st.replayLastStepIdx, st.replayPlaying->steps.size());
+            }
+            st.replayPlaying = nullptr;
+            st.replayDesired = nullptr;
+            st.replayCooldown = 45;
+        }
+
+        // Starter sent but not confirmed yet (blocked / whiffed / dummy moved).
+        bool replayFallthrough = false;
+        if (st.replaySentStarter) {
+            if (st.macroIsCombo && st.macroIdx < st.macroLen) {
+                replayFallthrough = true; // motion-macro starter still playing out below
+            } else if (++st.replayWaitFrames > 110) {
+                st.replayWhiffed++;
+                strncpy_s(st.replayOutcome, "NO CONFIRM (whiff/blocked)", _TRUNCATE);
+                st.replaySentStarter = false;
+                st.replayDesired = nullptr;
+                st.replayCooldown = 30;
+            } else {
+                publishReplay("waiting for confirm");
+                return finishOverride(5, "REPLAY WAIT CONFIRM");
+            }
+        }
+
+        if (!replayFallthrough) {
+            if (g_replayControl.paused) {
+                publishReplay("paused");
+                return finishOverride(5, "REPLAY PAUSED");
+            }
+            if (st.replayCooldown > 0) {
+                st.replayCooldown--;
+                publishReplay(st.replayOutcome[0] ? st.replayOutcome : "cooldown");
+                return finishOverride(5, "REPLAY COOLDOWN");
+            }
+            const bool selfCalm = selfY == 0 && selfBlockstun == 0 && selfHitstun == 0 && IsSelfNeutralIdle(selfAct);
+            const bool enemyCalm = enemyHitstun == 0 && enemyBlockstun == 0 && !enemyInSuperOrFlash &&
+                                   !enemyProjectileThreat && !IsEnemyWakingUp(enemyAct);
+            if (selfCalm && enemyCalm && selfHP > 0 && enemyHP > 0) {
+                const int posture = (enemyY > 0) ? 2 : (IsEnemyCrouching(enemyAct) ? 1 : 0);
+                const bool puppetReadyNow = SelfPuppetReady(self, enemyX);
+                const GeneratedCombo* picked = nullptr;
+                int pickedIdx = -1;
+                for (int i = 0; i < replayTotal; ++i) {
+                    int idx = st.replayNextIdx + i;
+                    if (idx >= replayTotal) {
+                        if (!g_replayControl.loop) break;
+                        idx -= replayTotal;
+                    }
+                    const GeneratedCombo& c = selfPlan->combos[idx];
+                    if (c.target != posture) continue;
+                    if (!ReplayRouteAffordable(c, selfHeat, selfOD, puppetReadyNow)) continue;
+                    picked = &c;
+                    pickedIdx = idx;
+                    break;
+                }
+                if (picked) {
+                    if (picked != st.replayDesired) {
+                        st.replayDesired = picked;
+                        st.replayDesiredIdx = pickedIdx;
+                        st.replayNextIdx = pickedIdx + 1;
+                        st.replayApproachFrames = 0;
+                        ReplayDescribeRoute(st.replayRouteDesc, sizeof(st.replayRouteDesc), *picked);
+                    }
+                    const FighterMove* starterMove = selfPlan->Move(picked->starter.c_str());
+                    if (!starterMove) {
+                        st.replayDesired = nullptr;
+                        st.replayCooldown = 10;
+                        publishReplay("starter move missing");
+                        return finishOverride(5, "REPLAY WAIT");
+                    }
+                    int nominal = starterMove->reach * 3 / 4;
+                    if (nominal < 40000) nominal = 40000;
+                    if (nominal > 120000) nominal = 120000;
+                    if (dx > nominal && st.replayApproachFrames < 900) {
+                        st.replayApproachFrames++;
+                        publishReplay("approaching");
+                        return finishOverride(RelDir(6, facingRight), "REPLAY APPROACH");
+                    }
+                    st.replaySentStarter = true;
+                    st.replayWaitFrames = 0;
+                    publishReplay("starter sent");
+                    return execMove(starterMove, 0, "REPLAY STARTER", true);
+                }
+            }
+            sprintf_s(statusBuf, "waiting (posture=%d heat=%d%% od=%d%%)", enemyY > 0 ? 2 : (IsEnemyCrouching(enemyAct) ? 1 : 0),
+                      selfHeat / 100, selfOD / 1000);
+            publishReplay(statusBuf);
+            return finishOverride(5, "REPLAY WAIT");
+        }
+    } else if (g_replayControl.active) {
+        g_replayControl.active = false;
     }
 
     const bool knownActive = enemyMove && enemyMove->lastActive > 0 && st.enemyMoveFrame <= enemyMove->lastActive;

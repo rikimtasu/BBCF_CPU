@@ -70,6 +70,30 @@ struct LiveMatchTelemetry {
     int totalRounds = 0;
 };
 
+// Training-mode combo route replay (overlay-driven checker, runtime only,
+// never persisted to the INI). The loader cpp owns the instance; the overlay
+// writes the control fields, the per-slot drivers publish status fields.
+struct ComboReplayControl {
+    bool enabled = false;
+    bool paused = false;
+    bool loop = true;
+    int requestNext = 0;
+    int requestPrev = 0;
+    int requestRestart = 0;
+    // Status (written by the game thread when a replay driver is active).
+    bool active = false;
+    char charAbbr[8] = {};
+    int routeIndex = -1;
+    int routeTotal = 0;
+    char routeDesc[96] = {};
+    char status[96] = {};
+    int completed = 0;
+    int dropped = 0;
+    int whiffed = 0;
+};
+
+extern ComboReplayControl g_replayControl;
+
 LoaderConfig GetConfigCopy();
 void SetConfigAndApply(const LoaderConfig& cfg, bool saveToIni);
 LoaderConfig ReloadConfigFromIni();
