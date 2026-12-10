@@ -732,6 +732,12 @@ func buildReproMoveIndex(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Chara
 				}
 			}
 		}
+		// Direct-input entry through a motion-only parent (Mai 236X): the hit
+		// lands ParentEntryFrames later than the follow-up's own startup. The
+		// cancel-press frame stays relative to the follow-up state, whose action
+		// time restarts when the parent enters it.
+		startup += m.ParentEntryFrames
+
 		if isPup {
 			// Puppet commands are timed from the D-input press during the main
 			// character's move (see verifier), so their longer startups are
@@ -968,7 +974,7 @@ func verifyReproducibleCombo(
 	// verifier's contact model assumes a melee body hitbox at nominal range.
 	isNormalStart := first != nil && first.mv.Kind == KindGroundNormal && first.mv.ExecMotion == "N"
 	isSpecialStart := first != nil && first.mv.Kind == KindGroundSpecial
-	if first == nil || first.puppet || first.mv.FollowupOnly || first.mv.NeutralOnly || (!isNormalStart && !isSpecialStart) {
+	if first == nil || first.puppet || first.mv.FollowupOnly || first.mv.NeutralOnly || first.mv.ParentEntryFrames > 0 || (!isNormalStart && !isSpecialStart) {
 		return 0, 0, false
 	}
 	// A weakpoint-consumed variant cannot open a route (no weakpoint is
@@ -1723,7 +1729,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 	var starters []string
 	for _, name := range db.MoveOrder {
 		info := index[name]
-		if info == nil || info.puppet || info.mv.FollowupOnly || info.mv.NeutralOnly ||
+		if info == nil || info.puppet || info.mv.FollowupOnly || info.mv.NeutralOnly || info.mv.ParentEntryFrames > 0 ||
 			strings.Contains(name, "#WP") ||
 			info.mv.StateName == "" || len(info.mv.StateName) > 32 {
 			continue

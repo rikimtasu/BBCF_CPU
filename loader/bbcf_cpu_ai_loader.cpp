@@ -1790,7 +1790,14 @@ uint16_t EnhanceCpuInput(
                 } else if (curIsJump) {
                     reached = isAirborneJump && selfY > 0;
                 } else {
-                    reached = EqualsA(selfAct, cur.state.c_str());
+                    // Direct 236X can land in either the plain or the _EX
+                    // sibling (Mai Assault_X / Assault_X_EX: identical frames,
+                    // EX +10% damage, chosen by strict vs lenient motion);
+                    // either state completes the step.
+                    const size_t sl = cur.state.size();
+                    const bool stepIsEX = sl > 3 && cur.state.compare(sl - 3, 3, "_EX") == 0;
+                    const std::string sibling = stepIsEX ? cur.state.substr(0, sl - 3) : cur.state + "_EX";
+                    reached = EqualsA(selfAct, cur.state.c_str()) || EqualsA(selfAct, sibling.c_str());
                 }
                 if (!reached) break;
                 st.comboStepIdx++;

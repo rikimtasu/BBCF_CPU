@@ -106,11 +106,14 @@ type GameMove struct {
 	ActiveFrames   int
 	RecoveryFrames int
 	TotalFrames    int
-	ReachMaxX      int
-	ReachMinX      int
-	ReachMaxY      int
-	ReachMinY      int
-	HasHitbox      bool
+	// ParentEntryFrames: frames a direct-input entry (Mai 236X) spends in its
+	// motion-only parent state before the parent enters this move's state.
+	ParentEntryFrames int
+	ReachMaxX         int
+	ReachMinX         int
+	ReachMaxY         int
+	ReachMinY         int
+	HasHitbox         bool
 
 	// Hit physics / juggle / stun properties
 	Hitstun       int
@@ -522,6 +525,13 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 			m.StateName = m.SkillName
 		}
 		if st == nil {
+			if target, entry, ok := resolveDirectFollowup(db, mainStates, m); ok {
+				m.StateName = target
+				m.ParentEntryFrames = entry
+				st = mainStates[target]
+			}
+		}
+		if st == nil {
 			continue
 		}
 		analyzeMoveState(m, st, mainStates, mainSubs, eaStates, hbs)
@@ -673,6 +683,62 @@ func minervaCommandState(m *GameMove, st *rawState, eaStates map[string]*rawStat
 	suffix := strings.TrimPrefix(m.SkillName, "NmlAtk")
 	eaSt := eaStates["MinervaAtk"+suffix]
 	return eaSt, eaSt != nil
+}
+
+// resolveDirectFollowup maps a stateless direct-input registration onto the
+// follow-up-only state its motion-only parent enters. Mai's Assault_A_nama
+// (INPUT_STRICT_236 + A, no @State) only stores the button in a variable via
+// MoveFunctionCall; the parent Assault (motion 236, no button) reads it and
+// enterState("Assault_A") from its 7th frame. The entry delay is the parent's
+// sprite frames before that enterState, summed linearly over every branch, so
+// it can only overcount (conservative).
+func resolveDirectFollowup(db *MoveDB, mainStates map[string]*rawState, m *GameMove) (string, int, bool) {
+	if m == nil || !strings.HasSuffix(m.SkillName, "_nama") || !m.HasValidExec || m.ExecMotion == "" || m.ExecMotion == "N" {
+		return "", 0, false
+	}
+	target := strings.TrimSuffix(m.SkillName, "_nama")
+	if fm := db.Moves[target]; fm == nil || !fm.FollowupOnly || mainStates[target] == nil {
+		return "", 0, false
+	}
+	for _, pname := range db.MoveOrder {
+		pm := db.Moves[pname]
+		if pm == nil || pm == m || pname == target || pm.FollowupOnly || pm.IsStoryOrDebug {
+			continue
+		}
+		motionOnly, hasMotion := true, false
+		for _, tok := range pm.RawInputs {
+			if strings.Contains(tok, "PRESS_") || strings.Contains(tok, "HOLD_") {
+				motionOnly = false
+			}
+			if strings.HasSuffix(tok, "_"+m.ExecMotion) {
+				hasMotion = true
+			}
+		}
+		if !motionOnly || !hasMotion {
+			continue
+		}
+		ps := mainStates[pm.StateName]
+		if ps == nil {
+			ps = mainStates[pname]
+		}
+		if ps == nil {
+			continue
+		}
+		frames := 0
+		for _, ins := range ps.Insns {
+			switch ins.Opcode {
+			case bbtools.OpSprite:
+				if d, ok := ins.PayloadI32(8); ok && d > 0 {
+					frames += min(d, 60)
+				}
+			case bbtools.OpEnterState:
+				if t, ok := ins.PayloadStr32(0); ok && t == target {
+					return target, frames, true
+				}
+			}
+		}
+	}
+	return "", 0, false
 }
 
 func analyzeMoveState(
