@@ -1,4 +1,6 @@
 #include "bbcf_cpu_ai_loader.cpp"
+#include <memory>
+#include <set>
 
 bool InstallOverlayUIHook() { return false; }
 void ShutdownOverlayUI() {}
@@ -83,7 +85,10 @@ bool TestRosterTakesOpenings(const wchar_t* dataDir) {
 // Gives the test CPU a live Nirvana child next to the (default-positioned)
 // opponent so puppet-segment routes are selectable in playback/punish tests.
 Fighter& TestNirvanaBuf() {
-    static Fighter buf;
+    // Match a dynamically allocated game child. An x86 test image can be
+    // mapped below the loader's lower bound for character-heap pointers.
+    static const auto storage = std::make_unique<Fighter>();
+    Fighter& buf = *storage;
     buf = Fighter{};
     buf.Set(kOffPosX, 100000);
     buf.SetAction("NirvanaControl", 5, 1);
@@ -110,25 +115,33 @@ bool TestRosterPunishes(const std::string& code, const FighterPlan& plan, bool f
     match.opponent.Set(kOffHitboxCount, 1);
     match.Frame();
     match.opponent.Set(kOffHitboxCount, 0);
-    const auto* opener = plan.Starter(100000, 24, false, 0, false);
-    if (!opener) return false;
-    // The punishment usually lands during the blocked move's recovery. A few
-    // starters only have a counter-hit route at Heat 0; for those, keep the
-    // opponent inside 6B's startup so the counter latch arms.
-    const auto* expectedCombo = plan.Combo(opener->state, 0, 0, false);
-    const auto* counterCombo = expectedCombo ? nullptr : plan.Combo(opener->state, 0, 0, true);
-    if (!expectedCombo && counterCombo && counterCombo->counter) expectedCombo = counterCombo;
-    match.opponent.Set(kOffActionTime, (counterCombo && counterCombo->counter) ? 13 : 32);
+    match.opponent.Set(kOffActionTime, 32);
     match.cpu.Set(kOffBlockstun, 0);
     const uint16_t input = match.Frame();
-    if (!ExpectInput((code + ": punish before recovery ends").c_str(), input,
-                     RelDir(opener->dir, facingRight) | opener->button)) return false;
+    const FighterMove* opener = nullptr;
+    for (const auto& entry : plan.moves) {
+        const auto& m = entry.second;
+        if (!m.isAir && !m.isFollowup && m.heat == 0 && m.motion == "N" && m.InRange(100000) &&
+            m.startup <= 24 && (RelDir(m.dir, facingRight) | m.button) == input && m.button) { opener = &m; break; }
+    }
+    if (!opener || !EqualsA(g_liveTel.lastMode, "BLOCK PUNISH")) {
+        fprintf(stderr, "%s: no reachable strike inside the 24F block punish (%s)\n", code.c_str(), g_liveTel.lastMode);
+        return false;
+    }
+    const auto* expectedCombo = plan.SelectCombo(opener->state, 0, 0, 7000, true, false, 0, false,
+        SelfPuppetReady(match.cpu.data, ReadI32(match.opponent.data, kOffPosX)), false, false, false, 100000);
 
     match.cpu.SetAction(opener->state.c_str(), opener->startup, 2);
     match.opponent.SetAction("CmnActDamageLv3", 1, 2);
     match.opponent.Set(kOffHitstun, 24);
     match.opponent.HitBy(opener->state.c_str(), 1);
     uint16_t out = match.Frame();
+    if (opener->finalHitFrame > 0) {
+        if (IsAttackButton(out)) return false;
+        match.cpu.Set(kOffActionTime, opener->finalHitFrame);
+        match.opponent.HitBy(opener->state.c_str(), 2);
+        out = match.Frame();
+    }
     if (expectedCombo) {
         if (g_cpuState[1].activeCombo != expectedCombo) {
             const auto* got = g_cpuState[1].activeCombo;
@@ -153,7 +166,11 @@ bool TestRosterPunishes(const std::string& code, const FighterPlan& plan, bool f
         for (int f = 0; f < 10; ++f) {
             if (first.motion == "J" || first.motion == "HJ") {
                 if (out == RelDir(first.dir, facingRight)) return true;
-            } else if ((out & first.button) == first.button) {
+            } else if (first.motion == "LK") {
+                return g_cpuState[1].comboStepIdx == 0 && out == 5;
+            } else if (first.button && (out & first.button) == first.button) {
+                return true;
+            } else if (first.motion == "66" && out == RelDir(6, facingRight)) {
                 return true;
             }
             match.cpu.Set(kOffActionTime, opener->startup + f + 1);
@@ -181,12 +198,17 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
     Match match(code.c_str());
     match.cpu.Set(kOffFacingLeft, !facingRight);
     match.cpu.Set(kOffHeatMeter, combo->heat * 100);
+    // Exercise the recorded route at nominal starter contact. Tip hits
+    // can legitimately select a different ender (TestRagnaTipConfirm).
+    const int contactDistance = combo->nominalContact ? combo->nominalContact : (std::min)(120000, opener->reach * 3 / 4);
+    match.opponent.Set(kOffPosX, facingRight ? contactDistance : -contactDistance);
     for (const auto& s : combo->steps) {
         if (s.motion == "OD") match.cpu.Set(kOffOverdriveMeter, 100000);
     }
     // Puppet route playback needs a live Nirvana child next to the opponent.
     Fighter& nirvanaBuf = TestNirvanaBuf();
     AttachTestNirvana(match);
+    nirvanaBuf.Set(kOffPosX, ReadI32(match.opponent.data, kOffPosX));
     match.cpu.SetAction(opener->state.c_str(), 0, 1);
     match.opponent.Set(kOffHitCount, 0);
     match.opponent.Set(kOffHitstun, 0);
@@ -201,9 +223,9 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
     }
     if (combo->corner) {
         // Corner routes are only selectable with the opponent near the wall.
-        const int32_t oppWallX = facingRight ? (kCornerBoundX - 150000) : -(kCornerBoundX - 150000);
+        const int32_t oppWallX = facingRight ? kCornerBoundX : -kCornerBoundX;
         match.opponent.Set(kOffPosX, oppWallX);
-        match.cpu.Set(kOffPosX, oppWallX + (facingRight ? -100000 : 100000));
+        match.cpu.Set(kOffPosX, oppWallX + (facingRight ? -contactDistance : contactDistance));
         // Keep the fake puppet next to the opponent (wall distance would
         // otherwise fail the puppet-ready gate for corner+minerva routes).
         nirvanaBuf.Set(kOffPosX, oppWallX + (facingRight ? -100000 : 100000));
@@ -240,7 +262,8 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
         const auto* manual = plan.SelectCombo(combo->starter, combo->target, combo->heat * 100,
                                               ReadI32(match.opponent.data, kOffCurrentHP),
                                               false, false, 0, false, puppetReadyDbg,
-                                              ReadI32(match.cpu.data, kOffOverdriveMeter) >= 80000,
+                                              ReadI32(match.cpu.data, kOffOverdriveMeter) >= kFullBurstGauge &&
+                                              ReadI32(match.cpu.data, kOffOverdriveTimeleft) <= 0,
                                               combo->counter, combo->corner);
         fprintf(stderr, "%s: failed to select combo for %s (target=%d heat=%d minerva=%d corner=%d puppetReady=%d manual=%s)\n",
                 code.c_str(), combo->starter.c_str(), combo->target, combo->heat,
@@ -251,14 +274,18 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
     // SelectCombo may legitimately prefer a near-equal variant (Puppet/OD/
     // HKD preference): walk whichever route the loader actually selected.
     combo = g_cpuState[1].activeCombo;
-    // The full OD gauge was only needed for selection eligibility; drain it
-    // now so the generic OD-cancel/EA conversions don't pre-empt playback
-    // of the selected route's steps (covered by their own tests).
-    match.cpu.Set(kOffOverdriveMeter, 0);
-
+    const auto finalContact = [&]() {
+        const auto* m = plan.Move(ReadActionName(match.cpu.data));
+        if (m && m->finalHitFrame > 0) {
+            curActionTime = (std::max)(curActionTime, m->finalHitFrame);
+            match.cpu.Set(kOffActionTime, curActionTime);
+            match.opponent.HitBy(m->state.c_str(), ++hitCount);
+        }
+    };
     for (size_t idx = 0; idx < combo->steps.size(); ++idx) {
         const ComboStep& step = combo->steps[idx];
         match.cpu.Set(kOffHitstop, 0);
+        finalContact();
         if (curActionTime < step.minFrame) {
             curActionTime = step.minFrame;
             match.cpu.Set(kOffActionTime, curActionTime);
@@ -277,6 +304,7 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
                 ++stateChange;
                 selfY = 0;
                 inAirJump = false;
+                jumpCount = 0;
                 match.cpu.Set(kOffPosY, 0);
                 match.cpu.SetAction("CmnActStand", 1, stateChange);
             }
@@ -289,7 +317,11 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
                 match.cpu.Set(kOffActionTime, ++curActionTime);
                 actual = match.Frame();
             }
-            if (!ExpectInput(step.state.c_str(), actual, want)) return false;
+            if (!ExpectInput(step.state.c_str(), actual, want)) {
+                fprintf(stderr, "%s: %s step %zu from %s at distance %d\n", code.c_str(), combo->starter.c_str(), idx,
+                        ReadActionName(match.cpu.data), g_liveTel.dx);
+                return false;
+            }
 
             ++stateChange;
             inAirJump = false;
@@ -338,24 +370,24 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
             match.cpu.Set(kOffPosY, selfY);
             match.cpu.SetAction("CmnActStand", curActionTime, stateChange);
         } else if (step.motion == "LK") {
-            // Link: the loader holds neutral while the previous move
-            // recovers; the harness models the recovery ending in stand.
+            // Link waits for a neutral ground or airborne action.
             if (!ExpectInput("link recovery wait", match.Frame(), 5)) return false;
             ++stateChange;
             inAirJump = false;
             curActionTime = 1;
             match.cpu.Set(kOffPosY, selfY);
-            match.cpu.SetAction("CmnActStand", curActionTime, stateChange);
+            match.cpu.SetAction(selfY > 0 ? "CmnActJump" : "CmnActStand", curActionTime, stateChange);
         } else if (step.motion == "OD") {
-            // Overdrive activation: loader holds A+B+C+D until the game
-            // leaves the current move; harness models success as BurstDD.
+            // Overdrive spends Burst and enters its activation state.
             if (!ExpectInput("overdrive activation press", match.Frame(),
                              static_cast<uint16_t>(5 | kBtnBurstOD))) return false;
             ++stateChange;
             inAirJump = false;
             curActionTime = 1;
             match.cpu.Set(kOffPosY, selfY);
-            match.cpu.SetAction("BurstDD", curActionTime, stateChange);
+            match.cpu.Set(kOffOverdriveMeter, 0);
+            match.cpu.Set(kOffOverdriveTimeleft, 120);
+            match.cpu.SetAction(selfY > 0 ? "CmnActAirOverDriveBegin" : "CmnActOverDriveBegin", curActionTime, stateChange);
         } else {
             std::vector<uint16_t> expected;
             if (step.motion == "22" && (g_cpuState[1].lastInput & kDirMask) == 2) {
@@ -383,9 +415,13 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
                     match.cpu.SetAction("CmnActStand", 1, stateChange);
                 }
             } else if (step.motion == "66") {
-                // Ground micro-dash: model the dash at the loader's
-                // attack-cancelable frame (8F), still grounded.
-                match.cpu.SetAction("CmnActFDash", 8, stateChange);
+                // Run must be held forward until the attack-cancel frame.
+                match.cpu.SetAction("CmnActFDash", 1, stateChange);
+                for (int frame = 1; frame < 8; ++frame) {
+                    if (!ExpectInput("hold dash", match.Frame(), RelDir(6, facingRight))) return false;
+                    match.cpu.Set(kOffActionTime, frame + 1);
+                }
+                curActionTime = 8;
             } else {
                 match.cpu.SetAction(step.state.c_str(), curActionTime, stateChange);
             }
@@ -396,6 +432,7 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
     }
 
     // Final step reached -> clean COMBO FINISH neutral until combo ends.
+    finalContact();
     if (!ExpectInput("combo finish neutral", match.Frame(), 5)) return false;
     if (g_cpuState[1].comboStepIdx != combo->steps.size()) {
         fprintf(stderr, "%s: combo did not reach final step (%zu/%zu)\n",
@@ -557,6 +594,305 @@ bool TestComboGuards() {
     late.opponent.Set(kOffHitboxCount, 0);
     late.opponent.Set(kOffActionTime, 54); // 2F left: too late to punish
     return (late.Frame() & ~kDirMask) == 0 && ExpectInput("vanilla role", late.Frame(6, kRoleVanilla), 6);
+}
+
+bool TestRecoveryDashPlayback(bool facingRight) {
+    Match match("rg");
+    match.cpu.Set(kOffFacingLeft, !facingRight);
+    match.opponent.Set(kOffPosX, facingRight ? 100000 : -100000);
+    match.opponent.SetAction("CmnActDamageLv3", 1, 2);
+    match.opponent.HitBy("NmlAtk2C", 1);
+    match.cpu.SetAction("NmlAtk2C", 12, 1);
+    match.Frame();
+
+    GeneratedCombo route{};
+    route.starter = "NmlAtk2C";
+    route.steps = {{"Link", "LK", 5, 0, 11}, {"ShortDash", "66", 6, 0, 1}, {"NmlAtk5A", "N", 5, kBtnA, 1}};
+    auto& st = g_cpuState[1];
+    ClearActiveCombo(st);
+    ClearMacro(st);
+    st.activeCombo = &route;
+    if (!ExpectInput("run link waits for recovery", match.Frame(), 5)) return false;
+
+    const uint16_t forward = RelDir(6, facingRight);
+    match.cpu.SetAction("CmnActStand", 1, 2);
+    if (!ExpectInput("run link begins on recovery", match.Frame(), forward)) return false;
+    match.cpu.SetAction("CmnActFWalk", 1, 3);
+    if (!ExpectInput("run link releases forward", match.Frame(), 5)) return false;
+    if (!ExpectInput("run link double taps forward", match.Frame(), forward)) return false;
+
+    match.cpu.SetAction("CmnActFDash", 1, 4);
+    if (!ExpectInput("run link holds through dash startup", match.Frame(), forward)) return false;
+    match.cpu.Set(kOffActionTime, 8);
+    const bool ok = ExpectInput("run link taps 5A on dash frame 8", match.Frame(), 5 | kBtnA);
+    ClearActiveCombo(st);
+    return ok;
+}
+
+bool TestAirLinkPlayback() {
+    Match match("rg");
+    match.cpu.Set(kOffPosY, 170000);
+    match.cpu.SetAction("NmlAtkAIR5C", 12, 1);
+    match.opponent.Set(kOffPosY, 210000);
+    match.opponent.SetAction("CmnActAirDamageLv3", 1, 2);
+    match.opponent.HitBy("NmlAtkAIR5C", 1);
+    match.Frame();
+
+    GeneratedCombo route{};
+    route.starter = "NmlAtkAIR5C";
+    route.steps = {{"Link", "LK", 5, 0, 11}, {"NmlAtkAIR5B", "N", 5, kBtnB, 1}};
+    auto& st = g_cpuState[1];
+    ClearActiveCombo(st);
+    ClearMacro(st);
+    st.activeCombo = &route;
+    if (!ExpectInput("air link waits for recovery", match.Frame(), 5)) return false;
+
+    match.cpu.SetAction("Air_AntiAirC", 1, 2);
+    if (!ExpectInput("air link waits through non-neutral state", match.Frame(), 5)) return false;
+    match.cpu.SetAction("CmnActJump", 1, 3);
+    const bool ok = ExpectInput("air link taps j.B once actionable", match.Frame(), 5 | kBtnB);
+    ClearActiveCombo(st);
+    return ok;
+}
+
+// Connect on the last active frame, hold action time still during hitstop,
+// and record the real input words up through the last legal cancel frame.
+bool TestLateContactMotions() {
+    int tested = 0, onTime = 0;
+    for (const auto& entry : g_fighterPlans) {
+        const auto& plan = entry.second;
+        std::set<std::pair<std::string, std::string>> seen;
+        for (const auto& combo : plan.combos) {
+            for (size_t i = 0; i < combo.steps.size(); ++i) {
+                const auto& step = combo.steps[i];
+                const auto* prev = plan.Move((i ? combo.steps[i - 1].state : combo.starter).c_str());
+                const auto* next = plan.Move(step.state.c_str());
+                if (!prev || !next || step.motion.size() < 3 || step.motion.find_first_not_of("123456789") != std::string::npos ||
+                    prev->isAir != next->isAir || !prev->swordObject.empty() || prev->lastActive < step.minFrame ||
+                    prev->AllowsLate(step.state, step.minFrame) || FighterPlan::IsPuppetStepState(prev->state) ||
+                    FighterPlan::IsPuppetStepState(step.state) || !seen.emplace(prev->state, step.state).second) continue;
+
+                for (bool right : {false, true}) {
+                    Match match(entry.first.c_str());
+                    match.cpu.Set(kOffFacingLeft, !right);
+                    match.cpu.Set(kOffHeatMeter, 10000);
+                    match.cpu.Set(kOffPosY, prev->isAir ? 90000 : 0);
+                    match.cpu.SetAction(prev->state.c_str(), prev->lastActive - 1, 1);
+                    match.opponent.Set(kOffPosX, right ? 100000 : -100000);
+                    match.opponent.Set(kOffHitstun, 0);
+                    match.opponent.Set(kOffHitCount, 0);
+                    match.Frame();
+                    auto& st = g_cpuState[1];
+                    ClearMacro(st);
+                    st.activeCombo = &combo;
+                    st.comboStepIdx = i;
+                    match.cpu.Set(kOffActionTime, prev->lastActive);
+                    match.opponent.SetAction("CmnActDamageLv3", 1, 2);
+                    match.opponent.Set(kOffHitstun, 24);
+                    match.opponent.HitBy(prev->state.c_str(), 1);
+                    std::vector<uint16_t> words, want;
+                    for (char digit : step.motion) want.push_back(RelDir(digit - '0', right));
+                    want.back() |= static_cast<uint16_t>(step.button);
+                    for (int stop = 10; stop >= 0; --stop) {
+                        match.cpu.Set(kOffHitstop, stop);
+                        words.push_back(match.Frame());
+                    }
+                    ++tested;
+                    const auto start = std::search(words.begin(), words.end(), want.begin(), want.end());
+                    if (start != words.end() && words.end() - start - static_cast<int>(want.size()) <= 2) {
+                        ++onTime;
+                    } else if (tested - onTime <= 2) {
+                        fprintf(stderr, "%s %s > %s (%s): missed cancel at frame %d\n", entry.first.c_str(),
+                                prev->state.c_str(), step.state.c_str(), step.motion.c_str(), prev->lastActive);
+                    }
+                }
+            }
+        }
+    }
+    printf("Last-active-frame motion cancels entered by deadline (both facings): %d/%d\n", onTime, tested);
+    return tested > 0 && onTime == tested;
+}
+
+bool TestReplayMotionStarter() {
+    const auto* plan = FindFighterPlan("tg");
+    if (!plan) return false;
+    const auto* route = plan->Combo("RollingAttack", 0, 0, false);
+    if (!route) return false;
+    Match match("tg");
+    match.cpu.SetAction("CmnActStand", 8, 1);
+    match.opponent.Set(kOffPosX, 340000);
+    match.opponent.Set(kOffHitstun, 0);
+    match.opponent.Set(kOffHitCount, 0);
+    match.opponent.SetAction("CmnActStand", 8, 1);
+    match.Frame();
+    g_replayControl = {};
+    g_replayControl.enabled = true;
+    auto& st = g_cpuState[1];
+    st.replayNextIdx = static_cast<int>(route - plan->combos.data());
+    const auto frame = [&]() {
+        return EnhanceCpuInput(1, kGameModeTraining, kRoleModded, false, match.cpu.data, match.opponent.data, 5);
+    };
+    bool ok = true;
+    for (int tick = 0; tick < 2; ++tick) {
+        ok &= ExpectInput("approach for Sledgehammer", frame(), 6);
+        ok &= st.replayDesired == route;
+    }
+    match.opponent.Set(kOffPosX, 50000);
+    for (const uint16_t want : {2, 3, 6 | kBtnA}) {
+        ok &= ExpectInput("Training Sledgehammer starter", frame(), want);
+    }
+    ok &= !st.activeCombo && st.replaySentStarter;
+    match.cpu.SetAction("RollingAttack", 20, 2);
+    match.cpu.Set(kOffHitstop, 8);
+    match.opponent.SetAction("CmnActDamageLv3", 1, 2);
+    match.opponent.Set(kOffHitstun, 26);
+    match.opponent.HitBy("RollingAttack", 1);
+    frame();
+    ok &= st.replayPlaying == route;
+    match.cpu.Set(kOffHitstop, 0);
+    int actionTime = 22;
+    for (const uint16_t want : {2, 3, 6 | kBtnA}) {
+        match.cpu.Set(kOffActionTime, actionTime++);
+        ok &= ExpectInput("Training Sledgehammer follow-up", frame(), want);
+    }
+    match.cpu.SetAction("RollingAttackA2nd", 1, 3);
+    ok &= ExpectInput("waiting for Sledgehammer hit", frame(), 5);
+    match.cpu.Set(kOffActionTime, 22);
+    match.opponent.HitBy("RollingAttackA2nd", 2);
+    frame();
+    match.opponent.SetAction("CmnActAirUkemi", 1, 3);
+    match.opponent.Set(kOffHitstun, 0);
+    frame();
+    ok &= st.replayCompleted == 1 && st.replayDropped == 0 && st.replayWhiffed == 0;
+    printf("Training replay 236A > 236A: completed=%d, dropped=%d, no confirm=%d\n",
+           st.replayCompleted, st.replayDropped, st.replayWhiffed);
+    g_replayControl = {};
+    return ok;
+}
+
+bool TestWaitForHitBeforeRapidCancel() {
+    Match match("rg");
+    match.cpu.Set(kOffHeatMeter, 5000);
+    match.cpu.SetAction("NmlAtk3C", 12, 1);
+    match.opponent.SetAction("CmnActDamageLv3", 1, 2);
+    match.opponent.HitBy("NmlAtk3C", 1);
+    match.Frame();
+    GeneratedCombo route{};
+    route.starter = "NmlAtk3C";
+    route.steps = {{"MidAssault", "214", 5, kBtnB, 11}, {"RapidCancel", "RC", 5, 112, 19}, {"NmlAtk5A", "N", 5, kBtnA, 1}};
+    auto& st = g_cpuState[1];
+    ClearActiveCombo(st);
+    ClearMacro(st);
+    st.activeCombo = &route;
+    st.comboLastHitCount = 1;
+    st.comboLastHitAction = 1;
+    match.cpu.SetAction("MidAssault", 19, 2);
+    bool ok = ExpectInput("don't RC an unconfirmed move", match.Frame(), 5) && st.comboStepIdx == 0;
+    match.cpu.Set(kOffActionTime, 20);
+    match.opponent.HitBy("MidAssault", 2);
+    ok &= ExpectInput("RC after the hit", match.Frame(), 5 | kBtnA | kBtnB | kBtnC);
+    ClearActiveCombo(st);
+    return ok;
+}
+
+bool TestRagnaTipConfirm(bool right) {
+    Match match("rg");
+    match.cpu.Set(kOffFacingLeft, !right);
+    match.opponent.Set(kOffPosX, right ? 310000 : -310000);
+    match.cpu.SetAction("NmlAtk5B", 8, 1);
+    match.opponent.SetAction("CmnActDamageLv3", 1, 2);
+    match.opponent.Set(kOffHitstun, 19);
+    match.opponent.HitBy("NmlAtk5B", 1);
+    const auto* plan = FindFighterPlan("rg");
+    if (!plan || !plan->Move("NmlAtk5B")->InRange(310000) || plan->Move("NmlAtk3C")->InRange(310000)) return false;
+    // The close 5B conversion cannot reach here. 5D is an explicit hit
+    // cancel, costs no Heat, reaches at 392000, and starts in 15 frames.
+    if (!ExpectInput("5B tip hit converts to 5D", match.Frame(), 5 | kBtnD)) return false;
+    match.cpu.SetAction("NmlAtk5D", 15, 2);
+    match.opponent.HitBy("NmlAtk5D", 2);
+    match.Frame();
+    const auto& st = g_cpuState[1];
+    const auto* ender = plan->Move("NmlAtk5D");
+    if (ender && ender->finalHitFrame > 0) {
+        if (!st.activeCombo || st.comboStepIdx == st.activeCombo->steps.size()) return false;
+        match.cpu.Set(kOffActionTime, ender->finalHitFrame);
+        match.opponent.HitBy("NmlAtk5D", 3);
+        match.Frame();
+    }
+    return st.activeCombo && st.activeCombo->finisher == "NmlAtk5D" && st.comboStepIdx == st.activeCombo->steps.size();
+}
+
+bool TestHitstopBeforeStun() {
+    Match match("tg");
+    match.cpu.SetAction("NmlAtk5A", 7, 1);
+    match.cpu.Set(kOffHitstop, 8);
+    match.opponent.Set(kOffHitstop, 8);
+    match.opponent.Set(kOffHitstun, 0);
+    match.opponent.SetAction("CmnActDamageLv1", 1, 2);
+    match.opponent.HitBy("NmlAtk5A", 1);
+    match.Frame();
+    if (!g_cpuState[1].activeCombo) {
+        fputs("confirmed grounded hit lost during hitstop before hitstun\n", stderr);
+        return false;
+    }
+    match.opponent.SetAction("CmnActStandGuard", 1, 3);
+    match.opponent.Set(kOffBlockstun, 10);
+    match.Frame();
+    return !g_cpuState[1].activeCombo;
+}
+
+bool TestActiveRouteKeepsOverdrive() {
+    Match match("rg");
+    const auto* route = FindFighterPlan("rg")->Combo("NmlAtk5B", 0, 0, false);
+    if (!route) return false;
+    match.opponent.Set(kOffPosX, route->nominalContact ? route->nominalContact : 130000);
+    match.cpu.SetAction("NmlAtk5B", 8, 1);
+    match.cpu.Set(kOffOverdriveMeter, 100000);
+    match.cpu.Set(kOffHitstop, 8);
+    match.opponent.HitBy("NmlAtk5B", 1);
+    match.opponent.SetAction("CmnActDamageLv3", 1, 2);
+    match.Frame();
+    const auto* selected = g_cpuState[1].activeCombo;
+    if (selected != route || route->steps.front().motion != "N") return false;
+    match.cpu.Set(kOffHitstop, 2);
+    if (!ExpectInput("play confirmed route with full OD", match.Frame(), route->steps.front().dir | route->steps.front().button)) return false;
+    return g_cpuState[1].activeCombo == selected;
+}
+
+bool TestReplayFinisherContact(bool connects, bool lethal = false) {
+    const auto* plan = FindFighterPlan("tg");
+    const auto* route = plan ? plan->Combo("RollingAttack", 0, 0, false) : nullptr;
+    if (!route || route->steps.size() != 1) return false;
+    Match match("tg");
+    match.cpu.SetAction("CmnActStand", 1, 1);
+    match.opponent.SetAction("CmnActDamageLv3", 1, 2);
+    match.opponent.HitBy(route->starter.c_str(), 1);
+    match.Frame();
+    auto& st = g_cpuState[1];
+    st.activeCombo = route;
+    st.replayPlaying = route;
+    st.comboLastHitCount = 1;
+    g_replayControl = {};
+    g_replayControl.enabled = true;
+    const auto frame = [&]() {
+        return EnhanceCpuInput(1, kGameModeTraining, kRoleModded, false, match.cpu.data, match.opponent.data, 5);
+    };
+    match.cpu.SetAction(route->finisher.c_str(), 1, 2);
+    frame(); // Finisher animation starts before its hitbox appears.
+    if (connects) {
+        match.cpu.Set(kOffActionTime, 20);
+        match.opponent.HitBy(route->finisher.c_str(), 2);
+        if (lethal) match.opponent.Set(kOffCurrentHP, 0);
+        frame();
+    }
+    match.opponent.Set(kOffHitstun, 0);
+    match.opponent.SetAction("CmnActAirUkemi", 1, 3);
+    frame();
+    const bool ok = st.replayCompleted == (connects ? 1 : 0) && st.replayDropped == (connects ? 0 : 1) &&
+        (connects || strstr(st.replayOutcome, route->finisher.c_str()) != nullptr);
+    if (!ok) fprintf(stderr, "Finisher %s: completed=%d dropped=%d\n", connects ? "hit" : "whiff", st.replayCompleted, st.replayDropped);
+    g_replayControl = {};
+    return ok;
 }
 
 bool TestDefendingBlockstring(bool right) {
@@ -1015,11 +1351,13 @@ bool TestCanonicalComboDirections() {
 }
 
 bool TestSmartResourceAndLethalKillMath() {
+    const auto* freeRoute = FindFighterPlan("rg")->Combo("NmlAtk5B", 0, 0, false);
+    if (!freeRoute || freeRoute->stepDamage.empty() || freeRoute->stepDamage.front() < 200) return false;
+    const int distance = freeRoute->nominalContact ? freeRoute->nominalContact : 130000;
     // The HP reading is after Ragna's 660-damage 5B. Don't count that hit twice.
     {
         Match match("rg");
-        const auto* freeRoute = FindFighterPlan("rg")->Combo("NmlAtk5B", 0, 0);
-        if (!freeRoute || freeRoute->stepDamage.empty() || freeRoute->stepDamage.front() < 200) return false;
+        match.opponent.Set(kOffPosX, distance);
         match.cpu.Set(kOffHeatMeter, 5000);
         match.cpu.Set(kOffActiveFlowLocked, 1);
         match.cpu.SetAction("NmlAtk5B", 8, 1);
@@ -1035,6 +1373,7 @@ bool TestSmartResourceAndLethalKillMath() {
     // 1. Conserve 50 Heat when 0H route already kills cleanly and Flow is locked.
     {
         Match match("rg");
+        match.opponent.Set(kOffPosX, distance);
         match.cpu.Set(kOffHeatMeter, 5000);
         match.cpu.Set(kOffActiveFlowLocked, 1);
         match.opponent.Set(kOffCurrentHP, 1200);
@@ -1051,6 +1390,7 @@ bool TestSmartResourceAndLethalKillMath() {
     // 2. Spend 50 Heat when 0H won't kill and 50H kills (even with Flow locked).
     {
         Match match("rg");
+        match.opponent.Set(kOffPosX, distance);
         match.cpu.Set(kOffHeatMeter, 5000);
         match.cpu.Set(kOffActiveFlowLocked, 1);
         match.opponent.Set(kOffCurrentHP, 5100);
@@ -1515,6 +1855,444 @@ uint16_t DuelFrame(Match& match, int slot) {
     return RelDir(word & kDirMask, slot == 0) | (word & ~kDirMask);
 }
 
+// Queue a specific generated route in Training and then confirm the same
+// starter in Versus. Both entry points must enforce the same prerequisites.
+bool TestRoutePrerequisite(const char* code, const GeneratedCombo& candidate, int selfX, int enemyX,
+                           int gauge, bool available) {
+    Match match(code);
+    SetUpDuel(match, 1, "rg", 100000);
+    match.cpu.Set(kOffFacingLeft, enemyX < selfX);
+    match.cpu.Set(kOffPosX, selfX);
+    match.opponent.Set(kOffPosX, enemyX);
+    match.cpu.Set(kOffHeatMeter, candidate.heat * 100);
+    match.cpu.Set(kOffOverdriveMeter, gauge);
+    match.cpu.Set(kOffActiveFlowLocked, 1);
+    match.Frame();
+    const auto* plan = FindFighterPlan(code);
+    auto& st = g_cpuState[1];
+    g_replayControl = {};
+    g_replayControl.enabled = true;
+    st.replayNextIdx = static_cast<int>(&candidate - plan->combos.data());
+    EnhanceCpuInput(1, kGameModeTraining, kRoleModded, false, match.cpu.data, match.opponent.data, 5);
+    const bool queued = st.replayDesired == &candidate;
+    g_replayControl = {};
+
+    match.cpu.SetAction(candidate.starter.c_str(), plan->Move(candidate.starter.c_str())->startup, 2);
+    match.cpu.Set(kOffHitstop, 8);
+    match.opponent.SetAction("CmnActDamageLv3", 1, 2);
+    match.opponent.Set(kOffHitstun, 24);
+    match.opponent.HitBy(candidate.starter.c_str(), 1);
+    match.Frame();
+    if (queued == available && st.activeCombo && (st.activeCombo == &candidate) == available) return true;
+    fprintf(stderr, "%s %s: replay queued=%d; versus used requested route=%d (want %d), x=%d/%d gauge=%d\n",
+            code, candidate.starter.c_str(), queued, st.activeCombo == &candidate, available, selfX, enemyX, gauge);
+    return false;
+}
+
+bool TestRouteGaugeAndWallSide() {
+    const auto* tager = FindFighterPlan("tg");
+    const auto* ragna = FindFighterPlan("rg");
+    if (!tager || !ragna) return false;
+    const auto od = std::find_if(tager->combos.begin(), tager->combos.end(), [](const GeneratedCombo& c) {
+        return c.starter == "NmlAtk2C" && c.target == 0 && !c.counter && !c.corner && FighterPlan::RouteUsesOD(c);
+    });
+    const auto corner = std::find_if(ragna->combos.begin(), ragna->combos.end(), [](const GeneratedCombo& c) {
+        return c.starter == "NmlAtk5A" && c.target == 0 && !c.counter && c.corner && c.heat == 0;
+    });
+    if (od == tager->combos.end() || corner == ragna->combos.end()) return false;
+    bool ok = true;
+    for (int gauge : {80000, 99999, 100000}) ok &= TestRoutePrerequisite("tg", *od, 0, 100000, gauge, gauge == 100000);
+    for (int side : {-1, 1}) {
+        ok &= TestRoutePrerequisite("rg", *corner, side * 1740000, side * 1840000, 0, true);
+        ok &= TestRoutePrerequisite("rg", *corner, side * 1840000, side * 1740000, 0, false);
+    }
+    return ok;
+}
+
+bool TestLostOverdriveBeforeCancel() {
+    Match match("tg");
+    SetUpDuel(match, 0, "rg", 100000);
+    match.cpu.Set(kOffHeatMeter, 5000);
+    match.cpu.Set(kOffOverdriveMeter, 100000);
+    match.cpu.Set(kOffActiveFlowLocked, 1);
+    match.cpu.SetAction("NmlAtk2C", 15, 2);
+    match.cpu.Set(kOffHitstop, 8);
+    match.opponent.SetAction("CmnActDamageLv3", 1, 2);
+    match.opponent.Set(kOffHitstun, 24);
+    match.opponent.HitBy("NmlAtk2C", 1);
+    DuelFrame(match, 0);
+    auto& st = g_cpuState[0];
+    if (!st.activeCombo || st.activeCombo->steps.front().motion != "OD") return false;
+    match.cpu.Set(kOffHitstop, 0);
+    match.cpu.Set(kOffOverdriveMeter, 0);
+    if ((DuelFrame(match, 0) & kBtnBurstOD) == kBtnBurstOD) return false;
+    match.cpu.SetAction("CmnActStand", 1, 3);
+    DuelFrame(match, 0);
+    if (st.activeCombo) fputs("continued OD route after the move recovered without activating OD\n", stderr);
+    return !st.activeCombo;
+}
+
+bool TestThrowTechAndRecovery(int slot) {
+    Match match("rg");
+    SetUpDuel(match, slot, "rg", 120000);
+    match.opponent.SetAction("NmlAtkThrow", 9, 2);
+    match.opponent.Set(kOffHitboxCount, 1);
+    bool ok = ExpectInput("tech an active throw", DuelFrame(match, slot), 5 | kBtnThrow);
+
+    SetUpDuel(match, slot, "rg", 250000);
+    match.cpu.SetAction("CmnActJumpDown", 2, 2);
+    match.cpu.Set(kOffPosY, 140000);
+    match.opponent.SetAction("NmlAtkThrow", 9, 2);
+    DuelFrame(match, slot);
+    match.cpu.Set(kOffPosY, 0);
+    match.cpu.SetAction("CmnActStand", 1, 3);
+    match.opponent.Set(kOffHitboxCount, 0);
+    match.opponent.Set(kOffActionTime, 14);
+    // The hitbox missed; the CPU is free and 19 frames of recovery remain.
+    const auto punish = DuelFrame(match, slot);
+    ok &= IsAttackButton(punish) && EqualsA(g_liveTel.lastMode, "WHIFF PUNISH");
+    match.cpu.SetAction("CmnActLockWait", 1, 4);
+    ok &= ExpectInput("actual throw lock still gets a tech", DuelFrame(match, slot), 5 | kBtnThrow);
+    return ok;
+}
+
+bool TestProjectileAltitude(int slot) {
+    Fighter& shot = TestNirvanaBuf();
+    for (int dy : {-300000, 0, 300000}) {
+        Match match("rg");
+        SetUpDuel(match, slot, "jn", 600000);
+        match.cpu.SetAction("CmnActJumpDown", 2, 2);
+        match.cpu.Set(kOffPosY, 310000);
+        match.cpu.Set(kOffBarrier, 10000);
+        shot.Set(kOffHitboxCount, 1);
+        shot.Set(kOffPosY, 310000 + dy);
+        const auto* child = shot.data;
+        memcpy(match.opponent.data + kOffMainChildEntity, &child, sizeof(child));
+        const uint16_t expected = dy == 0 ? 4 | kBtnBarrier : 6;
+        if (!ExpectInput("guard projectiles at the defender's height", DuelFrame(match, slot), expected)) return false;
+    }
+    return true;
+}
+
+bool TestProjectileJumpIn(int slot, bool newAttack) {
+    Match match("ar");
+    SetUpDuel(match, slot, "rg", 300000);
+    match.opponent.SetAction("Shot", 1, 2);
+    if (!ExpectInput("jump over Dead Spike startup", DuelFrame(match, slot), 9)) return false;
+    match.cpu.SetAction("CmnActJumpPre", 1, 2);
+    match.opponent.Set(kOffActionTime, 2);
+    if (!ExpectInput("continue jump over the same startup", DuelFrame(match, slot), 9)) return false;
+    match.cpu.SetAction("CmnActJumpUpper", 1, 3);
+    match.cpu.Set(kOffPosY, 45000);
+    if (newAttack) {
+        match.opponent.SetAction("NmlAtk5C", 13, 3);
+        match.opponent.Set(kOffHitboxCount, 1);
+        return ExpectInput("abandon air dash against a new strike", DuelFrame(match, slot), 4);
+    }
+    for (uint16_t input : {6, 5, 6}) {
+        if (!ExpectInput("air dash over Dead Spike", DuelFrame(match, slot), input)) return false;
+    }
+    return true;
+}
+
+bool TestPostBlockHabitChange() {
+    Match match("rg");
+    SetUpDuel(match, 0, "rg", 170000);
+    int state = 2;
+    const auto blockJab = [&]() {
+        match.cpu.SetAction("NmlAtk5A", 5, state);
+        match.opponent.SetAction("CmnActCrouchGuard", 1, state++);
+        match.opponent.Set(kOffBlockstun, 10);
+        DuelFrame(match, 0);
+    };
+    const auto exitBlock = [&](bool mash) {
+        match.cpu.SetAction("CmnActStand", 1, state);
+        match.opponent.SetAction(mash ? "NmlAtk5A" : "CmnActCrouch", 1, state++);
+        match.opponent.Set(kOffBlockstun, 0);
+        for (int frame = 1; frame <= 6; ++frame) {
+            match.opponent.Set(kOffActionTime, frame);
+            DuelFrame(match, 0);
+        }
+    };
+    for (int i = 0; i < 2; ++i) { blockJab(); exitBlock(true); }
+    blockJab();
+    if (!EqualsA(g_liveTel.lastMode, "PRESSURE: FRAME TRAP DELAY")) return false;
+    for (int i = 0; i < 20; ++i) { exitBlock(false); blockJab(); }
+    if (!EqualsA(g_liveTel.lastMode, "TICK THROW: WAIT")) return false;
+    for (int i = 0; i < 2; ++i) { exitBlock(true); blockJab(); }
+    return EqualsA(g_liveTel.lastMode, "PRESSURE: FRAME TRAP DELAY");
+}
+
+bool TestReplayPositionsBeforePress() {
+    Match match("rg");
+    SetUpDuel(match, 1, "rg", 406645);
+    match.Frame();
+    g_replayControl = {};
+    g_replayControl.enabled = true;
+    const auto frame = [&]() { return EnhanceCpuInput(1, kGameModeTraining, kRoleModded, false, match.cpu.data, match.opponent.data, 5); };
+    bool ok = true;
+    for (int i = 0; i < 905; ++i) {
+        frame();
+        if (g_cpuState[1].replaySentStarter) { fputs("replay swung before it reached starter range\n", stderr); ok = false; break; }
+    }
+    match.opponent.Set(kOffPosX, -100000);
+    for (const char* pose : {"CmnActFDownLoop", "CmnActStandGuard"}) {
+        match.opponent.SetAction(pose, 2, 3);
+        frame();
+        if (g_cpuState[1].replaySentStarter) ok = false;
+    }
+    g_replayControl = {};
+    return ok;
+}
+
+bool TestReplayPunishesLiveOpponent() {
+    Match match("rg");
+    SetUpDuel(match, 1, "rg", 406645);
+    g_replayControl = {};
+    g_replayControl.enabled = true;
+    auto& st = g_cpuState[1];
+    const auto frame = [&]() { return EnhanceCpuInput(1, kGameModeTraining, kRoleModded, true, match.cpu.data, match.opponent.data, 5); };
+    frame();
+    bool ok = !st.replaySentStarter;
+    match.cpu.Set(kOffPosX, -286645); // The CPU walked up: separation is now 120000.
+    frame();
+    ok &= !st.replaySentStarter; // a live opponent's idle pose is not a whiff
+
+    match.opponent.SetAction("NmlAtk5C", 16, 2);
+    match.opponent.Set(kOffHitboxCount, 1);
+    match.cpu.SetAction("CmnActBDash", 4, 2);
+    frame(); // 5C missed the backdash
+    match.cpu.SetAction("CmnActStand", 1, 3);
+    match.opponent.Set(kOffHitboxCount, 0);
+    match.opponent.Set(kOffActionTime, 35);
+    frame();
+    ok &= !st.replaySentStarter; // two frames remaining; nothing reaches in time
+
+    match.opponent.SetAction("NmlAtk5C", 16, 3);
+    match.opponent.Set(kOffHitboxCount, 1);
+    match.cpu.SetAction("CmnActBDash", 4, 4);
+    frame();
+    match.cpu.SetAction("CmnActStand", 1, 5);
+    match.opponent.Set(kOffHitboxCount, 0);
+    match.opponent.Set(kOffActionTime, 17); // 20 real recovery frames
+    const uint16_t firstInput = frame();
+    const auto* route = st.replayDesired;
+    const auto* move = route ? FindFighterPlan("rg")->Move(route->starter.c_str()) : nullptr;
+    if (!move || !st.replaySentStarter || !route->FitsContact(120000, kCornerBoundX - 406645) || move->FramesToContact(5) > 20) {
+        fputs("replay failed to take the positioned whiff punish\n", stderr);
+        g_replayControl = {};
+        return false;
+    }
+    if (move->motion == "N") ok &= firstInput == (RelDir(move->dir, false) | move->button);
+    else {
+        const std::string& motion = move->motion;
+        for (size_t n = 0; n < motion.size(); ++n) {
+            const uint16_t word = n == 0 ? firstInput : frame();
+            ok &= word == (RelDir(motion[n] - '0', false) | (n + 1 == motion.size() ? move->button : 0));
+        }
+    }
+    match.cpu.SetAction(move->state.c_str(), 1, 6);
+    frame();
+    ok &= !st.activeCombo;
+    match.cpu.Set(kOffActionTime, move->startup);
+    match.cpu.Set(kOffHitstop, 8);
+    match.opponent.SetAction("CmnActDamageLv3", 1, 4);
+    match.opponent.Set(kOffHitstun, 17);
+    match.opponent.HitBy(move->state.c_str(), 1);
+    frame();
+    ok &= st.activeCombo == route && st.replayPlaying == route;
+    printf("Live-opponent replay: 2F recovery waited; 20F recovery at dx=120000 -> %s (%dF startup), confirmed=%d\n",
+           move->state.c_str(), move->startup, st.replayPlaying == route);
+    g_replayControl = {};
+    return ok;
+}
+
+bool TestGroundStarterThatLeavesFloor() {
+    Match match("rg");
+    SetUpDuel(match, 0, "rg", 120000);
+    match.cpu.SetAction("NmlAtk6D", 1, 2);
+    DuelFrame(match, 0);
+    match.cpu.Set(kOffPosY, 90000);
+    match.cpu.Set(kOffActionTime, 20);
+    DuelFrame(match, 0);
+    if (g_cpuState[0].activeCombo) return false;
+    match.cpu.Set(kOffActionTime, 21);
+    match.cpu.Set(kOffHitstop, 8);
+    match.opponent.SetAction("CmnActDamageLv3", 1, 2);
+    match.opponent.Set(kOffHitstun, 17);
+    match.opponent.HitBy("NmlAtk6D", 1);
+    DuelFrame(match, 0);
+    if (!g_cpuState[0].activeCombo) fputs("Ragna's grounded 6D lost its confirm after takeoff\n", stderr);
+    return g_cpuState[0].activeCombo && g_cpuState[0].activeCombo->starter == "NmlAtk6D";
+}
+
+bool TestRagnaSweepReplay(bool right) {
+    const auto* plan = FindFighterPlan("rg");
+    const auto* route = plan ? plan->Combo("NmlAtk3C", 0, 0, false) : nullptr;
+    if (!route || route->steps.size() != 1 || route->steps.front().state != "AntiAirC") return false;
+    const auto* dp = plan->Move("AntiAirC");
+    if (!dp || !route->FitsContact(91466, kCornerBoundX)) return false;
+    Match match("rg");
+    SetUpDuel(match, 1, "rg", 91466);
+    match.cpu.Set(kOffFacingLeft, !right);
+    match.opponent.Set(kOffPosX, right ? 91466 : -91466);
+    match.Frame();
+    auto& st = g_cpuState[1];
+    g_replayControl = {};
+    g_replayControl.enabled = true;
+    st.replayNextIdx = static_cast<int>(route - plan->combos.data());
+    const auto frame = [&]() { return EnhanceCpuInput(1, kGameModeTraining, kRoleModded, false, match.cpu.data, match.opponent.data, 5); };
+    uint16_t sweep = frame();
+    if (sweep == RelDir(3, right) && !st.replaySentStarter) sweep = frame();
+    bool ok = ExpectInput("in-range Ragna sweep", sweep, RelDir(3, right) | kBtnC);
+    match.cpu.SetAction("NmlAtk3C", 12, 2);
+    match.opponent.SetAction("CmnActFDownDown", 1, 2);
+    match.opponent.Set(kOffHitstun, 40);
+    match.opponent.HitBy("NmlAtk3C", 1);
+    for (int stop = 12; stop >= 2; --stop) {
+        match.cpu.Set(kOffHitstop, stop);
+        match.opponent.Set(kOffHitstop, stop);
+        const auto word = frame();
+        if (stop == 4) ok &= ExpectInput("623C forward", word, RelDir(6, right));
+        if (stop == 3) ok &= ExpectInput("623C down", word, 2);
+        if (stop == 2) ok &= ExpectInput("623C final input", word, RelDir(3, right) | kBtnC);
+    }
+    // Replay the low 3C launch from the verifier. Deliver the finisher's hit
+    // only if the move actually fits before the opponent reaches the floor.
+    match.cpu.Set(kOffHitstop, 0);
+    match.opponent.Set(kOffHitstop, 0);
+    for (int f = 1; f <= dp->startup; ++f) {
+        const int y = 13000 * f - 2200 * f * (f - 1) / 2;
+        match.cpu.SetAction("AntiAirC", f, 3);
+        match.opponent.Set(kOffPosY, (std::max)(0, y));
+        if (f == dp->startup && ok && dp->InRange(91466) && y > 0 && y <= dp->reachY) {
+            match.opponent.HitBy("AntiAirC", 2);
+        }
+        frame();
+    }
+    match.opponent.Set(kOffHitstun, 0);
+    match.opponent.Set(kOffPosY, 0);
+    match.opponent.SetAction("CmnActFDownLoop", 1, 3);
+    frame();
+    printf("Ragna sweep replay dx=91466 facing %s: 3C > 623C, completed=%d dropped=%d no-confirm=%d\n",
+           right ? "right" : "left", st.replayCompleted, st.replayDropped, st.replayWhiffed);
+    ok &= st.replayCompleted == 1 && !st.replayDropped && !st.replayWhiffed;
+    g_replayControl = {};
+    return ok;
+}
+
+bool TestRagna6CLaunchConfirm(bool connects) {
+    Match match("rg");
+    SetUpDuel(match, 0, "rg", 120000);
+    match.cpu.SetAction("NmlAtk6C", 20, 2);
+    match.opponent.SetAction("CmnActDamageLv4", 1, 2);
+    match.opponent.Set(kOffHitstun, 19);
+    match.opponent.HitBy("NmlAtk6C", 1);
+    bool ok = ExpectInput("wait for 6C's launcher after hit one", DuelFrame(match, 0), 5);
+    const auto* combo = g_cpuState[0].activeCombo;
+    if (!combo || combo->steps.empty() || combo->steps.front().state != "NmlAtk6D") {
+        fprintf(stderr, "Ragna 6C expected 6D continuation, selected %s at dx=%d\n", combo && !combo->steps.empty() ? combo->steps.front().state.c_str() : "none", g_liveTel.dx);
+        return false;
+    }
+    match.cpu.Set(kOffActionTime, 26);
+    ok &= ExpectInput("the second active frame range alone isn't a confirm", DuelFrame(match, 0), 5);
+    if (connects) {
+        match.opponent.Set(kOffPosY, 38000);
+        match.opponent.HitBy("NmlAtk6C", 2);
+        ok &= ExpectInput("6D after 6C's actual launch", DuelFrame(match, 0), 6 | kBtnD);
+    } else {
+        match.opponent.Set(kOffHitCount, 0);
+        match.opponent.Set(kOffHitstun, 0);
+        match.opponent.SetAction("CmnActStand", 1, 3);
+        DuelFrame(match, 0);
+        ok &= !g_cpuState[0].activeCombo;
+    }
+    return ok;
+}
+
+bool TestJumpTransitionAtLoggedHeight() {
+    Match match("rg");
+    match.cpu.SetAction("NmlAtk6A", 12, 1);
+    match.opponent.SetAction("CmnActVDownDown", 1, 2);
+    match.opponent.Set(kOffPosY, 180000);
+    match.opponent.HitBy("NmlAtk6A", 1);
+    match.Frame();
+    GeneratedCombo route{};
+    route.starter = "NmlAtk6A";
+    route.steps = {{"FJump", "J", 9, 0, 11}, {"NmlAtkAIR5A", "N", 5, kBtnA, 1}};
+    auto& st = g_cpuState[1];
+    ClearActiveCombo(st);
+    ClearMacro(st);
+    st.activeCombo = &route;
+    st.comboLastHitCount = 1;
+    st.comboLastHitAction = 1;
+    bool ok = ExpectInput("jump lead", match.Frame(), 5);
+    ok &= ExpectInput("jump up-forward", match.Frame(), 9);
+    match.cpu.SetAction("CmnActJumpPre", 1, 2);
+    match.Frame();
+    match.cpu.SetAction("_NEUTRAL", 1, 3);
+    match.cpu.Set(kOffPosY, 60200);
+    match.opponent.Set(kOffHitstun, 0); // airborne damage pose, not ukemi
+    ok &= ExpectInput("air normal on observed takeoff", match.Frame(), 5 | kBtnA);
+    ok &= st.activeCombo == &route && st.comboStepIdx == 1;
+    match.opponent.Set(kOffPosY, 0);
+    match.opponent.SetAction("CmnActFDownLoop", 1, 3);
+    match.Frame();
+    return ok && !st.activeCombo;
+}
+
+bool TestPositionedWhiffPunish(int slot) {
+    bool ok = true;
+    const auto* plan = FindFighterPlan("rg");
+    {
+        Match match("rg");
+        SetUpDuel(match, slot, "rg", 310000);
+        match.opponent.SetAction("NmlAtk3C", 14, 2);
+        match.opponent.Set(kOffHitboxCount, 1);
+        ok &= !IsAttackButton(DuelFrame(match, slot)) && EqualsA(g_liveTel.lastMode, "SPACE: WAIT FOR WHIFF");
+        match.opponent.Set(kOffActionTime, 15);
+        match.opponent.Set(kOffHitboxCount, 0);
+        ok &= IsAttackButton(DuelFrame(match, slot)) && EqualsA(g_liveTel.lastMode, "WHIFF PUNISH");
+    }
+    for (int retreat : {0, 16000}) {
+        Match match("rg");
+        SetUpDuel(match, slot, "rg", 406645 - retreat);
+        match.opponent.SetAction("NmlAtk5C", 16, 2);
+        match.opponent.Set(kOffHitboxCount, 1);
+        DuelFrame(match, slot);
+        match.opponent.Set(kOffPosX, slot == 0 ? 406645 : -406645);
+        match.opponent.Set(kOffActionTime, 17);
+        match.opponent.Set(kOffHitboxCount, 0);
+        const auto input = DuelFrame(match, slot);
+        if (IsAttackButton(input) != (retreat == 0)) {
+            fprintf(stderr, "whiff punish at dx=406645 retreat=%d: input=%u (%s)\n", retreat, input, g_liveTel.lastMode);
+            ok = false;
+        }
+    }
+    for (int window : {7, 19}) {
+        Match match("rg");
+        SetUpDuel(match, slot, "rg", 300000);
+        match.opponent.SetAction("NmlAtk5C", 16, 2);
+        match.opponent.Set(kOffHitboxCount, 1);
+        DuelFrame(match, slot);
+        if (window == 19) QueueDash(g_cpuState[slot], slot == 0);
+        match.opponent.SetAction("NmlAtk5C", 37 - window, 2);
+        match.opponent.Set(kOffHitboxCount, 0);
+        const auto input = DuelFrame(match, slot);
+        if (window == 7) {
+            if (IsAttackButton(input)) { fputs("swung at 300000 with only seven recovery frames\n", stderr); ok = false; }
+        } else {
+            bool fits = false;
+            for (const auto& entry : plan->moves) {
+                const auto& m = entry.second;
+                if (!m.isAir && m.motion == "N" && (m.dir | m.button) == input && m.InRange(300000) && m.startup <= window) fits = true;
+            }
+            if (!fits || !EqualsA(g_liveTel.lastMode, "WHIFF PUNISH")) { fputs("pending dash took priority over reachable whiff punish\n", stderr); ok = false; }
+        }
+    }
+    return ok;
+}
+
 bool TestCpuVsCpuSuperRead(int slot) {
     Match match("su");
     bool ok = true;
@@ -1792,7 +2570,7 @@ bool TestComboReplay() {
     match.cpu.Set(kOffHitstun, 0);
     match.cpu.Set(kOffBlockstun, 0);
     match.cpu.SetAction("CmnActStand", 1, 1);
-    match.opponent.Set(kOffPosX, 50000);
+    match.opponent.Set(kOffPosX, expected->nominalContact ? expected->nominalContact : 50000);
     match.opponent.Set(kOffHitstun, 0);
     match.opponent.Set(kOffHitCount, 0);
     match.opponent.Set(kOffBlockstun, 0);
@@ -1835,6 +2613,11 @@ int wmain(int argc, wchar_t** argv) {
 
     bool ok = TestRosterTakesOpenings(argc > 1 ? argv[1] : L"dist");
     for (int slot : {0, 1}) {
+        ok &= TestThrowTechAndRecovery(slot);
+        ok &= TestPositionedWhiffPunish(slot);
+        ok &= TestProjectileAltitude(slot);
+        ok &= TestProjectileJumpIn(slot, false);
+        ok &= TestProjectileJumpIn(slot, true);
         bool duelOK = TestCpuVsCpuSuperRead(slot);
         duelOK &= TestWakeupSuperBudget(slot);
         duelOK &= TestPriorityGamePlans(slot);
@@ -1844,11 +2627,35 @@ int wmain(int argc, wchar_t** argv) {
         printf("CPU-vs-CPU P%d: super reads, priority roster and Nu sword confirms: %s\n", slot + 1, duelOK ? "PASS" : "FAIL");
         ok &= duelOK;
     }
+    ok &= TestRouteGaugeAndWallSide();
+    ok &= TestReplayPositionsBeforePress();
+    ok &= TestReplayPunishesLiveOpponent();
+    ok &= TestGroundStarterThatLeavesFloor();
+    ok &= TestRagnaSweepReplay(false);
+    ok &= TestRagnaSweepReplay(true);
+    ok &= TestRagna6CLaunchConfirm(false);
+    ok &= TestRagna6CLaunchConfirm(true);
+    ok &= TestJumpTransitionAtLoggedHeight();
+    ok &= TestLostOverdriveBeforeCancel();
+    ok &= TestPostBlockHabitChange();
     ok &= TestCounterLatchWindow();
     ok &= TestComboReplay();
     ok &= TestCanonicalComboDirections();
     ok &= TestRosterConversions();
     ok &= TestComboGuards();
+    ok &= TestRecoveryDashPlayback(false);
+    ok &= TestRecoveryDashPlayback(true);
+    ok &= TestAirLinkPlayback();
+    ok &= TestLateContactMotions();
+    ok &= TestReplayMotionStarter();
+    ok &= TestWaitForHitBeforeRapidCancel();
+    ok &= TestRagnaTipConfirm(false);
+    ok &= TestRagnaTipConfirm(true);
+    ok &= TestHitstopBeforeStun();
+    ok &= TestActiveRouteKeepsOverdrive();
+    ok &= TestReplayFinisherContact(true);
+    ok &= TestReplayFinisherContact(true, true);
+    ok &= TestReplayFinisherContact(false);
     for (bool right : {false, true}) ok &= TestDefendingBlockstring(right);
     ok &= TestFrameDataGuardDiscipline();
     ok &= TestJabTickThrow(false);

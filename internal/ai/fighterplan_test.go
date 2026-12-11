@@ -148,6 +148,19 @@ func TestExportedFighterPlansValid(t *testing.T) {
 			}
 			heatSum := 0
 			for _, tok := range f[8:] {
+				if strings.HasPrefix(tok, "room:") {
+					if atoi(strings.TrimPrefix(tok, "room:")) <= 0 {
+						t.Fatalf("%s: invalid wall room %q", path, tok)
+					}
+					continue
+				}
+				if strings.HasPrefix(tok, "contact:") {
+					p := strings.Split(tok, ":")
+					if len(p) != 4 || atoi(p[1]) < 0 || atoi(p[1]) > atoi(p[2]) || atoi(p[2]) > atoi(p[3]) || atoi(p[3]) <= 0 {
+						t.Fatalf("%s: %s invalid starter contact interval %q", path, starter, tok)
+					}
+					continue
+				}
 				if strings.HasPrefix(tok, "carry:") || tok == "ch" || tok == "corner" || tok == "minerva" {
 					continue
 				}

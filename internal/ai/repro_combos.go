@@ -36,7 +36,9 @@ type ReproCombo struct {
 	// StepDamage holds the exact simulated damage of the starter and of every step (+jumps and
 	// OD carry 0), letting the loader sum what it has already dealt and only finish a route
 	// that pays off within the opponent's remaining HP.
-	StepDamage []int
+	StepDamage                         []int
+	ContactMinX, ContactX, ContactMaxX int // safe starter separations around the simulated contact
+	MinWallRoom                        int // space for midscreen pushback before a later hit would be too close
 	// Carry is the total opponent displacement (internal units) the route
 	// forces toward the attacker's facing side: grounded pushback plus the
 	// airborne push component the verifier already charges to separation.
@@ -386,7 +388,7 @@ func synthesizeWeakpointVariants(db *MoveDB) {
 			cp.AirPushbackX = ov.airPushX
 		}
 		if ov.hasAirPushY {
-			cp.AirPushbackY = ov.airPushY
+			cp.AirPushbackY, cp.HasAirPushbackY = ov.airPushY, true
 		}
 		if ov.hasGravity {
 			cp.GravityOnHit = ov.gravity
@@ -513,22 +515,7 @@ func synthesizeHexaEdgeDamage(db *MoveDB) {
 		if subPM.AttackLevel > 0 {
 			m.AttackLevel = subPM.AttackLevel
 		}
-		m.Hitstun = subPM.Hitstun
-		if m.Hitstun <= 0 {
-			lvlStun := []int{12, 14, 16, 19, 22, 25}
-			l := m.AttackLevel
-			if l < 0 {
-				l = 1
-			}
-			if l >= len(lvlStun) {
-				l = len(lvlStun) - 1
-			}
-			m.Hitstun = lvlStun[l]
-		}
-		m.AirUntechable = subPM.AirUntechable
-		if m.AirUntechable <= 0 {
-			m.AirUntechable = 16 + m.AttackLevel*4
-		}
+		applyStunFrames(m, subPM)
 		m.GroundedHitReaction = subPM.GroundHitReaction
 		m.AirHitReaction = subPM.AirHitReaction
 		m.Wallbounce = subPM.Wallbounce
@@ -541,6 +528,7 @@ func synthesizeHexaEdgeDamage(db *MoveDB) {
 		m.GroundPushback = subPM.GroundPushback
 		m.AirPushbackX = subPM.AirPushbackX
 		m.AirPushbackY = subPM.AirPushbackY
+		m.HasAirPushbackY = subPM.HasAirPushbackY
 		m.GravityOnHit = subPM.GravityOnHit
 		if reachMaxX > 0 {
 			m.ReachMaxX = reachMaxX
@@ -824,6 +812,29 @@ func groundWindow(mv *GameMove) int {
 	return w
 }
 
+func comboStunWindow(mv *GameMove, oppAirborne, crouching bool) int {
+	if oppAirborne {
+		return mv.AirUntechable
+	}
+	if crouching && mv.GroundedHitReaction != 2 {
+		return mv.Hitstun + 2
+	}
+	return groundWindow(mv)
+}
+
+func crouchingAfterHit(mv *GameMove, wasCrouching, airborne bool) bool {
+	if airborne || mv.Restand {
+		return false
+	}
+	switch mv.GroundedHitReaction {
+	case 3:
+		return true
+	case 4, 5:
+		return false
+	}
+	return wasCrouching
+}
+
 // applyCounterOverrides returns a copy of mv with the move's counter-hit
 // reaction overrides applied (CH stun, CH hit reactions, CH stagger/crumple
 // durations, CH hard knockdown and CH bounce flags). Only the starter hit of
@@ -910,15 +921,14 @@ func groundPushbackFor(m *GameMove) int {
 }
 
 func hitstopFor(m *GameMove) int {
-	byLvl := []int{11, 12, 13, 14, 15, 17}
-	lvl := m.AttackLevel
-	if lvl < 0 {
-		lvl = 1
+	return 8 + attackLevelIndex(m.AttackLevel)
+}
+
+func launchVelocityY(m *GameMove, fallback int) int {
+	if m.HasAirPushbackY || m.AirPushbackY != 0 {
+		return m.AirPushbackY
 	}
-	if lvl >= len(byLvl) {
-		lvl = len(byLvl) - 1
-	}
-	return byLvl[lvl]
+	return fallback
 }
 
 func boolToInt(b bool) int {
@@ -937,6 +947,17 @@ func listContains(list []string, target string) bool {
 	return false
 }
 
+func canDashCancel(mv *GameMove) bool {
+	return listContains(mv.HitOrBlockCancels, "ShortDash") || listContains(mv.HitCancels, "ShortDash") ||
+		listContains(mv.HitOrBlockCancels, "FDashCancel") || listContains(mv.HitCancels, "FDashCancel")
+}
+
+const (
+	dashAttackFrame = 8 // loader waits for this frame of CmnActFDash
+	runInputFrames  = 3 // forward, release, forward from neutral
+	linkMargin      = 4
+)
+
 // VerifyReproducibleCombo strictly simulates BBScript cancel legality, frame-exact hitstun/untechable
 // decay, cumulative horizontal pushback, and vertical launch/jump .jonbin hitbox overlap.
 // Returns (damage, hits, true) ONLY if every transition is proven reproducible.
@@ -950,15 +971,22 @@ func VerifyReproducibleCombo(
 	return verifyReproducibleCombo(db, index, skillSeq, target, maxHeat, nil, false, false)
 }
 
-// verifyReproducibleCombo is VerifyReproducibleCombo plus the route's total
-// opponent displacement (corner carry) when carryOut is non-nil.
+type reproEnd struct {
+	oppAirborne          bool
+	carry                int
+	minX, contactX, maxX int
+	minWallRoom          int
+}
+
+// verifyReproducibleCombo also reports the opponent's pose and displacement
+// at the last hit when end is non-nil.
 func verifyReproducibleCombo(
 	db *MoveDB,
 	index map[string]*reproMoveInfo,
 	skillSeq []string,
 	target int,
 	maxHeat int,
-	carryOut *int,
+	end *reproEnd,
 	counter bool,
 	corner bool,
 ) (int, int, bool) {
@@ -1004,7 +1032,7 @@ func verifyReproducibleCombo(
 
 	inAir := false
 	usedGroundJump := false
-	usedAirJump := false
+	usedAirJumps := 0
 	oppAirborne := (target == 2)
 	oppY := 0
 	oppVelY := 0
@@ -1024,6 +1052,11 @@ func verifyReproducibleCombo(
 	initDist := min(first.reachMaxX*60/100, 120000)
 	if initDist < first.reachMinX {
 		initDist = first.reachMinX
+	}
+	minContact, maxContact := max(0, first.reachMinX), first.reachMaxX*80/100
+	peakCarry, roomAtNominal := 0, -initDist
+	if initDist > maxContact {
+		return 0, 0, false
 	}
 	// Corner mode starts from the same nominal separation, but with the
 	// opponent already backed against the stage wall.
@@ -1072,12 +1105,15 @@ func verifyReproducibleCombo(
 	cur := first
 	if cur.mv.GroundHitReactionIsLaunch() {
 		oppAirborne = true
-		oppY = max(oppY, 25000)
-		oppVelY = max(cur.mv.AirPushbackY, 24000)
+		oppVelY = launchVelocityY(cur.mv, 24000)
 	} else if oppAirborne {
-		oppVelY = max(cur.mv.AirPushbackY, 18000)
+		oppVelY = launchVelocityY(cur.mv, 18000)
 	}
+	oppCrouching := crouchingAfterHit(cur.mv, target == 1, oppAirborne)
 	comboFrames += cur.startup + hitstopFor(cur.mv)
+	if counter {
+		comboFrames += [...]int{0, 0, 1, 2, 5, 8}[attackLevelIndex(cur.mv.AttackLevel)]
+	}
 	attackMoves := 1
 
 	pendingJump := ""
@@ -1096,7 +1132,7 @@ func verifyReproducibleCombo(
 			// Overdrive activation cancelled out of the current move. Costs
 			// no Heat; the following attack must fit the remaining stun
 			// after the activation freeze (charged below like RC).
-			if pendingJump != "" || rcPending || dashPending || odPending || odConsumed || cur.puppet ||
+			if pendingJump != "" || rcPending || dashPending || linkPending || odPending || odConsumed || cur.puppet ||
 				cur.mv.HardKnockdown || cur.mv.Kind.IsSuper() {
 				return 0, 0, false
 			}
@@ -1107,31 +1143,34 @@ func verifyReproducibleCombo(
 			continue
 		}
 		if tok == "ShortDash" {
-			// Micro-dash / dash-cancel: BBScript dash-cancel out of the
-			// current move (explicit ShortDash cancel, or an FDashCancel
-			// dash-cancelable move such as Arakune's normals), a few dash
-			// frames, then the next grounded attack.
-			if pendingJump != "" || rcPending || dashPending || inAir || cur.puppet ||
-				cur.mv.HardKnockdown || cur.mv.Kind.IsSuper() ||
-				(!listContains(cur.mv.HitOrBlockCancels, "ShortDash") &&
-					!listContains(cur.mv.HitCancels, "ShortDash") &&
-					!listContains(cur.mv.HitOrBlockCancels, "FDashCancel") &&
-					!listContains(cur.mv.HitCancels, "FDashCancel")) {
+			// Dash-cancel directly, or run from neutral after a recovery link.
+			if pendingJump != "" || rcPending || dashPending || odPending || inAir || cur.puppet ||
+				cur.mv.HardKnockdown || cur.mv.Kind.IsSuper() {
 				return 0, 0, false
 			}
+			if linkPending {
+				if db.RunStartSpeed <= 0 || cur.mv.TotalFrames <= cur.startup {
+					return 0, 0, false
+				}
+			} else if !canDashCancel(cur.mv) {
+				return 0, 0, false
+			} else {
+				comboFrames += 5 // dash-cancel gap before the run begins
+			}
 			dashPending = true
-			comboFrames += 5 // dash gap frames elapse for decay purposes
 			continue
 		}
 		if tok == "Link" {
-			// Link: the current move recovers fully, then the next grounded
-			// attack is pressed from neutral while the opponent is still in
-			// stun (no cancel). The recovery is charged in the timing proof.
-			if pendingJump != "" || rcPending || dashPending || odPending || linkPending || inAir || cur.puppet ||
+			// Wait out recovery for a new attack in the current plane. An
+			// air link must finish before either fighter touches down.
+			if pendingJump != "" || rcPending || dashPending || odPending || linkPending || cur.puppet ||
 				cur.mv.HardKnockdown || cur.mv.Kind.IsSuper() {
 				return 0, 0, false
 			}
 			linkPending = true
+			// Full recovery starts a new string; the per-combo repeat limits
+			// still apply.
+			clear(usedInPlane)
 			continue
 		}
 		if tok == "RC" {
@@ -1140,7 +1179,7 @@ func verifyReproducibleCombo(
 			// next attack must still connect afterwards, so its startup plus
 			// the RC freeze is charged against the remaining stun below with
 			// a wider safety margin than a normal cancel.
-			if pendingJump != "" || rcPending || rcCount >= 2 || cur.puppet ||
+			if pendingJump != "" || rcPending || dashPending || linkPending || odPending || rcCount >= 2 || cur.puppet ||
 				cur.mv.HardKnockdown || cur.mv.Kind.IsSuper() || heatSpent+50 > maxHeat {
 				return 0, 0, false
 			}
@@ -1152,19 +1191,19 @@ func verifyReproducibleCombo(
 			continue
 		}
 		if tok == "FJump" || tok == "FHighJump" {
-			if pendingJump != "" || rcPending || dashPending || cur.puppet || cur.mv.HardKnockdown || !cur.mv.CanJumpCancel {
+			if pendingJump != "" || rcPending || dashPending || linkPending || odPending || cur.puppet || cur.mv.HardKnockdown || !cur.mv.CanJumpCancel {
 				return 0, 0, false
 			}
 			if !inAir {
-				if usedGroundJump || !oppAirborne || cur.mv.AirUntechable < 22 {
+				if usedGroundJump || !oppAirborne {
 					return 0, 0, false
 				}
 				usedGroundJump = true
 			} else {
-				if usedAirJump || tok != "FJump" || cur.mv.AirUntechable < 18 {
+				if usedAirJumps >= db.AirJumpCount || tok != "FJump" {
 					return 0, 0, false
 				}
-				usedAirJump = true
+				usedAirJumps++
 			}
 			pendingJump = tok
 			simSteps = append(simSteps, ComboStep{Skill: tok, EdgeKind: "jc"})
@@ -1228,7 +1267,7 @@ func verifyReproducibleCombo(
 			// after its previous attack. At most two puppet attacks per
 			// route (v1); the puppet acts grounded while the main
 			// character is grounded.
-			if pendingJump != "" || rcPending || dashPending || odPending || inAir ||
+			if pendingJump != "" || rcPending || dashPending || linkPending || odPending || inAir ||
 				next.mv.FollowupOnly {
 				return 0, 0, false
 			}
@@ -1270,15 +1309,17 @@ func verifyReproducibleCombo(
 			edgeKind = "rc"
 		} else if dashPending {
 			// Coming out of a micro-dash: any grounded non-followup move
-			// whose startup fits the dash gap plus remaining stun.
-			if next.mv.Kind.IsAir() || next.mv.FollowupOnly {
+			// can follow a dash cancel. A run link uses a one-press normal.
+			if next.mv.Kind.IsAir() || next.mv.FollowupOnly ||
+				(linkPending && (next.mv.Kind != KindGroundNormal || next.mv.ExecMotion != "N")) {
 				return 0, 0, false
 			}
 			edgeKind = "dash"
 		} else if linkPending {
-			// Linked from neutral after full recovery: any grounded
-			// non-followup move whose startup fits the remaining stun.
-			if next.mv.Kind.IsAir() || next.mv.FollowupOnly {
+			// Air links use a one-press normal and a known recovery length.
+			if next.mv.Kind.IsAir() != inAir || next.mv.FollowupOnly ||
+				(inAir && (!oppAirborne || cur.mv.TotalFrames <= cur.startup ||
+					next.mv.Kind != KindAirNormal || next.mv.ExecMotion != "N")) {
 				return 0, 0, false
 			}
 			edgeKind = "link"
@@ -1317,7 +1358,7 @@ func verifyReproducibleCombo(
 		}
 
 		// 2. Crouching hitbox compatibility when opponent is still grounded.
-		if target == 1 && !oppAirborne && !inAir && next.whiffsCrouch {
+		if oppCrouching && !inAir && next.whiffsCrouch {
 			return 0, 0, false
 		}
 
@@ -1334,11 +1375,11 @@ func verifyReproducibleCombo(
 			margin = 4
 		}
 		if dashPending {
-			// Dash-cancel follow-ups are attack-cancelable only from ~8F
-			// into the dash (the loader waits the same 8F of
-			// CmnActFDash); pressing at dash frame 1 is ignored.
-			extraFrames += 8
+			extraFrames += dashAttackFrame
 			margin = 3
+			if linkPending {
+				extraFrames += runInputFrames
+			}
 		}
 		if odPending {
 			// OD activation freeze plus margin (two-step input like RC).
@@ -1350,7 +1391,11 @@ func verifyReproducibleCombo(
 			// press (same accounting as landing); two-phase execution, so the
 			// wider margin.
 			extraFrames += max(0, totalOf(cur)-cur.startup)
-			margin = 4
+			// A motion from neutral cannot be buffered during recovery.
+			if next.mv.ExecMotion != "N" {
+				extraFrames += max(0, len(next.mv.ExecMotion)-1)
+			}
+			margin = linkMargin
 		}
 		if landing {
 			// Frames until the attacker lands from the previous hit's
@@ -1375,9 +1420,9 @@ func verifyReproducibleCombo(
 		}
 		dt := extraFrames + needStartup
 		if isLate && extraFrames == 0 {
-			var need int
-			_, need = lateStunNeed(late, cur.startup, needStartup, margin)
-			dt, margin = need, 0
+			delay, need := lateStunNeed(late, cur.startup, needStartup, margin)
+			dt = delay + needStartup
+			margin = need - dt
 		}
 		if next.puppet && cur.puppet {
 			// Puppet re-command: the next command can be buffered up to 4f
@@ -1407,16 +1452,9 @@ func verifyReproducibleCombo(
 			return 0, 0, false
 		}
 
-		if !oppAirborne {
-			availStun := decayStun(groundWindow(cur.mv), max(0, comboFrames+decayOffset))
-			if dt+margin > availStun {
-				return 0, 0, false
-			}
-		} else {
-			availUntech := decayStun(cur.mv.AirUntechable, max(0, comboFrames+decayOffset))
-			if dt+margin > availUntech {
-				return 0, 0, false
-			}
+		availStun := decayStun(comboStunWindow(cur.mv, oppAirborne, oppCrouching), max(0, comboFrames+decayOffset))
+		if dt+margin > availStun {
+			return 0, 0, false
 		}
 
 		// 4. Horizontal pushback & 80% .jonbin reach proof, tracked as absolute
@@ -1468,9 +1506,13 @@ func verifyReproducibleCombo(
 				carlAbs += 30000
 			}
 			if dashPending {
-				// A few dash frames close distance conservatively (initial dash
-				// velocity over ~3 frames at typical BBCF dash speeds).
-				carlAbs += 45000
+				if linkPending {
+					// Credit six held run frames at initial speed. Leave out the
+					// first two frames and any acceleration or attack momentum.
+					carlAbs += db.RunStartSpeed * (dashAttackFrame - 2)
+				} else {
+					carlAbs += 45000
+				}
 			}
 			carlAbs += next.mv.ForwardMoveX
 			actorDist = oppAbs - carlAbs
@@ -1494,6 +1536,18 @@ func verifyReproducibleCombo(
 		if actorDist > safeReachX || actorDist < next.reachMinX {
 			return 0, 0, false
 		}
+		peakCarry = max(peakCarry, oppCarry)
+		// A change in starter separation shifts later contacts by at most
+		// that distance (clamps can only reduce it). Intersect each attack's
+		// remaining reach with the starter's, including any close dead zone.
+		if next.reachMinX > 0 {
+			minContact = max(minContact, initDist-(actorDist-next.reachMinX))
+			// In a midscreen proof the wall can absorb at most peakCarry
+			// minus the gap behind the defender. Leave enough separation
+			// to clear this hitbox's near edge even at the lower endpoint.
+			roomAtNominal = max(roomAtNominal, peakCarry-(actorDist-next.reachMinX))
+		}
+		maxContact = min(maxContact, initDist+safeReachX-actorDist)
 
 		// 5. Vertical trajectory & .jonbin Y-overlap proof whenever airborne.
 		if pendingJump != "" {
@@ -1515,7 +1569,7 @@ func verifyReproducibleCombo(
 			selfY = 0
 			selfVelY = 0
 			usedGroundJump = false
-			usedAirJump = false
+			usedAirJumps = 0
 			usedInPlane = make(map[string]bool)
 		}
 		if oppAirborne || inAir {
@@ -1531,6 +1585,9 @@ func verifyReproducibleCombo(
 			nextSelfY := selfY
 			if inAir && !next.puppet {
 				airT := next.startup
+				if linkPending || isLate {
+					airT = dt
+				}
 				nextSelfY = selfY + selfVelY*airT - gravityDefault*airT*(airT-1)/2
 				if nextSelfY <= 0 {
 					return 0, 0, false
@@ -1557,20 +1614,16 @@ func verifyReproducibleCombo(
 		// Advance state after confirmed contact of `next`.
 		if next.mv.GroundHitReactionIsLaunch() && !oppAirborne {
 			oppAirborne = true
-			oppY = max(oppY, 25000)
-			oppVelY = max(next.mv.AirPushbackY, 24000)
+			oppVelY = launchVelocityY(next.mv, 24000)
 		} else if oppAirborne {
-			if next.mv.AirPushbackY > 0 {
-				oppVelY = next.mv.AirPushbackY
-			} else {
-				oppVelY = max(oppVelY-gravityDefault*dt, 14000)
-			}
+			oppVelY = launchVelocityY(next.mv, max(oppVelY-gravityDefault*dt, 14000))
 		}
 		if next.mv.Restand && !inAir {
 			oppAirborne = false
 			oppY = 0
 			oppVelY = 0
 		}
+		oppCrouching = crouchingAfterHit(next.mv, oppCrouching, oppAirborne)
 		// Weakpoint transitions on confirmed contact. During Overdrive
 		// weakpoints are triggered but not consumed (Dustloop Azrael).
 		if next.mv.WeakpointConsume == 1 && !odConsumed {
@@ -1640,8 +1693,11 @@ func verifyReproducibleCombo(
 	if totalDmg <= 0 || totalHits < 2 {
 		return 0, 0, false
 	}
-	if carryOut != nil {
-		*carryOut = oppCarry
+	if end != nil {
+		*end = reproEnd{oppAirborne: oppAirborne, carry: oppCarry, minX: minContact, contactX: initDist, maxX: maxContact}
+		if !corner {
+			end.minWallRoom = max(0, roomAtNominal+initDist-minContact)
+		}
 	}
 	return totalDmg, totalHits, true
 }
@@ -1680,7 +1736,7 @@ func buildReproSteps(index map[string]*reproMoveInfo, skillSeq []string) ([]Repr
 		}
 		if tok == "Link" {
 			// Link wait (no press): the loader holds neutral until the
-			// previous move recovers, then presses the next step from neutral.
+			// previous move recovers, then presses the next step.
 			steps = append(steps, ReproStep{State: "Link", Motion: "LK", Dir: 5, Button: 0, MinFrame: prevMinFrame})
 			prevMinFrame = 1
 			prevInfo = nil
@@ -1813,7 +1869,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 	}
 
 	// Precompute legal candidate next tokens per move for fast beam expansion.
-	candidateNext := func(cur *reproMoveInfo, inAir bool, maxHeat int, pupCount int, allowPuppet bool, allowOD bool, wpU, wpL bool, jbStocks int) [][]string {
+	candidateNext := func(cur *reproMoveInfo, inAir, oppAirborne bool, maxHeat int, pupCount int, allowPuppet bool, allowOD bool, wpU, wpL bool, jbStocks int) [][]string {
 		var out [][]string
 		seen := make(map[string]bool)
 		add := func(seq ...string) {
@@ -1924,7 +1980,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 				}
 			}
 		}
-		if cur.mv.CanJumpCancel {
+		if cur.mv.CanJumpCancel && (!inAir || db.AirJumpCount > 0) {
 			bridges := []string{"FJump"}
 			if !inAir {
 				bridges = []string{"FHighJump", "FJump"}
@@ -1938,34 +1994,39 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 				}
 			}
 		}
-		// Micro-dash bridges: BBScript dash-cancel (explicit ShortDash or
-		// FDashCancel on this move) into a grounded attack, pre-filtered
-		// on the grounded window.
-		if !inAir && !cur.mv.HardKnockdown && !cur.mv.Kind.IsSuper() &&
-			(listContains(cur.mv.HitOrBlockCancels, "ShortDash") || listContains(cur.mv.HitCancels, "ShortDash") ||
-				listContains(cur.mv.HitOrBlockCancels, "FDashCancel") || listContains(cur.mv.HitCancels, "FDashCancel")) {
+		// Dash cancels and runs after full recovery both need enough stun
+		// for movement before the follow-up can connect.
+		if !inAir && !cur.puppet && !cur.mv.HardKnockdown && !cur.mv.Kind.IsSuper() {
+			stun := comboStunWindow(cur.mv, oppAirborne, true) // upper bound; verifier checks actual posture
+			dashCancel := canDashCancel(cur.mv)
+			runLink := db.RunStartSpeed > 0 && cur.mv.TotalFrames > cur.startup
+			runLinkTime := max(0, totalFramesOf(cur)-cur.startup) + runInputFrames + dashAttackFrame + linkMargin
 			for _, name := range db.MoveOrder {
 				ni := index[name]
-				if ni != nil && !ni.puppet && !ni.mv.Kind.IsAir() && !ni.mv.FollowupOnly && !ni.mv.NeutralOnly &&
-					ni.mv.HeatCost <= maxHeat && ni.startup+8 <= groundWindow(cur.mv) {
+				if ni == nil || ni.puppet || ni.mv.Kind.IsAir() || ni.mv.FollowupOnly || ni.mv.NeutralOnly || ni.mv.HeatCost > maxHeat {
+					continue
+				}
+				if dashCancel && ni.startup+dashAttackFrame+3 <= stun {
 					add("ShortDash", name)
+				}
+				if runLink && ni.mv.Kind == KindGroundNormal && ni.mv.ExecMotion == "N" && ni.startup+runLinkTime <= stun {
+					add("Link", "ShortDash", name)
 				}
 			}
 		}
-		// Link bridges: recover fully, then press a grounded attack from
-		// neutral while the opponent is still in stun. Pre-filtered on the
-		// undecayed window; skipped when a cancel already reaches the target
-		// (a cancel is always earlier than the link).
-		if !inAir && !cur.puppet && !cur.mv.HardKnockdown && !cur.mv.Kind.IsSuper() {
-			stun := groundWindow(cur.mv)
-			if cur.mv.GroundHitReactionIsLaunch() {
-				stun = max(stun, cur.mv.AirUntechable)
-			}
+		// Recovery links: the next move fits the current stun window even
+		// after waiting out recovery. The verifier also checks reach and fall.
+		if !cur.puppet && !cur.mv.HardKnockdown && !cur.mv.Kind.IsSuper() &&
+			(!inAir || (oppAirborne && cur.mv.TotalFrames > cur.startup)) {
+			stun := comboStunWindow(cur.mv, oppAirborne, true)
 			rec := max(0, totalFramesOf(cur)-cur.startup)
 			for _, name := range db.MoveOrder {
 				ni := index[name]
-				if ni == nil || ni.puppet || ni.mv.Kind.IsAir() || ni.mv.FollowupOnly || ni.mv.HeatCost > maxHeat ||
-					rec+ni.startup+4 > stun {
+				if ni == nil || ni.puppet || ni.mv.Kind.IsAir() != inAir || ni.mv.FollowupOnly || ni.mv.NeutralOnly || ni.mv.HeatCost > maxHeat ||
+					rec+ni.startup+linkMargin > stun {
+					continue
+				}
+				if inAir && (ni.mv.Kind != KindAirNormal || ni.mv.ExecMotion != "N") {
 					continue
 				}
 				if listContains(cur.mv.HitOrBlockCancels, name) || listContains(cur.mv.HitCancels, name) ||
@@ -2043,44 +2104,46 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			}
 		}
 		type node struct {
-			seq      []string
-			inAir    bool
-			pupCount int
-			wpU, wpL bool
-			jbStocks int
-			dmg      int
-			hits     int
-			heat     int
-			tier     int
-			carry    int
-			score    int
+			seq         []string
+			inAir       bool
+			oppAirborne bool
+			pupCount    int
+			wpU, wpL    bool
+			jbStocks    int
+			dmg         int
+			hits        int
+			heat        int
+			tier        int
+			carry       int
+			score       int
 		}
 		initStocks := 3
 		if strings.HasPrefix(starter, "HexaEdge") {
 			initStocks--
 		}
-		beam := []node{{seq: []string{starter}, inAir: false, heat: idx[starter].mv.HeatCost, jbStocks: initStocks,
+		beam := []node{{seq: []string{starter}, oppAirborne: target == 2 || idx[starter].mv.GroundHitReactionIsLaunch(),
+			heat: idx[starter].mv.HeatCost, jbStocks: initStocks,
 			wpU: idx[starter].mv.WeakpointApply == 1, wpL: idx[starter].mv.WeakpointApply == 2}}
 		var best, bestOki, bestMetered, bestMeteredOki *node
 		var bestCarry, bestMeteredCarry *node
 
-		// Candidate lists depend only on the current move, plane and remaining
-		// Heat, so cache them across the whole search for this starter.
+		// Cache candidates across nodes with the same move, poses and resources.
 		type candKey struct {
-			cur      *reproMoveInfo
-			inAir    bool
-			heat     int
-			pupCount int
-			wpU, wpL bool
-			jbStocks int
+			cur         *reproMoveInfo
+			inAir       bool
+			oppAirborne bool
+			heat        int
+			pupCount    int
+			wpU, wpL    bool
+			jbStocks    int
 		}
 		candCache := make(map[candKey][][]string)
-		cachedNext := func(cur *reproMoveInfo, inAir bool, remHeat int, pupCount int, wpU, wpL bool, jbStocks int) [][]string {
-			k := candKey{cur, inAir, remHeat, pupCount, wpU, wpL, jbStocks}
+		cachedNext := func(cur *reproMoveInfo, inAir, oppAirborne bool, remHeat int, pupCount int, wpU, wpL bool, jbStocks int) [][]string {
+			k := candKey{cur, inAir, oppAirborne, remHeat, pupCount, wpU, wpL, jbStocks}
 			if v, ok := candCache[k]; ok {
 				return v
 			}
-			v := candidateNext(cur, inAir, remHeat, pupCount, allowPuppet, allowOD, wpU, wpL, jbStocks)
+			v := candidateNext(cur, inAir, oppAirborne, remHeat, pupCount, allowPuppet, allowOD, wpU, wpL, jbStocks)
 			candCache[k] = v
 			return v
 		}
@@ -2095,13 +2158,13 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 					continue
 				}
 				remHeat := maxHeat - b.heat
-				for _, ext := range cachedNext(curInfo, b.inAir, remHeat, b.pupCount, b.wpU, b.wpL, b.jbStocks) {
+				for _, ext := range cachedNext(curInfo, b.inAir, b.oppAirborne, remHeat, b.pupCount, b.wpU, b.wpL, b.jbStocks) {
 					candSeq := make([]string, len(b.seq), len(b.seq)+len(ext))
 					copy(candSeq, b.seq)
 					candSeq = append(candSeq, ext...)
 
-					var carry int
-					dmg, hits, ok := verifyReproducibleCombo(db, idx, candSeq, target, maxHeat, &carry, counter, corner)
+					var end reproEnd
+					dmg, hits, ok := verifyReproducibleCombo(db, idx, candSeq, target, maxHeat, &end, counter, corner)
 					if !ok {
 						continue
 					}
@@ -2123,7 +2186,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 					// Damage first. The tier and carry terms only keep knockdown
 					// enders and long-carry lines in the beam; final selection
 					// below is by damage, tier, then carry.
-					score := dmg + hits*8 + tier*60 + carry/8000
+					score := dmg + hits*8 + tier*60 + end.carry/8000
 					if maxHeat > 0 && newHeat > 0 {
 						score += 150
 					}
@@ -2142,7 +2205,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 					if strings.HasPrefix(baseTokenOf(candSeq[len(candSeq)-1]), "HexaEdge") {
 						nStocks--
 					}
-					n := node{seq: candSeq, inAir: newAir, pupCount: b.pupCount + boolToInt(last.puppet), wpU: nwpU, wpL: nwpL, jbStocks: nStocks, dmg: dmg, hits: hits, heat: newHeat, tier: tier, carry: carry, score: score}
+					n := node{seq: candSeq, inAir: newAir, oppAirborne: end.oppAirborne, pupCount: b.pupCount + boolToInt(last.puppet), wpU: nwpU, wpL: nwpL, jbStocks: nStocks, dmg: dmg, hits: hits, heat: newHeat, tier: tier, carry: end.carry, score: score}
 					cp := n
 					// Damage first, but a route that is within 25 damage of the
 					// incumbent does not win by being longer: the verifier's
@@ -2268,8 +2331,8 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			return nil
 		}
 		// Final independent verification gate before accepting.
-		var chosenCarry int
-		dmg, hits, ok := verifyReproducibleCombo(db, idx, chosen.seq, target, maxHeat, &chosenCarry, counter, corner)
+		var end reproEnd
+		dmg, hits, ok := verifyReproducibleCombo(db, idx, chosen.seq, target, maxHeat, &end, counter, corner)
 		if !ok {
 			return nil
 		}
@@ -2350,18 +2413,20 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			}
 		}
 		return &ReproCombo{
-			Starter:    idx[starter].mv.StateName,
-			Target:     target,
-			Heat:       chosen.heat,
-			Damage:     dmg,
-			Hits:       hits,
-			Steps:      steps,
-			Finisher:   finisher,
-			StepDamage: stepDamage,
-			Carry:      chosenCarry,
-			Counter:    counter,
-			Corner:     corner,
-			Minerva:    routeMinerva,
+			Starter:     idx[starter].mv.StateName,
+			Target:      target,
+			Heat:        chosen.heat,
+			Damage:      dmg,
+			Hits:        hits,
+			Steps:       steps,
+			Finisher:    finisher,
+			StepDamage:  stepDamage,
+			ContactMinX: end.minX, ContactX: end.contactX, ContactMaxX: end.maxX,
+			MinWallRoom: end.minWallRoom,
+			Carry:       end.carry,
+			Counter:     counter,
+			Corner:      corner,
+			Minerva:     routeMinerva,
 		}
 	}
 
@@ -2376,6 +2441,7 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 	var results []ReproCombo
 	for _, st := range starters {
 		for _, target := range []int{0, 1, 2} {
+			groupStart := len(results)
 			// Puppet-capable characters get a second, puppet-segment variant
 			// per Heat class when it out-damages the main-character-only
 			// route; the loader falls back to the plain route whenever the
@@ -2492,10 +2558,23 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 				results = append(results, *ch50od)
 				best50 = ch50od.Damage
 			}
-			// Corner variants: same search with the opponent clamped at
-			// the stage wall. Emitted only when the wall clamp buys a
-			// strictly stronger route than the best open-field route of
-			// its Heat class. The loader plays them only near the wall.
+			// Compare against routes that can actually be played at the wall.
+			// A higher-damage midscreen route that needs pushback room cannot
+			// replace the corner conversion.
+			wallFree, wall25, wall50 := 0, 0, 0
+			for _, r := range results[groupStart:] {
+				if r.Counter || r.MinWallRoom > 0 {
+					continue
+				}
+				switch {
+				case r.Heat == 0:
+					wallFree = max(wallFree, r.Damage)
+				case r.Heat <= 25:
+					wall25 = max(wall25, r.Damage)
+				default:
+					wall50 = max(wall50, r.Damage)
+				}
+			}
 			coFree := searchBest(st, target, 0, false, false, false, true)
 			if hasPuppet {
 				if cop := searchBest(st, target, 0, true, false, false, true); cop != nil &&
@@ -2503,8 +2582,9 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 					coFree = cop
 				}
 			}
-			if coFree != nil && coFree.Damage > bestFree {
+			if coFree != nil && coFree.Damage > wallFree {
 				results = append(results, *coFree)
+				wallFree = coFree.Damage
 			}
 			co25 := searchBest(st, target, 25, false, false, false, true)
 			if hasPuppet {
@@ -2513,26 +2593,26 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 					co25 = cop
 				}
 			}
-			if co25 != nil && co25.Heat > 0 && co25.Damage > bestFree &&
-				(r25 == nil || (co25.Heat >= r25.Heat && co25.Damage > r25.Damage)) {
+			if co25 != nil && co25.Heat > 0 && co25.Damage > max(wallFree, wall25) {
 				results = append(results, *co25)
+				wall25 = co25.Damage
 			}
+			wall50 = max(wallFree, wall25, wall50)
 			if co50 := searchBest(st, target, 50, false, false, false, true); co50 != nil &&
-				co50.Damage > best50 && co50.Damage > bestFree {
+				co50.Damage > wall50 {
 				results = append(results, *co50)
-				best50 = co50.Damage
+				wall50 = co50.Damage
 			}
 			if hasPuppet {
 				if co50p := searchBest(st, target, 50, true, false, false, true); co50p != nil &&
-					co50p.Damage > best50 && co50p.Damage > bestFree {
+					co50p.Damage > wall50 {
 					results = append(results, *co50p)
-					best50 = co50p.Damage
+					wall50 = co50p.Damage
 				}
 			}
 			if co50od := searchBest(st, target, 50, false, true, false, true); co50od != nil &&
-				co50od.Damage > best50 && co50od.Damage > bestFree {
+				co50od.Damage > wall50 {
 				results = append(results, *co50od)
-				best50 = co50od.Damage
 			}
 		}
 	}

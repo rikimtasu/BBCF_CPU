@@ -32,6 +32,7 @@ const (
 	OpEndIfNot                   uint32 = 55
 	OpElse                       uint32 = 56
 	OpEndElse                    uint32 = 57
+	OpAddPosXRelative            uint32 = 1002
 	OpSetSpeedXRelative          uint32 = 1013
 	OpAddSpeedXRelative          uint32 = 1015
 	OpRefreshHit                 uint32 = 2000
@@ -51,6 +52,7 @@ const (
 	OpResetDamage                uint32 = 9004
 	OpAirPushbackX               uint32 = 9070
 	OpAirPushbackY               uint32 = 9082
+	OpResetAirPushbackY          uint32 = 9083
 	OpGravityOnHit               uint32 = 9094
 	OpResetGravityOnHit          uint32 = 9095
 	OpStagger                    uint32 = 9130

@@ -41,18 +41,20 @@ Frame columns are absolute action frames (`lastActive` is the last active frame,
 It also carries a `C` row per verified route:
 
 ```
-C  starter  target  heat  damage  finisher  hits  stepDamage  state:motion:dir:btn:minFrame...  carry:<units>
+C  starter  target  heat  damage  finisher  hits  stepDamage  state:motion:dir:btn:minFrame...  carry:<units>  contact:<minX>:<nominalX>:<maxX>
 ```
 
 `target` is 0 standing / 1 crouching / 2 airborne, `heat` is the meter the route spends, `stepDamage` is the exact simulated damage of the starter and of every following step, `finisher` names the last damaging state of the route, and the trailing `carry:<units>` token records how far the route forces the opponent toward the corner (selection prefers longer carries within its damage tolerance). Routes are stored as a ladder: one free route per starter and target, plus a 50 Heat route only when it deals strictly more damage, so Heat is never spent on a route that is not worth it. Directions are relative to the attacker, so mirrored versions of a route are separate rows.
+
+`contact` gives the modeled horizontal separation at the starter hit. The interval includes the reach limits of the follow-ups. `room:<units>` is the space a midscreen route needs behind the opponent for pushback. A move with a close dead zone also has a `near:<units>` tag on its `M` row. `finalhit:<frame>` requires a new hit in the last active window before continuing, as with the second hit of Ragna's 6C. In Training Replay, P2 moves into the route's interval before attacking. With CPU vs CPU enabled, P2 waits for a whiff and checks whether the starter can connect before P1 recovers.
 
 Each step is `state:motion:dir:btn:minFrame`, where `minFrame` is the earliest frame of the previous move's action on which the step may be pressed. Motion `N` is a direction plus button, and a numeric motion (`236`, `632146`, ...) is a special input. Bridge steps have no move row:
 
 - `J` / `HJ`: jump / high-jump cancel into an air segment.
 - `RC`: Rapid Cancel (A+B+C, 50 Heat); the next step is pressed from neutral.
 - `OD`: Overdrive activation (A+B+C+D) before a boosted Distortion Drive.
-- `66`: micro-dash out of a dash-cancelable move.
-- `LK`: link. Nothing is pressed: the previous move fully recovers, then the next step is pressed from neutral while the opponent is still in stun. The verifier charges the full recovery against hitstun with a 4-frame margin.
+- `66`: micro-dash out of a dash cancel, or from neutral after `LK`. The loader keeps forward held until the attack-cancel frame.
+- `LK`: wait for the previous move to recover before pressing the next step, on the ground or in the air. The verifier charges the remaining recovery and a 4-frame margin against the opponent's hitstun or untechable time.
 
 ## Credits
 

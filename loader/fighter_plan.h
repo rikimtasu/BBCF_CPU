@@ -22,6 +22,8 @@ struct FighterMove {
     std::string motion = "N";
     int startup = 0, lastActive = 0, lastFrame = 0, onBlock = 999;
     int dir = 0, button = 0, reach = 0, damage = 0, reachY = 0, heat = 0;
+    int nearReach = 0;
+    int finalHitFrame = 0;
     bool isAir = false;
     bool whiffsCrouching = false;
     bool isLow = false;
@@ -47,9 +49,14 @@ struct FighterMove {
             std::find(lateCancels.begin(), lateCancels.end(), target) != lateCancels.end();
     }
 
-    bool InRange(int x, int y = 0) const {
-        return rangeUse == RangeUse::None ? x <= reach :
+    bool InRange(int64_t x, int y = 0) const {
+        return rangeUse == RangeUse::None ? x >= nearReach && x <= reach :
             x >= minX && x <= maxX && y >= minY && y <= maxY;
+    }
+
+    int FramesToContact(uint16_t lastInput) const {
+        if (motion == "N") return startup + ((lastInput & button) != 0);
+        return startup + static_cast<int>(motion.size()) - 1 + (motion == "22" && (lastInput & 15) == 2);
     }
 };
 
@@ -71,6 +78,8 @@ struct GeneratedCombo {
     std::vector<int> stepDamage;  // exact simulated damage per step index (0 for jumps)
     std::vector<ComboStep> steps;
     int carry = 0;  // total opponent displacement toward the corner (internal units)
+    int minContact = 0, nominalContact = 0, maxContact = 0; // absent on older plans
+    int minWallRoom = 0; // pushback room needed for midscreen follow-ups
     // True when the route's plan needs the starter to land as a counter hit
     // (extra starter stun). Only selectable once the counter latch fired.
     bool counter = false;
@@ -80,6 +89,15 @@ struct GeneratedCombo {
     // Uses Celica Minerva command normals. Only selectable when Minerva
     // is alive, actionable and near the opponent (puppetReady).
     bool minerva = false;
+
+    bool FitsContact(int64_t dx, int wallGap) const {
+        if (wallGap < minWallRoom) return false;
+        if (maxContact == 0) return true;
+        if (dx < minContact || dx > maxContact) return false;
+        // Corner verification started flush with the wall. The room left
+        // behind the opponent can be additional pushback before they reach it.
+        return !corner || (std::max<int64_t>)(nominalContact, dx) + wallGap <= maxContact;
+    }
 
     // Opponent HP is sampled after the starter hits. Older plans and puppet
     // starters may lack its per-step damage; use the move table in that case.
@@ -171,6 +189,36 @@ struct FighterPlan {
 
     static bool RouteUsesCorner(const GeneratedCombo& c) { return c.corner; }
 
+    // On a grounded confirm, salvage one legal hit if the recorded normal
+    // cannot reach even at its full hitbox extent, or would come out too late.
+    const FighterMove* GroundedConfirmEnder(const GeneratedCombo& route, size_t nextStep,
+                                            const FighterMove& from, const FighterMove& planned,
+                                            int distance, int stun, bool crouching, int wallGap = kCornerBoundX) const {
+        // At the cancel press, pushback may not have happened yet. It is
+        // too close for certain only when even the wall leaves no room.
+        if (stun <= 0 || planned.isAir || planned.isFollowup || planned.reach <= 0 ||
+            (int64_t(distance) + wallGap >= planned.nearReach && distance <= planned.reach * 5 / 4 && planned.startup <= stun)) return nullptr;
+        if (std::find(from.hitCancels.begin(), from.hitCancels.end(), planned.state) == from.hitCancels.end()) return nullptr;
+        return HitCancelEnder(from, distance, stun, crouching, &route, nextStep);
+    }
+
+    const FighterMove* HitCancelEnder(const FighterMove& from, int distance, int stun, bool crouching,
+                                      const GeneratedCombo* route = nullptr, size_t nextStep = 0) const {
+        const FighterMove* best = nullptr;
+        for (const auto& name : from.hitCancels) {
+            const auto* m = Move(name.c_str());
+            if (!m || name.compare(0, 6, "NmlAtk") != 0 || m->motion != "N" || !m->button || m->heat ||
+                m->isAir || m->isFollowup || m->isProj || m->isCmdThrow || m->damage <= 0 ||
+                m->startup <= 0 || m->startup + 2 > stun || (crouching && m->whiffsCrouching) ||
+                !m->InRange(distance) || name == from.state) continue;
+            if (route && (name == route->starter || name == route->steps[nextStep].state ||
+                std::any_of(route->steps.begin(), route->steps.begin() + nextStep,
+                            [&](const ComboStep& s) { return s.state == name; }))) continue;
+            if (!best || (m->isHKD != best->isHKD ? m->isHKD : m->damage > best->damage)) best = m;
+        }
+        return best;
+    }
+
     // Smart resource-aware combo selector: avoids wasting 25/50 Heat when a meterless route is
     // already lethal (unless the Heat spend pushes Active Flow to activation), while aggressively
     // cashing in Heat for kills, Active Flow generation (+20p per Heat%), and high-damage conversions.
@@ -179,11 +227,11 @@ struct FighterPlan {
     const GeneratedCombo* SelectCombo(const std::string& starter, int target, int heat, int enemyHP,
                                       bool buildingFlow, bool flowActive, int flowPoints,
                                       bool lowHPFlowBoost, bool puppetReady, bool odReady,
-                                      bool counterHit, bool cornerNear = false) const {
-        const auto eligible = [puppetReady, odReady, counterHit, cornerNear](const GeneratedCombo& c) {
+                                      bool counterHit, bool cornerNear = false, int64_t contact = -1, int wallGap = kCornerBoundX) const {
+        const auto eligible = [&](const GeneratedCombo& c) {
             return (puppetReady || !RouteUsesPuppet(c)) && (odReady || !RouteUsesOD(c)) &&
                    (counterHit || !RouteUsesCounter(c)) && (cornerNear || !RouteUsesCorner(c)) &&
-                   (puppetReady || !c.minerva);
+                   (puppetReady || !c.minerva) && (contact < 0 || c.FitsContact(contact, wallGap));
         };
         const GeneratedCombo* bestFree = nullptr;
         const GeneratedCombo* bestPaid = nullptr;
@@ -421,6 +469,17 @@ struct FighterPlan {
                     if (link.compare(0, 6, "sword:") == 0) { m.swordObject = link.substr(6); continue; }
                     const auto colon = link.find(':');
                     const auto tag = link.substr(0, colon);
+                    if (tag == "finalhit" && colon != std::string::npos) {
+                        std::istringstream value(link.substr(colon + 1));
+                        if (!(value >> m.finalHitFrame) || !value.eof() || m.finalHitFrame < m.startup ||
+                            (m.lastActive > 0 && m.finalHitFrame > m.lastActive)) return false;
+                        continue;
+                    }
+                    if (tag == "near" && colon != std::string::npos) {
+                        std::istringstream value(link.substr(colon + 1));
+                        if (!(value >> m.nearReach) || !value.eof() || m.nearReach < 0) return false;
+                        continue;
+                    }
                     if (tag == "zone" || tag == "setup" || tag == "ender" || tag == "air-mix") {
                         if (colon == std::string::npos) return false;
                         std::string values = link.substr(colon + 1);
@@ -515,6 +574,19 @@ struct FighterPlan {
                 std::string stepTok;
                 while (std::getline(row, stepTok, '\t')) {
                     if (stepTok.empty()) continue;
+                    if (stepTok.compare(0, 5, "room:") == 0) {
+                        std::istringstream value(stepTok.substr(5));
+                        if (!(value >> c.minWallRoom) || !value.eof() || c.minWallRoom < 0) return false;
+                        continue;
+                    }
+                    if (stepTok.compare(0, 8, "contact:") == 0) {
+                        std::istringstream range(stepTok.substr(8));
+                        char a, b;
+                        if (!(range >> c.minContact >> a >> c.nominalContact >> b >> c.maxContact) || !range.eof() ||
+                            a != ':' || b != ':' || c.minContact < 0 || c.minContact > c.nominalContact ||
+                            c.nominalContact > c.maxContact || c.maxContact <= 0) return false;
+                        continue;
+                    }
                     if (stepTok.compare(0, 6, "carry:") == 0) {
                         try { c.carry = std::stoi(stepTok.substr(6)); } catch (...) { c.carry = 0; }
                         continue;

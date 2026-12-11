@@ -1,35 +1,35 @@
 # M state startup lastActive lastFrame onBlock dir button reach damage reachY tags/cancels...
 # C starter target(0:standing,1:crouching,2:airborne) heat damage finisher hits stepDamage(csv) state:motion:dir:btn:minFrame...
 M	Blocking3rd	53	0	0	999	5	128	112000	1600	0	followup
-M	NmlAtk5A	5	6	17	-1	5	16	200000	300	248000	standing-only	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
-M	Atk5A2nd	5	6	17	-1	5	16	200000	300	248000	followup	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
-M	Atk5A3rd	5	6	17	-1	5	16	200000	300	248000	followup	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
-M	Atk5A4th	5	6	17	-1	5	16	200000	300	248000	followup	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
-M	NmlAtk6A	11	14	37	-10	6	16	96000	700	392000	antiair	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5D	B:NmlAtk6B	B:NmlAtk6C
-M	NmlAtk2A	6	0	0	-1	2	16	168000	300	176000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B
-M	Atk2A2nd	6	0	0	-1	2	16	168000	300	176000	followup	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B
-M	Atk2A3rd	6	0	0	-1	2	16	168000	300	176000	followup	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B
-M	Atk2A4th	6	0	0	-1	2	16	168000	300	176000	followup	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B
+M	NmlAtk5A	5	6	17	-1	5	16	200000	300	248000	near:80000	standing-only	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
+M	Atk5A2nd	5	6	17	-1	5	16	200000	300	248000	near:80000	followup	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
+M	Atk5A3rd	5	6	17	-1	5	16	200000	300	248000	near:80000	followup	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
+M	Atk5A4th	5	6	17	-1	5	16	200000	300	248000	near:80000	followup	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk6A	11	14	37	-10	6	16	96000	700	392000	near:30000	antiair	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5D	B:NmlAtk6B	B:NmlAtk6C
+M	NmlAtk2A	6	0	0	-1	2	16	168000	300	176000	near:50000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B
+M	Atk2A2nd	6	0	0	-1	2	16	168000	300	176000	near:50000	followup	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B
+M	Atk2A3rd	6	0	0	-1	2	16	168000	300	176000	near:50000	followup	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B
+M	Atk2A4th	6	0	0	-1	2	16	168000	300	176000	near:50000	followup	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B
 M	NmlAtk5B	9	14	30	-5	5	32	176000	600	216000	poke	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A
-M	NmlAtk6B	22	24	44	-6	6	32	216000	750	176000	overhead	B:NmlAtk2D	B:NmlAtk5D	B:NmlAtk6A
-M	NmlAtk2B	9	11	23	-1	2	32	208000	550	64000	low	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A
-M	NmlAtk5C	8	14	30	-6	5	64	152000	700	248000	poke	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5D	B:NmlAtk6B	B:NmlAtk6C
-M	Atk5C2nd	8	14	30	-6	5	64	152000	700	208000	followup	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5D	B:NmlAtk6B
-M	NmlAtk6C	14	21	41	-11	6	64	184000	900	264000	B:NmlAtk2D	B:NmlAtk5D
-M	NmlAtk2C	22	27	53	-13	2	64	216000	1000	232000	antiair	H:NmlAtk2D	H:NmlAtk5D
+M	NmlAtk6B	22	24	44	-6	6	32	216000	750	176000	near:130000	overhead	B:NmlAtk2D	B:NmlAtk5D	B:NmlAtk6A
+M	NmlAtk2B	9	11	23	-1	2	32	208000	550	64000	near:50000	low	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A
+M	NmlAtk5C	8	14	30	-6	5	64	152000	700	248000	near:80000	poke	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5D	B:NmlAtk6B	B:NmlAtk6C
+M	Atk5C2nd	8	14	30	-6	5	64	152000	700	208000	near:100000	followup	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5D	B:NmlAtk6B
+M	NmlAtk6C	14	21	41	-11	6	64	184000	900	264000	near:50000	B:NmlAtk2D	B:NmlAtk5D
+M	NmlAtk2C	22	27	53	-13	2	64	216000	1000	232000	near:70000	antiair	H:NmlAtk2D	H:NmlAtk5D
 M	NmlAtk3C	30	33	46	0	3	64	176000	900	64000	low
-M	NmlAtk5D	48	0	0	999	5	128	216000	700	256000	hkd
+M	NmlAtk5D	48	0	0	999	5	128	216000	700	256000	near:50000	hkd
 M	NmlAtk2D	63	0	0	999	2	128	128000	700	392000
-M	NmlAtkAIR5A	6	0	0	999	5	16	144000	300	296000	air
-M	AtkAIR5A2nd	6	0	0	999	5	16	144000	300	296000	air	followup
-M	AtkAIR5A3rd	6	0	0	999	5	16	144000	300	296000	air	followup
-M	AtkAIR5A4th	6	0	0	999	5	16	144000	300	296000	air	followup
+M	NmlAtkAIR5A	6	0	0	999	5	16	144000	300	296000	near:10000	air
+M	AtkAIR5A2nd	6	0	0	999	5	16	144000	300	296000	near:10000	air	followup
+M	AtkAIR5A3rd	6	0	0	999	5	16	144000	300	296000	near:10000	air	followup
+M	AtkAIR5A4th	6	0	0	999	5	16	144000	300	296000	near:10000	air	followup
 M	NmlAtkAIR5B	8	0	0	999	5	32	112000	600	384000	air
-M	NmlAtkAIR5C	13	0	0	999	5	64	160000	700	232000	air
-M	AtkAir5C2nd	5	0	0	999	5	64	136000	800	160000	air	followup
+M	NmlAtkAIR5C	13	0	0	999	5	64	160000	700	232000	near:30000	air
+M	AtkAir5C2nd	5	0	0	999	5	64	136000	800	160000	near:80000	air	followup
 M	NmlAtkAIR2C	20	0	0	999	2	64	96000	800	200000	air
-M	NmlAtkAIR5D	60	0	0	999	5	128	208000	700	296000	air
-M	NmlAtkThrow	7	9	32	999	0	0	200000	0	320000
+M	NmlAtkAIR5D	60	0	0	999	5	128	208000	700	296000	near:80000	air
+M	NmlAtkThrow	7	9	32	999	0	0	200000	0	320000	near:20000
 M	Syouryu	9	24	0	-42	5	64	152000	900	368000	mot:623	invuln
 M	Air_Syouryu	8	0	0	999	5	64	152000	900	368000	air	mot:623
 M	BunshinStepA	36	0	0	999	5	16	800000	0	0	mot:214	late:DashStop,DashStraight,Pile Bunker,UpperRush1,Urmawari
@@ -37,135 +37,138 @@ M	BunshinStepB	42	0	0	999	5	32	800000	0	0	mot:214	late:PowerDunk3
 M	BunshinStepC	42	0	0	999	5	64	360000	0	0	mot:214	late:PowerDunk3
 M	DashStop	12	0	0	999	5	16	240000	0	0	followup
 M	Urmawari	22	0	0	999	5	32	240000	0	0	followup
-M	DashUpper	12	0	0	999	5	64	152000	550	280000	followup
-M	DashStraight	36	0	0	999	5	128	208000	800	192000	followup
-M	UpperBodyBlow	34	0	0	999	5	128	112000	700	240000	followup
-M	UpperChudan	15	0	0	999	5	16	112000	1000	320000	overhead	followup
-M	UpperGedan	11	0	0	999	5	32	192000	1000	72000	low	followup
+M	DashUpper	12	0	0	999	5	64	152000	550	280000	near:10000	followup
+M	DashStraight	36	0	0	999	5	128	208000	800	192000	near:60000	followup
+M	UpperBodyBlow	34	0	0	999	5	128	112000	700	240000	near:10000	followup
+M	UpperChudan	15	0	0	999	5	16	112000	1000	320000	near:30000	overhead	followup
+M	UpperGedan	11	0	0	999	5	32	192000	1000	72000	near:10000	low	followup
 M	Pile Bunker	22	24	49	-9	5	32	112000	1200	168000	mot:236	invuln
-M	UpperRush1	9	0	0	999	5	64	200000	2750	320000	late:Pile Bunker,UpperBodyBlow,UpperChudan,UpperGedan	followup
+M	UpperRush1	9	0	0	999	5	64	200000	2750	320000	near:50000	late:Pile Bunker,UpperBodyBlow,UpperChudan,UpperGedan	followup
 M	CreateEnergyBall	16	0	0	-5	5	16	256000	1050	0	mot:236	late:PunchShot	proj
 M	PunchShot	46	0	0	999	5	128	112000	800	168000	followup
-M	PowerDunk	51	0	0	999	5	128	152000	800	304000	air	followup
-M	PowerDunk3	51	0	0	999	5	128	136000	800	208000	air	followup	hkd
+M	PowerDunk	51	0	0	999	5	128	152000	800	304000	near:30000	air	followup
+M	PowerDunk3	51	0	0	999	5	128	136000	800	208000	near:40000	air	followup	hkd
 M	AutoBlocking	9	13	38	-10	5	128	152000	0	264000	mot:214
-M	SiriusJolt	26	28	54	-10	5	64	456000	1500	232000	mot:41236
-M	ShinSyouryu1	8	0	0	999	5	128	144000	900	288000	mot:236236	heat:50	invuln
-M	ShinSyouryu2	52	0	0	999	5	128	168000	1800	320000	heat:50	followup
+M	SiriusJolt	26	28	54	-10	5	64	456000	1500	232000	near:270000	mot:41236
+M	ShinSyouryu1	8	0	0	999	5	128	144000	900	288000	near:40000	mot:236236	heat:50	invuln
+M	ShinSyouryu2	52	0	0	999	5	128	168000	1800	320000	near:70000	heat:50	followup
 M	ShinSyouryu3	196	0	0	999	5	128	152000	8800	216000	air	heat:50	followup	hkd
-M	ShinSyouryu1_OD	8	0	0	999	0	0	144000	1200	288000	heat:50	invuln
-M	ShinSyouryu2_OD	53	0	0	999	5	128	304000	240	344000	heat:50	followup
+M	ShinSyouryu1_OD	8	0	0	999	0	0	144000	1200	288000	near:40000	heat:50	invuln
+M	ShinSyouryu2_OD	53	0	0	999	5	128	304000	240	344000	near:70000	heat:50	followup
 M	ShinSyouryu3_OD	196	0	0	999	5	128	152000	8000	216000	air	heat:50	followup	hkd
 M	BigPunch	363	0	0	999	5	128	80000	4000	240000	air	mot:632146	heat:50
 M	BigPunch_OD	204	0	0	999	0	0	80000	3000	240000	air	heat:50
-C	NmlAtk5A	0	0	1020	NmlAtk6C	3	300,336,384	NmlAtk5C:N:5:64:4	NmlAtk6C:N:6:64:7	carry:40000
-C	NmlAtk5A	0	50	1362	ShinSyouryu1	4	300,336,384,342	NmlAtk5C:N:5:64:4	NmlAtk6C:N:6:64:7	ShinSyouryu1:236236:5:128:13	carry:133333
-C	NmlAtk5A	0	50	1521	ShinSyouryu1_OD	4	300,336,384,0,501	NmlAtk5C:N:5:64:4	NmlAtk6C:N:6:64:7	Overdrive:OD:5:240:13	ShinSyouryu1_OD:236236:5:128:1	carry:156666
-C	NmlAtk5A	0	0	1244	Pile Bunker	3	300,432,512	NmlAtk6C:N:6:64:4	Pile Bunker:236:5:32:13	carry:140666	ch
-C	NmlAtk5A	0	50	1762	ShinSyouryu1_OD	4	300,432,512,0,518	NmlAtk6C:N:6:64:4	Pile Bunker:236:5:32:13	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:340666	ch
-C	NmlAtk5A	0	0	1741	Syouryu	7	300,288,234,254,470,195	NmlAtk5B:N:5:32:4	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk5A	0	50	2678	Air_Syouryu	18	300,288,299,342,0,203,210,389,0,54,100,38,30,70,0,60,30,70,0,60,135	NmlAtk5B:N:5:32:4	NmlAtk5C:N:5:64:8	NmlAtk6C:N:6:64:7	RapidCancel:RC:5:112:13	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	Atk2A2nd:N:2:16:5	NmlAtk6A:N:6:16:5	FHighJump:HJ:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:7	NmlAtkAIR5C:N:5:64:5	FJump:J:9:0:12	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk5A	2	0	2099	Pile Bunker	7	300,336,621,551,291	NmlAtk5C:N:5:64:4	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:80665
-C	NmlAtk5A	2	50	2520	Pile Bunker	9	300,336,621,551,0,466,246	NmlAtk5C:N:5:64:4	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:113998
-C	NmlAtk5A	2	0	2369	Air_Syouryu	18	300,288,299,553,0,76,143,54,101,0,38,72,30,30,60,70,0,60,0,60,135	NmlAtk5B:N:5:32:4	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk5A:N:5:16:12	NmlAtk6A:N:6:16:4	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	Atk2A4th:N:2:16:5	NmlAtk5B:N:5:32:5	NmlAtk6A:N:6:16:8	FHighJump:HJ:9:0:10	NmlAtkAIR5B:N:5:32:1	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk5A	2	50	2826	Air_Syouryu	19	300,336,621,551,0,145,151,0,57,107,41,32,30,60,70,0,70,60,0,60,135	NmlAtk5C:N:5:64:4	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	Atk2A2nd:N:2:16:5	Atk2A3rd:N:2:16:5	NmlAtk5B:N:5:32:5	NmlAtk6A:N:6:16:8	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR5B:N:5:32:12	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk6A	0	0	1645	Pile Bunker	3	700,432,513	NmlAtk6C:N:6:64:10	Pile Bunker:236:5:32:13	carry:166666
-C	NmlAtk6A	0	50	1876	Pile Bunker	4	700,0,336,384,456	RapidCancel:RC:5:112:10	NmlAtk5C:N:5:64:1	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	carry:182666
-C	NmlAtk6A	0	50	2164	ShinSyouryu1_OD	4	700,432,513,0,519	NmlAtk6C:N:6:64:10	Pile Bunker:236:5:32:13	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:366666
-C	NmlAtk6A	0	50	2420	Air_Syouryu	8	700,432,0,256,266,0,237,180,0,153,196	NmlAtk6C:N:6:64:10	RapidCancel:RC:5:112:13	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:8	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR5B:N:5:32:12	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk6A	1	0	1645	Pile Bunker	3	700,432,513	NmlAtk6C:N:6:64:10	Pile Bunker:236:5:32:13	carry:166666
-C	NmlAtk6A	1	50	1876	Pile Bunker	4	700,0,336,384,456	RapidCancel:RC:5:112:10	NmlAtk5C:N:5:64:1	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	carry:182666
-C	NmlAtk6A	1	50	2164	ShinSyouryu1_OD	4	700,432,513,0,519	NmlAtk6C:N:6:64:10	Pile Bunker:236:5:32:13	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:366666
-C	NmlAtk6A	1	50	2420	Air_Syouryu	8	700,432,0,256,266,0,237,180,0,153,196	NmlAtk6C:N:6:64:10	RapidCancel:RC:5:112:13	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:8	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR5B:N:5:32:12	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk6A	2	0	2567	Pile Bunker	8	700,288,0,256,254,226,551,292	NmlAtk5B:N:5:32:10	FJump:J:9:0:8	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:7	NmlAtk5C:N:5:64:12	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:130998
-C	NmlAtk6A	2	50	3052	Pile Bunker	10	700,0,288,285,254,620,0,191,467,247	FJump:J:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:7	NmlAtk5C:N:5:64:12	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk5C:N:5:64:1	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:149997
-C	NmlAtk2A	0	0	1020	NmlAtk6C	3	300,336,384	NmlAtk5C:N:5:64:5	NmlAtk6C:N:6:64:7	carry:40000
-C	NmlAtk2A	0	50	1362	ShinSyouryu1	4	300,336,384,342	NmlAtk5C:N:5:64:5	NmlAtk6C:N:6:64:7	ShinSyouryu1:236236:5:128:13	carry:133333
-C	NmlAtk2A	0	50	1521	ShinSyouryu1_OD	4	300,336,384,0,501	NmlAtk5C:N:5:64:5	NmlAtk6C:N:6:64:7	Overdrive:OD:5:240:13	ShinSyouryu1_OD:236236:5:128:1	carry:156666
-C	NmlAtk2A	0	0	1741	Syouryu	7	300,288,234,254,470,195	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk2A	0	50	2678	Air_Syouryu	18	300,288,299,342,0,203,210,389,0,54,100,38,30,30,70,0,70,60,0,60,135	NmlAtk5B:N:5:32:5	NmlAtk5C:N:5:64:8	NmlAtk6C:N:6:64:7	RapidCancel:RC:5:112:13	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	Atk2A2nd:N:2:16:5	Atk2A4th:N:2:16:5	NmlAtk6A:N:6:16:5	FHighJump:HJ:9:0:10	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR5B:N:5:32:12	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk2A	1	0	1020	NmlAtk6C	3	300,336,384	NmlAtk5C:N:5:64:5	NmlAtk6C:N:6:64:7	carry:40000
-C	NmlAtk2A	1	50	1362	ShinSyouryu1	4	300,336,384,342	NmlAtk5C:N:5:64:5	NmlAtk6C:N:6:64:7	ShinSyouryu1:236236:5:128:13	carry:133333
-C	NmlAtk2A	1	50	1521	ShinSyouryu1_OD	4	300,336,384,0,501	NmlAtk5C:N:5:64:5	NmlAtk6C:N:6:64:7	Overdrive:OD:5:240:13	ShinSyouryu1_OD:236236:5:128:1	carry:156666
-C	NmlAtk2A	1	0	1741	Syouryu	7	300,288,234,254,470,195	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk2A	1	50	2678	Air_Syouryu	18	300,288,299,342,0,203,210,389,0,54,100,38,30,30,70,0,70,60,0,60,135	NmlAtk5B:N:5:32:5	NmlAtk5C:N:5:64:8	NmlAtk6C:N:6:64:7	RapidCancel:RC:5:112:13	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	Atk2A2nd:N:2:16:5	Atk2A3rd:N:2:16:5	NmlAtk6A:N:6:16:5	FHighJump:HJ:9:0:10	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR5B:N:5:32:12	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk2A	2	0	2099	Pile Bunker	7	300,336,621,551,291	NmlAtk5C:N:5:64:5	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:80665
-C	NmlAtk2A	2	50	2520	Pile Bunker	9	300,336,621,551,0,466,246	NmlAtk5C:N:5:64:5	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:113998
-C	NmlAtk2A	2	0	2369	Air_Syouryu	18	300,288,299,553,0,76,143,54,101,0,38,72,30,30,60,70,0,60,0,60,135	NmlAtk5B:N:5:32:5	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk5A:N:5:16:12	NmlAtk6A:N:6:16:4	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	Atk2A2nd:N:2:16:5	NmlAtk5B:N:5:32:5	NmlAtk6A:N:6:16:8	FJump:J:9:0:10	NmlAtkAIR5B:N:5:32:1	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk2A	2	50	2826	Air_Syouryu	19	300,336,621,551,0,145,151,0,57,107,41,32,30,60,70,0,70,60,0,60,135	NmlAtk5C:N:5:64:5	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	Atk2A4th:N:2:16:5	NmlAtk5A:N:5:16:5	NmlAtk5B:N:5:32:4	NmlAtk6A:N:6:16:8	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR5B:N:5:32:12	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk5B	0	0	893	NmlAtk2B	2	600,293	NmlAtk2B:N:2:32:8	carry:50000
-C	NmlAtk5B	0	50	1301	ShinSyouryu1	3	600,293,408	NmlAtk2B:N:2:32:8	ShinSyouryu1:236236:5:128:8	carry:92000
-C	NmlAtk5B	0	0	2167	Pile Bunker	4	600,1025,542	NmlAtk2C:N:2:64:8	Pile Bunker:236:5:32:21	carry:83333	ch
-C	NmlAtk5B	0	50	2950	Pile Bunker	6	600,1025,0,866,459	NmlAtk2C:N:2:64:8	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:116666	ch
-C	NmlAtk5B	0	0	2042	Syouryu	6	600,293,317,588,244	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk5B	0	50	3137	Air_Syouryu	18	600,373,427,0,253,263,487,0,67,126,48,38,30,70,0,30,70,60,0,60,135	NmlAtk5C:N:5:64:8	NmlAtk6C:N:6:64:7	RapidCancel:RC:5:112:13	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	Atk2A3rd:N:2:16:5	Atk2A4th:N:2:16:5	NmlAtk6A:N:6:16:5	FHighJump:HJ:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtkAIR5B:N:5:32:12	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk5B	1	0	893	NmlAtk2B	2	600,293	NmlAtk2B:N:2:32:8	carry:50000
-C	NmlAtk5B	1	50	1301	ShinSyouryu1	3	600,293,408	NmlAtk2B:N:2:32:8	ShinSyouryu1:236236:5:128:8	carry:92000
-C	NmlAtk5B	1	0	2167	Pile Bunker	4	600,1025,542	NmlAtk2C:N:2:64:8	Pile Bunker:236:5:32:21	carry:83333	ch
-C	NmlAtk5B	1	50	2950	Pile Bunker	6	600,1025,0,866,459	NmlAtk2C:N:2:64:8	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:116666	ch
-C	NmlAtk5B	1	0	2042	Syouryu	6	600,293,317,588,244	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk5B	1	50	3137	Air_Syouryu	18	600,373,427,0,253,263,487,0,67,126,48,38,30,70,0,60,30,70,0,60,135	NmlAtk5C:N:5:64:8	NmlAtk6C:N:6:64:7	RapidCancel:RC:5:112:13	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	Atk2A4th:N:2:16:5	Atk2A2nd:N:2:16:5	NmlAtk6A:N:6:16:5	FHighJump:HJ:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:7	NmlAtkAIR5C:N:5:64:5	FJump:J:9:0:12	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk5B	2	0	2600	Pile Bunker	7	600,373,691,612,324	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:80665
-C	NmlAtk5B	2	50	3068	Pile Bunker	9	600,373,691,612,0,518,274	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:113998
-C	NmlAtk5B	2	50	3325	Air_Syouryu	19	600,373,691,612,0,162,168,0,64,119,45,36,30,30,70,0,70,60,0,60,135	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	Atk2A2nd:N:2:16:5	NmlAtk5A:N:5:16:5	Atk5A4th:N:5:16:4	NmlAtk6A:N:6:16:4	FJump:J:9:0:10	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR5B:N:5:32:12	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk6B	0	0	1371	Atk5C2nd	3	750,621	Atk5C2nd:N:5:64:21	carry:16000
-C	NmlAtk6B	0	50	1629	ShinSyouryu1	4	750,621,258	Atk5C2nd:N:5:64:21	ShinSyouryu1:236236:5:128:7	carry:40000
-C	NmlAtk6B	0	50	1750	ShinSyouryu1_OD	4	750,621,0,379	Atk5C2nd:N:5:64:21	Overdrive:OD:5:240:7	ShinSyouryu1_OD:236236:5:128:1	carry:40000
-C	NmlAtk6B	0	50	1780	ShinSyouryu1_OD	3	750,512,0,518	Pile Bunker:236:5:32:21	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:216000	ch
-C	NmlAtk6B	0	50	2163	Syouryu	8	750,621,0,172,140,152,174,154	Atk5C2nd:N:5:64:21	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	NmlAtk6C:N:6:64:7	Syouryu:623:5:64:13	carry:0	corner
-C	NmlAtk6B	1	0	1371	Atk5C2nd	3	750,621	Atk5C2nd:N:5:64:21	carry:16000
-C	NmlAtk6B	1	50	1629	ShinSyouryu1	4	750,621,258	Atk5C2nd:N:5:64:21	ShinSyouryu1:236236:5:128:7	carry:40000
-C	NmlAtk6B	1	50	1750	ShinSyouryu1_OD	4	750,621,0,379	Atk5C2nd:N:5:64:21	Overdrive:OD:5:240:7	ShinSyouryu1_OD:236236:5:128:1	carry:40000
-C	NmlAtk6B	1	50	1780	ShinSyouryu1_OD	3	750,512,0,518	Pile Bunker:236:5:32:21	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:216000	ch
-C	NmlAtk6B	1	50	2163	Syouryu	8	750,621,0,172,140,152,174,154	Atk5C2nd:N:5:64:21	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	NmlAtk6C:N:6:64:7	Syouryu:623:5:64:13	carry:0	corner
-C	NmlAtk6B	2	0	1371	Atk5C2nd	3	750,621	Atk5C2nd:N:5:64:21	carry:18666
-C	NmlAtk6B	2	50	1974	Pile Bunker	6	750,0,128,205,583,308	RapidCancel:RC:5:112:21	NmlAtk2A:N:2:16:1	NmlAtk5B:N:5:32:5	NmlAtk2C:N:2:64:8	Pile Bunker:236:5:32:21	carry:100999
-C	NmlAtk6B	2	50	2759	Air_Syouryu	19	750,621,0,172,178,331,0,45,85,32,30,30,60,70,0,70,60,30,0,60,135	Atk5C2nd:N:5:64:21	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	Atk2A3rd:N:2:16:5	NmlAtk5A:N:5:16:5	NmlAtk5B:N:5:32:4	NmlAtk5C:N:5:64:8	FJump:J:9:0:7	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR5B:N:5:32:12	NmlAtkAIR5A:N:5:16:7	FJump:J:9:0:5	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk2B	0	0	825	NmlAtk5B	2	550,275	NmlAtk5B:N:5:32:8	carry:42000
-C	NmlAtk2B	0	50	1192	ShinSyouryu1	3	550,275,367	NmlAtk5B:N:5:32:8	ShinSyouryu1:236236:5:128:8	carry:92000
-C	NmlAtk2B	0	0	1858	Syouryu	6	550,275,285,528,220	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk2B	0	50	2843	Air_Syouryu	18	550,275,285,327,0,194,201,373,0,51,96,36,30,70,0,30,60,70,0,60,135	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:8	NmlAtk6C:N:6:64:7	RapidCancel:RC:5:112:13	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	Atk2A2nd:N:2:16:5	NmlAtk6A:N:6:16:5	FHighJump:HJ:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	NmlAtkAIR5C:N:5:64:7	FJump:J:9:0:12	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk2B	1	0	825	NmlAtk5B	2	550,275	NmlAtk5B:N:5:32:8	carry:42000
-C	NmlAtk2B	1	50	1192	ShinSyouryu1	3	550,275,367	NmlAtk5B:N:5:32:8	ShinSyouryu1:236236:5:128:8	carry:92000
-C	NmlAtk2B	1	0	1858	Syouryu	6	550,275,285,528,220	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk2B	1	50	2843	Air_Syouryu	18	550,275,285,327,0,194,201,373,0,51,96,36,30,30,70,0,60,70,0,60,135	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:8	NmlAtk6C:N:6:64:7	RapidCancel:RC:5:112:13	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	Atk2A3rd:N:2:16:5	Atk2A4th:N:2:16:5	NmlAtk6A:N:6:16:5	FHighJump:HJ:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:7	FJump:J:9:0:12	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk5C	0	0	1750	Pile Bunker	3	700,480,570	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	carry:132666
-C	NmlAtk5C	0	50	2007	Pile Bunker	4	700,0,373,427,507	RapidCancel:RC:5:112:7	NmlAtk5C:N:5:64:1	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	carry:148666
-C	NmlAtk5C	0	50	2327	ShinSyouryu1_OD	4	700,480,570,0,577	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:332666
-C	NmlAtk5C	0	0	2267	Pile Bunker	4	700,1025,542	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:49333	ch
-C	NmlAtk5C	0	50	3176	Pile Bunker	7	700,1025,0,271,772,408	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk5B:N:5:32:1	NmlAtk2C:N:2:64:8	Pile Bunker:236:5:32:21	carry:105999	ch
-C	NmlAtk5C	0	0	1800	Syouryu	4	700,777,323	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk5C	1	0	1750	Pile Bunker	3	700,480,570	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	carry:132666
-C	NmlAtk5C	1	50	2007	Pile Bunker	4	700,0,373,427,507	RapidCancel:RC:5:112:7	NmlAtk5C:N:5:64:1	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	carry:148666
-C	NmlAtk5C	1	50	2327	ShinSyouryu1_OD	4	700,480,570,0,577	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:332666
-C	NmlAtk5C	1	0	2267	Pile Bunker	4	700,1025,542	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:49333	ch
-C	NmlAtk5C	1	50	3176	Pile Bunker	7	700,1025,0,271,772,408	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk5B:N:5:32:1	NmlAtk2C:N:2:64:8	Pile Bunker:236:5:32:21	carry:105999	ch
-C	NmlAtk5C	1	0	1800	Syouryu	4	700,777,323	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk5C	2	0	1750	Pile Bunker	3	700,480,570	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	carry:123332
-C	NmlAtk5C	2	50	2821	Pile Bunker	9	700,777,0,251,464,411,218	Atk5C2nd:N:5:64:7	RapidCancel:RC:5:112:7	NmlAtk5C:N:5:64:1	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:90665
-C	NmlAtk5C	2	0	1800	Syouryu	4	700,777,323	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk5C	2	50	3123	Air_Syouryu	19	700,777,0,215,223,413,0,57,107,40,76,0,30,70,30,60,70,0,60,0,60,135	Atk5C2nd:N:5:64:7	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk5A:N:5:16:12	NmlAtk6A:N:6:16:4	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	NmlAtk5B:N:5:32:5	NmlAtk6A:N:6:16:8	FHighJump:HJ:9:0:10	NmlAtkAIR5B:N:5:32:1	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk6C	0	0	1540	Pile Bunker	2	900,640	Pile Bunker:236:5:32:13	carry:116666
-C	NmlAtk6C	0	50	2188	ShinSyouryu1_OD	3	900,640,0,648	Pile Bunker:236:5:32:13	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:316666
-C	NmlAtk6C	0	50	3152	Air_Syouryu	18	900,0,320,332,615,0,85,159,60,113,0,43,80,30,30,60,70,0,60,0,60,135	RapidCancel:RC:5:112:13	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk5A:N:5:16:12	NmlAtk6A:N:6:16:4	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	Atk2A2nd:N:2:16:5	NmlAtk5B:N:5:32:5	NmlAtk6A:N:6:16:8	FHighJump:HJ:9:0:10	NmlAtkAIR5B:N:5:32:1	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk6C	1	0	1540	Pile Bunker	2	900,640	Pile Bunker:236:5:32:13	carry:116666
-C	NmlAtk6C	1	50	2188	ShinSyouryu1_OD	3	900,640,0,648	Pile Bunker:236:5:32:13	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:316666
-C	NmlAtk6C	1	50	3152	Air_Syouryu	18	900,0,320,332,615,0,85,159,60,113,0,43,80,30,30,60,70,0,60,0,60,135	RapidCancel:RC:5:112:13	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk5A:N:5:16:12	NmlAtk6A:N:6:16:4	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	Atk2A2nd:N:2:16:5	NmlAtk5B:N:5:32:5	NmlAtk6A:N:6:16:8	FHighJump:HJ:9:0:10	NmlAtkAIR5B:N:5:32:1	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk6C	2	0	1540	Pile Bunker	2	900,640	Pile Bunker:236:5:32:13	carry:116666
-C	NmlAtk6C	2	50	2188	ShinSyouryu1_OD	3	900,640,0,648	Pile Bunker:236:5:32:13	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:316666
-C	NmlAtk6C	2	50	3074	Air_Syouryu	17	900,0,373,691,0,95,178,68,109,113,0,86,36,70,30,60,70,0,60,135	RapidCancel:RC:5:112:13	NmlAtk5C:N:5:64:1	Atk5C2nd:N:5:64:7	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	NmlAtk5B:N:5:32:5	NmlAtk5C:N:5:64:8	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:7	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	NmlAtk5B:N:5:32:5	NmlAtk6A:N:6:16:8	FHighJump:HJ:9:0:10	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	NmlAtk2C	0	0	2044	Pile Bunker	3	1496,548	Pile Bunker:236:5:32:21	carry:33333
-C	NmlAtk2C	0	50	2963	Pile Bunker	6	1496,0,274,780,413	RapidCancel:RC:5:112:21	NmlAtk5B:N:5:32:1	NmlAtk2C:N:2:64:8	Pile Bunker:236:5:32:21	carry:89999
-C	NmlAtk2C	0	50	3318	Pile Bunker	9	1496,0,319,0,244,242,215,524,278	RapidCancel:RC:5:112:21	NmlAtk5C:N:5:64:1	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:7	NmlAtk5C:N:5:64:12	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:0	corner
-C	NmlAtk2C	1	0	2044	Pile Bunker	3	1496,548	Pile Bunker:236:5:32:21	carry:33333
-C	NmlAtk2C	1	50	2963	Pile Bunker	6	1496,0,274,780,413	RapidCancel:RC:5:112:21	NmlAtk5B:N:5:32:1	NmlAtk2C:N:2:64:8	Pile Bunker:236:5:32:21	carry:89999
-C	NmlAtk2C	1	50	3318	Pile Bunker	9	1496,0,319,0,244,242,215,524,278	RapidCancel:RC:5:112:21	NmlAtk5C:N:5:64:1	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:7	NmlAtk5C:N:5:64:12	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:0	corner
-C	NmlAtk2C	2	0	2044	Pile Bunker	3	1496,548	Pile Bunker:236:5:32:21	carry:33333
-C	NmlAtk2C	2	50	2837	Pile Bunker	5	1496,0,877,464	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:66666
-C	NmlAtk2C	2	50	3321	Air_Syouryu	17	1496,0,319,0,244,242,215,0,82,153,58,93,97,0,37,30,30,30,0,60,135	RapidCancel:RC:5:112:21	NmlAtk5C:N:5:64:1	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:7	NmlAtk5C:N:5:64:12	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	NmlAtk5B:N:5:32:5	NmlAtk6A:N:6:16:8	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	AtkAIR5A3rd:N:5:16:5	AtkAIR5A2nd:N:5:16:5	AtkAIR5A4th:N:5:16:5	FJump:J:9:0:5	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	Pile Bunker	0	50	1710	ShinSyouryu1_OD	2	1200,0,510	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:200000
-C	Pile Bunker	0	50	2729	Air_Syouryu	15	1200,0,270,206,214,0,81,152,58,93,96,0,73,31,30,30,0,60,135	RapidCancel:RC:5:112:21	NmlAtk6A:N:6:16:1	NmlAtk5B:N:5:32:10	NmlAtk5C:N:5:64:8	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	NmlAtk5B:N:5:32:5	NmlAtk6A:N:6:16:8	FHighJump:HJ:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:7	AtkAIR5A2nd:N:5:16:5	AtkAIR5A3rd:N:5:16:5	FJump:J:9:0:5	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	Pile Bunker	1	50	1710	ShinSyouryu1_OD	2	1200,0,510	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:200000
-C	Pile Bunker	1	50	2729	Air_Syouryu	15	1200,0,270,206,214,0,81,152,58,93,96,0,73,31,30,30,0,60,135	RapidCancel:RC:5:112:21	NmlAtk6A:N:6:16:1	NmlAtk5B:N:5:32:10	NmlAtk5C:N:5:64:8	FJump:J:9:0:7	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	NmlAtk5B:N:5:32:5	NmlAtk6A:N:6:16:8	FHighJump:HJ:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:7	AtkAIR5A2nd:N:5:16:5	AtkAIR5A3rd:N:5:16:5	FJump:J:9:0:5	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
-C	Pile Bunker	2	50	1710	ShinSyouryu1_OD	2	1200,0,510	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:200000
-C	Pile Bunker	2	50	2582	Air_Syouryu	14	1200,0,231,240,0,91,171,65,104,108,0,82,35,30,30,0,60,135	RapidCancel:RC:5:112:21	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:8	FJump:J:9:0:10	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5C:N:5:64:5	NmlAtk2A:N:2:16:12	NmlAtk5B:N:5:32:5	NmlAtk6A:N:6:16:8	FHighJump:HJ:9:0:10	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:7	AtkAIR5A4th:N:5:16:5	AtkAIR5A3rd:N:5:16:5	FJump:J:9:0:5	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	corner
+C	NmlAtk5A	0	0	1020	NmlAtk6C	3	300,336,384	NmlAtk5C:N:5:64:4	NmlAtk6C:N:6:64:7	carry:40000	contact:80000:120000:128000	room:37000
+C	NmlAtk5A	0	50	1362	ShinSyouryu1	4	300,336,384,342	NmlAtk5C:N:5:64:4	NmlAtk6C:N:6:64:7	ShinSyouryu1:236236:5:128:13	carry:133333	contact:80000:120000:128000	room:37000
+C	NmlAtk5A	0	50	1521	ShinSyouryu1_OD	4	300,336,384,0,501	NmlAtk5C:N:5:64:4	NmlAtk6C:N:6:64:7	Overdrive:OD:5:240:13	ShinSyouryu1_OD:236236:5:128:1	carry:156666	contact:80000:120000:128000	room:37000
+C	NmlAtk5A	0	0	1741	Syouryu	7	300,288,234,254,470,195	NmlAtk5B:N:5:32:4	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:120000:128000	corner
+C	NmlAtk5A	0	50	2237	Syouryu	11	300,288,299,553,0,153,125,135,249,135	NmlAtk5B:N:5:32:4	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:120000:128000	corner
+C	NmlAtk5A	2	0	2099	Pile Bunker	7	300,336,621,551,291	NmlAtk5C:N:5:64:4	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:80665	contact:80000:120000:128001	room:20000
+C	NmlAtk5A	2	50	2520	Pile Bunker	9	300,336,621,551,0,466,246	NmlAtk5C:N:5:64:4	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:113998	contact:80000:120000:128001	room:20000
+C	NmlAtk5A	2	0	2099	Pile Bunker	7	300,336,621,551,291	NmlAtk5C:N:5:64:4	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:0	contact:100000:120000:152000	corner
+C	NmlAtk5A	2	50	2661	Air_Syouryu	13	300,336,621,551,0,145,151,0,115,114,116,0,77,135	NmlAtk5C:N:5:64:4	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	FHighJump:HJ:9:0:7	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:7	AtkAir5C2nd:N:5:64:12	FJump:J:9:0:4	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	contact:110000:120000:142000	corner
+C	NmlAtk6A	0	0	1223	NmlAtk2B	3	700,288,235	NmlAtk5B:N:5:32:10	NmlAtk2B:N:2:32:8	carry:100000	contact:30000:72000:96000	room:20000
+C	NmlAtk6A	0	50	1550	ShinSyouryu1	4	700,288,235,327	NmlAtk5B:N:5:32:10	NmlAtk2B:N:2:32:8	ShinSyouryu1:236236:5:128:8	carry:142000	contact:30000:72000:96000	room:20000
+C	NmlAtk6A	0	50	1696	ShinSyouryu1_OD	3	700,432,0,564	NmlAtk6C:N:6:64:10	Overdrive:OD:5:240:13	ShinSyouryu1_OD:236236:5:128:1	carry:166666	contact:67000:72000:96000	room:50000
+C	NmlAtk6A	0	0	1550	Syouryu	4	700,288,235,327	NmlAtk5B:N:5:32:10	NmlAtk2B:N:2:32:8	Syouryu:623:5:64:8	carry:0	contact:50000:72000:96000	corner
+C	NmlAtk6A	0	50	1876	Syouryu	7	700,288,0,128,205,167,181,207	NmlAtk5B:N:5:32:10	RapidCancel:RC:5:112:8	NmlAtk2A:N:2:16:1	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:8	NmlAtk6A:N:6:16:8	Syouryu:623:5:64:10	carry:0	contact:50000:72000:96000	corner
+C	NmlAtk6A	1	0	1223	NmlAtk2B	3	700,288,235	NmlAtk5B:N:5:32:10	NmlAtk2B:N:2:32:8	carry:100000	contact:30000:72000:96000	room:20000
+C	NmlAtk6A	1	50	1550	ShinSyouryu1	4	700,288,235,327	NmlAtk5B:N:5:32:10	NmlAtk2B:N:2:32:8	ShinSyouryu1:236236:5:128:8	carry:142000	contact:30000:72000:96000	room:20000
+C	NmlAtk6A	1	50	1696	ShinSyouryu1_OD	3	700,432,0,564	NmlAtk6C:N:6:64:10	Overdrive:OD:5:240:13	ShinSyouryu1_OD:236236:5:128:1	carry:166666	contact:67000:72000:96000	room:50000
+C	NmlAtk6A	1	0	1276	Pile Bunker	2	700,576	Pile Bunker:236:5:32:10	carry:50000	contact:30000:72000:96000	ch
+C	NmlAtk6A	1	50	1859	ShinSyouryu1_OD	3	700,576,0,583	Pile Bunker:236:5:32:10	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:250000	contact:30000:72000:96000	ch
+C	NmlAtk6A	1	0	1550	Syouryu	4	700,288,235,327	NmlAtk5B:N:5:32:10	NmlAtk2B:N:2:32:8	Syouryu:623:5:64:8	carry:0	contact:50000:72000:96000	corner
+C	NmlAtk6A	1	50	1893	Syouryu	7	700,288,0,128,239,182,149,207	NmlAtk5B:N:5:32:10	RapidCancel:RC:5:112:8	NmlAtk2A:N:2:16:1	NmlAtk6A:N:6:16:5	NmlAtk5B:N:5:32:10	NmlAtk2B:N:2:32:8	Syouryu:623:5:64:8	carry:0	contact:50000:72000:96000	corner
+C	NmlAtk6A	2	0	2201	Air_Syouryu	7	700,288,299,0,228,0,226,230,230	NmlAtk5B:N:5:32:10	NmlAtk5C:N:5:64:8	FHighJump:HJ:9:0:7	NmlAtkAIR5B:N:5:32:1	FJump:J:9:0:7	NmlAtkAIR5C:N:5:64:1	AtkAir5C2nd:N:5:64:12	Air_Syouryu:623:5:64:4	carry:104664	contact:58669:72000:83336	room:81331
+C	NmlAtk6A	2	50	2315	NmlAtk6C	6	700,288,299,342,406,0,280	NmlAtk5B:N:5:32:10	NmlAtk5C:N:5:64:8	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	RapidCancel:RC:5:112:21	NmlAtk6C:N:6:64:1	carry:362998	contact:70668:72000:96000	room:281330
+C	NmlAtk6A	2	50	2446	ShinSyouryu1_OD	6	700,288,299,342,406,0,411	NmlAtk5B:N:5:32:10	NmlAtk5C:N:5:64:8	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:362998	contact:70668:72000:96000	room:46332
+C	NmlAtk6A	2	0	1939	Air_Syouryu	6	700,288,0,256,254,0,194,247	NmlAtk5B:N:5:32:10	FJump:J:9:0:8	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:7	FJump:J:9:0:12	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	contact:60000:72000:96000	corner
+C	NmlAtk6A	2	50	1945	Air_Syouryu	6	700,288,0,256,0,218,0,247,236	NmlAtk5B:N:5:32:10	FJump:J:9:0:8	NmlAtkAIR5B:N:5:32:1	RapidCancel:RC:5:112:7	NmlAtkAIR5B:N:5:32:1	FJump:J:9:0:7	NmlAtkAIR2C:N:2:64:1	Air_Syouryu:623:5:64:19	carry:0	contact:30000:72000:96000	corner
+C	NmlAtk2A	0	0	1020	NmlAtk6C	3	300,336,384	NmlAtk5C:N:5:64:5	NmlAtk6C:N:6:64:7	carry:40000	contact:77000:120000:128000	room:40000
+C	NmlAtk2A	0	50	1362	ShinSyouryu1	4	300,336,384,342	NmlAtk5C:N:5:64:5	NmlAtk6C:N:6:64:7	ShinSyouryu1:236236:5:128:13	carry:133333	contact:77000:120000:128000	room:40000
+C	NmlAtk2A	0	50	1521	ShinSyouryu1_OD	4	300,336,384,0,501	NmlAtk5C:N:5:64:5	NmlAtk6C:N:6:64:7	Overdrive:OD:5:240:13	ShinSyouryu1_OD:236236:5:128:1	carry:156666	contact:77000:120000:128000	room:40000
+C	NmlAtk2A	0	0	1741	Syouryu	7	300,288,234,254,470,195	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:120000:128000	corner
+C	NmlAtk2A	0	50	2237	Syouryu	11	300,288,299,553,0,153,125,135,249,135	NmlAtk5B:N:5:32:5	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:120000:128000	corner
+C	NmlAtk2A	1	0	1020	NmlAtk6C	3	300,336,384	NmlAtk5C:N:5:64:5	NmlAtk6C:N:6:64:7	carry:40000	contact:77000:120000:128000	room:40000
+C	NmlAtk2A	1	50	1362	ShinSyouryu1	4	300,336,384,342	NmlAtk5C:N:5:64:5	NmlAtk6C:N:6:64:7	ShinSyouryu1:236236:5:128:13	carry:133333	contact:77000:120000:128000	room:40000
+C	NmlAtk2A	1	50	1521	ShinSyouryu1_OD	4	300,336,384,0,501	NmlAtk5C:N:5:64:5	NmlAtk6C:N:6:64:7	Overdrive:OD:5:240:13	ShinSyouryu1_OD:236236:5:128:1	carry:156666	contact:77000:120000:128000	room:40000
+C	NmlAtk2A	1	0	1741	Syouryu	7	300,288,234,254,470,195	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:120000:128000	corner
+C	NmlAtk2A	1	50	2237	Syouryu	11	300,288,299,553,0,153,125,135,249,135	NmlAtk5B:N:5:32:5	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:120000:128000	corner
+C	NmlAtk2A	2	0	2099	Pile Bunker	7	300,336,621,551,291	NmlAtk5C:N:5:64:5	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:80665	contact:76001:120000:128001	room:23999
+C	NmlAtk2A	2	50	2520	Pile Bunker	9	300,336,621,551,0,466,246	NmlAtk5C:N:5:64:5	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:113998	contact:76001:120000:128001	room:23999
+C	NmlAtk2A	2	0	2099	Pile Bunker	7	300,336,621,551,291	NmlAtk5C:N:5:64:5	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:0	contact:100000:120000:152000	corner
+C	NmlAtk2A	2	50	2661	Air_Syouryu	13	300,336,621,551,0,145,151,0,115,114,116,0,77,135	NmlAtk5C:N:5:64:5	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	FHighJump:HJ:9:0:7	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:7	AtkAir5C2nd:N:5:64:12	FJump:J:9:0:4	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	contact:110000:120000:142000	corner
+C	NmlAtk5B	0	0	893	NmlAtk2B	2	600,293	NmlAtk2B:N:2:32:8	carry:50000	contact:0:120000:158000	room:50000
+C	NmlAtk5B	0	50	1301	ShinSyouryu1	3	600,293,408	NmlAtk2B:N:2:32:8	ShinSyouryu1:236236:5:128:8	carry:92000	contact:0:120000:158000	room:50000
+C	NmlAtk5B	0	0	2042	Syouryu	6	600,293,317,588,244	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:120000:128000	corner
+C	NmlAtk5B	0	50	2628	Syouryu	10	600,373,691,0,191,156,169,313,135	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:120000:128000	corner
+C	NmlAtk5B	1	0	893	NmlAtk2B	2	600,293	NmlAtk2B:N:2:32:8	carry:50000	contact:0:120000:158000	room:50000
+C	NmlAtk5B	1	50	1301	ShinSyouryu1	3	600,293,408	NmlAtk2B:N:2:32:8	ShinSyouryu1:236236:5:128:8	carry:92000	contact:0:120000:158000	room:50000
+C	NmlAtk5B	1	0	2167	Pile Bunker	4	600,1025,542	NmlAtk2C:N:2:64:8	Pile Bunker:236:5:32:21	carry:83333	contact:20000:120000:166000	room:50000	ch
+C	NmlAtk5B	1	50	2950	Pile Bunker	6	600,1025,0,866,459	NmlAtk2C:N:2:64:8	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:116666	contact:20000:120000:132667	room:50000	ch
+C	NmlAtk5B	1	0	2042	Syouryu	6	600,293,317,588,244	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:120000:128000	corner
+C	NmlAtk5B	1	50	2628	Syouryu	10	600,373,691,0,191,156,169,313,135	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:120000:128000	corner
+C	NmlAtk5B	2	0	2600	Pile Bunker	7	600,373,691,612,324	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:80665	contact:76001:120000:128001	room:23999
+C	NmlAtk5B	2	50	3068	Pile Bunker	9	600,373,691,612,0,518,274	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:113998	contact:76001:120000:128001	room:23999
+C	NmlAtk5B	2	0	2600	Pile Bunker	7	600,373,691,612,324	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:0	contact:100000:120000:152000	corner
+C	NmlAtk5B	2	50	3237	Air_Syouryu	14	600,373,691,612,0,162,168,0,128,127,129,0,43,69,135	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	FHighJump:HJ:9:0:7	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:7	AtkAir5C2nd:N:5:64:12	FJump:J:9:0:4	NmlAtkAIR5A:N:5:16:1	NmlAtkAIR5B:N:5:32:5	Air_Syouryu:623:5:64:7	carry:0	contact:110000:120000:142000	corner
+C	NmlAtk6B	0	0	1371	Atk5C2nd	3	750,621	Atk5C2nd:N:5:64:21	carry:16000	contact:130000:130000:136000
+C	NmlAtk6B	0	50	1629	ShinSyouryu1	4	750,621,258	Atk5C2nd:N:5:64:21	ShinSyouryu1:236236:5:128:7	carry:40000	contact:130000:130000:136000
+C	NmlAtk6B	0	50	1750	ShinSyouryu1_OD	4	750,621,0,379	Atk5C2nd:N:5:64:21	Overdrive:OD:5:240:7	ShinSyouryu1_OD:236236:5:128:1	carry:40000	contact:130000:130000:136000
+C	NmlAtk6B	0	50	1780	ShinSyouryu1_OD	3	750,512,0,518	Pile Bunker:236:5:32:21	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:216000	contact:130000:130000:216000	ch
+C	NmlAtk6B	0	50	2163	Syouryu	8	750,621,0,172,140,152,174,154	Atk5C2nd:N:5:64:21	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	NmlAtk6C:N:6:64:7	Syouryu:623:5:64:13	carry:0	contact:130000:130000:152000	corner
+C	NmlAtk6B	1	0	1371	Atk5C2nd	3	750,621	Atk5C2nd:N:5:64:21	carry:16000	contact:130000:130000:136000
+C	NmlAtk6B	1	50	1629	ShinSyouryu1	4	750,621,258	Atk5C2nd:N:5:64:21	ShinSyouryu1:236236:5:128:7	carry:40000	contact:130000:130000:136000
+C	NmlAtk6B	1	50	1750	ShinSyouryu1_OD	4	750,621,0,379	Atk5C2nd:N:5:64:21	Overdrive:OD:5:240:7	ShinSyouryu1_OD:236236:5:128:1	carry:40000	contact:130000:130000:136000
+C	NmlAtk6B	1	50	1780	ShinSyouryu1_OD	3	750,512,0,518	Pile Bunker:236:5:32:21	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:216000	contact:130000:130000:216000	ch
+C	NmlAtk6B	1	50	2163	Syouryu	8	750,621,0,172,140,152,174,154	Atk5C2nd:N:5:64:21	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	NmlAtk6C:N:6:64:7	Syouryu:623:5:64:13	carry:0	contact:130000:130000:152000	corner
+C	NmlAtk2B	0	0	825	NmlAtk5B	2	550,275	NmlAtk5B:N:5:32:8	carry:42000	contact:50000:120000:134000
+C	NmlAtk2B	0	50	1192	ShinSyouryu1	3	550,275,367	NmlAtk5B:N:5:32:8	ShinSyouryu1:236236:5:128:8	carry:92000	contact:50000:120000:134000
+C	NmlAtk2B	0	0	1858	Syouryu	6	550,275,285,528,220	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:120000:128000	corner
+C	NmlAtk2B	0	50	2405	Syouryu	11	550,275,285,528,0,146,119,129,238,135	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:120000:128000	corner
+C	NmlAtk2B	1	0	825	NmlAtk5B	2	550,275	NmlAtk5B:N:5:32:8	carry:42000	contact:50000:120000:134000
+C	NmlAtk2B	1	50	1192	ShinSyouryu1	3	550,275,367	NmlAtk5B:N:5:32:8	ShinSyouryu1:236236:5:128:8	carry:92000	contact:50000:120000:134000
+C	NmlAtk2B	1	0	1858	Syouryu	6	550,275,285,528,220	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:120000:128000	corner
+C	NmlAtk2B	1	50	2405	Syouryu	11	550,275,285,528,0,146,119,129,238,135	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:120000:128000	corner
+C	NmlAtk5C	0	0	1477	Atk5C2nd	3	700,777	Atk5C2nd:N:5:64:7	carry:16000	contact:84000:114000:136000	room:16000
+C	NmlAtk5C	0	50	1800	ShinSyouryu1	4	700,777,323	Atk5C2nd:N:5:64:7	ShinSyouryu1:236236:5:128:7	carry:40000	contact:84000:114000:136000	room:16000
+C	NmlAtk5C	0	50	1950	ShinSyouryu1_OD	4	700,777,0,473	Atk5C2nd:N:5:64:7	Overdrive:OD:5:240:7	ShinSyouryu1_OD:236236:5:128:1	carry:40000	contact:84000:114000:136000	room:16000
+C	NmlAtk5C	0	0	1800	Syouryu	4	700,777,323	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:114000:128000	corner
+C	NmlAtk5C	0	50	2554	Syouryu	9	700,777,0,215,175,190,351,146	Atk5C2nd:N:5:64:7	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:114000:128000	corner
+C	NmlAtk5C	1	0	1477	Atk5C2nd	3	700,777	Atk5C2nd:N:5:64:7	carry:16000	contact:84000:114000:136000	room:16000
+C	NmlAtk5C	1	50	1800	ShinSyouryu1	4	700,777,323	Atk5C2nd:N:5:64:7	ShinSyouryu1:236236:5:128:7	carry:40000	contact:84000:114000:136000	room:16000
+C	NmlAtk5C	1	50	1950	ShinSyouryu1_OD	4	700,777,0,473	Atk5C2nd:N:5:64:7	Overdrive:OD:5:240:7	ShinSyouryu1_OD:236236:5:128:1	carry:40000	contact:84000:114000:136000	room:16000
+C	NmlAtk5C	1	0	2267	Pile Bunker	4	700,1025,542	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:49333	contact:80000:114000:152000	ch
+C	NmlAtk5C	1	50	3050	Pile Bunker	6	700,1025,0,866,459	NmlAtk2C:N:2:64:7	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:82666	contact:80000:114000:152000	ch
+C	NmlAtk5C	1	0	1800	Syouryu	4	700,777,323	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:114000:128000	corner
+C	NmlAtk5C	1	50	2554	Syouryu	9	700,777,0,215,175,190,351,146	Atk5C2nd:N:5:64:7	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:114000:128000	corner
+C	NmlAtk5C	2	0	1750	Pile Bunker	3	700,480,570	NmlAtk6C:N:6:64:7	Pile Bunker:236:5:32:13	carry:123332	contact:110334:114000:152000	room:6666
+C	NmlAtk5C	2	50	2461	Pile Bunker	8	700,0,160,299,553,490,259	RapidCancel:RC:5:112:7	NmlAtk5A:N:5:16:1	NmlAtk5C:N:5:64:4	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:87331	contact:80000:114000:121335	room:20000
+C	NmlAtk5C	2	0	1800	Syouryu	4	700,777,323	Atk5C2nd:N:5:64:7	Syouryu:623:5:64:7	carry:0	contact:100000:114000:128000	corner
+C	NmlAtk5C	2	50	2888	Pile Bunker	10	700,777,0,215,223,413,366,194	Atk5C2nd:N:5:64:7	RapidCancel:RC:5:112:7	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:0	contact:100000:114000:152000	corner
+C	NmlAtk6C	0	50	1380	ShinSyouryu1	2	900,480	ShinSyouryu1:236236:5:128:13	carry:93333	contact:50000:120000:166667
+C	NmlAtk6C	0	50	1604	ShinSyouryu1_OD	2	900,0,704	Overdrive:OD:5:240:13	ShinSyouryu1_OD:236236:5:128:1	carry:116666	contact:50000:120000:183334
+C	NmlAtk6C	0	0	1380	Syouryu	2	900,480	Syouryu:623:5:64:13	carry:0	contact:50000:120000:128000	corner
+C	NmlAtk6C	0	50	2993	Pile Bunker	9	900,0,320,261,282,522,463,245	RapidCancel:RC:5:112:13	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:0	contact:100000:120000:152000	corner
+C	NmlAtk6C	1	50	1380	ShinSyouryu1	2	900,480	ShinSyouryu1:236236:5:128:13	carry:93333	contact:50000:120000:166667
+C	NmlAtk6C	1	50	1604	ShinSyouryu1_OD	2	900,0,704	Overdrive:OD:5:240:13	ShinSyouryu1_OD:236236:5:128:1	carry:116666	contact:50000:120000:183334
+C	NmlAtk6C	1	0	1380	Syouryu	2	900,480	Syouryu:623:5:64:13	carry:0	contact:50000:120000:128000	corner
+C	NmlAtk6C	1	50	2993	Pile Bunker	9	900,0,320,261,282,522,463,245	RapidCancel:RC:5:112:13	NmlAtk5B:N:5:32:1	NmlAtk2B:N:2:32:8	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:0	contact:100000:120000:152000	corner
+C	NmlAtk6C	2	0	1540	Pile Bunker	2	900,640	Pile Bunker:236:5:32:13	carry:116666	contact:50000:120000:184000
+C	NmlAtk6C	2	50	1604	ShinSyouryu1_OD	2	900,0,704	Overdrive:OD:5:240:13	ShinSyouryu1_OD:236236:5:128:1	carry:116666	contact:50000:120000:183334
+C	NmlAtk6C	2	50	3000	Pile Bunker	8	900,0,320,332,615,545,288	RapidCancel:RC:5:112:13	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:8	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:0	contact:100000:120000:152000	corner
+C	NmlAtk2C	0	0	2044	Pile Bunker	3	1496,548	Pile Bunker:236:5:32:21	carry:33333	contact:70000:120000:216000
+C	NmlAtk2C	0	50	2837	Pile Bunker	5	1496,0,877,464	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:66666	contact:70000:120000:182667
+C	NmlAtk2C	0	50	3207	Pile Bunker	8	1496,0,319,591,524,277	RapidCancel:RC:5:112:21	NmlAtk5C:N:5:64:1	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:0	contact:100000:120000:152000	corner
+C	NmlAtk2C	1	0	2044	Pile Bunker	3	1496,548	Pile Bunker:236:5:32:21	carry:33333	contact:70000:120000:216000
+C	NmlAtk2C	1	50	2837	Pile Bunker	5	1496,0,877,464	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:66666	contact:70000:120000:182667
+C	NmlAtk2C	1	50	3207	Pile Bunker	8	1496,0,319,591,524,277	RapidCancel:RC:5:112:21	NmlAtk5C:N:5:64:1	Atk5C2nd:N:5:64:7	NmlAtk2C:N:2:64:7	Pile Bunker:236:5:32:21	carry:0	contact:100000:120000:152000	corner
+C	NmlAtk2C	2	0	2044	Pile Bunker	3	1496,548	Pile Bunker:236:5:32:21	carry:33333	contact:70000:120000:216000
+C	NmlAtk2C	2	50	2837	Pile Bunker	5	1496,0,877,464	RapidCancel:RC:5:112:21	NmlAtk2C:N:2:64:1	Pile Bunker:236:5:32:21	carry:66666	contact:70000:120000:182667
+C	NmlAtk2C	2	50	2875	Air_Syouryu	8	1496,0,274,0,244,242,246,0,164,209	RapidCancel:RC:5:112:21	NmlAtk5B:N:5:32:1	FHighJump:HJ:9:0:8	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:7	AtkAir5C2nd:N:5:64:12	FJump:J:9:0:4	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	contact:110000:120000:142000	corner
+C	Pile Bunker	0	50	1710	ShinSyouryu1_OD	2	1200,0,510	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:200000	contact:0:84000:100000
+C	Pile Bunker	0	50	2495	Air_Syouryu	8	1200,0,270,206,214,0,163,162,0,123,157	RapidCancel:RC:5:112:21	NmlAtk6A:N:6:16:1	NmlAtk5B:N:5:32:10	NmlAtk5C:N:5:64:8	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:7	FJump:J:9:0:12	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	contact:80000:84000:96000	corner
+C	Pile Bunker	1	50	1710	ShinSyouryu1_OD	2	1200,0,510	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:200000	contact:0:84000:100000
+C	Pile Bunker	1	50	2495	Air_Syouryu	8	1200,0,270,206,214,0,163,162,0,123,157	RapidCancel:RC:5:112:21	NmlAtk6A:N:6:16:1	NmlAtk5B:N:5:32:10	NmlAtk5C:N:5:64:8	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5C:N:5:64:7	FJump:J:9:0:12	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	contact:80000:84000:96000	corner
+C	Pile Bunker	2	50	1710	ShinSyouryu1_OD	2	1200,0,510	Overdrive:OD:5:240:21	ShinSyouryu1_OD:236236:5:128:1	carry:200000	contact:0:84000:100000
+C	Pile Bunker	2	50	2363	Air_Syouryu	7	1200,0,231,240,0,214,163,0,138,177	RapidCancel:RC:5:112:21	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:8	FHighJump:HJ:9:0:10	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR5B:N:5:32:12	FJump:J:9:0:7	NmlAtkAIR5B:N:5:32:1	Air_Syouryu:623:5:64:7	carry:0	contact:60000:84000:96000	corner

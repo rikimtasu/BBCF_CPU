@@ -91,7 +91,18 @@ func cmdDLCompare(root string, args []string) {
 			fmt.Printf("[SKIP] %s plan: %v\n", code, err)
 			continue
 		}
-		theirs := dustloop.BestFair(d.ComboTable)
+		rows := d.ComboTable
+		if code == "tg" {
+			// Some rows on Tager's page say Requires SB = No despite
+			// containing Spark Bolt. Both inputs need a full Electricity gauge.
+			rows = make([]dustloop.ComboRow, 0, len(d.ComboTable))
+			for _, row := range d.ComboTable {
+				if notation := strings.ToUpper(row.Notation); !strings.Contains(notation, "41236D") && !strings.Contains(notation, "623D") {
+					rows = append(rows, row)
+				}
+			}
+		}
+		theirs := dustloop.BestFair(rows)
 		line := fmt.Sprintf("[%s] rows=%3d", code, len(d.ComboTable))
 		for _, g := range []string{"A", "B"} {
 			t := theirs[g]

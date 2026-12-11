@@ -91,6 +91,179 @@ func TestCounterOverrides(t *testing.T) {
 	}
 }
 
+func loadReproTestData(t *testing.T, code string) (*MoveDB, *mapper.CharacterMap, *dustloop.CharacterData) {
+	t.Helper()
+	root := filepath.Join("..", "..")
+	vanillaDir := filepath.Join(root, "work", "vanilla", code)
+	scr, err := bbs.ParseBinaryFile(filepath.Join(vanillaDir, "scr_"+code+".bin"))
+	if err != nil {
+		t.Fatalf("%s: parse scr: %v", code, err)
+	}
+	var eaBin *bbtools.BinScript
+	if rawEA, err := os.ReadFile(filepath.Join(vanillaDir, "scr_"+code+"ea.bin")); err == nil {
+		eaBin, _ = bbtools.ParseBinary(rawEA)
+	}
+	var hbs map[string]jonbin.Envelope
+	if rawHB, err := os.ReadFile(filepath.Join(root, "data", "hitboxes", code+".json")); err == nil {
+		_ = json.Unmarshal(rawHB, &hbs)
+	}
+	dl, _ := dustloop.LoadCache(filepath.Join(root, "data", "dustloop", code+".json"))
+	prof := LoadProfile(code, filepath.Join(root, "data", "profiles", code+".json"))
+	cm := mapper.BuildCharacterMap(code, scr, dl, hbs, prof.InputOverrides)
+	return ExtractMoveDB(code, scr.Bin, eaBin, hbs), cm, dl
+}
+
+func TestTagerSledgehammerMovement(t *testing.T) {
+	if _, err := os.Stat(filepath.Join("..", "..", "work", "vanilla", "tg", "scr_tg.bin")); os.IsNotExist(err) {
+		t.Skipf("Tager's vanilla script not present: %v", err)
+	}
+	db, cm, dl := loadReproTestData(t, "tg")
+	if db.RunStartSpeed != 0 || db.AirJumpCount != 0 {
+		t.Fatalf("Tager should have neither a run nor an air jump, got speed=%d jumps=%d", db.RunStartSpeed, db.AirJumpCount)
+	}
+	if got := db.Moves["RollingAttack"].ForwardMoveX; got != 100000 {
+		t.Errorf("A Sledgehammer moves %d units before contact, want the scripted 100000", got)
+	}
+	index := buildReproMoveIndex(db, cm, dl)
+	if _, _, ok := VerifyReproducibleCombo(db, index, []string{"NmlAtk5A", "NmlAtk5B", "NmlAtk3C"}, 0, 0); !ok {
+		t.Fatal("5A > 5B > 3C should verify from a standing target")
+	}
+	// With 3C's scripted 19000 launch, the low grounded launch reaches the
+	// floor in this gravity model before Sledge's frame 20. An already airborne
+	// target has enough height; the scripted forward movement still applies.
+	if _, _, ok := VerifyReproducibleCombo(db, index, []string{"NmlAtk3C", "RollingAttack"}, 2, 0); !ok {
+		t.Fatal("3C > A Sledgehammer should verify at the airborne starter height")
+	}
+}
+
+func TestRagnaTrainingDropPrefixes(t *testing.T) {
+	if _, err := os.Stat(filepath.Join("..", "..", "work", "vanilla", "rg", "scr_rg.bin")); os.IsNotExist(err) {
+		t.Skip("Ragna vanilla script not present")
+	}
+	db, cm, dl := loadReproTestData(t, "rg")
+	index := buildReproMoveIndex(db, cm, dl)
+	// All three prefixes lost the combo in Training on a standing Ragna.
+	for _, seq := range [][]string{
+		{"NmlAtk5A", "NmlAtk2C"}, {"NmlAtk2A", "NmlAtk2C"},
+		{"NmlAtk3C", "FJump", "NmlAtkAIR5A"},
+	} {
+		if _, _, ok := VerifyReproducibleCombo(db, index, seq, 0, 0); ok {
+			t.Errorf("accepted dropped standing prefix %v", seq)
+		}
+	}
+	if frame := finalHitFrame(db.Moves["NmlAtk6C"], cm.Skills["NmlAtk6C"].Move); frame != 26 {
+		t.Errorf("6C's launching hit opens on frame 26, got %d", frame)
+	}
+	if _, _, ok := VerifyReproducibleCombo(db, index, []string{"NmlAtk5A", "NmlAtk5B"}, 0, 0); !ok {
+		t.Error("lost the faster 5A > 5B conversion")
+	}
+	var end reproEnd
+	if _, _, ok := verifyReproducibleCombo(db, index, []string{"NmlAtk3C", "AntiAirC"}, 0, 0, &end, false, false); !ok ||
+		end.minX > 91466 || end.maxX < 91466 || end.maxX >= 406645 {
+		t.Errorf("3C > 623C should fit the logged close spacing, not the approach distance: %+v", end)
+	}
+	ground := []string{"NmlAtk5A", "NmlAtk2A", "NmlAtk2B", "NmlAtk5B", "NmlAtk5C", "NmlAtk5D"}
+	if _, _, ok := verifyReproducibleCombo(db, index, ground, 0, 0, &end, false, false); !ok || end.minWallRoom <= 0 {
+		t.Errorf("midscreen 5A conversion should reserve room for its pushback: %+v", end)
+	}
+	if _, _, ok := verifyReproducibleCombo(db, index, ground, 0, 0, nil, false, true); ok {
+		t.Error("the same string should not fit against a flush wall")
+	}
+}
+
+func TestRecoveryLinkIntoRepeatedNormal(t *testing.T) {
+	launcher := GameMove{
+		SkillName: "NmlAtk5A", StateName: "NmlAtk5A", Kind: KindGroundNormal,
+		HasValidExec: true, ExecMotion: "N", ExecDir: 5, ExecBtn: 16,
+		HasHitbox: true, ReachMaxX: 300000, ReachMaxY: 500000,
+		StartupFrames: 6, TotalFrames: 20, Hitstun: 15, AirUntechable: 40,
+		GroundedHitReaction: 1, AirPushbackY: 24000, GravityOnHit: 1000,
+		CanSpecialCancel: true, TotalRawDamage: 400, Hits: []HitSpec{{Damage: 400, AttackP1: 80, AttackP2: 80}},
+	}
+	special := GameMove{
+		SkillName: "Special", StateName: "Special", Kind: KindGroundSpecial,
+		HasValidExec: true, ExecMotion: "236", ExecDir: 5, ExecBtn: 16,
+		HasHitbox: true, ReachMaxX: 300000, ReachMaxY: 500000,
+		StartupFrames: 10, TotalFrames: 25, Hitstun: 15, AirUntechable: 40,
+		AirPushbackY: 24000, GravityOnHit: 1000,
+		TotalRawDamage: 700, Hits: []HitSpec{{Damage: 700, AttackP1: 80, AttackP2: 80}},
+	}
+	db := &MoveDB{Code: "test", MoveOrder: []string{launcher.SkillName, special.SkillName},
+		Moves: map[string]*GameMove{launcher.SkillName: &launcher, special.SkillName: &special}}
+	for _, combo := range GenerateReproducibleCombos(db, nil, nil) {
+		if combo.Starter == "NmlAtk5A" && combo.Target == 0 && combo.Heat == 0 && len(combo.Steps) == 3 &&
+			combo.Steps[0].State == "Special" && combo.Steps[1].Motion == "LK" && combo.Steps[2].State == "NmlAtk5A" {
+			return
+		}
+	}
+	t.Fatal("5A (launch) > special > Link > 5A is missing from the meterless standing plan")
+}
+
+func TestRunAfterRecovery(t *testing.T) {
+	launcher := &GameMove{
+		SkillName: "NmlAtk5B", StateName: "NmlAtk5B", Kind: KindGroundNormal,
+		HasValidExec: true, ExecMotion: "N", ExecDir: 5, ExecBtn: 32,
+		HasHitbox: true, ReachMaxX: 300000, ReachMaxY: 500000,
+		StartupFrames: 9, TotalFrames: 16, Hitstun: 20, AirUntechable: 55,
+		GroundedHitReaction: 1, AirPushbackY: 24000, GravityOnHit: 1000,
+		TotalRawDamage: 700, Hits: []HitSpec{{Damage: 700, AttackP1: 80, AttackP2: 80}},
+	}
+	pickup := &GameMove{
+		SkillName: "NmlAtk5A", StateName: "NmlAtk5A", Kind: KindGroundNormal,
+		HasValidExec: true, ExecMotion: "N", ExecDir: 5, ExecBtn: 16,
+		HasHitbox: true, ReachMaxX: 130000, ReachMaxY: 500000,
+		StartupFrames: 6, TotalFrames: 20, Hitstun: 15, AirUntechable: 23,
+		TotalRawDamage: 400, Hits: []HitSpec{{Damage: 400, AttackP1: 80, AttackP2: 80}},
+	}
+	db := &MoveDB{RunStartSpeed: 13000, MoveOrder: []string{launcher.SkillName, pickup.SkillName},
+		Moves: map[string]*GameMove{launcher.SkillName: launcher, pickup.SkillName: pickup}}
+	index := buildReproMoveIndex(db, nil, nil)
+	if _, _, ok := VerifyReproducibleCombo(db, index, []string{"NmlAtk5B", "Link", "NmlAtk5A"}, 0, 0); ok {
+		t.Fatal("pickup should be out of reach without the run")
+	}
+	route := []string{"NmlAtk5B", "Link", "ShortDash", "NmlAtk5A"}
+	if _, _, ok := VerifyReproducibleCombo(db, index, route, 0, 0); !ok {
+		t.Fatal("the run should close the gap before untechable time runs out")
+	}
+	db.RunStartSpeed = 0
+	if _, _, ok := VerifyReproducibleCombo(db, index, route, 0, 0); ok {
+		t.Fatal("character without a grounded run should not get the pickup")
+	}
+}
+
+func TestAirRecoveryLink(t *testing.T) {
+	launcher := &GameMove{
+		SkillName: "NmlAtk5B", StateName: "NmlAtk5B", Kind: KindGroundNormal,
+		HasValidExec: true, ExecMotion: "N", ExecDir: 5, ExecBtn: 32,
+		HasHitbox: true, ReachMaxX: 300000, ReachMaxY: 500000,
+		StartupFrames: 9, TotalFrames: 25, Hitstun: 20, AirUntechable: 60,
+		GroundedHitReaction: 1, AirPushbackY: 24000, GravityOnHit: 1000,
+		CanJumpCancel: true, TotalRawDamage: 700, Hits: []HitSpec{{Damage: 700, AttackP1: 80, AttackP2: 80}},
+	}
+	aerial := &GameMove{
+		SkillName: "NmlAtkAIR5A", StateName: "NmlAtkAIR5A", Kind: KindAirNormal,
+		HasValidExec: true, ExecMotion: "N", ExecDir: 5, ExecBtn: 16,
+		HasHitbox: true, ReachMaxX: 300000, ReachMaxY: 500000,
+		StartupFrames: 5, TotalFrames: 13, AirUntechable: 60,
+		AirPushbackY: 24000, GravityOnHit: 1000,
+		CanJumpCancel: true, TotalRawDamage: 400, Hits: []HitSpec{{Damage: 400, AttackP1: 80, AttackP2: 80}},
+	}
+	db := &MoveDB{JumpYVel: 34000, MoveOrder: []string{launcher.SkillName, aerial.SkillName},
+		Moves: map[string]*GameMove{launcher.SkillName: launcher, aerial.SkillName: aerial}}
+	index := buildReproMoveIndex(db, nil, nil)
+	route := []string{"NmlAtk5B", "FJump", "NmlAtkAIR5A", "Link", "NmlAtkAIR5A"}
+	if _, _, ok := VerifyReproducibleCombo(db, index, route, 0, 0); !ok {
+		t.Fatal("air normal should link before landing")
+	}
+	if _, _, ok := VerifyReproducibleCombo(db, index, []string{"NmlAtk5B", "FJump", "NmlAtkAIR5A", "FJump", "NmlAtkAIR5A"}, 0, 0); ok {
+		t.Fatal("character without an air jump should not get a second jump")
+	}
+	aerial.TotalFrames = 40
+	if _, _, ok := VerifyReproducibleCombo(db, index, route, 0, 0); ok {
+		t.Fatal("unspent air stun does not let an attacker link after landing")
+	}
+}
+
 func TestReproducibleCombosAll36(t *testing.T) {
 	root := filepath.Join("..", "..")
 	vanillaDir := filepath.Join(root, "work", "vanilla")
@@ -115,24 +288,7 @@ func TestReproducibleCombosAll36(t *testing.T) {
 	okiFreeRoutes := 0
 	charsWithRoutes := 0
 	for _, code := range codes {
-		scrPath := filepath.Join(vanillaDir, code, "scr_"+code+".bin")
-		eaPath := filepath.Join(vanillaDir, code, "scr_"+code+"ea.bin")
-		scr, err := bbs.ParseBinaryFile(scrPath)
-		if err != nil {
-			t.Fatalf("%s: parse scr: %v", code, err)
-		}
-		var eaBin *bbtools.BinScript
-		if rawEA, err := os.ReadFile(eaPath); err == nil {
-			eaBin, _ = bbtools.ParseBinary(rawEA)
-		}
-		var hbs map[string]jonbin.Envelope
-		if rawHB, err := os.ReadFile(filepath.Join(root, "data", "hitboxes", code+".json")); err == nil {
-			_ = json.Unmarshal(rawHB, &hbs)
-		}
-		dl, _ := dustloop.LoadCache(filepath.Join(root, "data", "dustloop", code+".json"))
-		prof := LoadProfile(code, filepath.Join(root, "data", "profiles", code+".json"))
-		cm := mapper.BuildCharacterMap(code, scr, dl, hbs, prof.InputOverrides)
-		db := ExtractMoveDB(code, scr.Bin, eaBin, hbs)
+		db, cm, dl := loadReproTestData(t, code)
 
 		combos := GenerateReproducibleCombos(db, cm, dl)
 		if len(combos) > 0 {

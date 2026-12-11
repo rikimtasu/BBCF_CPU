@@ -156,6 +156,25 @@ func isTrueGroundedCmdThrow(name string, m *GameMove, mv *dustloop.Move) bool {
 	return m.Kind == KindThrow
 }
 
+// Only wait for a late hit when the published active windows, simulated hit
+// count and the script's hit refresh agree. Single-hit moves that can hit on
+// either side of a gap and conditional/projectile timelines are not enough.
+func finalHitFrame(m *GameMove, mv *dustloop.Move) int {
+	if mv == nil || !m.Kind.IsNormal() || m.LastRefreshFrame == 0 || len(m.Hits) < 2 {
+		return 0
+	}
+	span := fixedActiveSpan(mv.Active)
+	parts := frameNumbers.FindAllString(mv.Active, -1)
+	if span == 0 || len(parts) != 2*len(m.Hits)-1 {
+		return 0
+	}
+	frame := positiveFrames(mv.Startup) + span - positiveFrames(parts[len(parts)-1])
+	if frame != m.LastRefreshFrame {
+		return 0
+	}
+	return frame
+}
+
 // WriteFighterPlan builds a self-contained per-character table containing verified move
 // frame/hitbox/cancel rows (M) and strictly verified reproducible original combos (C).
 func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.CharacterData) (int, error) {
@@ -304,6 +323,12 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 		}
 		written[m.StateName] = true
 		fmt.Fprintf(&out, "M\t%s\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d", m.StateName, startup, lastActive, lastFrame, onBlock, dir, btn, reach*4/5, damage, reachY*4/5)
+		if m.HasHitbox && m.ReachMinX > 0 {
+			fmt.Fprintf(&out, "\tnear:%d", m.ReachMinX)
+		}
+		if frame := finalHitFrame(m, mv); frame > 0 {
+			fmt.Fprintf(&out, "\tfinalhit:%d", frame)
+		}
 		if isAir {
 			out.WriteString("\tair")
 		}
@@ -405,6 +430,10 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 			fmt.Fprintf(&out, "\t%s", formatReproStep(step))
 		}
 		fmt.Fprintf(&out, "\tcarry:%d", c.Carry)
+		fmt.Fprintf(&out, "\tcontact:%d:%d:%d", c.ContactMinX, c.ContactX, c.ContactMaxX)
+		if c.MinWallRoom > 0 {
+			fmt.Fprintf(&out, "\troom:%d", c.MinWallRoom)
+		}
 		if c.Counter {
 			out.WriteString("\tch")
 		}

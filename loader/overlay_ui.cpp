@@ -338,13 +338,10 @@ void DrawConfigWindow(DWORD now) {
             ImGui::SameLine();
             if (ImGui::Button("Restart")) rep.requestRestart++;
             ImGui::TextWrapped(
-                "Training only: enabling replay takes over the P2 dummy slot "
-                "(the dummy does not need to be set to CPU). You hold still "
-                "as P1 (stand = target 0, hold Down = target 1, jump = "
-                "target 2). Set Heat and Overdrive gauges to MAX in training "
-                "options for full route coverage. The replay walks P2 to "
-                "nominal range, hits the starter, then plays the exact "
-                "queued route.");
+                "P2 positions for the route before pressing its starter. With CPU vs CPU on, "
+                "P2 waits for P1 to miss an attack and picks a route that fits the remaining recovery. "
+                "For a stationary target, turn CPU vs CPU off and stand, crouch, or jump as P1. "
+                "Heat and Burst must cover the chosen route.");
         }
 
         if (ImGui::CollapsingHeader("Safety, Hotkey & INI")) {

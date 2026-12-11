@@ -144,6 +144,8 @@ type GameMove struct {
 	GroundPushback                int
 	AirPushbackX                  int
 	AirPushbackY                  int
+	HasAirPushbackY               bool
+	LastRefreshFrame              int // unconditional RefreshHit on an active body sprite
 	GravityOnHit                  int
 	ForwardMoveX                  int
 	GroundedHitReaction           int
@@ -178,6 +180,8 @@ type MoveDB struct {
 	ComboRate      int
 	JumpYVel       int
 	SuperJumpYVel  int
+	RunStartSpeed  int // positive only for characters with a grounded run
+	AirJumpCount   int
 	AirDashCount   int
 	Moves          map[string]*GameMove
 	MoveOrder      []string
@@ -298,6 +302,7 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 		ComboRate:      60,
 		JumpYVel:       34000,
 		SuperJumpYVel:  41000,
+		AirJumpCount:   1,
 		AirDashCount:   1,
 		Moves:          make(map[string]*GameMove),
 		StylishCancels: make(map[string][]string),
@@ -318,6 +323,8 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 	// 1. Parse MatchInit skills, ComboRate, AirDashCount, and StylishModeCancels
 	inMatchInit := false
 	conditionalDepth := 0
+	groundDashEnabled := true
+	runMaxSpeed, runAccel := 0, 0
 	var cur *GameMove
 	for _, ins := range scrBin.Instructions {
 		switch ins.Opcode {
@@ -346,6 +353,26 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 			case bbtools.OpEndIf, bbtools.OpEndIfNot, bbtools.OpEndElse:
 				if conditionalDepth > 0 {
 					conditionalDepth--
+				}
+			case 12002: // FDashInitialVelocity
+				if v, ok := ins.PayloadI32(0); ok && conditionalDepth == 0 {
+					db.RunStartSpeed = max(0, v)
+				}
+			case 12003: // FDashAccel
+				if v, ok := ins.PayloadI32(0); ok && conditionalDepth == 0 {
+					runAccel = v
+				}
+			case 12004: // FDashMaxVelocity
+				if v, ok := ins.PayloadI32(0); ok && conditionalDepth == 0 {
+					runMaxSpeed = v
+				}
+			case 12014: // EnableGroundDash
+				if v, ok := ins.PayloadI32(0); ok && conditionalDepth == 0 {
+					groundDashEnabled = v != 0
+				}
+			case 12012: // DoubleJumpCount (jumps available after leaving the ground)
+				if v, ok := ins.PayloadI32(0); ok && conditionalDepth == 0 {
+					db.AirJumpCount = max(0, v)
 				}
 			case 12013: // AirDashCount
 				if v, ok := ins.PayloadI32(0); ok && conditionalDepth == 0 {
@@ -515,6 +542,22 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 		}
 	}
 
+	if !groundDashEnabled || runAccel < 0 || mainStates["CmnActFDash"] == nil {
+		db.RunStartSpeed = 0
+	} else {
+		if runMaxSpeed > 0 {
+			db.RunStartSpeed = min(db.RunStartSpeed, runMaxSpeed)
+		}
+		// Only use the generic run physics for animation-only runs. A
+		// custom dash can hop or reset velocity inside its action script.
+		for _, ins := range mainStates["CmnActFDash"].Insns {
+			if ins.Opcode >= 1000 && ins.Opcode < 1100 {
+				db.RunStartSpeed = 0
+				break
+			}
+		}
+	}
+
 	// 2. Analyze every registered skill's @State (+ spawned objects + enterState follow-ups)
 	for _, name := range db.MoveOrder {
 		m := db.Moves[name]
@@ -623,6 +666,8 @@ type parsedStateMetrics struct {
 	GroundPushback        int
 	AirPushbackX          int
 	AirPushbackY          int
+	HasAirPushbackY       bool
+	LastRefreshFrame      int
 	GravityOnHit          int
 	ForwardMoveX          int
 	GroundHitReaction     int
@@ -858,45 +903,9 @@ func analyzeMoveState(
 	m.ReachMaxY = pm.ReachMaxY
 	m.ReachMinY = pm.ReachMinY
 	m.HasHitbox = pm.HasHitbox
+	m.LastRefreshFrame = pm.LastRefreshFrame
 
-	// Default Hitstun / AirUntechable / Pushback from BBCF AttackLevel table if not explicitly overridden
-	m.Hitstun = pm.Hitstun
-	if m.Hitstun <= 0 {
-		lvlStun := []int{12, 14, 16, 19, 22, 25}
-		lvl := m.AttackLevel
-		if lvl < 0 {
-			lvl = 1
-		}
-		if lvl >= len(lvlStun) {
-			lvl = len(lvlStun) - 1
-		}
-		m.Hitstun = lvlStun[lvl]
-	}
-	m.AirUntechable = pm.AirUntechable
-	if m.AirUntechable <= 0 {
-		m.AirUntechable = 16 + m.AttackLevel*4
-	}
-	// Counter-hit stun: BBCF's per-AttackLevel counter-hit bonus stacked on
-	// the normal stun, unless the move script overrides the CH total.
-	{
-		lvl := m.AttackLevel
-		if lvl < 0 {
-			lvl = 1
-		}
-		chGround := []int{4, 4, 4, 5, 5, 6}
-		chAir := []int{11, 12, 12, 14, 15, 16}
-		if lvl >= len(chGround) {
-			lvl = len(chGround) - 1
-		}
-		m.CounterHitstun = pm.CHHitstun
-		if m.CounterHitstun <= 0 {
-			m.CounterHitstun = m.Hitstun + chGround[lvl]
-		}
-		m.CounterAirUntechable = pm.CHAirUntechable
-		if m.CounterAirUntechable <= 0 {
-			m.CounterAirUntechable = m.AirUntechable + chAir[lvl]
-		}
-	}
+	applyStunFrames(m, &pm)
 	// Counter-hit reaction overrides (absent unless the script sets CH ops).
 	m.CounterStagger = pm.CHStagger
 	m.CounterCrumple = pm.CHCrumple
@@ -917,6 +926,7 @@ func analyzeMoveState(
 	m.GroundPushback = pm.GroundPushback
 	m.AirPushbackX = pm.AirPushbackX
 	m.AirPushbackY = pm.AirPushbackY
+	m.HasAirPushbackY = pm.HasAirPushbackY
 	m.GravityOnHit = pm.GravityOnHit
 	m.ForwardMoveX = pm.ForwardMoveX
 	m.GroundedHitReaction = pm.GroundHitReaction
@@ -977,41 +987,8 @@ func analyzeMoveState(
 			m.TotalFrames = pm2.TotalFrames + 2
 			m.ReachMaxX, m.ReachMinX, m.ReachMaxY, m.ReachMinY = pm2.ReachMaxX, pm2.ReachMinX, pm2.ReachMaxY, pm2.ReachMinY
 			m.HasHitbox = pm2.HasHitbox
-			m.Hitstun = pm2.Hitstun
-			if m.Hitstun <= 0 {
-				lvlStun := []int{12, 14, 16, 19, 22, 25}
-				l := m.AttackLevel
-				if l < 0 {
-					l = 1
-				}
-				if l >= len(lvlStun) {
-					l = len(lvlStun) - 1
-				}
-				m.Hitstun = lvlStun[l]
-			}
-			m.AirUntechable = pm2.AirUntechable
-			if m.AirUntechable <= 0 {
-				m.AirUntechable = 16 + m.AttackLevel*4
-			}
-			{
-				l := m.AttackLevel
-				if l < 0 {
-					l = 1
-				}
-				chGround := []int{4, 4, 4, 5, 5, 6}
-				chAir := []int{11, 12, 12, 14, 15, 16}
-				if l >= len(chGround) {
-					l = len(chGround) - 1
-				}
-				m.CounterHitstun = pm2.CHHitstun
-				if m.CounterHitstun <= 0 {
-					m.CounterHitstun = m.Hitstun + chGround[l]
-				}
-				m.CounterAirUntechable = pm2.CHAirUntechable
-				if m.CounterAirUntechable <= 0 {
-					m.CounterAirUntechable = m.AirUntechable + chAir[l]
-				}
-			}
+			m.LastRefreshFrame = 0 // Minerva hits on its own action clock
+			applyStunFrames(m, &pm2)
 			m.CounterStagger = pm2.CHStagger
 			m.CounterCrumple = pm2.CHCrumple
 			if pm2.CHGroundedHitReaction >= 0 {
@@ -1028,6 +1005,7 @@ func analyzeMoveState(
 			m.GroundPushback = pm2.GroundPushback
 			m.AirPushbackX = pm2.AirPushbackX
 			m.AirPushbackY = pm2.AirPushbackY
+			m.HasAirPushbackY = pm2.HasAirPushbackY
 			m.GravityOnHit = pm2.GravityOnHit
 			m.ForwardMoveX = pm2.ForwardMoveX
 			m.GroundedHitReaction = pm2.GroundHitReaction
@@ -1077,6 +1055,34 @@ func analyzeMoveState(
 		if m.FreezeTime >= 22 || m.Wallbounce || m.Groundbounce || m.Stagger >= 22 || m.Crumple >= 20 || m.Restand {
 			m.AllowsJugglePickup = true
 		}
+	}
+}
+
+// Defaults from BBCF/Frame_Data#Attack_Level; per-move BBScript values take precedence.
+func attackLevelIndex(level int) int {
+	if level < 0 {
+		return 1
+	}
+	return min(level, 5)
+}
+
+func applyStunFrames(m *GameMove, pm *parsedStateMetrics) {
+	lvl := attackLevelIndex(m.AttackLevel)
+	m.Hitstun = pm.Hitstun
+	if m.Hitstun <= 0 {
+		m.Hitstun = [...]int{10, 12, 14, 17, 19, 21}[lvl]
+	}
+	m.AirUntechable = pm.AirUntechable
+	if m.AirUntechable <= 0 {
+		m.AirUntechable = [...]int{12, 12, 14, 17, 19, 21}[lvl]
+	}
+	m.CounterHitstun = pm.CHHitstun
+	if m.CounterHitstun <= 0 {
+		m.CounterHitstun = m.Hitstun + [...]int{4, 4, 4, 5, 5, 6}[lvl]
+	}
+	m.CounterAirUntechable = pm.CHAirUntechable
+	if m.CounterAirUntechable <= 0 {
+		m.CounterAirUntechable = m.AirUntechable + [...]int{11, 12, 12, 14, 15, 16}[lvl]
 	}
 }
 
@@ -1156,6 +1162,7 @@ func parseStateRecursive(
 	createdObjects := make([]string, 0, 4)
 	enteredStates := make([]string, 0, 4)
 	firstSpriteSeen := false
+	activeSpriteStart := 0
 	seenConditionalBranch := false
 
 	recordHit := func() {
@@ -1406,6 +1413,9 @@ func parseStateRecursive(
 			attackOff = false
 			hitConsumed = false
 			seenRefresh = true
+			if depth == 0 && len(branchStack) == 0 && !inRecovery && activeSpriteStart > 0 {
+				pm.LastRefreshFrame = activeSpriteStart
+			}
 		case bbtools.OpHeatChange:
 			if v, ok := ins.PayloadI32(0); ok && v < 0 {
 				cost := (-v) / 100
@@ -1438,9 +1448,11 @@ func parseStateRecursive(
 				pm.AirPushbackX = v
 			}
 		case bbtools.OpAirPushbackY:
-			if v, ok := ins.PayloadI32(0); ok && v > pm.AirPushbackY {
-				pm.AirPushbackY = v
+			if v, ok := ins.PayloadI32(0); ok {
+				pm.AirPushbackY, pm.HasAirPushbackY = v, true
 			}
+		case bbtools.OpResetAirPushbackY:
+			pm.AirPushbackY, pm.HasAirPushbackY = 0, false
 		case bbtools.OpGravityOnHit:
 			if v, ok := ins.PayloadI32(0); ok && v > 0 {
 				pm.GravityOnHit = v
@@ -1448,6 +1460,11 @@ func parseStateRecursive(
 		case bbtools.OpPushback:
 			if v, ok := ins.PayloadI32(0); ok && v > pm.GroundPushback {
 				pm.GroundPushback = v
+			}
+		case bbtools.OpAddPosXRelative:
+			// Count unconditional position offsets before the first hitbox.
+			if v, ok := ins.PayloadI32(0); ok && len(branchStack) == 0 && !seenActive && !inRecovery {
+				pm.ForwardMoveX += v
 			}
 		case bbtools.OpSetSpeedXRelative:
 			if v, ok := ins.PayloadI32(0); ok && v > 0 && !seenActive && !inRecovery {
@@ -1644,6 +1661,7 @@ func parseStateRecursive(
 				enteredStates = appendUniqueStr(enteredStates, target)
 			}
 		case bbtools.OpSprite:
+			activeSpriteStart = 0
 			spName, _ := ins.PayloadStr32(0)
 			dur, _ := ins.PayloadI32(8) // 32 bytes string + int32 duration
 			if dur < 0 {
@@ -1661,6 +1679,9 @@ func parseStateRecursive(
 				if !noAttackAction && !noAttackThisSprite && hbs != nil {
 					if env, ok := hbs[spName]; ok {
 						hasHB = true
+						if len(branchStack) == 0 {
+							activeSpriteStart = pm.TotalFrames - dur + 1
+						}
 						pm.HasHitbox = true
 						fwdFar := int(math.Round(-env.MinX*1000.0/10000.0)) * 10000
 						fwdNear := int(math.Round(-env.MaxX*1000.0/10000.0)) * 10000
@@ -1798,8 +1819,8 @@ func parseStateRecursive(
 				pm.CHGroundbounce = sub.CHGroundbounce
 				pm.CHGroundbounceSet = true
 			}
-			if sub.AirPushbackY > pm.AirPushbackY {
-				pm.AirPushbackY = sub.AirPushbackY
+			if sub.HasAirPushbackY {
+				pm.AirPushbackY, pm.HasAirPushbackY = sub.AirPushbackY, true
 			}
 			if sub.Wallbounce {
 				pm.Wallbounce = true
@@ -1884,8 +1905,8 @@ func parseStateRecursive(
 					pm.CHGroundbounce = sub.CHGroundbounce
 					pm.CHGroundbounceSet = true
 				}
-				if sub.AirPushbackY > pm.AirPushbackY {
-					pm.AirPushbackY = sub.AirPushbackY
+				if sub.HasAirPushbackY {
+					pm.AirPushbackY, pm.HasAirPushbackY = sub.AirPushbackY, true
 				}
 			}
 			for _, c := range sub.HitOrBlockCancels {
