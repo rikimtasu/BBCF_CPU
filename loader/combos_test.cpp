@@ -2961,7 +2961,10 @@ bool TestComboReplay() {
     const GeneratedCombo* expected = nullptr;
     int expectedIdx = -1;
     for (size_t i = 0; i < plan->combos.size(); ++i) {
-        if (plan->combos[i].target == 0) { expected = &plan->combos[i]; expectedIdx = static_cast<int>(i); break; }
+        if (plan->combos[i].target == 0 && !plan->combos[i].counter) {
+            const auto* sm = plan->Move(plan->combos[i].starter.c_str());
+            if (sm && sm->motion == "N") { expected = &plan->combos[i]; expectedIdx = static_cast<int>(i); break; }
+        }
     }
     if (!expected || expected->counter) return false;
     const FighterMove* starterMove = plan->Move(expected->starter.c_str());
@@ -2982,11 +2985,16 @@ bool TestComboReplay() {
     match.cpu.Set(kOffHitstun, 0);
     match.cpu.Set(kOffBlockstun, 0);
     match.cpu.SetAction("CmnActStand", 1, 1);
-    match.opponent.Set(kOffPosX, expected->nominalContact ? expected->nominalContact : 50000);
+    int oppX = expected->nominalContact ? expected->nominalContact : 50000;
+    const int spacing = (std::min)(120000, starterMove->reach * 3 / 4);
+    if (spacing >= expected->minContact && (expected->maxContact == 0 || spacing <= expected->maxContact)) oppX = spacing;
+    match.opponent.Set(kOffPosX, oppX);
     match.opponent.Set(kOffHitstun, 0);
     match.opponent.Set(kOffHitCount, 0);
     match.opponent.Set(kOffBlockstun, 0);
     match.opponent.SetAction("CmnActStand", 10, 1);
+    match.Frame(); // absorb the plan-change reset before queueing our route
+    g_cpuState[1].replayNextIdx = expectedIdx;
     const auto frame = [&]() {
         return EnhanceCpuInput(1, kGameModeTraining, kRoleModded, false,
                                match.cpu.data, match.opponent.data, 5);

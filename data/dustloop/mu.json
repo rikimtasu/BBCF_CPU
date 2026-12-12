@@ -1324,30 +1324,40 @@
       "for"
     ],
     [
-      "If",
-      "(land)",
-      "etc"
+      "214D -",
+      "5[D] 6C 5[D]"
     ],
     [
-      "214D",
-      "Corner"
+      "2C CH -",
+      "Anything"
     ],
     [
-      "Also",
-      "midscreen",
-      "corner"
+      "214D -",
+      "5[D] 6C 5[D]"
     ],
     [
-      "The",
-      "Corner"
+      "214D -",
+      "6[D] 6C SOD 6[D] SODw"
     ],
     [
-      "If",
-      "ender"
+      "j.2C -",
+      "j.xD 2B- Catches forward roll"
     ],
     [
-      "Max",
-      "Corner"
+      "j.2C -",
+      "j.5D j.2D 2B 6A 2B 3C- Combos on hit, with steins picking up pressure and hitconfirm after 3C. Continues into air approaches, more steins, and resetting your ground strings."
+    ],
+    [
+      "j.2C -",
+      "j.xD j.xD j.2C- A tricky spaced safejump with auto-hitconfirm. Landing into immediate 6b2 will combo from j.2c for double overhead mixup. The final 2 steins set before j.2C come later to extend pressure should they block"
+    ],
+    [
+      "SOD(Hit) -",
+      "See notes"
+    ],
+    [
+      "2B 3C ODC 66 5B 6B2 6D SOD 6[6] 6C SOD2 -",
+      "Corner Middle C"
     ]
   ],
   "blockstrings": [
@@ -1360,5 +1370,700 @@
       "Ender",
       "delay"
     ]
+  ],
+  "combo_table": [
+    {
+      "section": "Beginner Combos / Notable Midscreen Starters",
+      "title": "(2B) 5C 6C Tachiw",
+      "notation": "(2B) 5C 6C Tachiw",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos / Midscreen Routes",
+      "title": "6B2 2D 2C 2D jc9 j.C jB jc9 j.B j.C j.2C",
+      "notation": "2B 5C 6B2 2D 2C 2D jc9 j.C j.B jc9 j.B j.C j.2C 66B1 2D 2C 2D 2C sjc9 j.C j.2C j.2D j.2C 66A 6B1 6D 6C Tachiw",
+      "starter": "2B",
+      "damage": 3194,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos / Midscreen Routes",
+      "title": "6B2 2D 2C 2D jc9 j.C jB jc9 j.B j.C j.2C",
+      "notation": "2A 2B 6A 6B2 2D 2C 2D jc9 j.C j.B jc9 j.B j.C j.2C 66A 6B1 6D 6C Tachiw",
+      "starter": "2A",
+      "damage": 2453,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos / Corner Routes",
+      "title": "2B 5C 6C 5D 2C 5D jc9 j.C jc8 j.C j.2C j.4D j.2C 6C 214D",
+      "notation": "2A 2B 5C 3C SOD 2B 5C 6C 5D 2C 5D jc9 j.C jc8 j.C j.2C j.4D j.2C 6C 214D 6[D] 6C SOD 6[D] SODw",
+      "starter": "2A",
+      "damage": 3096,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos / Corner Routes",
+      "title": "6C 5D 6B1 5D 2C j.C j.2C 5C SOD 5D 3C SOD 2D SODw",
+      "notation": "2B 5C 6C Tachi dash under 5C 6C SOD2 6C 5D 6B1 5D 2C j.C j.2C 5C SOD 5D 3C SOD 2D SODw",
+      "starter": "2B",
+      "damage": 3316,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos / Corner Routes",
+      "title": "6B1 5D 2C 4D SOD 3C 5D 5C 6C 214D",
+      "notation": "6B1 5D 2C 4D SOD 3C 5D 5C 6C 214D",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos / Basic Corner Enders",
+      "title": "214D -\u003e 5[D] 6C 5[D]",
+      "notation": "214D -\u003e 5[D] 6C 5[D]",
+      "starter": "214D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos / Basic Corner Enders",
+      "title": "SOD 5D 3C SOD 2D SODw",
+      "notation": "2A 2A 2B 5C 6C SOD 66 2B 5C 6C SOD2 66 5C 6B2 dl SOD 5D 3C SOD 2D SODw",
+      "starter": "2A",
+      "damage": 2243,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos / Basic Corner Enders",
+      "title": "SOD 5D 3C SOD 2D SODw",
+      "notation": "2B 5C 3C SOD 66 2B 5C 6C 5D 2C 5D jc9 j.C jc8 j.C j.2C j.4D j.2C 6C 214D SOD2 5D 3C SOD 2D SODw",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos / Setplay Specific Starters / Corner Ender C",
+      "title": "SOD(Hit) 66 5C 6C SOD2",
+      "notation": "SOD(Hit) 66 5C 6C SOD2",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos / Setplay Specific Starters / Corner Ender C",
+      "title": "66 2B 5C 3C 6D 6C SOD2 dl",
+      "notation": "66 2B 5C 3C 6D 6C SOD2 dl",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos / Setplay Specific Starters / Corner Ender C",
+      "title": "66 6B 6C SOD2",
+      "notation": "66 6B 6C SOD2",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Notable Midscreen Starters",
+      "title": "(2B) 5C 6C Tachiw",
+      "notation": "(2B) 5C 6C Tachiw",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Notable Midscreen Starters",
+      "title": "SOD CH 66 5C 6B2 -\u003e",
+      "notation": "SOD CH 66 5C 6B2 -\u003e",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Notable Midscreen Starters",
+      "title": "6C CH -\u003e Anything",
+      "notation": "6C Tachiw 66 5C 6C Tachiw 5C 6C SOD2 -\u003e",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Notable Midscreen Starters",
+      "title": "6C CH -\u003e Anything",
+      "notation": "6C 5D IAD j.C 6A -\u003e",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Notable Midscreen Starters",
+      "title": "6C CH -\u003e Anything",
+      "notation": "6C 6D 2D IAD j.B j.C 6B 5C 6C -\u003e",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Notable Midscreen Starters",
+      "title": "2C CH -\u003e Anything",
+      "notation": "2C CH -\u003e Anything",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Notable Midscreen Starters",
+      "title": "j.2C CH 66 2B -\u003e",
+      "notation": "j.2C CH 66 2B -\u003e",
+      "starter": "j.2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Notable Midscreen Starters",
+      "title": "2B 6A 2B 6B crouch confirm",
+      "notation": "2B 6A 2B 6B crouch confirm",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Midscreen Routes",
+      "title": "6B2 2D 2C 2D jc9 j.C jB jc9 j.B j.C j.2C",
+      "notation": "2B 5C 6B2 2D 2C 2D jc9 j.C j.B jc9 j.B j.C j.2C 66B1 2D 2C 2D 2C sjc9 j.C j.2C j.2D j.2C 66A 6B1 6D 6C Tachiw",
+      "starter": "2B",
+      "damage": 3194,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Midscreen Routes",
+      "title": "6B2 2D 2C 2D jc9 j.C jB jc9 j.B j.C j.2C",
+      "notation": "2A 2B 6A 6B2 2D 2C 2D jc9 j.C j.B jc9 j.B j.C j.2C 66A 6B1 6D 6C Tachiw",
+      "starter": "2A",
+      "damage": 2453,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Midscreen Routes",
+      "title": "6B2 2D 2C 4D sjc9 j.C dl j.B j.2C",
+      "notation": "2A 2B 6A 6B2 2D 2C 4D sjc9 j.C dl j.B j.2C 66B1 2D 2C 2D 2C sjc9 j.C j.2C j.2D j.2C 66A 6B1 6D 6C Tachiw",
+      "starter": "2A",
+      "damage": 2874,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Midscreen Routes",
+      "title": "6B2 2D 2C 4D sjc9 j.C dl j.B j.2C",
+      "notation": "This is the absolute limit, and even changing 2A 2B 6A 6B to 2A 2B 5C 6B will make this drop.",
+      "starter": "2A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Midscreen Routes",
+      "title": "6B1 2D 2C 2D 2C sjc9 j.C j.2C j.2D j.2C",
+      "notation": "6B1 2D 2C 2D 2C sjc9 j.C j.2C j.2D j.2C",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Midscreen Routes",
+      "title": "(6B1/6B2) 2D 5C 2C sj8 dl airdash j.C j.2C",
+      "notation": "(6B1/6B2) 2D 5C 2C sj8 dl airdash j.C j.2C",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Midscreen Routes",
+      "title": "6B2 2D 2C 4D 6C Tachiw",
+      "notation": "6B2 2D 2C 4D 6C Tachiw",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Midscreen Routes",
+      "title": "6B2 2D 2C Tachi -\u003e See notes",
+      "notation": "6B1 2D 2C Tachi 6C",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Midscreen Routes",
+      "title": "6B2 2D 2C Tachi -\u003e See notes",
+      "notation": "6B2 2D 5C 2C tachi 6C",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Midscreen Routes",
+      "title": "6B2 2D 2C Tachi -\u003e See notes",
+      "notation": "6B2 2D 2C 6D 6C Tachi 6C,",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Midscreen Routes",
+      "title": "6B2 2D 2C Tachi -\u003e See notes",
+      "notation": "6B1 on air hit.",
+      "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Midscreen Routes",
+      "title": "6B2 2D 2C Tachi -\u003e See notes",
+      "notation": "The start of the route is the same, but you replace the 6C tachiw with Midscreen Middle C.",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Midscreen Enders",
+      "title": "6C",
+      "notation": "6C",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Corner Routes",
+      "title": "2C 5D 2C 5D sjc j.C jc8 j.C j.2C j.2/4D j.2C 6C 214D",
+      "notation": "5B+C SOD2 microwalk back 2C 5D 2C 5D sjc8 j.C jc8 j.C j.2C j.2/4D j.2C 6C 214D 6[D] 6C SOD 6[D] SODw",
+      "starter": "5B",
+      "damage": 3773,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Corner Routes",
+      "title": "2B 5C 6C 5D 2C 5D jc9 j.C jc8 j.C j.2C j.4D j.2C 6C 214D",
+      "notation": "2A 2B 5C 3C SOD 2B 5C 6C 5D 2C 5D jc9 j.C jc8 j.C j.2C j.4D j.2C 6C 214D 6[D] 6C SOD 6[D] SODw",
+      "starter": "2A",
+      "damage": 3096,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Corner Routes",
+      "title": "6C 5D 6B1 5D 2C j.C j.2C 5C SOD 5D 3C SOD 2D SODw",
+      "notation": "2B 5C 6C Tachi dash under 5C 6C SOD2 6C 5D 6B1 5D 2C j.C j.2C 5C SOD 5D 3C SOD 2D SODw",
+      "starter": "2B",
+      "damage": 3316,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Corner Routes",
+      "title": "6C 5D 2C jc9 j.C j.623C",
+      "notation": "2B 2C 6C 5D 2C jc9 j.C j.623C dl 2C 5D dl 2C 5D sjc j.C jc8 j.C j.2C j.2/4D j.2C 6C 214D 6[D] 6C SOD 6[D] SODw",
+      "starter": "2B",
+      "damage": 4218,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Corner Routes",
+      "title": "6C 5D 2C jc9 j.C j.623C",
+      "notation": "5C 6C 5D 2C jc9 j.C j.623C dl 2C 5D dl 2C 5D sjc j.C jc8 j.C j.2C j.2/4D j.2C 6C 214D 6[D] 6C SOD 6[D] SODw",
+      "starter": "5C",
+      "damage": 4979,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Corner Routes",
+      "title": "6B1 5D 2C 4D SOD 3C 5D 5C 6C 214D",
+      "notation": "6B1 5D 2C 4D SOD 3C 5D 5C 6C 214D",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Corner Enders",
+      "title": "214D -\u003e 5[D] 6C 5[D]",
+      "notation": "214D -\u003e 5[D] 6C 5[D]",
+      "starter": "214D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Corner Enders",
+      "title": "214D -\u003e 6[D] 6C SOD 6[D] SODw",
+      "notation": "214D -\u003e 6[D] 6C SOD 6[D] SODw",
+      "starter": "214D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Corner Enders",
+      "title": "SOD 5D 3C SOD 2D SODw",
+      "notation": "2A 2A 2B 5C 6C SOD 66 2B 5C 6C SOD2 66 5C 6B2 dl SOD 5D 3C SOD 2D SODw",
+      "starter": "2A",
+      "damage": 2243,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Corner Enders",
+      "title": "SOD 5D 3C SOD 2D SODw",
+      "notation": "2B 5C 3C SOD 66 2B 5C 6C 5D 2C 5D jc9 j.C jc8 j.C j.2C j.4D j.2C 6C 214D SOD2 5D 3C SOD 2D SODw",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Corner Enders",
+      "title": "214D -\u003e 6[D] 6C 5D 2C j.2C j.xD",
+      "notation": "j.2C -\u003e j.xD 2B- Catches forward roll",
+      "starter": "j.2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Corner Enders",
+      "title": "214D -\u003e 6[D] 6C 5D 2C j.2C j.xD",
+      "notation": "j.2C -\u003e j.5D j.2D 2B 6A 2B 3C- Combos on hit, with steins picking up pressure and hitconfirm after 3C. Continues into air approaches, more steins, and resetting your ground strings.",
+      "starter": "j.2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Corner Enders",
+      "title": "214D -\u003e 6[D] 6C 5D 2C j.2C j.xD",
+      "notation": "j.2C -\u003e j.xD j.xD j.2C- A tricky spaced safejump with auto-hitconfirm. Landing into immediate 6b2 will combo from j.2c for double overhead mixup. The final 2 steins set before j.2C come later to extend pressure should they block",
+      "starter": "j.2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Corner Enders",
+      "title": "Meter Dumping/Supers",
+      "notation": "Meter Dumping/Supers",
+      "starter": "Meter Dumping/Supers",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Setplay Specific Starters / Corner Ender B",
+      "title": "SOD(Hit) -\u003e See notes",
+      "notation": "SOD(Hit) -\u003e See notes",
+      "starter": "SOD(Hit) -",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Setplay Specific Starters / Corner Ender B",
+      "title": "66 2B 3C SOD 66",
+      "notation": "66 2B 3C SOD 66",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Setplay Specific Starters / Corner Ender B",
+      "title": "66 6B2 6C SOD2",
+      "notation": "66 6B2 6C SOD2",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Setplay Specific Starters / Corner Ender C",
+      "title": "SOD(Hit) 66 5C 6C SOD2",
+      "notation": "SOD(Hit) 66 5C 6C SOD2",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Setplay Specific Starters / Corner Ender C",
+      "title": "66 2B 5C 3C 6D 6C SOD2 dl",
+      "notation": "66 2B 5C 3C 6D 6C SOD2 dl",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "General Combos / Setplay Specific Starters / Corner Ender C",
+      "title": "66 6B 6C SOD2",
+      "notation": "66 6B 6C SOD2",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Advanced Combos / Midscreen Overdrive Routes",
+      "title": "6B 6D SOD",
+      "notation": "2B 3C ODC 66 5B 6B2 6D SOD 6[6] 6C SOD2 -\u003e Corner Middle C",
+      "starter": "2B",
+      "damage": 3197,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Advanced Combos / Midscreen Overdrive Routes",
+      "title": "6A/5C 6B2 4D 2C 6D jc9 j.C j.2D j.C jc9 j.2C",
+      "notation": "Only works with a 2 second OD if you punish directly with your button into 6B, otherwise you don't have enough time to place the j.2D and have the faster firing speed, but if you have 89% health",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Advanced Combos / Midscreen Overdrive Routes",
+      "title": "6A/5C 6B2 4D 2C 6D jc9 j.C j.2D j.C jc9 j.2C",
+      "notation": "lower it'll work even with a second button before 6B.",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Advanced Combos / Midscreen Overdrive Routes",
+      "title": "6A/5C 6B2 4D 2C 6D jc9 j.C j.2D j.C jc9 j.2C",
+      "notation": "Will work with 5A 5C 6B starter, but you need to microdash the 5A to get close enough to combo after it.",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Advanced Combos / Midscreen Overdrive Routes",
+      "title": "6A/5C 6B2 4D 2C 6D jc9 j.C j.2D j.C jc9 j.2C",
+      "notation": "If you launch the opponent with 3C ODC, you should do 6B1 instead so the opponent is not too high to combo after.",
+      "starter": "3C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Advanced Combos / Midscreen Overdrive Routes",
+      "title": "6A/5C 6B2 4D 2C 6D jc9 j.C j.2D j.C jc9 j.2C",
+      "notation": "5C 6B2 4D 2C 6D jc9 j.C j.2D j.C jc9 j.2C 66A 6B 632146C",
+      "starter": "5C",
+      "damage": 4997,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Advanced Combos / Midscreen Overdrive Routes",
+      "title": "6B2 dl 5D dl 2C jc9 j.2C j.2D dl j.C jc9 dl j.2C",
+      "notation": "The first and second delay in the combo are optional based on character. There are different character specific delays per character, but delays that work on Rachel will work on most of the cast. Problematic characters are Arakune and Hakumen - they require a longer delay before the falling j.C, which will drop on smaller characters.",
+      "starter": "j.C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Advanced Combos / Midscreen Overdrive Routes",
+      "title": "6B2 dl 5D dl 2C jc9 j.2C j.2D dl j.C jc9 dl j.2C",
+      "notation": "5A 5C 6B2 (dl) 5D 2C jc9 j.2C j.2D dl j.C jc9 dl j.2C 66 6B1 632146D 632146C",
+      "starter": "5A",
+      "damage": 4596,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Advanced Combos / Midscreen Overdrive Routes",
+      "title": "6B2 dl 5D dl 2C jc9 j.2C j.2D dl j.C jc9 dl j.2C",
+      "notation": "5348 without the 5A starter.",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Advanced Combos / Corner Overdrive Routes",
+      "title": "5D 2C 5D jc j.C j.2C",
+      "notation": "2C CH 2DD 2C SOD2 5D 2C 5D jc9 j.C j.2C 5D 2C 5D jc9 j.C j.2C 2C 5D jc9 j.C j.2C 632146D 632146C",
+      "starter": "2C",
+      "damage": 8011,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    }
   ]
 }

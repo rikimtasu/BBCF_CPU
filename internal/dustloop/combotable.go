@@ -377,6 +377,7 @@ func parseTemplates(wt string, hs []heading) []ComboRow {
 			off = end
 			r := ComboRow{MeterUsed: -1, Source: strings.TrimPrefix(name, "{{")}
 			var req []string
+			rawContent := ""
 			for _, p := range splitTopSep(wt[start+2:end-2], "|")[1:] {
 				kv := strings.SplitN(p, "=", 2)
 				if len(kv) != 2 {
@@ -392,6 +393,8 @@ func parseTemplates(wt string, hs []heading) []ComboRow {
 					r.Position = v
 				case k == "title":
 					r.Title = v
+				case k == "content":
+					rawContent = kv[1]
 				case k == "meter" || k == "meter used" || k == "meter cost":
 					r.MeterUsed = firstNum(v)
 				case strings.HasPrefix(k, "heat") && r.MeterUsed < 0 && heatSpent(v) > 0:
@@ -400,18 +403,82 @@ func parseTemplates(wt string, hs []heading) []ComboRow {
 					req = append(req, strings.TrimSpace(strings.TrimPrefix(k, "requires")))
 				}
 			}
-			if r.Notation == "" {
-				continue
-			}
 			sort.Strings(req)
 			r.Requires = strings.Join(req, ",")
 			sec := sectionAt(hs, start)
 			r.Section = strings.Join(sec, " / ")
+			if strings.Contains(name, "TheoryBox") {
+				// TheoryBox pages (e.g. Mu-12) put the full routes in
+				// content bullets ("*Label: <notation> - <damage>");
+				// the Title is often only a mid-combo fragment.
+				bullets := extractContentBullets(rawContent)
+				for _, b := range bullets {
+					br := r
+					br.Notation = b.notation
+					if b.damage > 0 {
+						br.Damage = b.damage
+					}
+					finish(&br, sec)
+					rows = append(rows, br)
+				}
+				if r.Notation == "" && len(bullets) == 0 && r.Title != "" {
+					fr := r
+					fr.Notation = r.Title
+					finish(&fr, sec)
+					rows = append(rows, fr)
+				} else if r.Notation != "" {
+					finish(&r, sec)
+					rows = append(rows, r)
+				}
+				continue
+			}
+			if r.Notation == "" {
+				continue
+			}
 			finish(&r, sec)
 			rows = append(rows, r)
 		}
 	}
 	return rows
+}
+
+var reBulletDamage = regexp.MustCompile(`\s+-\s*(\d{3,5})\b.*$`)
+
+type contentBullet struct {
+	notation string
+	damage   int
+}
+
+// extractContentBullets pulls "*Label: <notation> - <damage>" example
+// routes out of a TheoryBox content field (raw wikitext lines).
+func extractContentBullets(raw string) []contentBullet {
+	var out []contentBullet
+	for _, line := range strings.Split(raw, "\n") {
+		t := strings.TrimSpace(line)
+		if !strings.HasPrefix(t, "*") {
+			continue
+		}
+		t = strings.TrimLeft(t, "*")
+		if i := strings.Index(t, ": "); i >= 0 {
+			t = t[i+2:]
+		}
+		for _, part := range strings.Split(t, " or ") {
+			cleaned := Clean(part)
+			if cleaned == "" {
+				continue
+			}
+			damage := 0
+			if m := reBulletDamage.FindStringSubmatch(cleaned); m != nil {
+				damage, _ = strconv.Atoi(m[1])
+				cleaned = strings.TrimSpace(reBulletDamage.ReplaceAllString(cleaned, ""))
+			}
+			if cleaned == "" {
+				continue
+			}
+			out = append(out, contentBullet{notation: cleaned, damage: damage})
+		}
+	}
+	return out
 }
 
 // finish derives starter, counter-hit and metered flags. The nearest

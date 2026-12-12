@@ -361,12 +361,83 @@ func TestRagnaGroundedSpecialFollowups(t *testing.T) {
 		{[]string{"MidAssault", "MidAssault2nd"}, 0, true, true},
 		{[]string{"Assault", "Assault2nd"}, 1, false, false},
 		{[]string{"Assault", "Assault2nd"}, 1, true, true},
+		// Special-cancelling out of a hard-knockdown sweep during its
+		// active frames (the Dustloop BnB string) must verify.
+		{[]string{"NmlAtk5B", "NmlAtk5C", "NmlAtk2D", "AntiAirD", "AntiAir2nd", "AntiAir3rdTate"}, 0, false, true},
 	}
 	for _, tc := range cases {
 		dmg, _, ok := verifyReproducibleCombo(db, index, tc.seq, tc.target, 0, nil, tc.counter, false)
 		if ok != tc.wantOK {
 			t.Errorf("%v target=%d counter=%v: ok=%v dmg=%d, want ok=%v", tc.seq, tc.target, tc.counter, ok, dmg, tc.wantOK)
 		}
+	}
+}
+
+// Dustloop notations translate to skill sequences: follow-up chains,
+// jump-cancel bridges, dash prefixes and per-page abbreviations.
+func TestDustloopNotationMapping(t *testing.T) {
+	rgDB, rgCM, _ := loadReproTestData(t, "rg")
+	rgIndex := buildReproMoveIndex(rgDB, rgCM, nil)
+	cases := []struct {
+		code     string
+		notation string
+		wantSeq  []string
+	}{
+		{"rg", "5B > 5C > 2D > 623D~236C~214D",
+			[]string{"NmlAtk5B", "NmlAtk5C", "NmlAtk2D", "AntiAirD", "AntiAir2nd", "AntiAir3rdTate"}},
+		{"rg", "5B > 5C > hjc > j.C > jc > j.214C~214D",
+			[]string{"NmlAtk5B", "NmlAtk5C", "FHighJump", "NmlAtkAIR5C", "FJump", "AirAssault", "AirAssault2nd"}},
+	}
+	for _, tc := range cases {
+		db, cm := rgDB, rgCM
+		index := rgIndex
+		if tc.code != "rg" {
+			var dl *dustloop.CharacterData
+			db, cm, dl = loadReproTestData(t, tc.code)
+			index = buildReproMoveIndex(db, cm, dl)
+		}
+		mp := newDlMapper(db, index, false)
+		parsed, ok := mp.mapNotation(tc.notation)
+		if !ok {
+			t.Fatalf("%s %q: map failed at %q", tc.code, tc.notation, mp.fail)
+		}
+		if len(parsed.seq) != len(tc.wantSeq) {
+			t.Fatalf("%s %q: seq=%v want %v", tc.code, tc.notation, parsed.seq, tc.wantSeq)
+		}
+		for i := range tc.wantSeq {
+			if parsed.seq[i] != tc.wantSeq[i] {
+				t.Fatalf("%s %q: seq=%v want %v", tc.code, tc.notation, parsed.seq, tc.wantSeq)
+			}
+		}
+	}
+
+	muDB, muCM, muDL := loadReproTestData(t, "mu")
+	muIndex := buildReproMoveIndex(muDB, muCM, muDL)
+	mp := newDlMapper(muDB, muIndex, false)
+	parsed, ok := mp.mapNotation("(2B) 5C 6C Tachiw")
+	if !ok || len(parsed.seq) != 3 || parsed.seq[0] != "NmlAtk2B" || parsed.seq[2] != "NmlAtk6C" {
+		t.Fatalf("mu Tachiw truncation: ok=%v seq=%v fail=%q", ok, parsed.seq, mp.fail)
+	}
+	if parsed, ok := mp.mapNotation("66 5C 5/6B+.C"); ok {
+		t.Fatalf("mu throw-ish token must not map: %v", parsed.seq)
+	}
+}
+
+// The Dustloop generation pass finds Ragna's meterless Inferno Divider
+// follow-up route from the wiki table.
+func TestDustloopGenerationRagna(t *testing.T) {
+	db, cm, dl := loadReproTestData(t, "rg")
+	index := buildReproMoveIndex(db, cm, dl)
+	routes := generateDustloopCombos(db, index, dl)
+	found := false
+	for _, r := range routes {
+		if r.Heat == 0 && r.Finisher == "AntiAir3rdTate" {
+			found = true
+		}
+		t.Logf("dl route %s tgt=%d heat=%d dmg=%d fin=%s", r.Starter, r.Target, r.Heat, r.Damage, r.Finisher)
+	}
+	if !found {
+		t.Fatalf("expected meterless AntiAir3rdTate-finisher route in %d Dustloop routes", len(routes))
 	}
 }
 

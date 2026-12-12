@@ -931,6 +931,17 @@ func launchVelocityY(m *GameMove, fallback int) int {
 	return fallback
 }
 
+// initialLaunchVelocityY is the opponent's upward velocity when a
+// grounded hit first launches them. Some moves script a negative
+// AirPushbackY (a downward slam later in the move, e.g. sweeps); that
+// cannot be the initial launch velocity from the floor.
+func initialLaunchVelocityY(m *GameMove, fallback int) int {
+	if v := launchVelocityY(m, fallback); v > 0 {
+		return v
+	}
+	return fallback
+}
+
 func boolToInt(b bool) int {
 	if b {
 		return 1
@@ -1113,7 +1124,7 @@ func verifyReproducibleCombo(
 	cur := first
 	if cur.mv.GroundHitReactionIsLaunch() {
 		oppAirborne = true
-		oppVelY = launchVelocityY(cur.mv, 24000)
+		oppVelY = initialLaunchVelocityY(cur.mv, 24000)
 	} else if oppAirborne {
 		oppVelY = launchVelocityY(cur.mv, 18000)
 	}
@@ -1237,7 +1248,12 @@ func verifyReproducibleCombo(
 		if next.mv.WeakpointApply == 2 && wpLower {
 			return 0, 0, false
 		}
-		if cur.mv.HardKnockdown || cur.mv.Kind.IsSuper() {
+		// A hard-knockdown move can still be cancelled during its active
+		// frames (special-cancelling a sweep into a DP), so only supers
+		// terminate a route here. Bridge tokens (RC/OD/dash/link/jump)
+		// keep their own HKD rejections above; puppet and landing
+		// continuations below keep theirs.
+		if cur.mv.Kind.IsSuper() {
 			return 0, 0, false
 		}
 
@@ -1277,7 +1293,7 @@ func verifyReproducibleCombo(
 			// route (v1); the puppet acts grounded while the main
 			// character is grounded.
 			if pendingJump != "" || rcPending || dashPending || linkPending || odPending || inAir ||
-				next.mv.FollowupOnly {
+				cur.mv.HardKnockdown || next.mv.FollowupOnly {
 				return 0, 0, false
 			}
 			if cur.puppet {
@@ -1294,7 +1310,7 @@ func verifyReproducibleCombo(
 			// Main character follow-up after a puppet hit: the two actors are
 			// independent, so any non-followup move of the main character's
 			// current plane is legal if timing and reach fit (checked below).
-			if next.mv.Kind.IsAir() != inAir || next.mv.FollowupOnly {
+			if next.mv.Kind.IsAir() != inAir || next.mv.FollowupOnly || cur.mv.HardKnockdown {
 				return 0, 0, false
 			}
 			edgeKind = "pupdown"
@@ -1351,7 +1367,7 @@ func verifyReproducibleCombo(
 				edgeKind = "chain"
 				crossed = true
 			} else {
-				if next.mv.FollowupOnly {
+				if next.mv.FollowupOnly || cur.mv.HardKnockdown {
 					return 0, 0, false
 				}
 				landing = true
@@ -1648,7 +1664,7 @@ func verifyReproducibleCombo(
 		// Advance state after confirmed contact of `next`.
 		if next.mv.GroundHitReactionIsLaunch() && !oppAirborne {
 			oppAirborne = true
-			oppVelY = launchVelocityY(next.mv, 24000)
+			oppVelY = initialLaunchVelocityY(next.mv, 24000)
 		} else if oppAirborne {
 			// Only a scripted AirPushbackY relaunches. Without one the target
 			// keeps falling under gravity; an invented upward floor kept
@@ -1891,7 +1907,10 @@ func preferOKIRoute(bestDmg, bestTier, okiDmg, okiTier int) bool {
 // damage, the route ending in the better knockdown (okizeme) tier wins, and a
 // same-tier route that carries the opponent at least 150k units further
 // (corner carry) wins over both.
-func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.CharacterData) []ReproCombo {
+// generateBeamCombos is the original beam-search route generator. It now
+// only fills starter/heat/flag classes that no Dustloop-documented route
+// verifies for (see GenerateReproducibleCombos).
+func generateBeamCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.CharacterData) []ReproCombo {
 	if db == nil {
 		return nil
 	}
