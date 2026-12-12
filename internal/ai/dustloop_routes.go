@@ -647,6 +647,16 @@ type dlCandidate struct {
 	seqKey string
 	puppet bool
 	od     bool
+	wiki   bool // mapped wiki route the strict verifier could not prove
+	// rankDmg ranks wiki candidates by documented damage; 0 = use combo.Damage.
+	rankDmg int
+}
+
+func (c *dlCandidate) effDmg() int {
+	if c.rankDmg > 0 {
+		return c.rankDmg
+	}
+	return c.combo.Damage
 }
 
 // buildReproComboFromSeq re-verifies a skill sequence and materializes
@@ -661,75 +671,15 @@ func buildReproComboFromSeq(db *MoveDB, index map[string]*reproMoveInfo, seq []s
 	if !ok {
 		return nil
 	}
-	heat := 0
-	for _, tok := range seq {
-		switch tok {
-		case "RC":
-			heat += 50
-		default:
-			if info := index[tok]; info != nil {
-				heat += info.mv.HeatCost
-			}
-		}
-	}
+	// Route Heat is the spend after the starter confirm (the starter's
+	// own cost was paid in neutral); the loader's safety filter sums
+	// only step heats, so match that accounting here.
+	heat := dlSeqHeat(index, seq)
 	if heat > 50 {
 		return nil
 	}
-	simSteps := make([]ComboStep, 0, len(seq))
-	for _, tok := range seq {
-		if tok == "RC" || tok == "ShortDash" || tok == "Link" || tok == "OD" {
-			continue
-		}
-		simSteps = append(simSteps, ComboStep{Skill: tok})
-	}
-	var stepDamage []int
-	if sim := SimulateCombo(db, simSteps); sim != nil {
-		raw := make([]int, len(sim.Steps))
-		for i := range sim.Steps {
-			raw[i] = sim.Steps[i].StepDamage
-		}
-		stepDamage = make([]int, 0, len(raw)+2)
-		si := 0
-		for _, tok := range seq {
-			if tok == "RC" || tok == "ShortDash" || tok == "Link" || tok == "OD" {
-				stepDamage = append(stepDamage, 0)
-				continue
-			}
-			if si < len(raw) {
-				stepDamage = append(stepDamage, raw[si])
-				si++
-			}
-		}
-		sum := 0
-		for _, d := range stepDamage {
-			sum += d
-		}
-		if sum < dmg {
-			scale := 1.0
-			for i, tok := range seq {
-				if sum >= dmg {
-					break
-				}
-				info := index[tok]
-				if info == nil || info.fallbackDamage == 0 || stepDamage[i] > 0 {
-					continue
-				}
-				add := int(float64(info.fallbackDamage) * scale)
-				if add <= 0 {
-					add = 1
-				}
-				if sum+add > dmg {
-					add = dmg - sum
-				}
-				stepDamage[i] += add
-				sum += add
-				scale *= 0.85
-			}
-			if sum < dmg && len(stepDamage) > 0 {
-				stepDamage[0] += dmg - sum
-			}
-		}
-	}
+	simSteps := dlSimSteps(seq)
+	stepDamage := dlAlignStepDamage(db, index, seq, simSteps, dmg)
 	finisher := index[seq[0]].mv.StateName
 	routeMinerva := false
 	for _, tok := range seq {
@@ -760,6 +710,192 @@ func buildReproComboFromSeq(db *MoveDB, index map[string]*reproMoveInfo, seq []s
 	}
 }
 
+func dlSimSteps(seq []string) []ComboStep {
+	simSteps := make([]ComboStep, 0, len(seq))
+	for _, tok := range seq {
+		if tok == "RC" || tok == "ShortDash" || tok == "Link" || tok == "OD" {
+			continue
+		}
+		simSteps = append(simSteps, ComboStep{Skill: tok})
+	}
+	return simSteps
+}
+
+func dlSeqHeat(index map[string]*reproMoveInfo, seq []string) int {
+	heat := 0
+	for i, tok := range seq {
+		if i == 0 {
+			continue // starter cost was paid in neutral; see above
+		}
+		if tok == "RC" {
+			heat += 50
+			continue
+		}
+		if info := index[tok]; info != nil {
+			heat += info.mv.HeatCost
+		}
+	}
+	return heat
+}
+
+// dlAlignStepDamage aligns simulated per-step damage (bridges carry 0)
+// onto the exported step list, reconciling fallback entity damage so
+// the per-step sum equals wantDmg.
+func dlAlignStepDamage(db *MoveDB, index map[string]*reproMoveInfo, seq []string, simSteps []ComboStep, wantDmg int) []int {
+	var stepDamage []int
+	sim := SimulateCombo(db, simSteps)
+	if sim == nil {
+		return nil
+	}
+	raw := make([]int, len(sim.Steps))
+	for i := range sim.Steps {
+		raw[i] = sim.Steps[i].StepDamage
+	}
+	stepDamage = make([]int, 0, len(raw)+2)
+	si := 0
+	for _, tok := range seq {
+		if tok == "RC" || tok == "ShortDash" || tok == "Link" || tok == "OD" {
+			stepDamage = append(stepDamage, 0)
+			continue
+		}
+		if si < len(raw) {
+			stepDamage = append(stepDamage, raw[si])
+			si++
+		}
+	}
+	if wantDmg <= 0 {
+		return stepDamage
+	}
+	sum := 0
+	for _, d := range stepDamage {
+		sum += d
+	}
+	if sum < wantDmg {
+		scale := 1.0
+		for i, tok := range seq {
+			if sum >= wantDmg {
+				break
+			}
+			info := index[tok]
+			if info == nil || info.fallbackDamage == 0 || stepDamage[i] > 0 {
+				continue
+			}
+			add := int(float64(info.fallbackDamage) * scale)
+			if add <= 0 {
+				add = 1
+			}
+			if sum+add > wantDmg {
+				add = wantDmg - sum
+			}
+			stepDamage[i] += add
+			sum += add
+			scale *= 0.85
+		}
+		if sum < wantDmg && len(stepDamage) > 0 {
+			stepDamage[0] += wantDmg - sum
+		}
+	}
+	return stepDamage
+}
+
+// buildWikiRoute materializes a mapped Dustloop sequence that the
+// strict verifier could not prove (spacing/timing mechanics outside
+// the model) as a shipped route, ranked by its documented damage.
+// executability is gated by the loader playback harness, not here.
+func buildWikiRoute(db *MoveDB, index map[string]*reproMoveInfo, seq []string, target int, counter, corner bool, documentedDmg int) *dlCandidate {
+	first := index[seq[0]]
+	if first == nil || first.mv.FollowupOnly || first.mv.Kind.IsAir() || first.mv.StateName == "" || len(first.mv.StateName) > 32 {
+		return nil
+	}
+	if target == 1 && first.whiffsCrouch {
+		return nil
+	}
+	moves := 0
+	for _, tok := range seq {
+		switch tok {
+		case "RC", "OD", "ShortDash", "Link", "FJump", "FHighJump":
+		default:
+			moves++
+		}
+	}
+	if moves < 2 {
+		return nil
+	}
+	steps, ok := buildReproSteps(index, seq)
+	if !ok {
+		return nil
+	}
+	heat := dlSeqHeat(index, seq)
+	if heat > 100 {
+		return nil
+	}
+	simSteps := dlSimSteps(seq)
+	sim := SimulateCombo(db, simSteps)
+	if sim == nil || sim.TotalDamage <= 0 {
+		return nil
+	}
+	// A mapping whose simulated damage is far below the documented
+	// damage is probably the wrong moves; do not ship it.
+	if documentedDmg > 0 && sim.TotalDamage*10 < documentedDmg*7 {
+		return nil
+	}
+	stepDamage := dlAlignStepDamage(db, index, seq, simSteps, sim.TotalDamage)
+	sum := 0
+	for _, d := range stepDamage {
+		sum += d
+	}
+	if sum <= 0 || len(stepDamage) != len(steps)+1 {
+		return nil
+	}
+	nominal := min(first.reachMaxX*60/100, 120000)
+	nearMin0 := max(0, first.reachMinX-60000)
+	if nominal < nearMin0 {
+		nominal = nearMin0
+	}
+	maxContact := first.reachMaxX * 80 / 100
+	if maxContact < nominal {
+		maxContact = nominal
+	}
+	finisher := first.mv.StateName
+	routeMinerva := false
+	puppet, od := false, false
+	for _, tok := range seq {
+		if tok == "OD" {
+			od = true
+		}
+		if ni := index[tok]; ni != nil {
+			if ni.puppet {
+				puppet = true
+			}
+			if ni.mv.IsMinervaCommand {
+				routeMinerva = true
+			}
+			if ni.mv.TotalRawDamage > 0 {
+				finisher = ni.mv.StateName
+			}
+		}
+	}
+	rank := sim.TotalDamage
+	if documentedDmg > rank {
+		rank = documentedDmg
+	}
+	combo := &ReproCombo{
+		Starter:     first.mv.StateName,
+		Target:      target,
+		Heat:        heat,
+		Damage:      sum,
+		Hits:        sim.TotalHits,
+		Steps:       steps,
+		Finisher:    finisher,
+		StepDamage:  stepDamage,
+		ContactMinX: nearMin0, ContactX: nominal, ContactMaxX: maxContact,
+		Counter: counter,
+		Corner:  corner,
+		Minerva: routeMinerva,
+	}
+	return &dlCandidate{combo: combo, seqKey: strings.Join(seq, ">"), puppet: puppet, od: od, wiki: true, rankDmg: rank}
+}
+
 func dlPickBest(cands []*dlCandidate, index map[string]*reproMoveInfo) *dlCandidate {
 	if len(cands) == 0 {
 		return nil
@@ -769,11 +905,11 @@ func dlPickBest(cands []*dlCandidate, index map[string]*reproMoveInfo) *dlCandid
 		bestTier := okiTierOf(index[best.combo.Finisher].mv)
 		candTier := okiTierOf(index[c.combo.Finisher].mv)
 		switch {
-		case c.combo.Damage > best.combo.Damage && !preferOKIRoute(best.combo.Damage, bestTier, c.combo.Damage, candTier):
+		case c.effDmg() > best.effDmg() && !preferOKIRoute(best.effDmg(), bestTier, c.effDmg(), candTier):
 			best = c
-		case preferOKIRoute(best.combo.Damage, bestTier, c.combo.Damage, candTier):
+		case preferOKIRoute(best.effDmg(), bestTier, c.effDmg(), candTier):
 			best = c
-		case c.combo.Damage == best.combo.Damage && candTier >= bestTier && c.combo.Carry > best.combo.Carry:
+		case c.effDmg() == best.effDmg() && candTier >= bestTier && c.combo.Carry > best.combo.Carry:
 			best = c
 		}
 	}
@@ -782,7 +918,7 @@ func dlPickBest(cands []*dlCandidate, index map[string]*reproMoveInfo) *dlCandid
 
 // dlLadder applies the same acceptance rules as the old search ladder
 // over the verified Dustloop candidate pool.
-func dlLadder(cands []*dlCandidate, index map[string]*reproMoveInfo) []ReproCombo {
+func dlLadder(cands []*dlCandidate, index map[string]*reproMoveInfo) []*dlCandidate {
 	groups := map[string][]*dlCandidate{}
 	var groupKeys []string
 	for _, c := range cands {
@@ -793,7 +929,7 @@ func dlLadder(cands []*dlCandidate, index map[string]*reproMoveInfo) []ReproComb
 		groups[k] = append(groups[k], c)
 	}
 	sort.Strings(groupKeys)
-	var results []ReproCombo
+	var results []*dlCandidate
 	for _, gk := range groupKeys {
 		pool := groups[gk]
 		pick := func(f func(*dlCandidate) bool) *dlCandidate {
@@ -807,7 +943,7 @@ func dlLadder(cands []*dlCandidate, index map[string]*reproMoveInfo) []ReproComb
 		}
 		emit := func(c *dlCandidate) {
 			if c != nil {
-				results = append(results, *c.combo)
+				results = append(results, c)
 			}
 		}
 		freeMain := pick(func(c *dlCandidate) bool {
@@ -816,27 +952,27 @@ func dlLadder(cands []*dlCandidate, index map[string]*reproMoveInfo) []ReproComb
 		bestFree, carlFree := 0, 0
 		if freeMain != nil {
 			emit(freeMain)
-			bestFree = freeMain.combo.Damage
-			carlFree = freeMain.combo.Damage
+			bestFree = freeMain.effDmg()
+			carlFree = freeMain.effDmg()
 		}
 		if freePup := pick(func(c *dlCandidate) bool {
 			return c.combo.Heat == 0 && !c.combo.Counter && !c.combo.Corner && c.puppet
-		}); freePup != nil && freePup.combo.Damage > bestFree {
+		}); freePup != nil && freePup.effDmg() > bestFree {
 			emit(freePup)
-			bestFree = freePup.combo.Damage
+			bestFree = freePup.effDmg()
 		}
 		r25 := pick(func(c *dlCandidate) bool {
 			return c.combo.Heat > 0 && c.combo.Heat <= 25 && !c.combo.Counter && !c.combo.Corner && !c.puppet
 		})
-		if r25 != nil && (carlFree == 0 || r25.combo.Damage >= carlFree+180) {
+		if r25 != nil && (carlFree == 0 || r25.effDmg() >= carlFree+180) {
 			emit(r25)
 		} else {
 			r25 = nil
 		}
 		accept50 := func(c *dlCandidate, freeDmg int) bool {
 			return c != nil && c.combo.Heat > 0 &&
-				(r25 == nil || (c.combo.Heat > r25.combo.Heat && c.combo.Damage > r25.combo.Damage)) &&
-				(freeDmg == 0 || c.combo.Damage > freeDmg)
+				(r25 == nil || (c.combo.Heat > r25.combo.Heat && c.effDmg() > r25.effDmg())) &&
+				(freeDmg == 0 || c.effDmg() > freeDmg)
 		}
 		best50 := 0
 		r50 := pick(func(c *dlCandidate) bool {
@@ -844,98 +980,98 @@ func dlLadder(cands []*dlCandidate, index map[string]*reproMoveInfo) []ReproComb
 		})
 		if accept50(r50, carlFree) {
 			emit(r50)
-			best50 = r50.combo.Damage
+			best50 = r50.effDmg()
 		}
 		if r50p := pick(func(c *dlCandidate) bool {
 			return c.combo.Heat > 0 && !c.combo.Counter && !c.combo.Corner && c.puppet && !c.od
-		}); accept50(r50p, bestFree) && (r50 == nil || r50p.combo.Damage > r50.combo.Damage) {
+		}); accept50(r50p, bestFree) && (r50 == nil || r50p.effDmg() > r50.effDmg()) {
 			emit(r50p)
-			best50 = max(best50, r50p.combo.Damage)
+			best50 = max(best50, r50p.effDmg())
 		}
 		if r50od := pick(func(c *dlCandidate) bool {
 			return c.combo.Heat > 0 && !c.combo.Counter && !c.combo.Corner && !c.puppet && c.od
-		}); accept50(r50od, bestFree) && (r50 == nil || r50od.combo.Damage > r50.combo.Damage) {
+		}); accept50(r50od, bestFree) && (r50 == nil || r50od.effDmg() > r50.effDmg()) {
 			emit(r50od)
-			best50 = max(best50, r50od.combo.Damage)
+			best50 = max(best50, r50od.effDmg())
 		}
 		if r50odp := pick(func(c *dlCandidate) bool {
 			return c.combo.Heat > 0 && !c.combo.Counter && !c.combo.Corner && c.puppet && c.od
-		}); accept50(r50odp, bestFree) && r50odp.combo.Damage > best50 {
+		}); accept50(r50odp, bestFree) && r50odp.effDmg() > best50 {
 			emit(r50odp)
-			best50 = r50odp.combo.Damage
+			best50 = r50odp.effDmg()
 		}
 		if chFree := pick(func(c *dlCandidate) bool {
 			return c.combo.Heat == 0 && c.combo.Counter && !c.combo.Corner
-		}); chFree != nil && chFree.combo.Damage > bestFree {
+		}); chFree != nil && chFree.effDmg() > bestFree {
 			emit(chFree)
 		}
 		if ch25 := pick(func(c *dlCandidate) bool {
 			return c.combo.Heat > 0 && c.combo.Heat <= 25 && c.combo.Counter && !c.combo.Corner
-		}); ch25 != nil && ch25.combo.Damage > bestFree &&
-			(r25 == nil || (ch25.combo.Heat >= r25.combo.Heat && ch25.combo.Damage > r25.combo.Damage)) {
+		}); ch25 != nil && ch25.effDmg() > bestFree &&
+			(r25 == nil || (ch25.combo.Heat >= r25.combo.Heat && ch25.effDmg() > r25.effDmg())) {
 			emit(ch25)
 		}
 		if ch50 := pick(func(c *dlCandidate) bool {
 			return c.combo.Heat > 0 && c.combo.Counter && !c.combo.Corner && !c.puppet && !c.od
-		}); ch50 != nil && ch50.combo.Damage > best50 && ch50.combo.Damage > bestFree {
+		}); ch50 != nil && ch50.effDmg() > best50 && ch50.effDmg() > bestFree {
 			emit(ch50)
-			best50 = ch50.combo.Damage
+			best50 = ch50.effDmg()
 		}
 		if ch50p := pick(func(c *dlCandidate) bool {
 			return c.combo.Heat > 0 && c.combo.Counter && !c.combo.Corner && c.puppet && !c.od
-		}); ch50p != nil && ch50p.combo.Damage > best50 && ch50p.combo.Damage > bestFree {
+		}); ch50p != nil && ch50p.effDmg() > best50 && ch50p.effDmg() > bestFree {
 			emit(ch50p)
-			best50 = ch50p.combo.Damage
+			best50 = ch50p.effDmg()
 		}
 		if ch50od := pick(func(c *dlCandidate) bool {
 			return c.combo.Heat > 0 && c.combo.Counter && !c.combo.Corner && !c.puppet && c.od
-		}); ch50od != nil && ch50od.combo.Damage > best50 && ch50od.combo.Damage > bestFree {
+		}); ch50od != nil && ch50od.effDmg() > best50 && ch50od.effDmg() > bestFree {
 			emit(ch50od)
-			best50 = ch50od.combo.Damage
+			best50 = ch50od.effDmg()
 		}
 		wallFree, wall25, wall50 := 0, 0, 0
-		for i := range results {
-			r := &results[i]
+		for _, rc := range results {
+			r := rc.combo
 			if r.Starter != pool[0].combo.Starter || r.Target != pool[0].combo.Target || r.Counter || r.MinWallRoom > 0 {
 				continue
 			}
 			switch {
 			case r.Heat == 0:
-				wallFree = max(wallFree, r.Damage)
+				wallFree = max(wallFree, rc.effDmg())
 			case r.Heat <= 25:
-				wall25 = max(wall25, r.Damage)
+				wall25 = max(wall25, rc.effDmg())
 			default:
-				wall50 = max(wall50, r.Damage)
+				wall50 = max(wall50, rc.effDmg())
 			}
 		}
 		if coFree := pick(func(c *dlCandidate) bool {
 			return c.combo.Heat == 0 && !c.combo.Counter && c.combo.Corner
-		}); coFree != nil && coFree.combo.Damage > wallFree {
+		}); coFree != nil && coFree.effDmg() > wallFree {
 			emit(coFree)
-			wallFree = coFree.combo.Damage
+			wallFree = coFree.effDmg()
 		}
 		if co25 := pick(func(c *dlCandidate) bool {
 			return c.combo.Heat > 0 && c.combo.Heat <= 25 && !c.combo.Counter && c.combo.Corner
-		}); co25 != nil && co25.combo.Damage > max(wallFree, wall25) {
+		}); co25 != nil && co25.effDmg() > max(wallFree, wall25) {
 			emit(co25)
-			wall25 = co25.combo.Damage
+			wall25 = co25.effDmg()
 		}
 		wall50 = max(wallFree, wall25, wall50)
 		if co50 := pick(func(c *dlCandidate) bool {
 			return c.combo.Heat > 0 && !c.combo.Counter && c.combo.Corner && !c.puppet && !c.od
-		}); co50 != nil && co50.combo.Damage > wall50 {
+		}); co50 != nil && co50.effDmg() > wall50 {
 			emit(co50)
-			wall50 = co50.combo.Damage
+			wall50 = co50.effDmg()
 		}
 		if co50p := pick(func(c *dlCandidate) bool {
 			return c.combo.Heat > 0 && !c.combo.Counter && c.combo.Corner && c.puppet && !c.od
-		}); co50p != nil && co50p.combo.Damage > wall50 {
+		}); co50p != nil && co50p.effDmg() > wall50 {
 			emit(co50p)
-			wall50 = co50p.combo.Damage
+			wall50 = co50p.effDmg()
 		}
 		if co50od := pick(func(c *dlCandidate) bool {
 			return c.combo.Heat > 0 && !c.combo.Counter && c.combo.Corner && !c.puppet && c.od
-		}); co50od != nil && co50od.combo.Damage > wall50 {
+		}); co50od != nil && co50od.effDmg() > wall50 {
 			emit(co50od)
 		}
 	}
@@ -983,37 +1119,99 @@ func dlSlotKey(r *ReproCombo) string {
 		itoa(boolToInt(r.Corner)) + "|" + itoa(boolToInt(puppet)) + "|" + itoa(boolToInt(od))
 }
 
-func mergeDustloopFirst(dlRoutes, beamRoutes []ReproCombo) []ReproCombo {
-	best := map[string]*ReproCombo{}
+func mergeDustloopFirst(dlCands []*dlCandidate, beamRoutes []ReproCombo) []ReproCombo {
+	type entry struct {
+		combo *ReproCombo
+		rank  int
+		prio  int // verified Dustloop 3 > wiki-only Dustloop 2 > beam 1
+	}
+	best := map[string]*entry{}
 	var order []string
-	consider := func(r *ReproCombo, preferOnTie bool) {
-		k := dlSlotKey(r)
-		if _, ok := best[k]; !ok {
-			best[k] = r
+	consider := func(e *entry) {
+		k := dlSlotKey(e.combo)
+		cur, ok := best[k]
+		if !ok {
+			best[k] = e
 			order = append(order, k)
 			return
 		}
-		if r.Damage > best[k].Damage || (preferOnTie && r.Damage == best[k].Damage) {
-			best[k] = r
+		if e.rank > cur.rank || (e.rank == cur.rank && e.prio > cur.prio) {
+			best[k] = e
 		}
 	}
-	for i := range dlRoutes {
-		consider(&dlRoutes[i], true)
+	for _, c := range dlCands {
+		prio := 3
+		if c.wiki {
+			prio = 2
+		}
+		consider(&entry{combo: c.combo, rank: c.effDmg(), prio: prio})
 	}
 	for i := range beamRoutes {
-		consider(&beamRoutes[i], false)
+		consider(&entry{combo: &beamRoutes[i], rank: beamRoutes[i].Damage, prio: 1})
 	}
 	sort.Strings(order)
 	out := make([]ReproCombo, 0, len(order))
 	for _, k := range order {
-		out = append(out, *best[k])
+		out = append(out, *best[k].combo)
+	}
+	return pruneDominated(out)
+}
+
+// pruneDominated removes routes that another shipped route dominates:
+// same starter/target, no more Heat, at least the damage, and no
+// stricter eligibility flags (counter/corner/minerva/puppet/OD), so the
+// loader would never prefer the dominated route.
+func pruneDominated(routes []ReproCombo) []ReproCombo {
+	flagsOf := func(r *ReproCombo) (puppet, od bool) {
+		for _, s := range r.Steps {
+			if dlStepIsPuppet(s.State) {
+				puppet = true
+			}
+			if s.Motion == "OD" {
+				od = true
+			}
+		}
+		return
+	}
+	less := func(a, b bool) bool { return !a && b }
+	var out []ReproCombo
+	for bi := range routes {
+		b := &routes[bi]
+		bPup, bOD := flagsOf(b)
+		dominated := false
+		for ai := range routes {
+			if ai == bi {
+				continue
+			}
+			a := &routes[ai]
+			if a.Starter != b.Starter || a.Target != b.Target {
+				continue
+			}
+			aPup, aOD := flagsOf(a)
+			if a.Heat > b.Heat || a.Damage < b.Damage ||
+				less(b.Counter, a.Counter) || less(b.Corner, a.Corner) || less(b.Minerva, a.Minerva) ||
+				less(bPup, aPup) || less(bOD, aOD) ||
+				a.MinWallRoom > b.MinWallRoom || (b.Corner && a.MinWallRoom != 0) {
+				continue
+			}
+			if a.Damage > b.Damage || a.Heat < b.Heat || a.Counter != b.Counter || a.Corner != b.Corner ||
+				a.Minerva != b.Minerva || aPup != bPup || aOD != bOD || a.MinWallRoom < b.MinWallRoom {
+				dominated = true
+				break
+			}
+		}
+		if !dominated {
+			out = append(out, *b)
+		}
 	}
 	return out
 }
 
-// generateDustloopCombos builds Dustloop-derived routes, each re-proven
-// by the strict verifier.
-func generateDustloopCombos(db *MoveDB, index map[string]*reproMoveInfo, dl *dustloop.CharacterData) []ReproCombo {
+// generateDustloopCombos builds Dustloop-derived routes: sequences the
+// strict verifier proves, plus (ranked by documented damage) mapped
+// sequences it cannot prove yet, which the damage-first merge only
+// ships when they out-damage the beam route for their slot.
+func generateDustloopCombos(db *MoveDB, index map[string]*reproMoveInfo, dl *dustloop.CharacterData) []*dlCandidate {
 	rows := dlRowSource(dl)
 	seen := map[string]bool{}
 	var cands []*dlCandidate
@@ -1048,25 +1246,30 @@ func generateDustloopCombos(db *MoveDB, index map[string]*reproMoveInfo, dl *dus
 			seqKey := strings.Join(seq, ">")
 			for _, target := range targets {
 				for _, corner := range cornerVars {
-					combo := buildReproComboFromSeq(db, index, seq, target, 100, row.CounterHit, corner)
-					if combo == nil {
+					var cand *dlCandidate
+					if combo := buildReproComboFromSeq(db, index, seq, target, 100, row.CounterHit, corner); combo != nil {
+						puppet, od := false, false
+						for _, tok := range seq {
+							if tok == "OD" {
+								od = true
+							}
+							if info := index[tok]; info != nil && info.puppet {
+								puppet = true
+							}
+						}
+						cand = &dlCandidate{combo: combo, seqKey: seqKey, puppet: puppet, od: od}
+					} else if wc := buildWikiRoute(db, index, seq, target, row.CounterHit, corner, row.Damage); wc != nil {
+						cand = wc
+					}
+					if cand == nil {
 						continue
 					}
-					ckey := seqKey + "|" + itoa(target) + "|" + itoa(boolToInt(combo.Counter)) + "|" + itoa(boolToInt(combo.Corner))
+					ckey := seqKey + "|" + itoa(target) + "|" + itoa(boolToInt(cand.combo.Counter)) + "|" + itoa(boolToInt(cand.combo.Corner))
 					if seen[ckey] {
 						continue
 					}
 					seen[ckey] = true
-					puppet, od := false, false
-					for _, tok := range seq {
-						if tok == "OD" {
-							od = true
-						}
-						if info := index[tok]; info != nil && info.puppet {
-							puppet = true
-						}
-					}
-					cands = append(cands, &dlCandidate{combo: combo, seqKey: seqKey, puppet: puppet, od: od})
+					cands = append(cands, cand)
 				}
 			}
 		}

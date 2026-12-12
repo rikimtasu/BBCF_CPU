@@ -430,14 +430,52 @@ func TestDustloopGenerationRagna(t *testing.T) {
 	index := buildReproMoveIndex(db, cm, dl)
 	routes := generateDustloopCombos(db, index, dl)
 	found := false
-	for _, r := range routes {
+	for _, c := range routes {
+		r := c.combo
 		if r.Heat == 0 && r.Finisher == "AntiAir3rdTate" {
 			found = true
 		}
-		t.Logf("dl route %s tgt=%d heat=%d dmg=%d fin=%s", r.Starter, r.Target, r.Heat, r.Damage, r.Finisher)
+		t.Logf("dl route %s tgt=%d heat=%d dmg=%d fin=%s wiki=%v", r.Starter, r.Target, r.Heat, r.Damage, r.Finisher, c.wiki)
 	}
 	if !found {
 		t.Fatalf("expected meterless AntiAir3rdTate-finisher route in %d Dustloop routes", len(routes))
+	}
+}
+
+// Damage-first merge: a wiki route whose documented damage beats the
+// beam route for its slot replaces it; a weaker wiki route does not.
+// Dominated routes (same slot, no more damage, stricter flags) prune.
+func TestMergeDustloopFirstAndPrune(t *testing.T) {
+	mk := func(starter string, heat, dmg int, counter, corner bool, room int) ReproCombo {
+		return ReproCombo{
+			Starter: starter, Target: 0, Heat: heat, Damage: dmg,
+			Steps:       []ReproStep{{State: "NmlAtk5B", Motion: "N", Dir: 5, Button: 32}},
+			Finisher:    "NmlAtk5B",
+			Counter:     counter,
+			Corner:      corner,
+			MinWallRoom: room,
+		}
+	}
+	beam := []ReproCombo{
+		mk("NmlAtk5B", 0, 3000, false, false, 0),
+		mk("NmlAtk5C", 0, 3500, false, false, 0),
+		mk("NmlAtk5B", 50, 2500, false, false, 0), // dominated by the free 3000 route
+	}
+	wikiWin := &dlCandidate{combo: func() *ReproCombo { r := mk("NmlAtk5B", 0, 2500, false, false, 0); return &r }(), wiki: true, rankDmg: 3200}
+	wikiLose := &dlCandidate{combo: func() *ReproCombo { r := mk("NmlAtk5C", 0, 2000, false, false, 0); return &r }(), wiki: true, rankDmg: 3100}
+	out := mergeDustloopFirst([]*dlCandidate{wikiWin, wikiLose}, beam)
+	byStarter := map[string]ReproCombo{}
+	for _, r := range out {
+		byStarter[r.Starter+"|"+itoa(r.Heat)] = r
+	}
+	if got := byStarter["NmlAtk5B|0"]; got.Damage != 2500 {
+		t.Errorf("wiki winner should replace beam slot: got %+v", got)
+	}
+	if got := byStarter["NmlAtk5C|0"]; got.Damage != 3500 {
+		t.Errorf("beam route should survive weaker wiki route: got %+v", got)
+	}
+	if _, ok := byStarter["NmlAtk5B|50"]; ok {
+		t.Error("dominated paid route should be pruned")
 	}
 }
 

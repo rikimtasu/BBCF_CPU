@@ -97,7 +97,7 @@ C	NmlAtk3C	1	0	1683	Assault	6	1105,578	Assault:214:5:64:12	carry:6666	contact:0:
 C	NmlAtk3C	1	0	1879	Assault	7	1105,299,475	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:0:120000:128000	corner	minerva
 C	NmlAtk3C	1	50	2658	UltimateAssault	15	1105,299,1254	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:14166	contact:0:120000:193334	minerva
 C	NmlAtk3C	1	50	2843	UltimateAssaultOD	12	1105,299,0,1439	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:14999	contact:0:120000:193334	minerva
-C	NmlAtk5A	0	0	555	NmlAtk5A	2	300,255	NmlAtk2A:N:2:16:5	carry:24000	contact:0:96000:120000	room:10000
+C	NmlAtk5A	0	0	2633	NmlAtk5D	7	0,920,854,349,304,206	NmlAtk5B:N:5:32:5	NmlAtk5C:N:5:64:9	NmlAtk5D:N:5:128:12	NmlAtk6D:N:6:128:10	NmlAtk5D:N:5:128:19	carry:0	contact:0:96000:128000	minerva
 C	NmlAtk5A	0	0	555	NmlAtk5A	2	300,255	NmlAtk2A:N:2:16:5	carry:0	contact:10000:96000:128000	corner
 C	NmlAtk5A	0	0	2860	NmlAtk5D	9	0,920,628,676,464,172	NmlAtk5B:N:5:32:5	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	carry:164666	contact:96000:96000:128000	room:64000	ch	minerva
 C	NmlAtk5A	0	50	2500	UltimateAssault	12	0,2500	UltimateAssault:632146:5:64:5	carry:24000	contact:0:96000:128000
@@ -165,6 +165,8 @@ C	NmlAtk5D	2	0	1100	NmlAtk5D	2	800,0,300	Link:LK:5:0:10	NmlAtk2A:N:2:16:1	carry:
 C	NmlAtk5D	2	0	1561	Assault	5	800,761	Assault:214:5:64:10	carry:0	contact:0:120000:128000	corner
 C	NmlAtk5D	2	50	2812	UltimateAssault	13	800,2012	UltimateAssault:632146:5:64:10	carry:7500	contact:0:120000:200000
 C	NmlAtk5D	2	50	3016	UltimateAssault	13	800,0,2216	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:8333	contact:0:120000:200000
+C	NmlAtk6A	0	0	3382	AirAssault	22	774,0,462,425,393,384,239,237,153,165,150	ShortDash:66:6:0:23	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk2C:N:2:64:11	NmlAtkAIR5B:N:5:32:13	NmlAtkAIR5C:N:5:64:8	NmlAtkAIR5B:N:5:32:11	NmlAtkAIR5C:N:5:64:8	AirAssault:214:5:16:11	carry:0	contact:0:120000:160000	minerva
+C	NmlAtk6A	1	0	3382	AirAssault	22	774,0,462,425,393,384,239,237,153,165,150	ShortDash:66:6:0:23	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk2C:N:2:64:11	NmlAtkAIR5B:N:5:32:13	NmlAtkAIR5C:N:5:64:8	NmlAtkAIR5B:N:5:32:11	NmlAtkAIR5C:N:5:64:8	AirAssault:214:5:16:11	carry:0	contact:0:120000:160000	minerva
 C	NmlAtk6B	0	0	2152	NmlAtk3C	6	999,684,469	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:84000	contact:10000:120000:224000	room:50000	minerva
 C	NmlAtk6B	0	0	2601	Assault	11	999,684,469,174,275	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:60000:120000:128000	corner	minerva
 C	NmlAtk6B	0	50	3106	UltimateAssault	16	999,684,1423	NmlAtk5C:N:5:64:11	UltimateAssault:632146:5:64:12	carry:84000	contact:10000:120000:224000	room:50000	minerva

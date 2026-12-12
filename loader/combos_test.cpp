@@ -1589,11 +1589,11 @@ bool TestSmartResourceAndLethalKillMath() {
         match.cpu.Set(kOffActiveFlowTimer, 300);
         match.cpu.Set(kOffActiveFlowLocked, 1);
         match.opponent.Set(kOffCurrentHP, 2200);
-        match.cpu.SetAction("NmlAtk6D", 21, 1);
+        match.cpu.SetAction("NmlAtk2B", 9, 1);
         match.opponent.SetAction("CmnActDamageLv3", 1, 2);
         match.opponent.Set(kOffPosY, 0);
         match.opponent.Set(kOffHitstun, 20);
-        match.opponent.HitBy("NmlAtk6D", 1);
+        match.opponent.HitBy("NmlAtk2B", 1);
         if (!ExpectInput("lethal Active Flow OD cancel into EA", match.Frame(), 5 | kBtnBurstOD)) return false;
     }
     return true;

@@ -2017,8 +2017,10 @@ uint16_t EnhanceCpuInput(
                     reached = next && next->isAir ? isAirborneJump && selfY > 0
                                                  : selfY == 0 && IsSelfNeutralIdle(selfAct);
                 } else if (cur.motion == "66" && st.comboStepIdx > 0 &&
-                           st.activeCombo->steps[st.comboStepIdx - 1].motion == "LK") {
-                    // A run after recovery starts from neutral. Leaving the
+                           (st.activeCombo->steps[st.comboStepIdx - 1].motion == "LK" ||
+                            st.activeCombo->steps[st.comboStepIdx - 1].motion == "RC")) {
+                    // A run after recovery (link) or from neutral after a
+                    // Rapid Cancel starts from neutral. Leaving the
                     // previous attack or taking a walk step is not a dash.
                     reached = running && selfY == 0;
                 } else if (cur.motion == "RC" || cur.motion == "66" || cur.motion == "OD") {
@@ -2160,7 +2162,9 @@ uint16_t EnhanceCpuInput(
                 } else if (step.motion == "66") {
                     // Three input samples (6, release, 6): finish the tap
                     // near the end of hitstop, as for an attack motion.
-                    ready = afterLink
+                    // From neutral (after a link or an RC) there is no
+                    // confirmed hit to buffer against: press from idle.
+                    ready = (afterLink || afterRC)
                         ? selfY == 0 && IsSelfNeutralIdle(selfAct) && selfHitstop == 0
                         : st.confirmedThisAction && selfHitstop <= 4 &&
                           selfActionTime >= step.minFrame;
