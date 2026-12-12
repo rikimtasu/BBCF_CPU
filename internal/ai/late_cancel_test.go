@@ -26,6 +26,28 @@ func TestLateCancelOf(t *testing.T) {
 	}
 }
 
+// Alias late targets must export under the executed state name: routes
+// carry StateName (Mai com1_2nd_4NOT executes com1_2nd), and the loader
+// safety filter matches late presses by that name.
+func TestExportedLateTargetsCanonicalizeStateNames(t *testing.T) {
+	db := &MoveDB{Moves: map[string]*GameMove{
+		"com1_2nd_4NOT": {SkillName: "com1_2nd_4NOT", StateName: "com1_2nd"},
+		"com1_2nd_B":    {SkillName: "com1_2nd_B", StateName: "com1_2nd"},
+		"NmlAtk2A":      {SkillName: "NmlAtk2A", StateName: "NmlAtk2A"},
+	}}
+	m := &GameMove{LateCancels: map[string]int{"com1_2nd_4NOT": 10, "com1_2nd_B": 12, "NmlAtk2A": 9, "Mystery": 5}}
+	got := exportedLateTargets(db, m)
+	want := []string{"Mystery", "NmlAtk2A", "com1_2nd"}
+	if len(got) != len(want) {
+		t.Fatalf("targets = %v, want %v", got, want)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatalf("targets = %v, want %v", got, want)
+		}
+	}
+}
+
 // Hakumen 2B (startup 7, hitstun 19) > 2A (startup 6) via the frame-20
 // buffered entry connects on the last stun frame (Dustloop BnB 2B > 2A >
 // 6A > 6B). One extra frame of startup, or an unbuffered entry with the

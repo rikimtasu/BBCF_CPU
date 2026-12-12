@@ -1026,8 +1026,15 @@ func verifyReproducibleCombo(
 		first = &info
 	}
 
-	const gravityDefault = 2200
+	const gravityDefault = 2200 // attacker fall: conservative vs per-character gravity (1150-2200)
+	const oppGravity = 2000     // Dustloop Frame Data: universal hit/guardstun gravity
 	const oppHurtboxHeight = 175000
+	// Defender hurtbox front reaches this far toward the attacker from its
+	// center (median hurtbox width 122k-129k in the collision PACs, probed
+	// 2026-12-12; 60000 stays below the median half-widths so near-edge
+	// proofs remain conservative). Starters connected at confirmDx=110057
+	// against a 140000 nominal near edge, and 109999 against 230000.
+	const oppHurtboxHalfWidth = 60000
 	const jumpPreFrames = 4
 
 	inAir := false
@@ -1050,10 +1057,11 @@ func verifyReproducibleCombo(
 	// Tracked as absolute signed positions so a puppet actor can be modeled:
 	// distX = oppAbs - actorAbs.
 	initDist := min(first.reachMaxX*60/100, 120000)
-	if initDist < first.reachMinX {
-		initDist = first.reachMinX
+	nearMin0 := max(0, first.reachMinX-oppHurtboxHalfWidth)
+	if initDist < nearMin0 {
+		initDist = nearMin0
 	}
-	minContact, maxContact := max(0, first.reachMinX), first.reachMaxX*80/100
+	minContact, maxContact := nearMin0, first.reachMaxX*80/100
 	peakCarry, roomAtNominal := 0, -initDist
 	if initDist > maxContact {
 		return 0, 0, false
@@ -1452,6 +1460,12 @@ func verifyReproducibleCombo(
 			return 0, 0, false
 		}
 
+		// Airborne edges have little slack in practice: the loader presses
+		// only as hitstop drains to <=2F, which ate the old 2F margin and
+		// dropped mid-juggles (e.g. Ragna j.5B > j.5C).
+		if oppAirborne && !isLate && !cur.puppet && !next.puppet {
+			margin = max(margin, 4)
+		}
 		availStun := decayStun(comboStunWindow(cur.mv, oppAirborne, oppCrouching), max(0, comboFrames+decayOffset))
 		if dt+margin > availStun {
 			return 0, 0, false
@@ -1533,19 +1547,20 @@ func verifyReproducibleCombo(
 		if next.mv.Kind.IsSuper() {
 			safeReachX = next.reachMaxX
 		}
-		if actorDist > safeReachX || actorDist < next.reachMinX {
+		nearMin := max(0, next.reachMinX-oppHurtboxHalfWidth)
+		if actorDist > safeReachX || actorDist < nearMin {
 			return 0, 0, false
 		}
 		peakCarry = max(peakCarry, oppCarry)
 		// A change in starter separation shifts later contacts by at most
 		// that distance (clamps can only reduce it). Intersect each attack's
 		// remaining reach with the starter's, including any close dead zone.
-		if next.reachMinX > 0 {
-			minContact = max(minContact, initDist-(actorDist-next.reachMinX))
+		if next.reachMinX > oppHurtboxHalfWidth {
+			minContact = max(minContact, initDist-(actorDist-nearMin))
 			// In a midscreen proof the wall can absorb at most peakCarry
 			// minus the gap behind the defender. Leave enough separation
 			// to clear this hitbox's near edge even at the lower endpoint.
-			roomAtNominal = max(roomAtNominal, peakCarry-(actorDist-next.reachMinX))
+			roomAtNominal = max(roomAtNominal, peakCarry-(actorDist-nearMin))
 		}
 		maxContact = min(maxContact, initDist+safeReachX-actorDist)
 
@@ -1575,7 +1590,7 @@ func verifyReproducibleCombo(
 		if oppAirborne || inAir {
 			grav := cur.mv.GravityOnHit
 			if grav <= 0 {
-				grav = gravityDefault
+				grav = oppGravity
 			}
 			simT := dt
 			nextOppY := oppY + oppVelY*simT - grav*simT*(simT-1)/2
@@ -1616,7 +1631,10 @@ func verifyReproducibleCombo(
 			oppAirborne = true
 			oppVelY = launchVelocityY(next.mv, 24000)
 		} else if oppAirborne {
-			oppVelY = launchVelocityY(next.mv, max(oppVelY-gravityDefault*dt, 14000))
+			// Only a scripted AirPushbackY relaunches. Without one the target
+			// keeps falling under gravity; an invented upward floor kept
+			// air strings alive past the floor in Training (BDownDown drops).
+			oppVelY = launchVelocityY(next.mv, oppVelY-oppGravity*dt)
 		}
 		if next.mv.Restand && !inAir {
 			oppAirborne = false

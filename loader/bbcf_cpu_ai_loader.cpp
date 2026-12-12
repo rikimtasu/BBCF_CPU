@@ -260,6 +260,9 @@ struct CpuTacticalState {
     // decides whether the hit was a counter hit.
     char prevFrameEnemyAct[32] = {};
     int prevFrameEnemyActTime = 0;
+    // Self wakeup tracking: grounded-actionable frames since the last
+    // knocked-down/waking state (120 = not freshly woken).
+    int selfWakeupFrames = 120;
     int framesOutOfBlock = 0;
 
     const FighterPlan* fighterPlan = nullptr;
@@ -271,6 +274,8 @@ struct CpuTacticalState {
     int comboDealtDamage = 0;
     char lastStepFiredAct[32] = {};
     uint32_t lastStepFiredTick = 0;
+    int stepPressDx[32] = {}; // dx when each combo step was first pressed (-1 = never)
+    int replayMissedStepDx = -1; // press dx of the step a replay route died on
 
     // Training combo-replay driver state (see g_replayControl).
     const GeneratedCombo* replayDesired = nullptr;
@@ -289,6 +294,8 @@ struct CpuTacticalState {
     int replayCompleted = 0;
     int replayDropped = 0;
     int replayWhiffed = 0;
+    int replaySkipped = 0;
+    bool replayPlayingSkipped = false;
     char replayRouteDesc[96] = {};
     char replayOutcome[64] = {};
 
@@ -334,6 +341,12 @@ inline void ClearMacro(CpuTacticalState& st) {
 }
 
 inline void ClearActiveCombo(CpuTacticalState& st) {
+    // Preserve the pending step's press distance for the replay drop log
+    // before the per-step records are wiped.
+    if (st.replayPlaying && st.activeCombo == st.replayPlaying &&
+        st.comboStepIdx < st.activeCombo->steps.size() && st.comboStepIdx < 32) {
+        st.replayMissedStepDx = st.stepPressDx[st.comboStepIdx];
+    }
     st.activeCombo = nullptr;
     st.comboStepIdx = 0;
     st.comboLastHitCount = 0;
@@ -341,6 +354,7 @@ inline void ClearActiveCombo(CpuTacticalState& st) {
     st.comboDealtDamage = 0;
     st.lastStepFiredAct[0] = '\0';
     st.lastStepFiredTick = 0;
+    for (auto& v : st.stepPressDx) v = -1;
 }
 
 inline uint16_t RelDir(uint16_t relNum, bool facingRight) {
@@ -1180,11 +1194,24 @@ uint16_t EnhanceCpuInput(
         st.replayCompleted = 0;
         st.replayDropped = 0;
         st.replayWhiffed = 0;
+        st.replaySkipped = 0;
+        st.replayPlayingSkipped = false;
         st.replayRouteDesc[0] = '\0';
         st.replayOutcome[0] = '\0';
         st.flowODBuffer = 0;
         st.iadFrames = 0;
         st.shimmyFrames = 0;
+        st.selfWakeupFrames = 120;
+    }
+    // Track fresh wakeups (after the plan-change reset above): reset while
+    // knocked down/waking, then count grounded-actionable frames. The
+    // wakeup-reversal branch below only fires inside this short window.
+    if (IsEnemyKnockedDownOrWaking(selfAct)) {
+        st.selfWakeupFrames = 0;
+    } else if (IsSelfGroundedActionable(selfAct, selfBlockstun)) {
+        if (st.selfWakeupFrames < 120) st.selfWakeupFrames++;
+    } else {
+        st.selfWakeupFrames = 120;
     }
     if (strncmp(st.trackedEnemyAbbr, enemyAbbr, 3) != 0) {
         strncpy_s(st.trackedEnemyAbbr, enemyAbbr, _TRUNCATE);
@@ -1370,6 +1397,11 @@ uint16_t EnhanceCpuInput(
     const bool frozenHit = enemyHitstop > 0 && st.confirmedThisAction && StartsWithA(enemyAct, "CmnAct") && strstr(enemyAct, "Damage");
     const bool comboLive = enemyHitCount > 0 && (enemyHitstun > 0 || airDamage || frozenHit) &&
         enemyBlockstun == 0 && !opponentEscaped;
+    // An active route also stays alive while the opponent is still airborne
+    // in a down/damage pose with hitstun momentarily reading zero; the
+    // playback loop decides from hit credit whether the next step connects.
+    const bool routeLive = st.activeCombo && enemyY > 0 && enemyHitCount > 0 &&
+        enemyBlockstun == 0 && !opponentEscaped;
 
     const auto stepHit = [&](const ComboStep& step) {
         if (enemyHitCount <= st.comboLastHitCount || opponentEscaped || enemyBlockstun > 0) return false;
@@ -1380,7 +1412,7 @@ uint16_t EnhanceCpuInput(
     };
 
     if (!comboLive || selfBlockstun > 0 || selfHitstun > 0) st.flowODBuffer = 0;
-    if (!comboLive || selfHitstun > 0 || selfBlockstun > 0 ||
+    if ((!comboLive && !routeLive) || selfBlockstun > 0 || selfHitstun > 0 ||
         enemyHitCount < st.previousEnemyHitCount || selfHP <= 0 || enemyHP <= 0) {
         // A lethal hit can clear the route before the playback loop runs.
         if (enemyHP <= 0 && st.replayPlaying && st.replayPlaying == st.activeCombo &&
@@ -1807,6 +1839,7 @@ uint16_t EnhanceCpuInput(
             st.comboStepIdx = 0;
             st.comboLastHitCount = enemyHitCount;
             st.comboLastHitAction = selfStateChange;
+            for (auto& v : st.stepPressDx) v = -1;
         };
         const bool isJumpPre = StartsWithA(selfAct, "CmnActJumpPre");
         const bool isAirborneJump =
@@ -1919,6 +1952,7 @@ uint16_t EnhanceCpuInput(
                 // The starter hit, but the queued conversion no longer fits
                 // its position, posture or resources. This wasn't a whiff.
                 st.replayPlaying = st.replayDesired;
+                st.replayPlayingSkipped = true;
                 st.replayLastStepIdx = 0;
                 st.replayContactDistance = st.confirmDistance;
                 st.replaySentStarter = false;
@@ -1935,6 +1969,7 @@ uint16_t EnhanceCpuInput(
             }
             if (replayOwnsSlot && st.replaySentStarter && st.activeCombo) {
                 st.replayPlaying = st.activeCombo;
+                st.replayPlayingSkipped = false;
                 st.replayContactDistance = st.confirmDistance;
                 st.replayLastStepIdx = 0;
                 st.replaySentStarter = false;
@@ -1947,6 +1982,7 @@ uint16_t EnhanceCpuInput(
                 st.comboDealtDamage = (st.activeCombo->stepDamage.size() > 1) ? st.activeCombo->stepDamage[0] : st.activeCombo->damage;
                 st.lastStepFiredAct[0] = '\0';
                 st.lastStepFiredTick = 0;
+                for (auto& v : st.stepPressDx) v = -1;
                 ClearMacro(st);
             }
         }
@@ -1998,7 +2034,15 @@ uint16_t EnhanceCpuInput(
                         return replayOwnsSlot ? finishOverride(5, "COMBO OD MISSED") : finishBbScript(true, "NATIVE COMBO");
                     }
                 } else if (curIsJump) {
-                    reached = selfY > 0 && (isAirborneJump || (neutralTakeoff && st.lastStepFiredAct[0]));
+                    // The _NEUTRAL takeoff report only completes the first
+                    // jump of a route; later jumps need a real jump action.
+                    bool firstJump = true;
+                    for (size_t j = 0; j < st.comboStepIdx; ++j) {
+                        const auto& prior = st.activeCombo->steps[j];
+                        if (prior.motion == "J" || prior.motion == "HJ") { firstJump = false; break; }
+                    }
+                    reached = selfY > 0 && (isAirborneJump ||
+                        (neutralTakeoff && st.lastStepFiredAct[0] && firstJump));
                 } else {
                     reached = stepHit(cur);
                     if (reached) {
@@ -2138,9 +2182,17 @@ uint16_t EnhanceCpuInput(
                     const bool afterJump = st.comboStepIdx > 0 &&
                         (st.activeCombo->steps[st.comboStepIdx - 1].motion == "J" ||
                          st.activeCombo->steps[st.comboStepIdx - 1].motion == "HJ");
-                    ready = isAirborneJump || (afterJump && neutralTakeoff)
-                        ? (selfY > 0 && (selfActionTime >= step.minFrame || (neutralTakeoff && step.minFrame == 1)))
-                        : (st.confirmedThisAction && selfHitstop <= 2 + lead &&
+                    bool firstJump = true;
+                    if (afterJump) {
+                        for (size_t j = 0; j + 1 < st.comboStepIdx; ++j) {
+                            const auto& prior = st.activeCombo->steps[j];
+                            if (prior.motion == "J" || prior.motion == "HJ") { firstJump = false; break; }
+                        }
+                    }
+                    const bool jumpTakeoff = afterJump && neutralTakeoff && firstJump;
+                    ready = isAirborneJump || jumpTakeoff
+                        ? (selfY > 0 && (selfActionTime >= step.minFrame || (jumpTakeoff && step.minFrame == 1)))
+                        : (!afterJump && st.confirmedThisAction && selfHitstop <= 2 + lead &&
                            selfActionTime >= step.minFrame);
                 }
                 if (!ready) {
@@ -2157,9 +2209,11 @@ uint16_t EnhanceCpuInput(
                             // Keep tracking the replacement until it actually hits.
                             // Training Replay always attempts its exact queued route.
                             useGroundEnder(*selfMove, *ender, step.minFrame);
+                            if (st.comboStepIdx < 32) st.stepPressDx[st.comboStepIdx] = dx;
                             return finishOverride(PulseButton(st, RelDir(ender->dir, facingRight), ender->button), "COMBO REACHABLE ENDER");
                         }
                     }
+                    if (st.comboStepIdx < 32) st.stepPressDx[st.comboStepIdx] = dx;
                     return finishOverride(
                         PulseButton(st, RelDir(step.dir, facingRight), static_cast<uint16_t>(step.button)),
                         "COMBO STEP");
@@ -2168,6 +2222,7 @@ uint16_t EnhanceCpuInput(
                     if (QueueComboMotion(st, facingRight, step)) {
                         strncpy_s(st.lastStepFiredAct, selfAct, _TRUNCATE);
                         st.lastStepFiredTick = st.frameTick;
+                        if (st.comboStepIdx < 32) st.stepPressDx[st.comboStepIdx] = dx;
                         return finishOverride(st.macroSteps[st.macroIdx++], "COMBO MOTION");
                     }
                 }
@@ -2200,6 +2255,7 @@ uint16_t EnhanceCpuInput(
             g_replayControl.completed = st.replayCompleted;
             g_replayControl.dropped = st.replayDropped;
             g_replayControl.whiffed = st.replayWhiffed;
+            g_replayControl.skipped = st.replaySkipped;
         };
         char statusBuf[96];
 
@@ -2213,6 +2269,7 @@ uint16_t EnhanceCpuInput(
             ClearActiveCombo(st);
             ClearMacro(st);
             st.replayPlaying = nullptr;
+            st.replayPlayingSkipped = false;
             st.replayDesired = nullptr;
             st.replaySentStarter = false;
             st.replayWaitFrames = 0;
@@ -2239,18 +2296,30 @@ uint16_t EnhanceCpuInput(
             if (st.replayLastStepIdx >= st.replayPlaying->steps.size()) {
                 st.replayCompleted++;
                 sprintf_s(st.replayOutcome, "COMPLETED (%d planned dmg)", st.replayPlaying->damage);
+            } else if (st.replayPlayingSkipped) {
+                // The starter hit, but position/resources refused the queued
+                // conversion at confirm. Not a mid-route drop.
+                st.replaySkipped++;
+                sprintf_s(st.replayOutcome, "SKIPPED (contact dx=%d, route %d..%d)", st.replayContactDistance,
+                          st.replayPlaying->minContact, st.replayPlaying->maxContact);
+                if (cfg.logEnabled) {
+                    WriteLog(L"[ComboReplay] P%d %.4S %.32S: %S; self=%.32S opponent=%.32S startDx=%d confirmDx=%d stepDx=%d dx=%d y=%d/%d hits=%d stun=%d",
+                             playerIndex + 1, selfAbbr, st.replayPlaying->starter.c_str(), st.replayOutcome,
+                             selfAct, enemyAct, st.replayStartDistance, st.replayContactDistance, st.replayMissedStepDx, dx, selfY, enemyY, enemyHitCount, enemyHitstun);
+                }
             } else {
                 st.replayDropped++;
                 const auto& missed = st.replayPlaying->steps[st.replayLastStepIdx];
                 sprintf_s(st.replayOutcome, "DROPPED on %zu/%zu: %.32s", st.replayLastStepIdx + 1,
                           st.replayPlaying->steps.size(), missed.state.c_str());
                 if (cfg.logEnabled) {
-                    WriteLog(L"[ComboReplay] P%d %.4S %.32S: %S; self=%.32S opponent=%.32S startDx=%d confirmDx=%d dx=%d y=%d/%d hits=%d stun=%d",
+                    WriteLog(L"[ComboReplay] P%d %.4S %.32S: %S; self=%.32S opponent=%.32S startDx=%d confirmDx=%d stepDx=%d dx=%d y=%d/%d hits=%d stun=%d",
                              playerIndex + 1, selfAbbr, st.replayPlaying->starter.c_str(), st.replayOutcome,
-                             selfAct, enemyAct, st.replayStartDistance, st.replayContactDistance, dx, selfY, enemyY, enemyHitCount, enemyHitstun);
+                             selfAct, enemyAct, st.replayStartDistance, st.replayContactDistance, st.replayMissedStepDx, dx, selfY, enemyY, enemyHitCount, enemyHitstun);
                 }
             }
             st.replayPlaying = nullptr;
+            st.replayPlayingSkipped = false;
             st.replayDesired = nullptr;
             st.replayCooldown = 45;
         }
@@ -2398,6 +2467,7 @@ uint16_t EnhanceCpuInput(
                         st.replayNextIdx = pickedIdx + 1;
                         st.replayStartDistance = dx;
                         st.replaySawStarter = false;
+                        st.replayMissedStepDx = -1;
                     }
                     st.replayWaitFrames = 0;
                     publishReplay(st.replaySentStarter ? "starter sent" : "releasing starter button");
@@ -2510,6 +2580,30 @@ uint16_t EnhanceCpuInput(
         return finishBbScript(true, "NATIVE COMBO");
     }
 
+    // Fresh wakeup vs a committed, imminent grounded strike: answer with
+    // the invulnerable reversal instead of sitting in guard. Gated to the
+    // first actionable frames and to strikes whose startup ends soon, so
+    // an empty/delayed bait (no committed strike) never draws the DP, and
+    // a strike that is still far from active is handled by the interrupt
+    // and guard sections below.
+    if (!replayOwnsSlot && selfPlan && st.selfWakeupFrames >= 1 && st.selfWakeupFrames <= 4 &&
+        selfY == 0 && enemyY == 0 && selfBlockstun == 0 && selfHitstop == 0 && enemyHitboxes == 0 &&
+        !enemyInSuperOrFlash && !enemyProjectileThreat && !avoidStrike && !normalThrow &&
+        IsSelfGroundedActionable(selfAct, selfBlockstun) && enemyAttackAction && enemyMove &&
+        !enemyMove->isCmdThrow && !enemyMove->isProj && !enemyMove->isInvuln && enemyMove->startup > 0) {
+        const int remaining = enemyMove->startup - st.enemyMoveFrame - 1;
+        if (remaining >= 0 && remaining <= 14) {
+            if (const auto* rev = selfPlan->Reversal(dx, selfHeat)) {
+                if (rev->startup <= remaining + 8) {
+                    ClearMacro(st);
+                    st.iadFrames = 0;
+                    st.shimmyFrames = 0;
+                    return execMove(rev, 10, "WAKEUP REVERSAL");
+                }
+            }
+        }
+    }
+
     // -------------------------------------------------------------------------
     // 5. PROVEN FRAME-DATA PUNISH, CMD-THROW EVADE, TURN RETAKE & INTERRUPTS
     // -------------------------------------------------------------------------
@@ -2558,7 +2652,7 @@ uint16_t EnhanceCpuInput(
         (enemyInRecoveryAfterHitbox || window >= 2 || beyondNormal || !enemyAttackAction)) {
         const int counterBudget = enemyAttackAction ? (std::min)(15, (std::max)(10, window + 8)) : 12;
         int outerReach = 0;
-        if (const auto* m = selfPlan->Starter(pokeDistance, counterBudget, IsEnemyCrouching(enemyAct),
+        if (const auto* m = selfPlan->Starter(dx, counterBudget, IsEnemyCrouching(enemyAct),
                                               selfHeat, true, retreatPerFrame, &outerReach)) {
             return poke(RelDir(m->dir, facingRight), m->button, 3, "RETAKE TURN");
         }
@@ -2587,7 +2681,7 @@ uint16_t EnhanceCpuInput(
         (IsSelfGroundedActionable(selfAct, selfBlockstun) || guardReleased || running)) {
         const int gap = interruptStartup - st.enemyMoveFrame - 1;
         if (gap > 0) {
-            if (const auto* m = selfPlan->Starter(pokeDistance, gap, IsEnemyCrouching(enemyAct), selfHeat, false)) {
+            if (const auto* m = selfPlan->Starter(dx, gap, IsEnemyCrouching(enemyAct), selfHeat, false, retreatPerFrame)) {
                 return poke(RelDir(m->dir, facingRight), m->button, 4, "ATTACK FIRST: INTERRUPT");
             }
             // If opponent starts a slow projectile (>=22F, e.g. Dead Spike) outside grounded poke reach,
@@ -2627,21 +2721,32 @@ uint16_t EnhanceCpuInput(
         enemyY >= 45000 && enemyY <= 325000 && closingSpeed >= -400 && enemyHitboxes == 0 &&
         (!enemyAttackAction || StartsWithA(enemyAct, "CmnActAirFDash") || StartsWithA(enemyAct, "NmlAtkAIR")) &&
         st.neutralPokeCooldown == 0) {
+        // Deadline-aware pick: a descending opponent reaches the ground in
+        // roughly enemyY/|velY| frames, so an anti-air slower than that
+        // (plus a small active-frame grace) is a whiff into a landing
+        // attack — guard instead. Within the deadline, prefer the
+        // strongest verified conversion over the absolute fastest starter.
+        const int aaDeadline = enemyVelY < -1000
+            ? (std::max)(8, (std::min)(40, static_cast<int>(enemyY / -enemyVelY) + 6))
+            : 40;
         const FighterMove* aa = nullptr;
+        int aaScore = -1000000000;
         for (const auto& c : selfPlan->combos) {
             if (c.target != 2 || c.heat * 100 > selfHeat) continue;
             const auto* m = selfPlan->Move(c.starter.c_str());
             if (m && !m->isAir && m->button && m->motion == "N" && dx <= m->reach && enemyY <= m->reachY &&
-                (!aa || m->startup < aa->startup)) {
-                aa = m;
+                m->startup <= aaDeadline) {
+                const int score = c.damage - m->startup * 20 - m->heat * 2;
+                if (score > aaScore) { aaScore = score; aa = m; }
             }
         }
         if (!aa) {
             for (const auto& entry : selfPlan->moves) {
                 const auto& m = entry.second;
                 if (!m.isAir && m.isAntiAir && m.button && m.heat == 0 && dx <= m.reach &&
-                    (m.reachY == 0 || enemyY <= m.reachY) && (!aa || m.startup < aa->startup)) {
-                    aa = &m;
+                    (m.reachY == 0 || enemyY <= m.reachY) && m.startup <= aaDeadline) {
+                    const int score = m.damage - m.startup * 20;
+                    if (score > aaScore) { aaScore = score; aa = &m; }
                 }
             }
         }
@@ -2649,7 +2754,7 @@ uint16_t EnhanceCpuInput(
             for (const auto& entry : selfPlan->moves) {
                 const auto& m = entry.second;
                 if (!m.isAir && m.motion == "N" && m.dir == selfCT->aaDir && m.button == selfCT->aaBtn &&
-                    dx <= m.reach && enemyY <= m.reachY) {
+                    dx <= m.reach && enemyY <= m.reachY && m.startup <= aaDeadline) {
                     aa = &m;
                     break;
                 }

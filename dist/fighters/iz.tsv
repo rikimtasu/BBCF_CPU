@@ -4,16 +4,16 @@ M	NmlAtk5A	6	8	17	0	5	16	160000	300	272000	near:60000	standing-only	B:NmlAtk2A	B
 M	NmlAtk6A	12	14	35	-6	6	16	216000	700	208000	near:50000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D
 M	NmlAtk2A	7	9	17	1	2	16	184000	300	24000	low	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A
 M	NmlAtk5B	10	15	33	-12	5	32	352000	640	248000	near:20000	antiair	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6C
-M	NmlAtk6B	24	26	0	-2	6	32	168000	800	312000	overhead	hkd
+M	NmlAtk6B	24	26	0	-2	6	32	168000	800	312000	fwd:17000	overhead	hkd
 M	NmlAtk2B	9	10	28	-6	2	32	248000	550	40000	near:60000	low	antiair	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6C
-M	NmlAtk5C	12	17	37	-9	5	64	264000	850	272000	near:20000	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5D	B:NmlAtk6C
+M	NmlAtk5C	12	17	37	-9	5	64	264000	850	272000	near:20000	fwd:30000	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5D	B:NmlAtk6C
 M	Kakusei_NmlAtk5C	12	17	37	-9	0	0	176000	850	296000	B:NmlAtk6B
-M	NmlAtk6C	19	21	51	-14	6	64	288000	900	232000	near:80000
-M	Kakusei_NmlAtk6C	19	21	51	-14	0	0	160000	900	376000
+M	NmlAtk6C	19	21	51	-14	6	64	288000	900	232000	near:80000	fwd:52000
+M	Kakusei_NmlAtk6C	19	21	51	-14	0	0	160000	900	376000	fwd:140000
 M	NmlAtk2C	12	17	32	-4	2	64	272000	830	128000	poke	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6B	B:NmlAtk6C
 M	Kakusei_NmlAtk2C	12	17	32	-4	0	0	240000	830	208000	B:NmlAtk6B
-M	NmlAtk3C	12	14	35	-7	3	64	232000	900	80000	low	B:NmlAtk2D	B:NmlAtk5D
-M	Kakusei_NmlAtk3C	12	14	35	-7	0	0	224000	900	48000	low
+M	NmlAtk3C	12	14	35	-7	3	64	232000	900	80000	fwd:40000	low	B:NmlAtk2D	B:NmlAtk5D
+M	Kakusei_NmlAtk3C	12	14	35	-7	0	0	224000	900	48000	fwd:40000	low
 M	NmlAtk5D	25	0	0	999	5	128	320000	0	0
 M	NmlAtk2D	25	0	0	999	2	128	320000	0	0
 M	NmlAtkAIR5A	6	0	0	999	5	16	160000	300	176000	near:80000	air
@@ -30,116 +30,97 @@ M	Iai_AntiAirB	15	0	0	-32	5	64	136000	1000	640000	mot:623	invuln
 M	Iai_SlashAirB	11	0	0	999	5	64	440000	1050	256000	air	mot:236
 M	Iai_SlashAirC	11	0	0	999	5	32	400000	1020	248000	air	mot:236
 M	Iai_SlashAirA	11	0	0	999	5	32	400000	1080	512000	air	mot:623
-M	Iai_Slash_Next	9	0	0	999	6	128	224000	1250	264000	followup
-M	Iai_Slash_NextAir	21	0	0	999	5	128	224000	600	264000	air	followup
+M	Iai_Slash_Next	9	0	0	999	6	128	224000	1250	264000	fwd:145000	followup
+M	Iai_Slash_NextAir	21	0	0	999	5	128	224000	600	264000	fwd:-356000	air	followup
 M	Iai_AntiAir_Next	53	0	0	999	5	128	184000	2250	432000	air	followup
-M	Warp_A	41	0	0	999	5	16	320000	0	0	mot:214
-M	Warp_B	42	0	0	999	5	32	400000	0	0	mot:214
+M	Warp_A	41	0	0	999	5	16	320000	0	0	fwd:310000	mot:214
+M	Warp_B	42	0	0	999	5	32	400000	0	0	fwd:30000	mot:214
 M	Warp_C	44	0	0	999	5	64	400000	0	0	mot:214
-M	Warp_D_LandHitOnly	40	0	0	999	5	128	480000	0	0	mot:214	followup
-M	Warp_D_AirHitOnly	44	0	0	999	5	128	480000	0	0	air	mot:214	followup
+M	Warp_D_LandHitOnly	40	0	0	999	5	128	480000	0	0	fwd:171000	mot:214	followup
+M	Warp_D_AirHitOnly	44	0	0	999	5	128	480000	0	0	fwd:171000	air	mot:214	followup
 M	UltimateAssault	7	0	0	-39	5	64	600000	2500	288000	mot:236236	heat:50	invuln
 M	UltimateAssault_OD	7	0	0	-39	0	0	952000	2200	288000	heat:50	invuln
 M	SummonFunnel	161	0	0	999	0	0	112000	400	0	heat:50
-C	NmlAtk5A	0	0	1544	NmlAtk3C	5	300,307,346,301,290	NmlAtk5B:N:5:32:5	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:176800	contact:60000:120000:125200
-C	NmlAtk5A	0	50	2294	UltimateAssault	6	300,307,346,301,290,750	NmlAtk5B:N:5:32:5	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:190800	contact:60000:120000:125200
-C	NmlAtk5A	0	50	2369	UltimateAssault	6	300,307,346,301,290,0,825	NmlAtk5B:N:5:32:5	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:196800	contact:60000:120000:125200
-C	NmlAtk5A	0	0	1628	NmlAtk3C	6	300,307,224,294,256,247	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:60000:120000:160000	corner
-C	NmlAtk5A	0	50	2378	UltimateAssault	7	300,307,224,294,256,247,750	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:0	contact:60000:120000:160000	corner
-C	NmlAtk5A	0	50	2453	UltimateAssault	7	300,307,224,294,256,247,0,825	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:60000:120000:160000	corner
-C	NmlAtk5A	2	0	1349	NmlAtkAIR5A	5	300,307,338,308,0,96	NmlAtk5B:N:5:32:5	NmlAtk2C:N:2:64:9	NmlAtk5C:N:5:64:11	FHighJump:HJ:9:0:11	NmlAtkAIR5A:N:5:16:1	carry:93332	contact:60000:120000:126668	room:80000
-C	NmlAtk5A	2	50	2060	UltimateAssault	5	300,307,338,308,807	NmlAtk5B:N:5:32:5	NmlAtk2C:N:2:64:9	NmlAtk5C:N:5:64:11	UltimateAssault:236236:5:64:11	carry:86332	contact:60000:120000:160000
-C	NmlAtk5A	2	0	1386	NmlAtkAIR5A	5	300,408,354,0,228,96	NmlAtk5C:N:5:64:5	NmlAtk2C:N:2:64:11	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:9	carry:83999	contact:60000:120000:136001	room:80000	ch
-C	NmlAtk5A	2	50	2158	UltimateAssault	5	300,336,354,323,845	NmlAtk6A:N:6:16:5	NmlAtk2C:N:2:64:11	NmlAtk5C:N:5:64:11	UltimateAssault:236236:5:64:11	carry:142999	contact:60000:120000:160000	ch
-C	NmlAtk5A	2	0	1253	NmlAtk5C	4	300,307,338,308	NmlAtk5B:N:5:32:5	NmlAtk2C:N:2:64:9	NmlAtk5C:N:5:64:11	carry:0	contact:60000:120000:160000	corner
-C	NmlAtk6A	0	0	1927	NmlAtk3C	4	700,453,394,380	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:160800	contact:50000:120000:141200
-C	NmlAtk6A	0	50	2868	UltimateAssault	5	700,453,394,380,941	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:174800	contact:50000:120000:141200
-C	NmlAtk6A	0	50	2962	UltimateAssault	5	700,453,394,380,0,1035	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:180800	contact:50000:120000:141200
-C	NmlAtk6A	0	0	2177	NmlAtk3C	6	700,341,249,327,285,275	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:60000:120000:216000	corner
-C	NmlAtk6A	0	50	3002	UltimateAssault	7	700,341,249,327,285,275,0,825	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:60000:120000:216000	corner
-C	NmlAtk6A	1	0	1927	NmlAtk3C	4	700,453,394,380	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:160800	contact:50000:120000:141200
-C	NmlAtk6A	1	50	2868	UltimateAssault	5	700,453,394,380,941	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:174800	contact:50000:120000:141200
-C	NmlAtk6A	1	50	2962	UltimateAssault	5	700,453,394,380,0,1035	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:180800	contact:50000:120000:141200
-C	NmlAtk6A	1	0	2177	NmlAtk3C	6	700,341,249,327,285,275	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:60000:120000:216000	corner
-C	NmlAtk6A	1	50	3002	UltimateAssault	7	700,341,249,327,285,275,0,825	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:60000:120000:216000	corner
-C	NmlAtk6A	2	0	2305	Iai_SlashAirA	6	700,341,376,343,0,215,330	NmlAtk5B:N:5:32:11	NmlAtk2C:N:2:64:9	NmlAtk5C:N:5:64:11	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	Iai_SlashAirA:623:5:32:9	carry:173332	contact:50000:120000:142001
-C	NmlAtk6A	2	50	2658	UltimateAssault	5	700,341,376,343,898	NmlAtk5B:N:5:32:11	NmlAtk2C:N:2:64:9	NmlAtk5C:N:5:64:11	UltimateAssault:236236:5:64:11	carry:142999	contact:50000:120000:167334
-C	NmlAtk2A	0	0	1295	NmlAtk3C	5	300,245,277,241,232	NmlAtk5B:N:5:32:6	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:176800	contact:0:120000:125200	room:50000
-C	NmlAtk2A	0	50	2045	UltimateAssault	6	300,245,277,241,232,750	NmlAtk5B:N:5:32:6	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:190800	contact:0:120000:125200	room:50000
-C	NmlAtk2A	0	50	2120	UltimateAssault	6	300,245,277,241,232,0,825	NmlAtk5B:N:5:32:6	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:196800	contact:0:120000:125200	room:50000
-C	NmlAtk2A	0	0	1360	NmlAtk3C	6	300,245,179,235,204,197	NmlAtk5B:N:5:32:6	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:60000:120000:184000	corner
-C	NmlAtk2A	0	50	2110	UltimateAssault	7	300,245,179,230,209,197,750	NmlAtk5B:N:5:32:6	NmlAtk2B:N:2:32:9	NmlAtk2C:N:2:64:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:0	contact:60000:120000:184000	corner
-C	NmlAtk2A	0	50	2185	UltimateAssault	7	300,245,179,235,204,197,0,825	NmlAtk5B:N:5:32:6	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:60000:120000:184000	corner
-C	NmlAtk2A	1	0	1295	NmlAtk3C	5	300,245,277,241,232	NmlAtk5B:N:5:32:6	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:176800	contact:0:120000:125200	room:50000
-C	NmlAtk2A	1	50	2045	UltimateAssault	6	300,245,277,241,232,750	NmlAtk5B:N:5:32:6	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:190800	contact:0:120000:125200	room:50000
-C	NmlAtk2A	1	50	2120	UltimateAssault	6	300,245,277,241,232,0,825	NmlAtk5B:N:5:32:6	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:196800	contact:0:120000:125200	room:50000
-C	NmlAtk2A	1	0	1512	NmlAtk3C	7	300,268,218,159,209,182,176	NmlAtk6A:N:6:16:6	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:60000:120000:184000	corner
-C	NmlAtk2A	1	50	2262	UltimateAssault	8	300,268,218,159,209,182,176,750	NmlAtk6A:N:6:16:6	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:0	contact:60000:120000:184000	corner
-C	NmlAtk2A	1	50	2337	UltimateAssault	8	300,268,218,159,209,182,176,0,825	NmlAtk6A:N:6:16:6	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:60000:120000:184000	corner
-C	NmlAtk5B	0	0	1812	NmlAtk3C	4	640,433,376,363	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:152800	contact:20000:120000:149200	room:30000
-C	NmlAtk5B	0	50	2710	UltimateAssault	5	640,433,376,363,898	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:166800	contact:20000:120000:149200	room:30000
-C	NmlAtk5B	0	50	2800	UltimateAssault	5	640,433,376,363,0,988	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:172800	contact:20000:120000:149200	room:30000
-C	NmlAtk5B	0	0	1917	NmlAtk3C	5	640,280,368,320,309	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:60000:120000:248000	corner
-C	NmlAtk5B	0	50	2710	UltimateAssault	5	640,433,376,363,898	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:0	contact:50000:120000:294000	corner
-C	NmlAtk5B	0	50	2800	UltimateAssault	5	640,433,376,363,0,988	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:50000:120000:294000	corner
-C	NmlAtk5B	1	0	1812	NmlAtk3C	4	640,433,376,363	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:152800	contact:20000:120000:149200	room:30000
-C	NmlAtk5B	1	50	2710	UltimateAssault	5	640,433,376,363,898	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:166800	contact:20000:120000:149200	room:30000
-C	NmlAtk5B	1	50	2800	UltimateAssault	5	640,433,376,363,0,988	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:172800	contact:20000:120000:149200	room:30000
-C	NmlAtk5B	1	0	1917	NmlAtk3C	5	640,280,368,320,309	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:60000:120000:248000	corner
-C	NmlAtk5B	1	50	2710	UltimateAssault	5	640,433,376,363,898	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:0	contact:50000:120000:294000	corner
-C	NmlAtk5B	1	50	2800	UltimateAssault	5	640,433,376,363,0,988	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:50000:120000:294000	corner
-C	NmlAtk5B	2	0	2061	Iai_SlashAirA	5	640,433,376,0,242,370	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	Iai_SlashAirA:623:5:32:9	carry:93332	contact:26667:120000:222001	room:23333
-C	NmlAtk5B	2	50	2458	UltimateAssault	4	640,433,376,1009	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	UltimateAssault:236236:5:64:11	carry:62999	contact:26667:120000:255334	room:23333
-C	NmlAtk5B	2	0	2061	Iai_SlashAirA	5	640,433,376,0,242,370	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	Iai_SlashAirA:623:5:32:9	carry:0	contact:50000:120000:292000	corner
-C	NmlAtk5B	2	50	2458	UltimateAssault	4	640,433,376,1009	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	UltimateAssault:236236:5:64:11	carry:0	contact:50000:120000:294000	corner
-C	NmlAtk2B	0	0	1606	NmlAtk3C	4	550,390,339,327	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:152800	contact:60000:120000:149200
-C	NmlAtk2B	0	50	2414	UltimateAssault	5	550,390,339,327,808	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:166800	contact:60000:120000:149200
-C	NmlAtk2B	0	50	2495	UltimateAssault	5	550,390,339,327,0,889	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:172800	contact:60000:120000:149200
-C	NmlAtk2B	0	0	1740	NmlAtk3C	5	550,293,331,288,278	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:60000:120000:248000	corner
-C	NmlAtk2B	0	50	2565	UltimateAssault	6	550,293,331,288,278,0,825	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:60000:120000:248000	corner
-C	NmlAtk2B	1	0	1606	NmlAtk3C	4	550,390,339,327	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:152800	contact:60000:120000:149200
-C	NmlAtk2B	1	50	2414	UltimateAssault	5	550,390,339,327,808	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:166800	contact:60000:120000:149200
-C	NmlAtk2B	1	50	2495	UltimateAssault	5	550,390,339,327,0,889	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:172800	contact:60000:120000:149200
-C	NmlAtk2B	1	0	1740	NmlAtk3C	5	550,293,331,288,278	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:60000:120000:248000	corner
-C	NmlAtk2B	1	50	2565	UltimateAssault	6	550,293,331,288,278,0,825	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:60000:120000:248000	corner
-C	NmlAtk5C	0	0	1720	NmlAtk3C	3	850,443,427	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:110800	contact:20000:120000:161200
-C	NmlAtk5C	0	50	2777	UltimateAssault	4	850,443,427,1057	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:124800	contact:20000:120000:161200
-C	NmlAtk5C	0	50	2883	UltimateAssault	4	850,443,427,0,1163	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:130800	contact:20000:120000:161200
-C	NmlAtk5C	1	0	1720	NmlAtk3C	3	850,443,427	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:110800	contact:20000:120000:161200
-C	NmlAtk5C	1	50	2777	UltimateAssault	4	850,443,427,1057	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:124800	contact:20000:120000:161200
-C	NmlAtk5C	1	50	2883	UltimateAssault	4	850,443,427,0,1163	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:130800	contact:20000:120000:161200
-C	NmlAtk5C	2	0	2014	Iai_SlashAirA	4	850,443,0,285,436	NmlAtk2C:N:2:64:11	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	Iai_SlashAirA:623:5:32:9	carry:69999	contact:20000:120000:215334
-C	NmlAtk5C	2	50	2481	UltimateAssault	3	850,443,1188	NmlAtk2C:N:2:64:11	UltimateAssault:236236:5:64:11	carry:39666	contact:20000:120000:248667
-C	NmlAtk5C	2	50	2558	UltimateAssault	3	850,480,1228	NmlAtk6C:N:6:64:11	UltimateAssault:236236:5:64:18	carry:39666	contact:108667:120000:264000	room:23333	ch
-C	NmlAtk5C	2	50	2681	UltimateAssault	3	850,480,0,1351	NmlAtk6C:N:6:64:11	Overdrive:OD:5:240:18	UltimateAssault:236236:5:64:1	carry:46666	contact:108667:120000:264000	room:23333	ch
-C	NmlAtk6C	0	50	2142	UltimateAssault	2	900,1242	UltimateAssault:236236:5:64:18	carry:16000	contact:80000:120000:288000
-C	NmlAtk6C	0	50	2266	UltimateAssault	2	900,0,1366	Overdrive:OD:5:240:18	UltimateAssault:236236:5:64:1	carry:16000	contact:80000:120000:288000
-C	NmlAtk6C	0	50	2268	NmlAtk3C	6	900,0,273,270,305,265,255	RapidCancel:RC:5:112:18	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:80000:120000:248000	corner
-C	NmlAtk6C	1	50	2142	UltimateAssault	2	900,1242	UltimateAssault:236236:5:64:18	carry:16000	contact:80000:120000:288000
-C	NmlAtk6C	1	50	2266	UltimateAssault	2	900,0,1366	Overdrive:OD:5:240:18	UltimateAssault:236236:5:64:1	carry:16000	contact:80000:120000:288000
-C	NmlAtk6C	1	50	2305	NmlAtk3C	8	900,0,149,278,226,165,217,188,182	RapidCancel:RC:5:112:18	NmlAtk2A:N:2:16:1	NmlAtk6A:N:6:16:6	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:80000:120000:184000	corner
-C	NmlAtk6C	2	50	2142	UltimateAssault	2	900,1242	UltimateAssault:236236:5:64:18	carry:16333	contact:80000:120000:288000
-C	NmlAtk6C	2	50	2266	UltimateAssault	2	900,0,1366	Overdrive:OD:5:240:18	UltimateAssault:236236:5:64:1	carry:23333	contact:80000:120000:288000
-C	NmlAtk6C	2	50	2376	Iai_SlashAirC	6	900,0,317,350,319,0,200,290	RapidCancel:RC:5:112:18	NmlAtk5B:N:5:32:1	NmlAtk2C:N:2:64:9	NmlAtk5C:N:5:64:11	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	Iai_SlashAirC:236:5:32:9	carry:116665	contact:80000:120000:198668	ch
-C	NmlAtk2C	0	0	1710	NmlAtk3C	3	830,453,427	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	carry:110800	contact:0:120000:191200	room:50000
-C	NmlAtk2C	0	50	2767	UltimateAssault	4	830,453,427,1057	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:124800	contact:0:120000:191200	room:50000
-C	NmlAtk2C	0	50	2873	UltimateAssault	4	830,453,427,0,1163	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:130800	contact:0:120000:191200	room:50000
-C	NmlAtk2C	0	0	1710	NmlAtk3C	3	830,453,427	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:50000:120000:272000	corner
-C	NmlAtk2C	0	50	2767	UltimateAssault	4	830,453,427,1057	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:0	contact:50000:120000:272000	corner
-C	NmlAtk2C	0	50	2873	UltimateAssault	4	830,453,427,0,1163	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:50000:120000:272000	corner
-C	NmlAtk2C	1	0	1710	NmlAtk3C	3	830,453,427	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	carry:110800	contact:0:120000:191200	room:50000
-C	NmlAtk2C	1	50	2767	UltimateAssault	4	830,453,427,1057	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:124800	contact:0:120000:191200	room:50000
-C	NmlAtk2C	1	50	2873	UltimateAssault	4	830,453,427,0,1163	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:130800	contact:0:120000:191200	room:50000
-C	NmlAtk2C	1	0	1710	NmlAtk3C	3	830,453,427	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:50000:120000:272000	corner
-C	NmlAtk2C	1	50	2767	UltimateAssault	4	830,453,427,1057	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:0	contact:50000:120000:272000	corner
-C	NmlAtk2C	1	50	2873	UltimateAssault	4	830,453,427,0,1163	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:50000:120000:272000	corner
-C	NmlAtk2C	2	0	2004	Iai_SlashAirA	4	830,453,0,285,436	NmlAtk5C:N:5:64:11	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	Iai_SlashAirA:623:5:32:9	carry:69999	contact:26667:120000:245334	room:23333
-C	NmlAtk2C	2	50	2471	UltimateAssault	3	830,453,1188	NmlAtk5C:N:5:64:11	UltimateAssault:236236:5:64:11	carry:39666	contact:26667:120000:270667	room:23333
-C	NmlAtk2C	2	50	2538	UltimateAssault	3	830,480,1228	NmlAtk6C:N:6:64:11	UltimateAssault:236236:5:64:18	carry:39666	contact:108667:120000:272000	room:23333	ch
-C	NmlAtk2C	2	50	2661	UltimateAssault	3	830,480,0,1351	NmlAtk6C:N:6:64:11	Overdrive:OD:5:240:18	UltimateAssault:236236:5:64:1	carry:46666	contact:108667:120000:272000	room:23333	ch
-C	NmlAtk2C	2	0	2004	Iai_SlashAirA	4	830,453,0,285,436	NmlAtk5C:N:5:64:11	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	Iai_SlashAirA:623:5:32:9	carry:0	contact:50000:120000:272000	corner
-C	NmlAtk2C	2	50	2471	UltimateAssault	3	830,453,1188	NmlAtk5C:N:5:64:11	UltimateAssault:236236:5:64:11	carry:0	contact:50000:120000:272000	corner
-C	NmlAtk3C	0	50	2223	NmlAtk3C	6	900,0,264,261,295,256,247	RapidCancel:RC:5:112:11	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:113332	contact:40000:120000:188668	room:20000
-C	NmlAtk3C	0	50	2223	NmlAtk3C	6	900,0,264,261,295,256,247	RapidCancel:RC:5:112:11	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:60000:120000:232000	corner
-C	NmlAtk3C	1	50	2223	NmlAtk3C	6	900,0,264,261,295,256,247	RapidCancel:RC:5:112:11	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:113332	contact:40000:120000:188668	room:20000
-C	NmlAtk3C	1	50	2223	NmlAtk3C	6	900,0,264,261,295,256,247	RapidCancel:RC:5:112:11	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:60000:120000:232000	corner
+C	NmlAtk5A	0	0	1544	NmlAtk3C	5	300,307,346,301,290	NmlAtk5B:N:5:32:5	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:176800	contact:0:120000:125200
+C	NmlAtk5A	0	50	2294	UltimateAssault	6	300,307,346,301,290,750	NmlAtk5B:N:5:32:5	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:190800	contact:0:120000:125200
+C	NmlAtk5A	0	50	2369	UltimateAssault	6	300,307,346,301,290,0,825	NmlAtk5B:N:5:32:5	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:196800	contact:0:120000:125200
+C	NmlAtk5A	0	0	1628	NmlAtk3C	6	300,307,224,294,256,247	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:0:120000:160000	corner
+C	NmlAtk5A	0	50	2378	UltimateAssault	7	300,307,224,294,256,247,750	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:0	contact:0:120000:160000	corner
+C	NmlAtk5A	0	50	2453	UltimateAssault	7	300,307,224,294,256,247,0,825	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:0:120000:160000	corner
+C	NmlAtk5A	2	50	1500	UltimateAssault	2	300,1200	UltimateAssault:236236:5:64:5	carry:16333	contact:0:120000:160000
+C	NmlAtk5A	2	0	909	NmlAtk5B	3	300,336,273	NmlAtk6A:N:6:16:5	NmlAtk5B:N:5:32:11	carry:103333	contact:0:120000:160000	ch
+C	NmlAtk5A	2	50	1776	UltimateAssault	3	300,408,1068	NmlAtk5C:N:5:64:5	UltimateAssault:236236:5:64:11	carry:39666	contact:0:120000:160000	ch
+C	NmlAtk6A	0	0	1927	NmlAtk3C	4	700,453,394,380	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:160800	contact:0:120000:141200
+C	NmlAtk6A	0	50	2868	UltimateAssault	5	700,453,394,380,941	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:174800	contact:0:120000:141200
+C	NmlAtk6A	0	50	2962	UltimateAssault	5	700,453,394,380,0,1035	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:180800	contact:0:120000:141200
+C	NmlAtk6A	0	0	2177	NmlAtk3C	6	700,341,249,327,285,275	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:0:120000:216000	corner
+C	NmlAtk6A	0	50	3002	UltimateAssault	7	700,341,249,327,285,275,0,825	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:0:120000:216000	corner
+C	NmlAtk6A	1	0	1927	NmlAtk3C	4	700,453,394,380	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:160800	contact:0:120000:141200
+C	NmlAtk6A	1	50	2868	UltimateAssault	5	700,453,394,380,941	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:174800	contact:0:120000:141200
+C	NmlAtk6A	1	50	2962	UltimateAssault	5	700,453,394,380,0,1035	NmlAtk5C:N:5:64:11	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:180800	contact:0:120000:141200
+C	NmlAtk6A	1	0	2177	NmlAtk3C	6	700,341,249,327,285,275	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:0:120000:216000	corner
+C	NmlAtk6A	1	50	3002	UltimateAssault	7	700,341,249,327,285,275,0,825	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:0:120000:216000	corner
+C	NmlAtk6A	2	0	1290	NmlAtk2B	3	700,341,249	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	carry:101000	contact:0:120000:147000
+C	NmlAtk6A	2	50	2341	UltimateAssault	3	700,453,1188	NmlAtk5C:N:5:64:11	UltimateAssault:236236:5:64:11	carry:96333	contact:0:120000:214000
+C	NmlAtk2A	0	0	1295	NmlAtk3C	5	300,245,277,241,232	NmlAtk5B:N:5:32:6	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:176800	contact:0:120000:125200
+C	NmlAtk2A	0	50	2045	UltimateAssault	6	300,245,277,241,232,750	NmlAtk5B:N:5:32:6	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:190800	contact:0:120000:125200
+C	NmlAtk2A	0	50	2120	UltimateAssault	6	300,245,277,241,232,0,825	NmlAtk5B:N:5:32:6	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:196800	contact:0:120000:125200
+C	NmlAtk2A	0	0	1360	NmlAtk3C	6	300,245,179,235,204,197	NmlAtk5B:N:5:32:6	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:0:120000:184000	corner
+C	NmlAtk2A	0	50	2185	UltimateAssault	7	300,245,179,235,204,197,0,825	NmlAtk5B:N:5:32:6	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:0:120000:184000	corner
+C	NmlAtk2A	1	0	1295	NmlAtk3C	5	300,245,277,241,232	NmlAtk5B:N:5:32:6	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:176800	contact:0:120000:125200
+C	NmlAtk2A	1	50	2045	UltimateAssault	6	300,245,277,241,232,750	NmlAtk5B:N:5:32:6	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:190800	contact:0:120000:125200
+C	NmlAtk2A	1	50	2120	UltimateAssault	6	300,245,277,241,232,0,825	NmlAtk5B:N:5:32:6	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:196800	contact:0:120000:125200
+C	NmlAtk2A	1	0	1512	NmlAtk3C	7	300,268,218,159,209,182,176	NmlAtk6A:N:6:16:6	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:0:120000:184000	corner
+C	NmlAtk2A	1	50	2262	UltimateAssault	8	300,268,218,159,209,182,176,750	NmlAtk6A:N:6:16:6	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:0	contact:0:120000:184000	corner
+C	NmlAtk2A	1	50	2337	UltimateAssault	8	300,268,218,159,209,182,176,0,825	NmlAtk6A:N:6:16:6	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:0:120000:184000	corner
+C	NmlAtk5B	0	0	1812	NmlAtk3C	4	640,433,376,363	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:152800	contact:0:120000:149200
+C	NmlAtk5B	0	50	2710	UltimateAssault	5	640,433,376,363,898	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:166800	contact:0:120000:149200
+C	NmlAtk5B	0	50	2800	UltimateAssault	5	640,433,376,363,0,988	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:172800	contact:0:120000:149200
+C	NmlAtk5B	0	0	1917	NmlAtk3C	5	640,280,368,320,309	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:0:120000:248000	corner
+C	NmlAtk5B	1	0	1812	NmlAtk3C	4	640,433,376,363	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:152800	contact:0:120000:149200
+C	NmlAtk5B	1	50	2710	UltimateAssault	5	640,433,376,363,898	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:166800	contact:0:120000:149200
+C	NmlAtk5B	1	50	2800	UltimateAssault	5	640,433,376,363,0,988	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:172800	contact:0:120000:149200
+C	NmlAtk5B	1	0	1917	NmlAtk3C	5	640,280,368,320,309	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:0:120000:248000	corner
+C	NmlAtk5B	2	50	1915	UltimateAssault	2	640,1275	UltimateAssault:236236:5:64:9	carry:16333	contact:0:120000:352000
+C	NmlAtk5B	2	0	1099	NmlAtk6C	2	640,459	NmlAtk6C:N:6:64:9	carry:23333	contact:48667:120000:316667	room:23333	ch
+C	NmlAtk5B	2	50	2207	UltimateAssault	3	640,433,1134	NmlAtk5C:N:5:64:9	UltimateAssault:236236:5:64:11	carry:39666	contact:0:120000:270667	ch
+C	NmlAtk2B	0	0	1606	NmlAtk3C	4	550,390,339,327	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:152800	contact:0:120000:149200
+C	NmlAtk2B	0	50	2414	UltimateAssault	5	550,390,339,327,808	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:166800	contact:0:120000:149200
+C	NmlAtk2B	0	50	2495	UltimateAssault	5	550,390,339,327,0,889	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:172800	contact:0:120000:149200
+C	NmlAtk2B	0	0	1740	NmlAtk3C	5	550,293,331,288,278	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:0:120000:248000	corner
+C	NmlAtk2B	0	50	2565	UltimateAssault	6	550,293,331,288,278,0,825	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:0:120000:248000	corner
+C	NmlAtk2B	1	0	1606	NmlAtk3C	4	550,390,339,327	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:152800	contact:0:120000:149200
+C	NmlAtk2B	1	50	2414	UltimateAssault	5	550,390,339,327,808	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:166800	contact:0:120000:149200
+C	NmlAtk2B	1	50	2495	UltimateAssault	5	550,390,339,327,0,889	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:172800	contact:0:120000:149200
+C	NmlAtk2B	1	0	1740	NmlAtk3C	5	550,293,331,288,278	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:0:120000:248000	corner
+C	NmlAtk2B	1	50	2565	UltimateAssault	6	550,293,331,288,278,0,825	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:0	contact:0:120000:248000	corner
+C	NmlAtk5C	0	0	1720	NmlAtk3C	3	850,443,427	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:110800	contact:0:120000:161200
+C	NmlAtk5C	0	50	2777	UltimateAssault	4	850,443,427,1057	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:124800	contact:0:120000:161200
+C	NmlAtk5C	0	50	2883	UltimateAssault	4	850,443,427,0,1163	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:130800	contact:0:120000:161200
+C	NmlAtk5C	1	0	1720	NmlAtk3C	3	850,443,427	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:110800	contact:0:120000:161200
+C	NmlAtk5C	1	50	2777	UltimateAssault	4	850,443,427,1057	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:124800	contact:0:120000:161200
+C	NmlAtk5C	1	50	2883	UltimateAssault	4	850,443,427,0,1163	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:130800	contact:0:120000:161200
+C	NmlAtk5C	2	0	1293	NmlAtk2C	2	850,443	NmlAtk2C:N:2:64:11	carry:23333	contact:0:120000:248667
+C	NmlAtk5C	2	50	2481	UltimateAssault	3	850,443,1188	NmlAtk2C:N:2:64:11	UltimateAssault:236236:5:64:11	carry:39666	contact:0:120000:248667
+C	NmlAtk5C	2	0	1330	NmlAtk6C	2	850,480	NmlAtk6C:N:6:64:11	carry:23333	contact:48667:120000:264000	room:23333	ch
+C	NmlAtk6C	0	50	2142	UltimateAssault	2	900,1242	UltimateAssault:236236:5:64:18	carry:16000	contact:20000:120000:288000
+C	NmlAtk6C	0	50	2266	UltimateAssault	2	900,0,1366	Overdrive:OD:5:240:18	UltimateAssault:236236:5:64:1	carry:16000	contact:20000:120000:288000
+C	NmlAtk6C	0	50	2268	NmlAtk3C	6	900,0,273,270,305,265,255	RapidCancel:RC:5:112:18	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:20000:120000:248000	corner
+C	NmlAtk6C	1	50	2142	UltimateAssault	2	900,1242	UltimateAssault:236236:5:64:18	carry:16000	contact:20000:120000:288000
+C	NmlAtk6C	1	50	2266	UltimateAssault	2	900,0,1366	Overdrive:OD:5:240:18	UltimateAssault:236236:5:64:1	carry:16000	contact:20000:120000:288000
+C	NmlAtk6C	1	50	2305	NmlAtk3C	8	900,0,149,278,226,165,217,188,182	RapidCancel:RC:5:112:18	NmlAtk2A:N:2:16:1	NmlAtk6A:N:6:16:6	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:11	carry:0	contact:20000:120000:184000	corner
+C	NmlAtk6C	2	50	2142	UltimateAssault	2	900,1242	UltimateAssault:236236:5:64:18	carry:16333	contact:20000:120000:288000
+C	NmlAtk6C	2	50	2266	UltimateAssault	2	900,0,1366	Overdrive:OD:5:240:18	UltimateAssault:236236:5:64:1	carry:23333	contact:20000:120000:288000
+C	NmlAtk2C	0	0	1710	NmlAtk3C	3	830,453,427	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	carry:110800	contact:0:120000:191200
+C	NmlAtk2C	0	50	2767	UltimateAssault	4	830,453,427,1057	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:124800	contact:0:120000:191200
+C	NmlAtk2C	0	50	2873	UltimateAssault	4	830,453,427,0,1163	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:130800	contact:0:120000:191200
+C	NmlAtk2C	1	0	1710	NmlAtk3C	3	830,453,427	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	carry:110800	contact:0:120000:191200
+C	NmlAtk2C	1	50	2767	UltimateAssault	4	830,453,427,1057	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	UltimateAssault:236236:5:64:11	carry:124800	contact:0:120000:191200
+C	NmlAtk2C	1	50	2873	UltimateAssault	4	830,453,427,0,1163	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:11	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:130800	contact:0:120000:191200
+C	NmlAtk2C	2	0	1283	NmlAtk5C	2	830,453	NmlAtk5C:N:5:64:11	carry:23333	contact:0:120000:270667
+C	NmlAtk2C	2	50	2471	UltimateAssault	3	830,453,1188	NmlAtk5C:N:5:64:11	UltimateAssault:236236:5:64:11	carry:39666	contact:0:120000:270667
+C	NmlAtk2C	2	0	1310	NmlAtk6C	2	830,480	NmlAtk6C:N:6:64:11	carry:23333	contact:48667:120000:272000	room:23333	ch
+C	NmlAtk3C	0	50	2101	UltimateAssault	2	900,1201	UltimateAssault:236236:5:64:11	carry:14000	contact:0:120000:232000
+C	NmlAtk3C	0	50	2221	UltimateAssault	2	900,0,1321	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:20000	contact:0:120000:232000
+C	NmlAtk3C	1	50	2101	UltimateAssault	2	900,1201	UltimateAssault:236236:5:64:11	carry:14000	contact:0:120000:232000
+C	NmlAtk3C	1	50	2221	UltimateAssault	2	900,0,1321	Overdrive:OD:5:240:11	UltimateAssault:236236:5:64:1	carry:20000	contact:0:120000:232000

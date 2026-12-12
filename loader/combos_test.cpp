@@ -145,12 +145,20 @@ bool TestRosterPunishes(const std::string& code, const FighterPlan& plan, bool f
     if (expectedCombo) {
         if (g_cpuState[1].activeCombo != expectedCombo) {
             const auto* got = g_cpuState[1].activeCombo;
-            fprintf(stderr, "%s: expected generated combo for %s (want %s dmg=%d heat=%d counter=%d) got %s (dmg=%d heat=%d counter=%d target=%d)\n",
-                    code.c_str(), opener->state.c_str(),
-                    expectedCombo->starter.c_str(), expectedCombo->damage, expectedCombo->heat, (int)expectedCombo->counter,
-                    got ? got->starter.c_str() : "(null)", got ? got->damage : -1, got ? got->heat : -1,
-                    got ? (int)got->counter : -1, got ? got->target : -1);
-            return false;
+            // A one-hit salvage ender the loader swapped in for reach is a
+            // valid conversion: walk it like the planned route.
+            const FighterMove* salvageMove = got && got->steps.size() == 1 ? plan.Move(got->finisher.c_str()) : nullptr;
+            const bool salvage = salvageMove && got->finisher == got->steps[0].state &&
+                salvageMove->InRange(100000) && salvageMove->startup <= 24;
+            if (!salvage) {
+                fprintf(stderr, "%s: expected generated combo for %s (want %s dmg=%d heat=%d counter=%d) got %s (dmg=%d heat=%d counter=%d target=%d)\n",
+                        code.c_str(), opener->state.c_str(),
+                        expectedCombo->starter.c_str(), expectedCombo->damage, expectedCombo->heat, (int)expectedCombo->counter,
+                        got ? got->starter.c_str() : "(null)", got ? got->damage : -1, got ? got->heat : -1,
+                        got ? (int)got->counter : -1, got ? got->target : -1);
+                return false;
+            }
+            expectedCombo = got;
         }
         const ComboStep& first = expectedCombo->steps.front();
         if (first.motion == "N") {
@@ -190,7 +198,7 @@ bool TestRosterPunishes(const std::string& code, const FighterPlan& plan, bool f
 }
 
 bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan, bool facingRight,
-                                const GeneratedCombo* combo) {
+                                const GeneratedCombo* combo, bool forceExact = false) {
     if (!combo || combo->steps.empty()) return false;
     const auto* opener = plan.Move(combo->starter.c_str());
     if (!opener) return false;
@@ -233,7 +241,13 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
 
     // Must not start combo before starter hits.
     for (int tick = 0; tick < opener->startup; ++tick) {
-        if (combo->counter) match.opponent.SetAction("NmlAtk6B", 6, 1);
+        if (combo->counter) {
+            // Arm the CH latch with an attack in the posture this route
+            // expects: crouching routes need a crouching attacker (Azrael
+            // 2A, frame 4 of 9F startup), others a standing one (6B).
+            if (combo->target == 1) match.opponent.SetAction("NmlAtk2A", 4, 1);
+            else match.opponent.SetAction("NmlAtk6B", 6, 1);
+        }
         match.cpu.Set(kOffActionTime, tick);
         match.Frame();
         if (g_cpuState[1].activeCombo) {
@@ -256,7 +270,29 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
     match.opponent.HitBy(opener->state.c_str(), hitCount);
 
     // On hit confirm during high hitstop: select combo, sync with neutral 5.
-    if (!ExpectInput("hitstop sync on starter", match.Frame(), 5)) return false;
+    // Long motions (2363214) legitimately start during hitstop instead:
+    // the loader queues the first direction so the final button lands by
+    // the cancel deadline. Accept exactly that first direction and skip
+    // it when walking the step below.
+    const uint16_t confirmOut = match.Frame();
+    int confirmMotionSkip = 0;
+    if (confirmOut != 5 && g_cpuState[1].activeCombo) {
+        const GeneratedCombo* eff = forceExact ? combo : g_cpuState[1].activeCombo;
+        bool okMotion = false;
+        if (eff && !eff->steps.empty()) {
+            const ComboStep& fs = eff->steps.front();
+            if (fs.motion.size() > 2 && fs.motion != "J" && fs.motion != "HJ" &&
+                fs.motion != "RC" && fs.motion != "LK" && fs.motion != "OD" && fs.motion != "66" &&
+                fs.motion[0] >= '1' && fs.motion[0] <= '9') {
+                okMotion = confirmOut == RelDir(static_cast<uint16_t>(fs.motion[0] - '0'), facingRight);
+                if (okMotion) confirmMotionSkip = 1;
+            }
+        }
+        if (!okMotion) {
+            fprintf(stderr, "hitstop sync on starter: expected input 5, got %u (%s)\n", confirmOut, g_liveTel.lastMode);
+            return false;
+        }
+    }
     if (!g_cpuState[1].activeCombo) {
         const bool puppetReadyDbg = SelfPuppetReady(match.cpu.data, ReadI32(match.opponent.data, kOffPosX));
         const auto* manual = plan.SelectCombo(combo->starter, combo->target, combo->heat * 100,
@@ -271,9 +307,25 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
                 manual ? manual->starter.c_str() : "(null)");
         return false;
     }
-    // SelectCombo may legitimately prefer a near-equal variant (Puppet/OD/
-    // HKD preference): walk whichever route the loader actually selected.
-    combo = g_cpuState[1].activeCombo;
+    if (forceExact && g_cpuState[1].activeCombo != combo) {
+        // Exhaustive audit: play the exact exported route (the way the
+        // Training replay driver forces its queued route at confirm), not
+        // whichever variant SelectCombo prefers this time.
+        auto& st = g_cpuState[1];
+        st.activeCombo = combo;
+        st.comboStepIdx = 0;
+        st.comboLastHitCount = hitCount;
+        st.comboLastHitAction = ReadI32(match.cpu.data, kOffStateChangedCount);
+        st.comboDealtDamage = (combo->stepDamage.size() > 1) ? combo->stepDamage[0] : combo->damage;
+        st.lastStepFiredAct[0] = '\0';
+        st.lastStepFiredTick = 0;
+        for (auto& v : st.stepPressDx) v = -1;
+        ClearMacro(st);
+    } else {
+        // SelectCombo may legitimately prefer a near-equal variant (Puppet/OD/
+        // HKD preference): walk whichever route the loader actually selected.
+        combo = g_cpuState[1].activeCombo;
+    }
     const auto finalContact = [&]() {
         const auto* m = plan.Move(ReadActionName(match.cpu.data));
         if (m && m->finalHitFrame > 0) {
@@ -281,6 +333,19 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
             match.cpu.Set(kOffActionTime, curActionTime);
             match.opponent.HitBy(m->state.c_str(), ++hitCount);
         }
+    };
+    // Model the attacker advance the verifier credits (forward lunge per
+    // landed step, jump/dash credits): without it the frozen starter
+    // spacing makes the loader salvage steps whose contact separation
+    // the verifier proved. Clamped at the opponent (verifier clamp).
+    const auto advanceAttacker = [&](int amount) {
+        if (amount == 0) return;
+        const int32_t cx = ReadI32(match.cpu.data, kOffPosX);
+        const int32_t ox = ReadI32(match.opponent.data, kOffPosX);
+        const int curDx = cx >= ox ? static_cast<int>(cx - ox) : static_cast<int>(ox - cx);
+        int amt = amount;
+        if (amt > curDx) amt = curDx;
+        match.cpu.Set(kOffPosX, facingRight ? cx + amt : cx - amt);
     };
     for (size_t idx = 0; idx < combo->steps.size(); ++idx) {
         const ComboStep& step = combo->steps[idx];
@@ -313,6 +378,35 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
         if (step.motion == "N") {
             const uint16_t want = RelDir(step.dir, facingRight) | static_cast<uint16_t>(step.button);
             uint16_t actual = match.Frame();
+            if (g_cpuState[1].activeCombo != combo) {
+                if (forceExact) {
+                    // At nominal contact the planned step must be the press;
+                    // a salvage swap means this exact route does not play.
+                    fprintf(stderr, "%s: %s step %zu exact route salvaged to %s\n", code.c_str(),
+                            combo->starter.c_str(), idx,
+                            g_cpuState[1].activeCombo ? g_cpuState[1].activeCombo->finisher.c_str() : "(null)");
+                    return false;
+                }
+                // The loader salvaged this step to a reachable ender at live
+                // spacing (the harness freezes dx at nominal contact, where
+                // drift is not modeled). Walk the ender instead.
+                const GeneratedCombo* salv = g_cpuState[1].activeCombo;
+                if (!salv || salv->steps.size() != 1 || salv->finisher != salv->steps[0].state) return false;
+                const auto& es = salv->steps[0];
+                const uint16_t wantSalv = RelDir(es.dir, facingRight) | static_cast<uint16_t>(es.button);
+                if (actual == RelDir(es.dir, facingRight)) {
+                    match.cpu.Set(kOffActionTime, ++curActionTime);
+                    actual = match.Frame();
+                }
+                if (!ExpectInput("salvage ender press", actual, wantSalv)) return false;
+                ++stateChange;
+                match.cpu.SetAction(es.state.c_str(), 10, stateChange);
+                match.cpu.Set(kOffPosY, selfY);
+                match.opponent.HitBy(es.state.c_str(), ++hitCount);
+                match.Frame();
+                combo = salv;
+                break;
+            }
             if (actual == RelDir(step.dir, facingRight)) {
                 match.cpu.Set(kOffActionTime, ++curActionTime);
                 actual = match.Frame();
@@ -339,6 +433,9 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
             }
             match.cpu.Set(kOffPosY, selfY);
             match.opponent.HitBy(step.state.c_str(), ++hitCount);
+            if (!FighterPlan::IsPuppetStepState(step.state)) {
+                if (const auto* sm = plan.Move(step.state.c_str())) advanceAttacker(sm->fwdMove);
+            }
         } else if (step.motion == "J" || step.motion == "HJ") {
             const uint16_t wantFirst = (step.motion == "HJ") ? 2 : 5;
             const uint16_t wantJump = RelDir(step.dir, facingRight);
@@ -359,6 +456,7 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
             curActionTime = 1;
             match.cpu.Set(kOffPosY, selfY);
             match.cpu.SetAction(jumpCount == 1 ? "CmnActJump" : "CmnActAirJump", curActionTime, stateChange);
+            advanceAttacker(30000);
         } else if (step.motion == "RC") {
             // Rapid Cancel: the loader holds A+B+C until the game leaves the
             // cancelled move; the harness models success as neutral stand.
@@ -401,6 +499,9 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
                 expected.push_back(d);
             }
             expected.back() |= static_cast<uint16_t>(step.button);
+            if (idx == 0 && confirmMotionSkip > 0 && !expected.empty()) {
+                expected.erase(expected.begin(), expected.begin() + confirmMotionSkip);
+            }
             for (uint16_t want : expected) {
                 const uint16_t actual = match.Frame();
                 if (!ExpectInput(step.state.c_str(), actual, want)) return false;
@@ -417,6 +518,7 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
             } else if (step.motion == "66") {
                 // Run must be held forward until the attack-cancel frame.
                 match.cpu.SetAction("CmnActFDash", 1, stateChange);
+                advanceAttacker(45000);
                 for (int frame = 1; frame < 8; ++frame) {
                     if (!ExpectInput("hold dash", match.Frame(), RelDir(6, facingRight))) return false;
                     match.cpu.Set(kOffActionTime, frame + 1);
@@ -424,6 +526,7 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
                 curActionTime = 8;
             } else {
                 match.cpu.SetAction(step.state.c_str(), curActionTime, stateChange);
+                if (const auto* sm = plan.Move(step.state.c_str())) advanceAttacker(sm->fwdMove);
             }
             match.cpu.Set(kOffPosY, selfY);
             match.opponent.HitBy(step.state.c_str(), ++hitCount);
@@ -537,6 +640,63 @@ bool TestRosterConversions() {
     printf("Punish-to-confirm: %d; grounded combos: %d; anti-air: %d; 50H supers: %d; jump-cancel: %d\n",
            punishes, grounded, antiAirs, supers, jumpCancels);
     return punishes == 72 && grounded == 72 && antiAirs > 0 && supers > 0 && jumpCancels > 0;
+}
+
+// Every exported route must survive the loader safety filter (loaded
+// count == exported C-row count) and play back exactly in both facings.
+// Failures are collected, not fatal at the first one, so a single run
+// names every route that has to be fixed or dropped.
+bool TestAllRoutesPlayback(const wchar_t* dataDir) {
+    const auto describe = [](const FighterPlan& plan, size_t index, bool facingRight) {
+        const auto& c = plan.combos[index];
+        std::string out = c.starter;
+        for (const auto& s : c.steps) out += " > " + s.state + ":" + s.motion;
+        char tail[128];
+        sprintf_s(tail, " | target=%d heat=%d dmg=%d%s%s%s%c", c.target, c.heat, c.damage,
+                  c.counter ? " CH" : "", c.corner ? " corner" : "", c.minerva ? " minerva" : "",
+                  facingRight ? 'R' : 'L');
+        return out + tail;
+    };
+    bool ok = true;
+    // Exported vs loaded: a mismatch means the safety filter dropped a
+    // route the exporter shipped.
+    for (const auto& entry : g_fighterPlans) {
+        const std::wstring path = std::wstring(dataDir) + L"/fighters/" +
+            std::wstring(entry.first.begin(), entry.first.end()) + L".tsv";
+        std::ifstream file(path);
+        int exported = 0;
+        std::string line;
+        while (std::getline(file, line)) {
+            if (line.rfind("C\t", 0) == 0) ++exported;
+        }
+        if (file.fail() && !file.eof()) continue;
+        if (exported != static_cast<int>(entry.second.combos.size())) {
+            fprintf(stderr, "%s: exported %d routes but loader loaded %zu (safety filter dropped %d)\n",
+                    entry.first.c_str(), exported, entry.second.combos.size(),
+                    exported - static_cast<int>(entry.second.combos.size()));
+            ok = false;
+        }
+    }
+
+    int total = 0, passed = 0;
+    std::vector<std::string> failures;
+    for (const auto& entry : g_fighterPlans) {
+        const FighterPlan& plan = entry.second;
+        for (size_t i = 0; i < plan.combos.size(); ++i) {
+            const GeneratedCombo* combo = &plan.combos[i];
+            for (bool facingRight : {false, true}) {
+                ++total;
+                if (TestGeneratedComboPlayback(entry.first, plan, facingRight, combo, true)) {
+                    ++passed;
+                } else {
+                    failures.push_back(entry.first + " " + describe(plan, i, facingRight));
+                }
+            }
+        }
+    }
+    printf("Exact playback all routes: %d/%d passed (%zu failed)\n", passed, total, failures.size());
+    for (const auto& f : failures) printf("FAIL %s\n", f.c_str());
+    return ok && failures.empty();
 }
 
 bool TestComboGuards() {
@@ -819,7 +979,22 @@ bool TestRagnaTipConfirm(bool right) {
         match.opponent.HitBy("NmlAtk5D", 3);
         match.Frame();
     }
-    return st.activeCombo && st.activeCombo->finisher == "NmlAtk5D" && st.comboStepIdx == st.activeCombo->steps.size();
+    bool ok = st.activeCombo && st.activeCombo->finisher == "NmlAtk5D" &&
+        st.comboStepIdx == st.activeCombo->steps.size();
+    // Between 3C's exported reach (208000) and raw reach (260000) the planned
+    // normal is unproven; the CPU must salvage to 5D instead of pressing 3C.
+    // (Runs last: constructing a Match resets the shared CPU state.)
+    {
+        Match mid("rg");
+        mid.cpu.Set(kOffFacingLeft, !right);
+        mid.opponent.Set(kOffPosX, right ? 240000 : -240000);
+        mid.cpu.SetAction("NmlAtk5B", 8, 1);
+        mid.opponent.SetAction("CmnActDamageLv3", 1, 2);
+        mid.opponent.Set(kOffHitstun, 19);
+        mid.opponent.HitBy("NmlAtk5B", 1);
+        ok &= ExpectInput("5B mid-range hit salvages to 5D", mid.Frame(), 5 | kBtnD);
+    }
+    return ok;
 }
 
 bool TestHitstopBeforeStun() {
@@ -1902,9 +2077,11 @@ bool TestRouteGaugeAndWallSide() {
     if (od == tager->combos.end() || corner == ragna->combos.end()) return false;
     bool ok = true;
     for (int gauge : {80000, 99999, 100000}) ok &= TestRoutePrerequisite("tg", *od, 0, 100000, gauge, gauge == 100000);
+    const int nominal = corner->nominalContact ? corner->nominalContact : 120000;
     for (int side : {-1, 1}) {
-        ok &= TestRoutePrerequisite("rg", *corner, side * 1740000, side * 1840000, 0, true);
-        ok &= TestRoutePrerequisite("rg", *corner, side * 1840000, side * 1740000, 0, false);
+        const int enemyAbs = kCornerBoundX - 25000;
+        ok &= TestRoutePrerequisite("rg", *corner, side * (enemyAbs - nominal), side * enemyAbs, 0, true);
+        ok &= TestRoutePrerequisite("rg", *corner, side * enemyAbs, side * (enemyAbs - nominal), 0, false);
     }
     return ok;
 }
@@ -2107,6 +2284,42 @@ bool TestReplayPunishesLiveOpponent() {
     return ok;
 }
 
+// A queued route the confirm refuses (here: Overdrive at 80% Burst) is a
+// skip, not a drop. The old counters reported it as DROPPED on step 1.
+bool TestReplayRefusedRouteCountsSkipped() {
+    const auto* plan = FindFighterPlan("tg");
+    if (!plan) return false;
+    const auto it = std::find_if(plan->combos.begin(), plan->combos.end(), [](const GeneratedCombo& c) {
+        return c.starter == "NmlAtk2C" && c.target == 0 && !c.counter && !c.corner && FighterPlan::RouteUsesOD(c);
+    });
+    if (it == plan->combos.end()) return false;
+    Match match("tg");
+    SetUpDuel(match, 1, "rg", 100000);
+    match.cpu.Set(kOffHeatMeter, 5000);
+    match.cpu.Set(kOffOverdriveMeter, 80000);
+    match.cpu.Set(kOffActiveFlowLocked, 1);
+    match.Frame();
+    auto& st = g_cpuState[1];
+    g_replayControl = {};
+    g_replayControl.enabled = true;
+    st.replayNextIdx = static_cast<int>(it - plan->combos.begin());
+    st.replayDesired = &*it;
+    st.replaySentStarter = true;
+    st.replayStartDistance = 100000;
+    match.cpu.SetAction("NmlAtk2C", 15, 2);
+    match.opponent.SetAction("CmnActDamageLv3", 1, 2);
+    match.opponent.Set(kOffHitstun, 24);
+    match.opponent.HitBy("NmlAtk2C", 1);
+    const auto frame = [&]() { return EnhanceCpuInput(1, kGameModeTraining, kRoleModded, false, match.cpu.data, match.opponent.data, 5); };
+    frame();
+    frame();
+    const bool ok = st.replaySkipped == 1 && st.replayDropped == 0 &&
+        strstr(st.replayOutcome, "SKIPPED") != nullptr;
+    if (!ok) fprintf(stderr, "refused route: skipped=%d dropped=%d outcome=%s\n", st.replaySkipped, st.replayDropped, st.replayOutcome);
+    g_replayControl = {};
+    return ok;
+}
+
 bool TestGroundStarterThatLeavesFloor() {
     Match match("rg");
     SetUpDuel(match, 0, "rg", 120000);
@@ -2157,12 +2370,13 @@ bool TestRagnaSweepReplay(bool right) {
         if (stop == 3) ok &= ExpectInput("623C down", word, 2);
         if (stop == 2) ok &= ExpectInput("623C final input", word, RelDir(3, right) | kBtnC);
     }
+    ok &= st.stepPressDx[0] == 91466; // press-distance telemetry recorded
     // Replay the low 3C launch from the verifier. Deliver the finisher's hit
     // only if the move actually fits before the opponent reaches the floor.
     match.cpu.Set(kOffHitstop, 0);
     match.opponent.Set(kOffHitstop, 0);
     for (int f = 1; f <= dp->startup; ++f) {
-        const int y = 13000 * f - 2200 * f * (f - 1) / 2;
+        const int y = 13000 * f - 2000 * f * (f - 1) / 2; // documented hitstun gravity
         match.cpu.SetAction("AntiAirC", f, 3);
         match.opponent.Set(kOffPosY, (std::max)(0, y));
         if (f == dp->startup && ok && dp->InRange(91466) && y > 0 && y <= dp->reachY) {
@@ -2239,6 +2453,189 @@ bool TestJumpTransitionAtLoggedHeight() {
     match.opponent.SetAction("CmnActFDownLoop", 1, 3);
     match.Frame();
     return ok && !st.activeCombo;
+}
+
+// The _NEUTRAL takeoff exemption exists for the first jump out of a grounded
+// cancel. A second (air) jump must still see a real jump action before the
+// loader presses the next air normal.
+bool TestSecondJumpNeedsRealTakeoff() {
+    Match match("rg");
+    match.cpu.SetAction("NmlAtkAIR5A", 5, 1);
+    match.cpu.Set(kOffPosY, 90000);
+    match.opponent.SetAction("CmnActDamageLv3", 1, 2);
+    match.opponent.Set(kOffPosY, 120000);
+    match.opponent.HitBy("NmlAtkAIR5A", 3);
+    match.Frame();
+    GeneratedCombo route{};
+    route.starter = "NmlAtk6A";
+    route.steps = {{"FJump", "J", 9, 0, 1}, {"NmlAtkAIR5A", "N", 5, kBtnA, 1},
+                   {"FJump", "J", 9, 0, 1}, {"NmlAtkAIR5B", "N", 5, kBtnB, 1}};
+    auto& st = g_cpuState[1];
+    ClearActiveCombo(st);
+    ClearMacro(st);
+    st.activeCombo = &route;
+    st.comboStepIdx = 2;
+    st.comboLastHitCount = 3;
+    st.comboLastHitAction = 1;
+    bool ok = ExpectInput("second jump lead-in", match.Frame(), 5);
+    ok &= ExpectInput("second jump up-forward", match.Frame(), 9);
+    // Same _NEUTRAL report that legitimately completes a first jump: here it
+    // must not advance the step or press j.B. The jump macro may still emit
+    // its final held 9 for one frame before the loader syncs.
+    match.cpu.SetAction("_NEUTRAL", 1, 2);
+    uint16_t out = match.Frame();
+    if (out == 9) out = match.Frame();
+    ok &= ExpectInput("second jump waits for real takeoff", out, 5);
+    ok &= st.activeCombo == &route && st.comboStepIdx == 2;
+    match.cpu.SetAction("CmnActAirJump", 1, 3);
+    ok &= ExpectInput("air normal after real second takeoff", match.Frame(), 5 | kBtnB);
+    ok &= st.activeCombo == &route && st.comboStepIdx == 3;
+    ClearActiveCombo(st);
+    return ok;
+}
+
+// Fresh wakeup against a committed, imminent grounded strike must answer
+// with the invulnerable reversal; expired windows, far-off startups and
+// command throws must not draw it.
+bool TestWakeupReversal() {
+    auto setup = [](Match& match) {
+        strcpy_s(reinterpret_cast<char*>(match.opponent.data + kOffCharAbbr), 4, "rg");
+        match.opponent.Set(kOffHitCount, 0);
+        match.opponent.Set(kOffHitstun, 0);
+        match.opponent.Set(kOffPosX, 150000);
+        match.cpu.Set(kOffBlockstun, 0);
+        match.cpu.Set(kOffHitstun, 0);
+    };
+    bool ok = true;
+    {   // Meaty 5C (13F startup) at frame 10 on the first actionable frame.
+        Match match("rg");
+        setup(match);
+        match.cpu.SetAction("CmnActBDownLoop", 4, 1);
+        match.opponent.SetAction("CmnActStand", 5, 1);
+        match.Frame();
+        match.cpu.SetAction("CmnActStand", 1, 2);
+        match.opponent.SetAction("NmlAtk5C", 10, 2);
+        match.Frame();
+        ok &= EqualsA(g_liveTel.lastMode, "WAKEUP REVERSAL");
+        if (!ok) fprintf(stderr, "wakeup vs imminent strike: mode=%s\n", g_liveTel.lastMode);
+    }
+    {   // Same strike arriving after the fresh-wakeup window: no reversal.
+        Match match("rg");
+        setup(match);
+        match.cpu.SetAction("CmnActBDownLoop", 4, 1);
+        match.opponent.SetAction("CmnActStand", 5, 1);
+        match.Frame();
+        for (int f = 0; f < 5; ++f) {
+            match.cpu.SetAction("CmnActStand", 1, 2 + f);
+            match.Frame();
+        }
+        match.cpu.SetAction("CmnActStand", 1, 9);
+        match.opponent.SetAction("NmlAtk5C", 10, 3);
+        match.Frame();
+        ok &= !EqualsA(g_liveTel.lastMode, "WAKEUP REVERSAL");
+    }
+    {   // Strike still 21F from active: handled as a normal interrupt/guard.
+        Match match("rg");
+        setup(match);
+        match.cpu.SetAction("CmnActBDownLoop", 4, 1);
+        match.opponent.SetAction("CmnActStand", 5, 1);
+        match.Frame();
+        match.cpu.SetAction("CmnActStand", 1, 2);
+        match.opponent.SetAction("NmlAtk6B", 2, 2); // 24F startup, frame 2
+        match.Frame();
+        ok &= !EqualsA(g_liveTel.lastMode, "WAKEUP REVERSAL");
+    }
+    {   // Command throw: DP is excluded (jump evade owns this case).
+        Match match("rg");
+        setup(match);
+        strcpy_s(reinterpret_cast<char*>(match.opponent.data + kOffCharAbbr), 4, "tg");
+        match.cpu.SetAction("CmnActBDownLoop", 4, 1);
+        match.opponent.SetAction("CmnActStand", 5, 1);
+        match.Frame();
+        match.cpu.SetAction("CmnActStand", 1, 2);
+        match.opponent.SetAction("CommandThrow", 3, 2); // Tager 6F 360
+        match.Frame();
+        ok &= !EqualsA(g_liveTel.lastMode, "WAKEUP REVERSAL");
+    }
+    return ok;
+}
+
+// Picker sanity on synthetic plans: Combo() is damage-first (never pays
+// Heat for less damage), and a knockdown salvage only wins within the
+// same damage tolerance SelectCombo uses.
+bool TestPickerDamageDiscipline() {
+    FighterPlan plan;
+    auto mkMove = [](const char* state, int damage, int startup, bool hkd) {
+        FighterMove m{};
+        m.state = state;
+        m.damage = damage;
+        m.startup = startup;
+        m.isHKD = hkd;
+        m.dir = 5;
+        m.button = 64;
+        m.reach = 300000;
+        return m;
+    };
+    FighterMove from = mkMove("NmlAtk5B", 600, 9, false);
+    from.hitCancels = {"NmlAtk5C", "NmlAtk6C"};
+    plan.moves[from.state] = from;
+    plan.moves["NmlAtk5C"] = mkMove("NmlAtk5C", 300, 10, true);
+    plan.moves["NmlAtk6C"] = mkMove("NmlAtk6C", 1200, 12, false);
+    bool ok = true;
+    const FighterMove* ender = plan.HitCancelEnder(from, 100000, 20, false);
+    ok &= ender && ender->state == "NmlAtk6C"; // 300dmg HKD must not beat 1200dmg
+    plan.moves["NmlAtk5C"] = mkMove("NmlAtk5C", 1150, 10, true);
+    ender = plan.HitCancelEnder(from, 100000, 20, false);
+    ok &= ender && ender->state == "NmlAtk5C"; // within 120 tolerance: HKD wins
+
+    auto mkCombo = [](const char* starter, int heat, int damage) {
+        GeneratedCombo c{};
+        c.starter = starter;
+        c.heat = heat;
+        c.damage = damage;
+        return c;
+    };
+    plan.combos = {mkCombo("S", 0, 3000), mkCombo("S", 50, 2500),
+                   mkCombo("T", 0, 3000), mkCombo("T", 50, 3500)};
+    const auto* s = plan.Combo("S", 0, 5000);
+    ok &= s && s->heat == 0;  // paid tier deals less: never spend
+    const auto* t = plan.Combo("T", 0, 5000);
+    ok &= t && t->heat == 50; // paid tier deals more: cash in
+
+    // SelectCombo: marginal paid gains conserve Heat; a cheaper paid tier
+    // within tolerance of the top tier wins; lethal/flow-trigger spends exempt.
+    plan.combos = {mkCombo("S", 0, 3000), mkCombo("S", 50, 3100)};
+    const auto* sel = plan.SelectCombo("S", 0, 5000, 100000, false, false, 0, false, true, true, false);
+    ok &= sel && sel->heat == 0;
+    sel = plan.SelectCombo("S", 0, 5000, 2900, false, false, 0, false, true, true, false);
+    ok &= sel && sel->heat == 50; // paid alone kills (3100 >= 2900+120 > 3000)
+    sel = plan.SelectCombo("S", 0, 5000, 100000, true, false, 9500, false, true, true, false);
+    ok &= sel && sel->heat == 50; // 50H spend crosses the Flow threshold now
+    plan.combos = {mkCombo("S", 0, 3000), mkCombo("S", 25, 3400), mkCombo("S", 50, 3450)};
+    sel = plan.SelectCombo("S", 0, 5000, 100000, false, false, 0, false, true, true, false);
+    ok &= sel && sel->heat == 25; // 25H within tolerance of 50H: spend less
+    if (!ok) fprintf(stderr, "picker discipline failed\n");
+    return ok;
+}
+
+// A fast-descending opponent whose only in-range anti-airs are too slow
+// for the intercept deadline must be guarded, not AA'd into a whiff.
+bool TestAntiAirDeadline() {
+    Match match("rg");
+    strcpy_s(reinterpret_cast<char*>(match.opponent.data + kOffCharAbbr), 4, "rg");
+    match.cpu.SetAction("CmnActStand", 5, 1);
+    match.opponent.Set(kOffHitCount, 0);
+    match.opponent.Set(kOffHitstun, 0);
+    match.opponent.Set(kOffPosX, 150000);
+    match.opponent.Set(kOffPosY, 400000);
+    match.opponent.SetAction("CmnActJump", 5, 1);
+    match.Frame();
+    match.opponent.Set(kOffPosY, 300000); // -100000/frame descent, deadline 8F
+    match.opponent.SetAction("CmnActJump", 6, 1);
+    const uint16_t out = match.Frame();
+    const bool ok = !EqualsA(g_liveTel.lastMode, "ATTACK FIRST: ANTI-AIR") && !IsAttackButton(out);
+    if (!ok) fprintf(stderr, "late anti-air pressed: mode=%s out=%u\n", g_liveTel.lastMode, out);
+    return ok;
 }
 
 bool TestPositionedWhiffPunish(int slot) {
@@ -2636,12 +3033,18 @@ int wmain(int argc, wchar_t** argv) {
     ok &= TestRagna6CLaunchConfirm(false);
     ok &= TestRagna6CLaunchConfirm(true);
     ok &= TestJumpTransitionAtLoggedHeight();
+    ok &= TestSecondJumpNeedsRealTakeoff();
+    ok &= TestReplayRefusedRouteCountsSkipped();
+    ok &= TestWakeupReversal();
+    ok &= TestPickerDamageDiscipline();
+    ok &= TestAntiAirDeadline();
     ok &= TestLostOverdriveBeforeCancel();
     ok &= TestPostBlockHabitChange();
     ok &= TestCounterLatchWindow();
     ok &= TestComboReplay();
     ok &= TestCanonicalComboDirections();
     ok &= TestRosterConversions();
+    ok &= TestAllRoutesPlayback(argc > 1 ? argv[1] : L"dist");
     ok &= TestComboGuards();
     ok &= TestRecoveryDashPlayback(false);
     ok &= TestRecoveryDashPlayback(true);

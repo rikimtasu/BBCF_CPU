@@ -91,6 +91,7 @@ struct ComboReplayControl {
     int completed = 0;
     int dropped = 0;
     int whiffed = 0;
+    int skipped = 0; // starter hit, but the queued route was refused at confirm
 };
 
 extern ComboReplayControl g_replayControl;

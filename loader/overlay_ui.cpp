@@ -327,7 +327,7 @@ void DrawConfigWindow(DWORD now) {
                 if (rep.outcome[0] != '\0') {
                     ImGui::TextColored(ImVec4(0.95f, 0.75f, 0.40f, 1.0f), "Last: %s", rep.outcome);
                 }
-                ImGui::Text("Completed %d | Dropped %d | No-confirm %d", rep.completed, rep.dropped, rep.whiffed);
+                ImGui::Text("Completed %d | Dropped %d | No-confirm %d | Skipped %d", rep.completed, rep.dropped, rep.whiffed, rep.skipped);
             } else {
                 ImGui::TextColored(ImVec4(0.72f, 0.80f, 0.90f, 1.0f),
                                    tel.gameMode == 6 ? "Waiting for the P2 dummy slot..." : "Enable in Training mode (P2 dummy slot).");

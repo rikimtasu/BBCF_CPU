@@ -7,7 +7,7 @@ Every runtime decision is driven strictly by extracted BBCF game data:
 - **System ranges & grounded tags** ([`dist/char_tactics.tsv`](dist/char_tactics.tsv)): Exceed Accel ranges, Crush Trigger `.jonbin` reach, grounded overhead state names, and anti-air normals.
 - **Live game state**: hitboxes, guard levels, invulnerability flags, blockstun/hitstun, Heat, Overdrive, Barrier, and Active Flow meters.
 
-The AI always prefers attacking first over defending (frame-1 startup interrupts, anti-airs, forward pressure) and prioritizes building [Active Flow](https://www.dustloop.com/w/BBCF/Frame_Data#Building_Active_Flow) over everything else (OD/Exceed Accel catalysts, Crush Trigger guard breaks, throws, throw rejects, overheads, and never locking out Active Flow with Burst).
+The AI always prefers attacking first over defending (frame-1 startup interrupts, anti-airs, forward pressure) and prioritizes building [Active Flow](https://www.dustloop.com/w/BBCF/Frame_Data#Building_Active_Flow) over everything else (OD/Exceed Accel catalysts, Crush Trigger guard breaks, throws, throw rejects, overheads, and never locking out Active Flow with Burst). On a fresh wakeup it answers a committed, imminent strike with its invulnerable reversal instead of sitting in guard, and it conserves Heat when a paid route's gain over the free route (or over a cheaper paid tier) is marginal, unless the spend kills or triggers Active Flow.
 
 ## Configuration
 

@@ -171,6 +171,37 @@ func TestRagnaTrainingDropPrefixes(t *testing.T) {
 	}
 }
 
+// The defender's hurtbox front extends ~60,000 units toward the attacker
+// (median hurtbox width 122k-129k in the collision PACs). A follow-up whose
+// hitbox near edge is 210,000 from the attacker's center therefore connects
+// at a center separation of 154,000, as starters repeatedly did in Training
+// (confirmDx=110057 against a 140,000 nominal near edge).
+func TestNearEdgeHurtboxWidth(t *testing.T) {
+	starter := &GameMove{
+		SkillName: "NmlAtk5B", StateName: "NmlAtk5B", Kind: KindGroundNormal,
+		HasValidExec: true, ExecMotion: "N", ExecDir: 5, ExecBtn: 32,
+		HasHitbox: true, ReachMaxX: 200000, ReachMaxY: 500000,
+		StartupFrames: 8, TotalFrames: 20, Hitstun: 20, AirUntechable: 20, AttackLevel: 1,
+		HitOrBlockCancels: []string{"NmlAtk5C"},
+		TotalRawDamage:    660, Hits: []HitSpec{{Damage: 660, AttackP1: 80, AttackP2: 85}},
+	}
+	finisher := &GameMove{
+		SkillName: "NmlAtk5C", StateName: "NmlAtk5C", Kind: KindGroundNormal,
+		HasValidExec: true, ExecMotion: "N", ExecDir: 5, ExecBtn: 64,
+		HasHitbox: true, ReachMinX: 210000, ReachMaxX: 300000, ReachMaxY: 500000,
+		StartupFrames: 12, TotalFrames: 30, Hitstun: 19, AirUntechable: 19, AttackLevel: 4,
+		TotalRawDamage: 900, Hits: []HitSpec{{Damage: 900, AttackP1: 80, AttackP2: 92}},
+	}
+	db := &MoveDB{Code: "test", MoveOrder: []string{starter.SkillName, finisher.SkillName},
+		Moves: map[string]*GameMove{starter.SkillName: starter, finisher.SkillName: finisher}}
+	index := buildReproMoveIndex(db, nil, nil)
+	// Nominal starter contact 120000 + starter pushback (lvl1 table 34000)
+	// leaves the finisher edge at 154000 center separation.
+	if _, _, ok := VerifyReproducibleCombo(db, index, []string{"NmlAtk5B", "NmlAtk5C"}, 0, 0); !ok {
+		t.Fatal("near-edge hitbox should connect through the defender's hurtbox front")
+	}
+}
+
 func TestRecoveryLinkIntoRepeatedNormal(t *testing.T) {
 	launcher := GameMove{
 		SkillName: "NmlAtk5A", StateName: "NmlAtk5A", Kind: KindGroundNormal,
@@ -261,6 +292,50 @@ func TestAirRecoveryLink(t *testing.T) {
 	aerial.TotalFrames = 40
 	if _, _, ok := VerifyReproducibleCombo(db, index, route, 0, 0); ok {
 		t.Fatal("unspent air stun does not let an attacker link after landing")
+	}
+}
+
+// An air hit with no scripted upward velocity must not relaunch the opponent.
+// The verifier used to floor the post-hit velocity at +14000, sustaining
+// juggles whose targets reached the floor in Training (CmnActBDownDown).
+func TestAirHitWithoutScriptedLaunchFalls(t *testing.T) {
+	launcher := &GameMove{
+		SkillName: "NmlAtk5B", StateName: "NmlAtk5B", Kind: KindGroundNormal,
+		HasValidExec: true, ExecMotion: "N", ExecDir: 5, ExecBtn: 32,
+		HasHitbox: true, ReachMaxX: 300000, ReachMaxY: 500000,
+		StartupFrames: 9, TotalFrames: 25, Hitstun: 20, AirUntechable: 60,
+		GroundedHitReaction: 1, AirPushbackY: 24000, GravityOnHit: 1000,
+		CanJumpCancel: true, TotalRawDamage: 700, Hits: []HitSpec{{Damage: 700, AttackP1: 80, AttackP2: 80}},
+	}
+	aerial := &GameMove{
+		SkillName: "NmlAtkAIR5A", StateName: "NmlAtkAIR5A", Kind: KindAirNormal,
+		HasValidExec: true, ExecMotion: "N", ExecDir: 5, ExecBtn: 16,
+		HasHitbox: true, ReachMaxX: 300000, ReachMaxY: 500000,
+		StartupFrames: 5, TotalFrames: 13, AirUntechable: 60,
+		HitOrBlockCancels: []string{"NmlAtkAIR5B"},
+		CanJumpCancel:     true, TotalRawDamage: 400, Hits: []HitSpec{{Damage: 400, AttackP1: 80, AttackP2: 80}},
+	}
+	aerialB := &GameMove{
+		SkillName: "NmlAtkAIR5B", StateName: "NmlAtkAIR5B", Kind: KindAirNormal,
+		HasValidExec: true, ExecMotion: "N", ExecDir: 5, ExecBtn: 32,
+		HasHitbox: true, ReachMaxX: 300000, ReachMaxY: 500000,
+		StartupFrames: 5, TotalFrames: 13, AirUntechable: 60,
+		CanJumpCancel: true, TotalRawDamage: 400, Hits: []HitSpec{{Damage: 400, AttackP1: 80, AttackP2: 80}},
+	}
+	db := &MoveDB{JumpYVel: 34000, MoveOrder: []string{launcher.SkillName, aerial.SkillName, aerialB.SkillName},
+		Moves: map[string]*GameMove{launcher.SkillName: launcher, aerial.SkillName: aerial, aerialB.SkillName: aerialB}}
+	index := buildReproMoveIndex(db, nil, nil)
+	// Two no-launch air hits plus a link: gravity (2200) must let the target
+	// fall to the floor before the third hit can connect.
+	long := []string{"NmlAtk5B", "FJump", "NmlAtkAIR5A", "NmlAtkAIR5B", "Link", "NmlAtkAIR5A"}
+	if _, _, ok := VerifyReproducibleCombo(db, index, long, 0, 0); ok {
+		t.Fatal("air string sustained by an invented relaunch velocity")
+	}
+	// The same string with a scripted upward velocity on the air normals is a
+	// real juggle and must still verify.
+	aerial.AirPushbackY, aerialB.AirPushbackY = 24000, 24000
+	if _, _, ok := VerifyReproducibleCombo(db, index, long, 0, 0); !ok {
+		t.Fatal("scripted air launch should sustain the juggle")
 	}
 }
 

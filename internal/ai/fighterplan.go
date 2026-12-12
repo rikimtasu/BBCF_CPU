@@ -175,6 +175,33 @@ func finalHitFrame(m *GameMove, mv *dustloop.Move) int {
 	return frame
 }
 
+// exportedLateTargets canonicalizes a move's late-gatling targets to the
+// state names the plan exports. BBScript keys CancelEntryStart entries by
+// skill token, and alias skills (e.g. Mai's com1_2nd_4NOT) execute a state
+// whose name differs from the token. Routes export the state name, so a
+// raw token list would make the loader's safety filter drop a verified
+// route whose late press follows the active window.
+func exportedLateTargets(db *MoveDB, m *GameMove) []string {
+	raw := lateCancelTargets(m.LateCancels)
+	if len(raw) == 0 {
+		return nil
+	}
+	seen := make(map[string]bool, len(raw))
+	out := make([]string, 0, len(raw))
+	for _, tok := range raw {
+		name := tok
+		if target := db.Moves[tok]; target != nil && target.StateName != "" {
+			name = target.StateName
+		}
+		if !seen[name] {
+			seen[name] = true
+			out = append(out, name)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
 // WriteFighterPlan builds a self-contained per-character table containing verified move
 // frame/hitbox/cancel rows (M) and strictly verified reproducible original combos (C).
 func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.CharacterData) (int, error) {
@@ -326,6 +353,12 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 		if m.HasHitbox && m.ReachMinX > 0 {
 			fmt.Fprintf(&out, "\tnear:%d", m.ReachMinX)
 		}
+		if m.ForwardMoveX != 0 {
+			// Forward lunge during startup: press-time separation exceeds
+			// contact-time separation by this amount, so the loader's
+			// salvage check must credit it before comparing to reach.
+			fmt.Fprintf(&out, "\tfwd:%d", m.ForwardMoveX)
+		}
 		if frame := finalHitFrame(m, mv); frame > 0 {
 			fmt.Fprintf(&out, "\tfinalhit:%d", frame)
 		}
@@ -338,7 +371,7 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 		if m.HeatCost > 0 {
 			fmt.Fprintf(&out, "\theat:%d", m.HeatCost)
 		}
-		if late := lateCancelTargets(m.LateCancels); len(late) > 0 {
+		if late := exportedLateTargets(db, m); len(late) > 0 {
 			// Late gatlings (CancelEntryStart) are pressed after the active
 			// window; readers only accept such steps for listed targets.
 			fmt.Fprintf(&out, "\tlate:%s", strings.Join(late, ","))

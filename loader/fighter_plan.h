@@ -16,6 +16,10 @@ enum class RangeUse { None, Zoning, Setup, Ender, AirMix };
 // internal/ai/repro_combos.go.
 constexpr int32_t kCornerBoundX = 1865000;
 constexpr int32_t kCornerNearX = 250000; // gate: within this of a wall
+// Defender hurtbox front reaches this far from its center toward the
+// attacker (median hurtbox width 122k-129k in the collision PACs; mirrors
+// oppHurtboxHalfWidth in internal/ai/repro_combos.go).
+constexpr int64_t kOppHurtboxHalfWidth = 60000;
 
 struct FighterMove {
     std::string state;
@@ -23,6 +27,7 @@ struct FighterMove {
     int startup = 0, lastActive = 0, lastFrame = 0, onBlock = 999;
     int dir = 0, button = 0, reach = 0, damage = 0, reachY = 0, heat = 0;
     int nearReach = 0;
+    int fwdMove = 0; // forward lunge during startup (contact separation = press separation - fwdMove)
     int finalHitFrame = 0;
     bool isAir = false;
     bool whiffsCrouching = false;
@@ -50,7 +55,7 @@ struct FighterMove {
     }
 
     bool InRange(int64_t x, int y = 0) const {
-        return rangeUse == RangeUse::None ? x >= nearReach && x <= reach :
+        return rangeUse == RangeUse::None ? x + kOppHurtboxHalfWidth >= nearReach && x <= reach :
             x >= minX && x <= maxX && y >= minY && y <= maxY;
     }
 
@@ -119,7 +124,9 @@ struct FighterPlan {
 
     // Picks the route that pays off most. Routes are kept as a ladder per (starter, target):
     // one free route, plus a 50 Heat route only when it deals strictly more damage. Meter is
-    // therefore reserved for routes that actually cash it in.
+    // therefore reserved for routes that actually cash it in. Selection is therefore
+    // damage-first (ties go to the cheaper route): taking the highest Heat tier outright
+    // could spend 50 Heat on a family variant that deals less damage than the free route.
     const GeneratedCombo* Combo(const std::string& starter, int target, int heat,
                                 bool allowCounter = true, bool cornerNear = false) const {
         const GeneratedCombo* best = nullptr;
@@ -127,7 +134,9 @@ struct FighterPlan {
             if (c.starter != starter || c.target != target || c.heat * 100 > heat) continue;
             if (!allowCounter && c.counter) continue;
             if (!cornerNear && c.corner) continue;
-            if (!best || c.heat > best->heat || (c.heat == best->heat && c.damage > best->damage)) {
+            if (!best || c.damage > best->damage ||
+                (c.damage == best->damage && (c.heat < best->heat ||
+                 (c.heat == best->heat && c.carry > best->carry)))) {
                 best = &c;
             }
         }
@@ -194,10 +203,17 @@ struct FighterPlan {
     const FighterMove* GroundedConfirmEnder(const GeneratedCombo& route, size_t nextStep,
                                             const FighterMove& from, const FighterMove& planned,
                                             int distance, int stun, bool crouching, int wallGap = kCornerBoundX) const {
-        // At the cancel press, pushback may not have happened yet. It is
-        // too close for certain only when even the wall leaves no room.
+        // Exported reach is the generator's 80% proof reach; beyond it the
+        // planned normal is not proven to connect, so salvage instead of
+        // pressing into space. Reach is judged at contact separation:
+        // the planned move lunges fwdMove during its startup, so credit
+        // that against the press-time distance (the verifier proves the
+        // contact separation, not the press separation). The near edge
+        // still gets wall-room credit: at the cancel press, pushback may
+        // not have happened yet.
+        const int64_t contactDist = (std::max)(int64_t(0), int64_t(distance) - planned.fwdMove);
         if (stun <= 0 || planned.isAir || planned.isFollowup || planned.reach <= 0 ||
-            (int64_t(distance) + wallGap >= planned.nearReach && distance <= planned.reach * 5 / 4 && planned.startup <= stun)) return nullptr;
+            (contactDist + wallGap + kOppHurtboxHalfWidth >= planned.nearReach && contactDist <= planned.reach && planned.startup <= stun)) return nullptr;
         if (std::find(from.hitCancels.begin(), from.hitCancels.end(), planned.state) == from.hitCancels.end()) return nullptr;
         return HitCancelEnder(from, distance, stun, crouching, &route, nextStep);
     }
@@ -205,16 +221,25 @@ struct FighterPlan {
     const FighterMove* HitCancelEnder(const FighterMove& from, int distance, int stun, bool crouching,
                                       const GeneratedCombo* route = nullptr, size_t nextStep = 0) const {
         const FighterMove* best = nullptr;
+        const FighterMove* bestHKD = nullptr;
         for (const auto& name : from.hitCancels) {
             const auto* m = Move(name.c_str());
             if (!m || name.compare(0, 6, "NmlAtk") != 0 || m->motion != "N" || !m->button || m->heat ||
                 m->isAir || m->isFollowup || m->isProj || m->isCmdThrow || m->damage <= 0 ||
                 m->startup <= 0 || m->startup + 2 > stun || (crouching && m->whiffsCrouching) ||
-                !m->InRange(distance) || name == from.state) continue;
+                !m->InRange((std::max)(int64_t(0), int64_t(distance) - m->fwdMove)) || name == from.state) continue;
             if (route && (name == route->starter || name == route->steps[nextStep].state ||
                 std::any_of(route->steps.begin(), route->steps.begin() + nextStep,
                             [&](const ComboStep& s) { return s.state == name; }))) continue;
-            if (!best || (m->isHKD != best->isHKD ? m->isHKD : m->damage > best->damage)) best = m;
+            if (!best || m->damage > best->damage) best = m;
+            if (m->isHKD && (!bestHKD || m->damage > bestHKD->damage)) bestHKD = m;
+        }
+        // A knockdown finisher is worth a small damage concession for the
+        // okizeme it buys (same tolerance as SelectCombo), but a salvage
+        // hit must not trade a real conversion for a token knockdown.
+        if (best && bestHKD && bestHKD != best) {
+            const int tol = (std::max)(120, best->damage / 20);
+            if (bestHKD->damage >= best->damage - tol) return bestHKD;
         }
         return best;
     }
@@ -266,6 +291,22 @@ struct FighterPlan {
         if (!bestPaid) return bestFree;
         if (!bestFree) return bestPaid;
 
+        // Cheapest paid tier within the usual 5%/120 tolerance of the top
+        // tier's damage wins: same payoff for less Heat.
+        {
+            const auto* topPaid = bestPaid;
+            const int tol = (std::max)(120, topPaid->damage / 20);
+            int cheapestHeat = paidHeat;
+            for (const auto& c : combos) {
+                if (c.starter != starter || c.target != target || c.heat * 100 > heat || c.heat == 0) continue;
+                if (eligible(c)) cheapestHeat = (std::min)(cheapestHeat, c.heat);
+            }
+            for (int tier = cheapestHeat; tier < paidHeat; ++tier) {
+                const auto* cand = pickClass(true, tier);
+                if (cand && cand->damage >= topPaid->damage - tol) { bestPaid = cand; break; }
+            }
+        }
+
         const auto* move = Move(starter.c_str());
         if (enemyHP > 0 && bestFree->DamageAfterStarter(move ? move->damage : 0, flowActive) >= enemyHP + 120) {
             // Free route already kills cleanly: conserve Heat unless spending it triggers Active Flow now.
@@ -286,6 +327,23 @@ struct FighterPlan {
             const int paidRem = bestPaid->DamageAfterStarter(move ? move->damage : 0, flowActive);
             if (enemyHP > 0 && paidRem >= enemyHP + 120) return bestPaid;
             return bestFree;
+        }
+        // Marginal paid gain: conserve Heat unless the paid route alone
+        // kills, triggers Active Flow now, or beats the free route by a
+        // real margin (same 5%/120 tolerance as above).
+        {
+            const int freeRem = bestFree->DamageAfterStarter(move ? move->damage : 0, flowActive);
+            const int paidRem = bestPaid->DamageAfterStarter(move ? move->damage : 0, flowActive);
+            const bool paidKills = enemyHP > 0 && paidRem >= enemyHP + 120 && freeRem < enemyHP + 120;
+            bool flowTrigger = false;
+            if (buildingFlow && !paidKills) {
+                const int heatFlow = bestPaid->heat * (lowHPFlowBoost ? 40 : 20);
+                const int estHitFlow = bestPaid->hits * (lowHPFlowBoost ? 800 : 400);
+                flowTrigger = flowPoints + heatFlow + estHitFlow >= 10000 &&
+                    flowPoints + bestFree->hits * (lowHPFlowBoost ? 800 : 400) < 10000;
+            }
+            const int tol = (std::max)(120, bestFree->damage / 20);
+            if (!paidKills && !flowTrigger && bestPaid->damage < bestFree->damage + tol) return bestFree;
         }
         return bestPaid;
     }
@@ -478,6 +536,11 @@ struct FighterPlan {
                     if (tag == "near" && colon != std::string::npos) {
                         std::istringstream value(link.substr(colon + 1));
                         if (!(value >> m.nearReach) || !value.eof() || m.nearReach < 0) return false;
+                        continue;
+                    }
+                    if (tag == "fwd" && colon != std::string::npos) {
+                        std::istringstream value(link.substr(colon + 1));
+                        if (!(value >> m.fwdMove) || !value.eof()) return false;
                         continue;
                     }
                     if (tag == "zone" || tag == "setup" || tag == "ender" || tag == "air-mix") {
