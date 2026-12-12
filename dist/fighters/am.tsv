@@ -47,25 +47,24 @@ M	UltimateAssault	40	0	0	999	5	128	328000	7200	272000	fwd:-200000	mot:236236	hea
 M	UltimateAssault_OD	40	0	0	999	0	0	328000	19200	272000	fwd:-200000	heat:50
 M	ImperialDrill	12	0	0	999	5	128	280000	3000	0	mot:632146	heat:50	proj	hkd
 M	ImperialDrill_OD	12	0	0	999	0	0	280000	3000	0	heat:50	proj	hkd
-C	NmlAtk5A	0	0	1400	NmlAtk3C	7	480,259,357,304	NmlAtk2B:N:2:32:5	NmlAtk5B:N:5:32:9	NmlAtk3C:N:3:64:10	carry:126000	contact:30000:120000:176000
+C	NmlAtk5A	0	0	1642	NmlAtkAIR4C	6	480,259,341,562	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:9	NmlAtkAIR4C:N:4:64:14	carry:146000	contact:30000:120000:168000	room:42000
 C	NmlAtk5A	0	50	2114	ImperialDrill	17	480,259,357,304,714	NmlAtk2B:N:2:32:5	NmlAtk5B:N:5:32:9	NmlAtk3C:N:3:64:10	ImperialDrill:632146:5:128:13	carry:149333	contact:30000:120000:176000
-C	NmlAtk5A	0	0	1627	MultiStrike	10	480,384,763	NmlAtk3C:N:3:64:5	MultiStrike:236:5:64:13	carry:47333	contact:30000:120000:140667	ch
+C	NmlAtk5A	0	0	1785	NmlAtkAIR4C	8	480,402,341,562	NmlAtk5B:N:5:32:5	NmlAtk6B:N:6:32:10	NmlAtkAIR4C:N:4:64:14	carry:148000	contact:30000:120000:166000	room:42000	ch
 C	NmlAtk5A	0	50	2143	ImperialDrill	17	480,288,357,304,714	NmlAtk6A:N:6:16:5	NmlAtk5B:N:5:32:11	NmlAtk3C:N:3:64:10	ImperialDrill:632146:5:128:13	carry:149333	contact:30000:120000:136000	ch
 C	NmlAtk5A	0	50	2475	ImperialDrill	20	480,384,763,0,848	NmlAtk3C:N:3:64:5	MultiStrike:236:5:64:13	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:147333	contact:30000:120000:140667	ch
 C	NmlAtk5A	0	0	2005	MultiStrike	14	480,259,357,304,605	NmlAtk2B:N:2:32:5	NmlAtk5B:N:5:32:9	NmlAtk3C:N:3:64:10	MultiStrike:236:5:64:13	carry:0	contact:30000:120000:176000	corner
-C	NmlAtk5A	0	50	2685	NmlAtkAIR5A	25	480,259,357,228,655,0,213,135,0,168,106,0,84	NmlAtk2B:N:2:32:5	NmlAtk5B:N:5:32:9	NmlAtk6A:N:6:16:10	MultiStrike:236:5:64:11	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:13	FJump:J:9:0:5	NmlAtkAIR5A:N:5:16:1	carry:0	contact:36000:120000:160000	corner
+C	NmlAtk5A	0	50	2816	AirMultiStrike	24	480,259,357,228,655,0,213,180,296,148	NmlAtk2B:N:2:32:5	NmlAtk5B:N:5:32:9	NmlAtk6A:N:6:16:10	MultiStrike:236:5:64:11	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:10	NmlAtkAIR4C:N:4:64:14	AirMultiStrike:236:5:64:17	carry:0	contact:78000:120000:160000	corner
 C	NmlAtk5A	0	50	2825	ImperialDrill	24	480,259,357,304,605,0,820	NmlAtk2B:N:2:32:5	NmlAtk5B:N:5:32:9	NmlAtk3C:N:3:64:10	MultiStrike:236:5:64:13	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:0	contact:30000:120000:176000	corner
 C	NmlAtk5A	2	0	624	NmlAtk2A	3	480,144	NmlAtk2A:N:2:16:5	carry:16333	contact:30000:120000:127667
 C	NmlAtk5A	2	0	1661	NmlAtk3C	8	480,288,357,266,270	NmlAtk6A:N:6:16:5	NmlAtk5B:N:5:32:11	NmlAtk4C:N:4:64:10	NmlAtk3C:N:3:64:16	carry:156665	contact:116668:120000:136667	room:133332	ch
 C	NmlAtk5A	2	50	2296	ImperialDrill	18	480,288,357,266,270,635	NmlAtk6A:N:6:16:5	NmlAtk5B:N:5:32:11	NmlAtk4C:N:4:64:10	NmlAtk3C:N:3:64:16	ImperialDrill:632146:5:128:13	carry:179998	contact:116668:120000:136667	room:133332	ch
 C	NmlAtk5A	2	50	2354	ImperialDrill	19	480,936,0,938	MultiStrike:236:5:64:5	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:123333	contact:30000:120000:158667	ch
 C	NmlAtk5A	2	0	923	Atk2A3rd	6	480,144,115,184	NmlAtk2A:N:2:16:5	Atk2A2nd:N:2:16:6	Atk2A3rd:N:2:16:6	carry:0	contact:30000:120000:144000	corner
-C	NmlAtk6A	0	0	1536	MultiStrike	8	600,936	MultiStrike:236:5:64:11	carry:50000	contact:0:120000:132000
+C	NmlAtk6A	0	0	1906	NmlAtkAIR4C	7	600,402,342,562	NmlAtk5B:N:5:32:11	NmlAtk6B:N:6:32:10	NmlAtkAIR4C:N:4:64:14	carry:174000	contact:0:120000:140000	room:72000
 C	NmlAtk6A	0	50	2251	ImperialDrill	16	600,402,230,304,715	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:10	NmlAtk3C:N:3:64:9	ImperialDrill:632146:5:128:13	carry:175333	contact:0:120000:130000	room:30000
-C	NmlAtk6A	0	0	1713	AirMultiStrike	11	600,0,288,0,357,0,228,240	Link:LK:5:0:11	NmlAtk6A:N:6:16:1	FHighJump:HJ:9:0:11	NmlAtkAIR5B:N:5:32:1	FJump:J:9:0:13	NmlAtkAIR5A:N:5:16:1	AirMultiStrike:236:5:64:5	carry:93332	contact:0:120000:136667	ch
 C	NmlAtk6A	0	50	2594	ImperialDrill	19	600,0,288,830,0,876	Link:LK:5:0:11	NmlAtk6A:N:6:16:1	MultiStrike:236:5:64:11	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:146666	contact:0:120000:135334	ch
 C	NmlAtk6A	0	0	2142	MultiStrike	13	600,402,230,304,606	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:10	NmlAtk3C:N:3:64:9	MultiStrike:236:5:64:13	carry:0	contact:30000:120000:160000	corner
-C	NmlAtk6A	0	50	2655	MultiStrike	17	600,402,342,0,336,214,254,507	NmlAtk5B:N:5:32:11	NmlAtk6B:N:6:32:10	RapidCancel:RC:5:112:14	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	NmlAtk3C:N:3:64:11	MultiStrike:236:5:64:13	carry:0	contact:32000:120000:160000	corner
+C	NmlAtk6A	0	50	2915	AirMultiStrike	22	600,402,230,741,0,237,203,334,168	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:10	MultiStrike:236:5:64:9	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:10	NmlAtkAIR4C:N:4:64:14	AirMultiStrike:236:5:64:17	carry:0	contact:78000:120000:160000	corner
 C	NmlAtk6A	0	50	2962	ImperialDrill	23	600,402,230,304,606,0,820	NmlAtk5B:N:5:32:11	NmlAtk2B:N:2:32:10	NmlAtk3C:N:3:64:9	MultiStrike:236:5:64:13	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:0	contact:30000:120000:160000	corner
 C	NmlAtk6A	2	0	1678	AirMultiStrike	12	600,0,402,256,0,204,216	FHighJump:HJ:9:0:11	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:13	FJump:J:9:0:5	NmlAtkAIR5A:N:5:16:1	AirMultiStrike:236:5:64:5	carry:83999	contact:0:120000:152667
 C	NmlAtk6A	2	50	2060	NmlAtk4C	12	600,936,0,300,224	MultiStrike:236:5:64:11	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk4C:N:4:64:10	carry:209999	contact:46001:120000:158667	room:209999
@@ -74,11 +73,11 @@ C	NmlAtk6A	2	50	2287	ImperialDrill	16	600,0,288,357,266,776	Link:LK:5:0:11	NmlAt
 C	NmlAtk6A	2	50	1913	NmlAtk2D	13	600,936,0,300,77	MultiStrike:236:5:64:11	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk2D:N:2:128:10	carry:0	contact:36000:120000:126000	corner
 C	NmlAtk2A	0	0	1389	MultiStrike	9	300,259,830	NmlAtk2B:N:2:32:6	MultiStrike:236:5:64:9	carry:74000	contact:10000:108000:108000
 C	NmlAtk2A	0	50	1934	ImperialDrill	16	300,259,357,304,714	NmlAtk2B:N:2:32:6	NmlAtk5B:N:5:32:9	NmlAtk3C:N:3:64:10	ImperialDrill:632146:5:128:13	carry:149333	contact:10000:108000:144000	room:20000
-C	NmlAtk2A	0	0	1447	MultiStrike	9	300,384,763	NmlAtk3C:N:3:64:6	MultiStrike:236:5:64:13	carry:47333	contact:10000:108000:140667	ch
+C	NmlAtk2A	0	0	1605	NmlAtkAIR4C	7	300,402,341,562	NmlAtk5B:N:5:32:6	NmlAtk6B:N:6:32:10	NmlAtkAIR4C:N:4:64:14	carry:148000	contact:10000:108000:144000	room:62000	ch
 C	NmlAtk2A	0	50	1963	ImperialDrill	16	300,288,357,304,714	NmlAtk6A:N:6:16:6	NmlAtk5B:N:5:32:11	NmlAtk3C:N:3:64:10	ImperialDrill:632146:5:128:13	carry:149333	contact:10000:108000:136000	room:20000	ch
 C	NmlAtk2A	0	50	2295	ImperialDrill	19	300,384,763,0,848	NmlAtk3C:N:3:64:6	MultiStrike:236:5:64:13	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:147333	contact:10000:108000:140667	ch
 C	NmlAtk2A	0	0	1825	MultiStrike	13	300,259,357,304,605	NmlAtk2B:N:2:32:6	NmlAtk5B:N:5:32:9	NmlAtk3C:N:3:64:10	MultiStrike:236:5:64:13	carry:0	contact:30000:108000:144000	corner
-C	NmlAtk2A	0	50	2505	NmlAtkAIR5A	24	300,259,357,228,655,0,213,135,0,168,106,0,84	NmlAtk2B:N:2:32:6	NmlAtk5B:N:5:32:9	NmlAtk6A:N:6:16:10	MultiStrike:236:5:64:11	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	FHighJump:HJ:9:0:11	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:13	FJump:J:9:0:5	NmlAtkAIR5A:N:5:16:1	carry:0	contact:36000:108000:144000	corner
+C	NmlAtk2A	0	50	2636	AirMultiStrike	23	300,259,357,228,655,0,213,180,296,148	NmlAtk2B:N:2:32:6	NmlAtk5B:N:5:32:9	NmlAtk6A:N:6:16:10	MultiStrike:236:5:64:11	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:10	NmlAtkAIR4C:N:4:64:14	AirMultiStrike:236:5:64:17	carry:0	contact:78000:108000:144000	corner
 C	NmlAtk2A	0	50	2645	ImperialDrill	23	300,259,357,304,605,0,820	NmlAtk2B:N:2:32:6	NmlAtk5B:N:5:32:9	NmlAtk3C:N:3:64:10	MultiStrike:236:5:64:13	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:0	contact:30000:108000:144000	corner
 C	NmlAtk2A	1	0	1389	MultiStrike	9	300,259,830	NmlAtk2B:N:2:32:6	MultiStrike:236:5:64:9	carry:74000	contact:10000:108000:108000
 C	NmlAtk2A	1	50	1841	NmlAtk1C	13	300,259,830,0,267,185	NmlAtk2B:N:2:32:6	MultiStrike:236:5:64:9	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk1C:N:1:64:10	carry:260666	contact:15334:108000:108000	room:260666
@@ -86,43 +85,45 @@ C	NmlAtk2A	1	0	1447	MultiStrike	9	300,384,763	NmlAtk3C:N:3:64:6	MultiStrike:236:
 C	NmlAtk2A	1	50	1903	NmlAtk3C	13	300,384,763,0,246,210	NmlAtk3C:N:3:64:6	MultiStrike:236:5:64:13	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk3C:N:3:64:10	carry:233999	contact:10000:108000:120001	room:32000	ch
 C	NmlAtk2A	1	50	2295	ImperialDrill	19	300,384,763,0,848	NmlAtk3C:N:3:64:6	MultiStrike:236:5:64:13	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:147333	contact:10000:108000:140667	ch
 C	NmlAtk2A	1	0	1582	MultiStrike	10	300,259,341,682	NmlAtk2B:N:2:32:6	NmlAtk3C:N:3:64:9	MultiStrike:236:5:64:13	carry:0	contact:10000:108000:144000	corner
-C	NmlAtk2A	1	50	2313	NmlAtkAIR5A	21	300,259,341,682,0,219,140,0,174,110,0,88	NmlAtk2B:N:2:32:6	NmlAtk3C:N:3:64:9	MultiStrike:236:5:64:13	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:13	FJump:J:9:0:5	NmlAtkAIR5A:N:5:16:1	carry:0	contact:42000:108000:144000	corner
-C	NmlAtk2A	1	50	2406	ImperialDrill	20	300,259,341,682,0,824	NmlAtk2B:N:2:32:6	NmlAtk3C:N:3:64:9	MultiStrike:236:5:64:13	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:0	contact:10000:108000:144000	corner
+C	NmlAtk2A	1	50	2424	AirMultiStrike	18	300,936,0,300,256,420,212	MultiStrike:236:5:64:6	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:10	NmlAtkAIR4C:N:4:64:14	AirMultiStrike:236:5:64:17	carry:0	contact:78000:108000:144000	corner
+C	NmlAtk2A	1	50	2446	AirMultiStrike	19	300,259,830,0,267,228,374,188	NmlAtk2B:N:2:32:6	MultiStrike:236:5:64:9	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:10	NmlAtkAIR4C:N:4:64:14	AirMultiStrike:236:5:64:17	carry:0	contact:78000:108000:144000	corner
 C	NmlAtk2A	2	0	858	NmlAtk5A	6	300,144,230,184	Atk2A2nd:N:2:16:6	Atk2A3rd:N:2:16:6	NmlAtk5A:N:5:16:6	carry:46666	contact:10000:108000:119334	room:20000
 C	NmlAtk2A	2	0	1236	MultiStrike	8	300,936	MultiStrike:236:5:64:6	carry:23333	contact:10000:108000:144000	ch
 C	NmlAtk2A	2	50	1685	ImperialDrill	14	300,402,983	NmlAtk5B:N:5:32:6	ImperialDrill:632146:5:128:10	carry:109999	contact:10000:108000:144000	room:20000	ch
 C	NmlAtk2A	2	50	2174	ImperialDrill	18	300,936,0,938	MultiStrike:236:5:64:6	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:123333	contact:10000:108000:144000	ch
 C	NmlAtk2A	2	0	858	NmlAtk5A	6	300,144,230,184	Atk2A2nd:N:2:16:6	Atk2A3rd:N:2:16:6	NmlAtk5A:N:5:16:6	carry:0	contact:30000:108000:144000	corner
-C	NmlAtk5B	0	0	1652	MultiStrike	10	616,1036	MultiStrike:236:5:64:10	carry:52000	contact:30000:120000:130000
+C	NmlAtk5B	0	0	1908	NmlAtkAIR4C	7	616,288,380,624	NmlAtk2B:N:2:32:10	NmlAtk6B:N:6:32:9	NmlAtkAIR4C:N:4:64:14	carry:174000	contact:30000:120000:140000	room:42000
 C	NmlAtk5B	0	50	2177	ImperialDrill	15	616,288,380,893	NmlAtk2B:N:2:32:10	NmlAtk3C:N:3:64:9	ImperialDrill:632146:5:128:13	carry:125333	contact:30000:120000:180000
 C	NmlAtk5B	0	0	2204	MultiStrike	13	616,320,256,338,674	NmlAtk6A:N:6:16:10	NmlAtk2B:N:2:32:11	NmlAtk3C:N:3:64:9	MultiStrike:236:5:64:13	carry:0	contact:30000:120000:160000	corner
-C	NmlAtk5B	0	50	2793	MultiStrike	17	616,427,0,420,268,214,283,565	NmlAtk6B:N:6:32:10	RapidCancel:RC:5:112:14	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	NmlAtk2B:N:2:32:11	NmlAtk3C:N:3:64:9	MultiStrike:236:5:64:13	carry:0	contact:32000:120000:162000	corner
-C	NmlAtk5B	0	50	3027	ImperialDrill	23	616,320,256,338,674,0,823	NmlAtk6A:N:6:16:10	NmlAtk2B:N:2:32:11	NmlAtk3C:N:3:64:9	MultiStrike:236:5:64:13	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:0	contact:30000:120000:160000	corner
+C	NmlAtk5B	0	50	3040	AirMultiStrike	21	616,320,926,0,297,253,416,212	NmlAtk6A:N:6:16:10	MultiStrike:236:5:64:11	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:10	NmlAtkAIR4C:N:4:64:14	AirMultiStrike:236:5:64:17	carry:0	contact:78000:120000:160000	corner
+C	NmlAtk5B	0	50	3060	AirMultiStrike	22	616,320,256,821,0,264,225,370,188	NmlAtk6A:N:6:16:10	NmlAtk2B:N:2:32:11	MultiStrike:236:5:64:9	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:10	NmlAtkAIR4C:N:4:64:14	AirMultiStrike:236:5:64:17	carry:0	contact:78000:120000:160000	corner
 C	NmlAtk5B	2	0	1043	NmlAtk6B	4	616,427	NmlAtk6B:N:6:32:10	carry:86666	contact:30000:120000:155334
 C	NmlAtk5B	2	50	1843	ImperialDrill	13	616,1227	ImperialDrill:632146:5:128:10	carry:86666	contact:30000:120000:263334
 C	NmlAtk5B	2	50	2311	ImperialDrill	14	616,427,0,1268	NmlAtk6B:N:6:32:10	Overdrive:OD:5:240:14	ImperialDrill:632146:5:128:1	carry:206666	contact:30000:120000:145334
 C	NmlAtk5B	2	0	2005	AirMultiStrike	15	616,320,0,399,252,0,202,216	NmlAtk6A:N:6:16:10	FHighJump:HJ:9:0:11	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:13	FJump:J:9:0:5	NmlAtkAIR5A:N:5:16:1	AirMultiStrike:236:5:64:5	carry:0	contact:30000:120000:160000	corner
-C	NmlAtk5B	2	50	2591	AirMultiStrike	20	616,1036,0,336,213,0,190,200	MultiStrike:236:5:64:10	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	FHighJump:HJ:9:0:11	NmlAtkAIR5A:N:5:16:1	AirMultiStrike:236:5:64:5	carry:0	contact:36000:120000:166000	corner
-C	NmlAtk5B	2	50	2672	ImperialDrill	20	616,1036,0,1020	MultiStrike:236:5:64:10	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:0	contact:30000:120000:182000	corner
-C	NmlAtk6B	0	50	1664	NmlAtk3C	6	800,0,243,336,285	RapidCancel:RC:5:112:14	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:9	NmlAtk3C:N:3:64:10	carry:174000	contact:10000:120000:160000	room:20000
+C	NmlAtk5B	2	50	2766	AirMultiStrike	17	616,1036,0,320,526,268	MultiStrike:236:5:64:10	RapidCancel:RC:5:112:11	NmlAtk6B:N:6:32:1	NmlAtkAIR4C:N:4:64:14	AirMultiStrike:236:5:64:17	carry:0	contact:78000:120000:182000	corner
+C	NmlAtk6B	0	0	1430	NmlAtkAIR4C	3	800,630	NmlAtkAIR4C:N:4:64:14	carry:72000	contact:10000:120000:240000	room:60000
+C	NmlAtk6B	0	50	1892	NmlAtkAIR4C	5	800,0,243,321,528	RapidCancel:RC:5:112:14	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:9	NmlAtkAIR4C:N:4:64:14	carry:194000	contact:10000:120000:120000	room:62000
 C	NmlAtk6B	0	50	1939	ImperialDrill	11	800,0,1139	Overdrive:OD:5:240:14	ImperialDrill:632146:5:128:1	carry:72000	contact:10000:120000:240000	ch
+C	NmlAtk6B	0	0	1500	NmlAtkAIR5D	5	800,630,70	NmlAtkAIR4C:N:4:64:14	NmlAtkAIR5D:N:5:128:17	carry:0	contact:70000:120000:224000	corner
 C	NmlAtk6B	0	50	2371	MultiStrike	14	800,0,378,240,192,254,507	RapidCancel:RC:5:112:14	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	NmlAtk2B:N:2:32:11	NmlAtk3C:N:3:64:9	MultiStrike:236:5:64:13	carry:0	contact:30000:120000:160000	corner
-C	NmlAtk6B	1	50	1364	NmlAtk6B	3	800,0,243,321	RapidCancel:RC:5:112:14	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:9	carry:122000	contact:10000:120000:120000	room:2000
+C	NmlAtk6B	1	0	1430	NmlAtkAIR4C	3	800,630	NmlAtkAIR4C:N:4:64:14	carry:72000	contact:10000:120000:240000	room:60000
+C	NmlAtk6B	1	50	1892	NmlAtkAIR4C	5	800,0,243,321,528	RapidCancel:RC:5:112:14	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:9	NmlAtkAIR4C:N:4:64:14	carry:194000	contact:10000:120000:120000	room:62000
 C	NmlAtk6B	1	50	1939	ImperialDrill	11	800,0,1139	Overdrive:OD:5:240:14	ImperialDrill:632146:5:128:1	carry:72000	contact:10000:120000:240000	ch
+C	NmlAtk6B	1	0	1500	NmlAtkAIR5D	5	800,630,70	NmlAtkAIR4C:N:4:64:14	NmlAtkAIR5D:N:5:128:17	carry:0	contact:70000:120000:224000	corner
 C	NmlAtk6B	1	50	2000	MultiStrike	10	800,0,243,321,636	RapidCancel:RC:5:112:14	NmlAtk2B:N:2:32:1	NmlAtk3C:N:3:64:9	MultiStrike:236:5:64:13	carry:0	contact:10000:120000:188000	corner
 C	NmlAtk6B	2	50	1459	NmlAtk4C	5	800,0,378,281	RapidCancel:RC:5:112:14	NmlAtk5B:N:5:32:1	NmlAtk4C:N:4:64:10	carry:206666	contact:43334:120000:184000	room:206666
 C	NmlAtk6B	2	50	1939	ImperialDrill	11	800,0,1139	Overdrive:OD:5:240:14	ImperialDrill:632146:5:128:1	carry:120000	contact:10000:120000:230000
 C	NmlAtk6B	2	50	2108	AirMultiStrike	14	800,0,378,240,0,300,0,190,200	RapidCancel:RC:5:112:14	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	FHighJump:HJ:9:0:11	NmlAtkAIR5B:N:5:32:1	FJump:J:9:0:13	NmlAtkAIR5A:N:5:16:1	AirMultiStrike:236:5:64:5	carry:0	contact:30000:120000:160000	corner
-C	NmlAtk2B	0	0	1476	MultiStrike	8	540,936	MultiStrike:236:5:64:9	carry:50000	contact:0:120000:132000
+C	NmlAtk2B	0	0	1846	NmlAtkAIR4C	7	540,402,342,562	NmlAtk5B:N:5:32:9	NmlAtk6B:N:6:32:10	NmlAtkAIR4C:N:4:64:14	carry:174000	contact:0:120000:140000	room:72000
 C	NmlAtk2B	0	50	2089	ImperialDrill	15	540,402,342,805	NmlAtk5B:N:5:32:9	NmlAtk3C:N:3:64:10	ImperialDrill:632146:5:128:13	carry:125333	contact:0:120000:230667	room:30000
 C	NmlAtk2B	0	0	2108	MultiStrike	13	540,402,256,304,606	NmlAtk5B:N:5:32:9	NmlAtk6A:N:6:16:10	NmlAtk3C:N:3:64:11	MultiStrike:236:5:64:13	carry:0	contact:30000:120000:160000	corner
-C	NmlAtk2B	0	50	2635	MultiStrike	18	540,402,256,304,0,300,191,153,489	NmlAtk5B:N:5:32:9	NmlAtk6A:N:6:16:10	NmlAtk6B:N:6:32:11	RapidCancel:RC:5:112:14	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	NmlAtk2B:N:2:32:11	MultiStrike:236:5:64:9	carry:0	contact:32000:120000:160000	corner
+C	NmlAtk2B	0	50	2881	AirMultiStrike	22	540,402,256,741,0,237,203,334,168	NmlAtk5B:N:5:32:9	NmlAtk6A:N:6:16:10	MultiStrike:236:5:64:11	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:10	NmlAtkAIR4C:N:4:64:14	AirMultiStrike:236:5:64:17	carry:0	contact:78000:120000:160000	corner
 C	NmlAtk2B	0	50	2928	ImperialDrill	23	540,402,256,304,606,0,820	NmlAtk5B:N:5:32:9	NmlAtk6A:N:6:16:10	NmlAtk3C:N:3:64:11	MultiStrike:236:5:64:13	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:0	contact:30000:120000:160000	corner
 C	NmlAtk2B	1	0	1476	MultiStrike	8	540,936	MultiStrike:236:5:64:9	carry:50000	contact:0:120000:132000
 C	NmlAtk2B	1	50	1984	NmlAtk1C	12	540,936,0,300,208	MultiStrike:236:5:64:9	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk1C:N:1:64:10	carry:236666	contact:39334:120000:132000	room:236666
 C	NmlAtk2B	1	0	1687	MultiStrike	9	540,384,763	NmlAtk3C:N:3:64:9	MultiStrike:236:5:64:13	carry:0	contact:0:120000:188000	corner
-C	NmlAtk2B	1	50	2509	NmlAtkAIR5A	20	540,384,763,0,246,157,0,195,124,0,100	NmlAtk3C:N:3:64:9	MultiStrike:236:5:64:13	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	FHighJump:HJ:9:0:11	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:13	FJump:J:9:0:5	NmlAtkAIR5A:N:5:16:1	carry:0	contact:42000:120000:172000	corner
-C	NmlAtk2B	1	50	2535	ImperialDrill	19	540,384,763,0,848	NmlAtk3C:N:3:64:9	MultiStrike:236:5:64:13	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:0	contact:0:120000:188000	corner
+C	NmlAtk2B	1	50	2666	AirMultiStrike	18	540,936,0,300,256,422,212	MultiStrike:236:5:64:9	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:10	NmlAtkAIR4C:N:4:64:14	AirMultiStrike:236:5:64:17	carry:0	contact:78000:120000:182000	corner
 C	NmlAtk4C	0	0	1127	NmlAtk3C	2	700,427	NmlAtk3C:N:3:64:16	carry:50000	contact:250000:250000:292000
 C	NmlAtk4C	0	50	2134	ImperialDrill	12	700,427,1007	NmlAtk3C:N:3:64:16	ImperialDrill:632146:5:128:13	carry:73333	contact:250000:250000:282667
 C	NmlAtk4C	0	50	2138	ImperialDrill	12	700,347,1091	NmlAtk1C:N:1:64:16	ImperialDrill:632146:5:128:16	carry:100000	contact:250000:250000:250000	room:20000	ch
@@ -158,13 +159,12 @@ C	NmlAtk2C	2	0	2176	NmlAtk5C	6	962,682,532	NmlAtk6C:N:6:64:20	NmlAtk5C:N:5:64:22
 C	NmlAtk3C	0	0	1756	MultiStrike	8	800,956	MultiStrike:236:5:64:13	carry:23333	contact:0:120000:158667
 C	NmlAtk3C	0	50	2327	NmlAtk3C	12	800,956,0,309,262	MultiStrike:236:5:64:13	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk3C:N:3:64:10	carry:209999	contact:0:120000:138001	room:36000
 C	NmlAtk3C	0	50	2713	ImperialDrill	18	800,956,0,957	MultiStrike:236:5:64:13	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:123333	contact:0:120000:158667
-C	NmlAtk3C	0	50	2785	NmlAtkAIR5A	19	800,956,0,309,197,0,243,156,0,124	MultiStrike:236:5:64:13	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:13	FJump:J:9:0:5	NmlAtkAIR5A:N:5:16:1	carry:0	contact:36000:120000:166000	corner
+C	NmlAtk3C	0	50	2785	NmlAtkAIR5A	19	800,956,0,309,197,0,243,156,0,124	MultiStrike:236:5:64:13	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	FHighJump:HJ:9:0:11	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:13	FJump:J:9:0:5	NmlAtkAIR5A:N:5:16:1	carry:0	contact:36000:120000:166000	corner
 C	NmlAtk3C	1	0	1756	MultiStrike	8	800,956	MultiStrike:236:5:64:13	carry:23333	contact:0:120000:158667
 C	NmlAtk3C	1	50	2327	NmlAtk3C	12	800,956,0,309,262	MultiStrike:236:5:64:13	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk3C:N:3:64:10	carry:209999	contact:0:120000:138001	room:36000
 C	NmlAtk3C	1	50	2713	ImperialDrill	18	800,956,0,957	MultiStrike:236:5:64:13	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:123333	contact:0:120000:158667
-C	NmlAtk3C	1	50	2785	NmlAtkAIR5A	19	800,956,0,309,197,0,243,156,0,124	MultiStrike:236:5:64:13	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:13	FJump:J:9:0:5	NmlAtkAIR5A:N:5:16:1	carry:0	contact:36000:120000:166000	corner
-C	NmlAtk5D	0	50	1193	MultiStrike	9	120,0,359,714	RapidCancel:RC:5:112:14	NmlAtk3C:N:3:64:1	MultiStrike:236:5:64:13	carry:51333	contact:20000:120000:136667	ch
-C	NmlAtk5D	0	50	1257	ImperialDrill	11	120,0,1137	Overdrive:OD:5:240:14	ImperialDrill:632146:5:128:1	carry:28000	contact:20000:120000:322000	ch
+C	NmlAtk3C	1	50	2785	NmlAtkAIR5A	19	800,956,0,309,197,0,243,156,0,124	MultiStrike:236:5:64:13	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	FHighJump:HJ:9:0:11	NmlAtkAIR5B:N:5:32:1	NmlAtkAIR5A:N:5:16:13	FJump:J:9:0:5	NmlAtkAIR5A:N:5:16:1	carry:0	contact:36000:120000:166000	corner
+C	NmlAtk5D	0	50	1341	NmlAtkAIR4C	7	120,0,375,320,526	RapidCancel:RC:5:112:14	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:10	NmlAtkAIR4C:N:4:64:14	carry:152000	contact:20000:120000:162000	room:52000	ch
 C	NmlAtk5D	1	50	1193	MultiStrike	9	120,0,359,714	RapidCancel:RC:5:112:14	NmlAtk3C:N:3:64:1	MultiStrike:236:5:64:13	carry:51333	contact:20000:120000:136667	ch
 C	NmlAtk5D	1	50	1257	ImperialDrill	11	120,0,1137	Overdrive:OD:5:240:14	ImperialDrill:632146:5:128:1	carry:28000	contact:20000:120000:322000	ch
 C	NmlAtk2D	0	50	484	NmlAtk5B	5	202,0,282	RapidCancel:RC:5:112:12	NmlAtk5B:N:5:32:1	carry:40000	contact:0:90000:120000	room:30000
@@ -174,9 +174,9 @@ C	NmlAtk2D	1	50	557	NmlAtk2D	7	202,0,282,73	RapidCancel:RC:5:112:12	NmlAtk5B:N:5
 C	NmlAtk2D	2	50	404	NmlAtk5A	4	202,0,202	RapidCancel:RC:5:112:12	NmlAtk5A:N:5:16:1	carry:40000	contact:0:90000:120000	room:30000
 C	NmlAtk2D	2	50	284	NmlAtk2D	4	202,0,82	RapidCancel:RC:5:112:12	NmlAtk2D:N:2:128:1	carry:0	contact:0:90000:120000	corner
 C	MultiStrike	0	50	1945	NmlAtk3C	11	1250,0,375,320	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk3C:N:3:64:10	carry:186666	contact:0:120000:155334	room:30000
-C	MultiStrike	0	50	2552	AirMultiStrike	20	1250,0,375,240,0,297,0,190,200	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	FHighJump:HJ:9:0:11	NmlAtkAIR5B:N:5:32:1	FJump:J:9:0:13	NmlAtkAIR5A:N:5:16:1	AirMultiStrike:236:5:64:5	carry:0	contact:30000:120000:160000	corner
+C	MultiStrike	0	50	2739	AirMultiStrike	17	1250,0,375,320,526,268	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:10	NmlAtkAIR4C:N:4:64:14	AirMultiStrike:236:5:64:17	carry:0	contact:72000:120000:176000	corner
 C	MultiStrike	1	50	1945	NmlAtk3C	11	1250,0,375,320	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk3C:N:3:64:10	carry:186666	contact:0:120000:155334	room:30000
-C	MultiStrike	1	50	2552	AirMultiStrike	20	1250,0,375,240,0,297,0,190,200	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	FHighJump:HJ:9:0:11	NmlAtkAIR5B:N:5:32:1	FJump:J:9:0:13	NmlAtkAIR5A:N:5:16:1	AirMultiStrike:236:5:64:5	carry:0	contact:30000:120000:160000	corner
+C	MultiStrike	1	50	2739	AirMultiStrike	17	1250,0,375,320,526,268	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:10	NmlAtkAIR4C:N:4:64:14	AirMultiStrike:236:5:64:17	carry:0	contact:72000:120000:176000	corner
 C	MultiStrike	2	50	1905	NmlAtk4C	11	1250,0,375,280	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk4C:N:4:64:10	carry:186666	contact:63334:120000:176000	room:186666
 C	MultiStrike	2	50	2387	ImperialDrill	17	1250,0,1137	Overdrive:OD:5:240:11	ImperialDrill:632146:5:128:1	carry:100000	contact:0:120000:176000
 C	MultiStrike	2	50	2552	AirMultiStrike	20	1250,0,375,240,0,297,0,190,200	RapidCancel:RC:5:112:11	NmlAtk5B:N:5:32:1	NmlAtk6A:N:6:16:10	FHighJump:HJ:9:0:11	NmlAtkAIR5B:N:5:32:1	FJump:J:9:0:13	NmlAtkAIR5A:N:5:16:1	AirMultiStrike:236:5:64:5	carry:0	contact:30000:120000:160000	corner

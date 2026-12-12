@@ -339,6 +339,37 @@ func TestAirHitWithoutScriptedLaunchFalls(t *testing.T) {
 	}
 }
 
+// Grounded specials chain into their air-classified follow-ups through
+// explicit BBScript cancels (Ragna 623D~236C~214D): the cancel table is
+// the legality proof even though the planes differ, so the meterless
+// follow-up chain verifies. The late follow-ups (214A~214D, 214B~214D)
+// only fit on counter hit under the documented timing model.
+func TestRagnaGroundedSpecialFollowups(t *testing.T) {
+	db, _, _ := loadReproTestData(t, "rg")
+	index := buildReproMoveIndex(db, nil, nil)
+	cases := []struct {
+		seq     []string
+		target  int
+		counter bool
+		wantOK  bool
+	}{
+		{[]string{"AntiAirD", "AntiAir2nd", "AntiAir3rdTate"}, 0, false, true},
+		{[]string{"AntiAirD", "AntiAir2nd", "AntiAir3rdTate"}, 1, false, true},
+		{[]string{"AntiAirC", "AntiAir2nd"}, 0, false, true},
+		{[]string{"AntiAirC", "AntiAir2nd", "AntiAir3rdTate"}, 0, false, true},
+		{[]string{"MidAssault", "MidAssault2nd"}, 0, false, false},
+		{[]string{"MidAssault", "MidAssault2nd"}, 0, true, true},
+		{[]string{"Assault", "Assault2nd"}, 1, false, false},
+		{[]string{"Assault", "Assault2nd"}, 1, true, true},
+	}
+	for _, tc := range cases {
+		dmg, _, ok := verifyReproducibleCombo(db, index, tc.seq, tc.target, 0, nil, tc.counter, false)
+		if ok != tc.wantOK {
+			t.Errorf("%v target=%d counter=%v: ok=%v dmg=%d, want ok=%v", tc.seq, tc.target, tc.counter, ok, dmg, tc.wantOK)
+		}
+	}
+}
+
 func TestReproducibleCombosAll36(t *testing.T) {
 	root := filepath.Join("..", "..")
 	vanillaDir := filepath.Join(root, "work", "vanilla")

@@ -239,6 +239,20 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
         nirvanaBuf.Set(kOffPosX, oppWallX + (facingRight ? -100000 : 100000));
     }
 
+    // Model the attacker advance the verifier credits (forward lunge per
+    // landed step, jump/dash credits): without it the frozen starter
+    // spacing makes the loader salvage steps whose contact separation
+    // the verifier proved. Clamped at the opponent (verifier clamp).
+    const auto advanceAttacker = [&](int amount) {
+        if (amount == 0) return;
+        const int32_t cx = ReadI32(match.cpu.data, kOffPosX);
+        const int32_t ox = ReadI32(match.opponent.data, kOffPosX);
+        const int curDx = cx >= ox ? static_cast<int>(cx - ox) : static_cast<int>(ox - cx);
+        int amt = amount;
+        if (amt > curDx) amt = curDx;
+        match.cpu.Set(kOffPosX, facingRight ? cx + amt : cx - amt);
+    };
+
     // Must not start combo before starter hits.
     for (int tick = 0; tick < opener->startup; ++tick) {
         if (combo->counter) {
@@ -333,19 +347,6 @@ bool TestGeneratedComboPlayback(const std::string& code, const FighterPlan& plan
             match.cpu.Set(kOffActionTime, curActionTime);
             match.opponent.HitBy(m->state.c_str(), ++hitCount);
         }
-    };
-    // Model the attacker advance the verifier credits (forward lunge per
-    // landed step, jump/dash credits): without it the frozen starter
-    // spacing makes the loader salvage steps whose contact separation
-    // the verifier proved. Clamped at the opponent (verifier clamp).
-    const auto advanceAttacker = [&](int amount) {
-        if (amount == 0) return;
-        const int32_t cx = ReadI32(match.cpu.data, kOffPosX);
-        const int32_t ox = ReadI32(match.opponent.data, kOffPosX);
-        const int curDx = cx >= ox ? static_cast<int>(cx - ox) : static_cast<int>(ox - cx);
-        int amt = amount;
-        if (amt > curDx) amt = curDx;
-        match.cpu.Set(kOffPosX, facingRight ? cx + amt : cx - amt);
     };
     for (size_t idx = 0; idx < combo->steps.size(); ++idx) {
         const ComboStep& step = combo->steps[idx];
@@ -2342,7 +2343,8 @@ bool TestGroundStarterThatLeavesFloor() {
 bool TestRagnaSweepReplay(bool right) {
     const auto* plan = FindFighterPlan("rg");
     const auto* route = plan ? plan->Combo("NmlAtk3C", 0, 0, false) : nullptr;
-    if (!route || route->steps.size() != 1 || route->steps.front().state != "AntiAirC") return false;
+    if (!route || route->steps.size() != 3 || route->steps[0].state != "AntiAirC" ||
+        route->steps[1].state != "AntiAir2nd" || route->steps[2].state != "AntiAir3rdTate") return false;
     const auto* dp = plan->Move("AntiAirC");
     if (!dp || !route->FitsContact(91466, kCornerBoundX)) return false;
     Match match("rg");
@@ -2384,6 +2386,19 @@ bool TestRagnaSweepReplay(bool right) {
         }
         frame();
     }
+    // Free Inferno Divider follow-ups: 236C (AntiAir2nd), then 214C
+    // (AntiAir3rdTate). Each motion's first direction is queued on the
+    // frame the previous step's hit lands, so walk the remaining dirs.
+    frame();
+    ok &= ExpectInput("236C follow-up final", frame(), RelDir(6, right) | kBtnC);
+    match.cpu.SetAction("AntiAir2nd", 20, 4);
+    match.opponent.HitBy("AntiAir2nd", 3);
+    frame();
+    ok &= ExpectInput("214C follow-up back", frame(), RelDir(1, right));
+    ok &= ExpectInput("214D follow-up final", frame(), RelDir(4, right) | kBtnD);
+    match.cpu.SetAction("AntiAir3rdTate", 10, 5);
+    match.opponent.HitBy("AntiAir3rdTate", 4);
+    frame();
     match.opponent.Set(kOffHitstun, 0);
     match.opponent.Set(kOffPosY, 0);
     match.opponent.SetAction("CmnActFDownLoop", 1, 3);

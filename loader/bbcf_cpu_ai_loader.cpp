@@ -1890,6 +1890,9 @@ uint16_t EnhanceCpuInput(
             if (target == 1 && selfMove->whiffsCrouching) target = 0;
             const bool counterHit = EnemyCounterableAtConfirm(enemyPlan, prevFrameEnemyAct, prevFrameEnemyActTime);
             const bool puppetReadyNow = SelfPuppetReady(self, enemyX);
+            // confirmDistance is contact-time separation; SelectCombo's
+            // contact gate ranges over the activation spacing it could
+            // have come from (contact .. contact + starter fwdMove).
             st.activeCombo = selfPlan->SelectCombo(
                 selfMove->state, target, selfHeat, enemyHP, buildingFlow, flowActive, flowPoints, lowHPFlowBoost,
                 puppetReadyNow, burstReady, counterHit, opponentCornered, st.confirmDistance, wallGap);
@@ -1908,7 +1911,7 @@ uint16_t EnhanceCpuInput(
                 st.replayDesired->target == target && st.replayDesired->heat * 100 <= selfHeat &&
                 (!st.replayDesired->counter || counterHit) &&
                 (!st.replayDesired->corner || opponentCornered) &&
-                st.replayDesired->FitsContact(st.confirmDistance, wallGap) &&
+                st.replayDesired->FitsContactRange(st.confirmDistance, selfMove->fwdMove, wallGap) &&
                 (!st.replayDesired->minerva || puppetReadyNow) &&
                 ReplayRouteAffordable(*st.replayDesired, selfHeat, availableBurst, puppetReadyNow)) {
                 st.activeCombo = st.replayDesired;

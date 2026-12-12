@@ -104,6 +104,20 @@ struct GeneratedCombo {
         return !corner || (std::max<int64_t>)(nominalContact, dx) + wallGap <= maxContact;
     }
 
+    // Live contact gate: dx is measured at contact, after the starter
+    // lunged an unknown part of its fwdMove, so the modeled activation
+    // spacing only lies in [dx, dx+fwdMove]. Accept when that range
+    // overlaps the route's activation interval (with the corner clause
+    // applied to the feasible activation value, not the upper estimate).
+    bool FitsContactRange(int64_t contactDx, int64_t starterFwd, int wallGap) const {
+        if (wallGap < minWallRoom) return false;
+        if (maxContact == 0) return true;
+        const int64_t hi = contactDx + (std::max)(int64_t(0), starterFwd);
+        const int64_t hiBound = corner ? int64_t(maxContact) - wallGap : int64_t(maxContact);
+        if (corner && int64_t(nominalContact) + wallGap > maxContact) return false;
+        return hi >= minContact && contactDx <= hiBound;
+    }
+
     // Opponent HP is sampled after the starter hits. Older plans and puppet
     // starters may lack its per-step damage; use the move table in that case.
     int DamageAfterStarter(int starterDamage, bool flowActive) const {
@@ -253,10 +267,15 @@ struct FighterPlan {
                                       bool buildingFlow, bool flowActive, int flowPoints,
                                       bool lowHPFlowBoost, bool puppetReady, bool odReady,
                                       bool counterHit, bool cornerNear = false, int64_t contact = -1, int wallGap = kCornerBoundX) const {
+        // `contact` is the live separation at the starter's contact;
+        // the activation spacing it came from lies within one starter
+        // lunge above it (see FitsContactRange).
+        const FighterMove* starterContactMove = Move(starter.c_str());
+        const int64_t starterFwd = starterContactMove ? starterContactMove->fwdMove : 0;
         const auto eligible = [&](const GeneratedCombo& c) {
             return (puppetReady || !RouteUsesPuppet(c)) && (odReady || !RouteUsesOD(c)) &&
                    (counterHit || !RouteUsesCounter(c)) && (cornerNear || !RouteUsesCorner(c)) &&
-                   (puppetReady || !c.minerva) && (contact < 0 || c.FitsContact(contact, wallGap));
+                   (puppetReady || !c.minerva) && (contact < 0 || c.FitsContactRange(contact, starterFwd, wallGap));
         };
         const GeneratedCombo* bestFree = nullptr;
         const GeneratedCombo* bestPaid = nullptr;

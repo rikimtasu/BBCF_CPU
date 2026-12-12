@@ -1267,6 +1267,7 @@ func verifyReproducibleCombo(
 		// 1. Strict BBScript cancel legality (zero whiff/stylish/guessed juggle cancels).
 		edgeKind := ""
 		landing := false
+		crossed := false // explicit cancel crossing the air/ground plane
 		var late lateCancel
 		isLate := false
 		if next.puppet {
@@ -1337,15 +1338,26 @@ func verifyReproducibleCombo(
 			// non-followup move is legal once actionable; the fall time
 			// plus the previous move's remaining recovery is charged
 			// against the opponent's stun in the timing proof below.
-			if next.mv.FollowupOnly {
-				return 0, 0, false
+			// Exception: an explicit BBScript follow-up cancel into a
+			// grounded-classified state (e.g. j.214C~214D) is a direct
+			// cancel, not a landing; the attacker touches down during
+			// the follow-up (modeled in the advance step below).
+			explicit := listContains(cur.mv.HitOrBlockCancels, tok) || listContains(cur.mv.HitCancels, tok) ||
+				listContains(cur.mv.HitOrBlockCancels, baseTok) || listContains(cur.mv.HitCancels, baseTok)
+			if lc, ok := lateCancelOf(cur.mv, tok, baseTok); ok && !explicit {
+				explicit, late, isLate = true, lc, true
 			}
-			landing = true
-			edgeKind = "land"
+			if explicit {
+				edgeKind = "chain"
+				crossed = true
+			} else {
+				if next.mv.FollowupOnly {
+					return 0, 0, false
+				}
+				landing = true
+				edgeKind = "land"
+			}
 		} else {
-			if next.mv.Kind.IsAir() != inAir {
-				return 0, 0, false
-			}
 			explicit := listContains(cur.mv.HitOrBlockCancels, tok) || listContains(cur.mv.HitCancels, tok) ||
 				listContains(cur.mv.HitOrBlockCancels, baseTok) || listContains(cur.mv.HitCancels, baseTok)
 			if lc, ok := lateCancelOf(cur.mv, tok, baseTok); ok && !explicit {
@@ -1355,7 +1367,14 @@ func verifyReproducibleCombo(
 			}
 			switch {
 			case explicit:
+				// BBScript's own cancel table is the legality proof, so a
+				// grounded special can chain into its air-classified
+				// follow-up (623D~236C, 214B~214D) even though the planes
+				// differ; the advance step below switches the plane.
 				edgeKind = "chain"
+				crossed = next.mv.Kind.IsAir() != inAir
+			case next.mv.Kind.IsAir() != inAir:
+				return 0, 0, false
 			case cur.mv.CanSpecialCancel && next.mv.Kind.IsSpecial() && !next.mv.FollowupOnly:
 				edgeKind = "special"
 			case cur.mv.CanSuperCancel && next.mv.Kind.IsSuper() && !next.mv.FollowupOnly:
@@ -1642,6 +1661,23 @@ func verifyReproducibleCombo(
 			oppVelY = 0
 		}
 		oppCrouching = crouchingAfterHit(next.mv, oppCrouching, oppAirborne)
+		if crossed {
+			// Plane switch takes effect after the follow-up connects:
+			// to air via the special's own rise, modeled like a jump
+			// segment from the crossing contact (the crossing step's
+			// own Y proof above still used the grounded reference);
+			// or back to ground with the attacker touched down during
+			// the follow-up.
+			if next.mv.Kind.IsAir() {
+				inAir = true
+				selfY = 0
+				selfVelY = db.JumpYVel
+			} else {
+				inAir = false
+				selfY = 0
+				selfVelY = 0
+			}
+		}
 		// Weakpoint transitions on confirmed contact. During Overdrive
 		// weakpoints are triggered but not consumed (Dustloop Azrael).
 		if next.mv.WeakpointConsume == 1 && !odConsumed {
@@ -1948,8 +1984,12 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			}
 			return out
 		}
+		// Explicit BBScript cancels may cross the air/ground plane (a
+		// grounded special's own follow-up is air-classified, and vice
+		// versa); the cancel table itself is the legality proof, and
+		// the verifier's crossing handling checks timing/reach/Y.
 		for _, t := range cur.mv.HitOrBlockCancels {
-			if ni := index[t]; ni != nil && !ni.puppet && ni.mv.Kind.IsAir() == inAir && ni.mv.HeatCost <= maxHeat {
+			if ni := index[t]; ni != nil && !ni.puppet && ni.mv.HeatCost <= maxHeat {
 				add(t)
 				if index[t+"#WP"] != nil {
 					add(t + "#WP")
@@ -1957,12 +1997,12 @@ func GenerateReproducibleCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloo
 			}
 		}
 		for _, t := range lateCancelTargets(cur.mv.LateCancels) {
-			if ni := index[t]; ni != nil && !ni.puppet && ni.mv.Kind.IsAir() == inAir && ni.mv.HeatCost <= maxHeat {
+			if ni := index[t]; ni != nil && !ni.puppet && ni.mv.HeatCost <= maxHeat {
 				add(t)
 			}
 		}
 		for _, t := range cur.mv.HitCancels {
-			if ni := index[t]; ni != nil && !ni.puppet && ni.mv.Kind.IsAir() == inAir && ni.mv.HeatCost <= maxHeat {
+			if ni := index[t]; ni != nil && !ni.puppet && ni.mv.HeatCost <= maxHeat {
 				add(t)
 				if index[t+"#WP"] != nil {
 					add(t + "#WP")
