@@ -54,7 +54,7 @@ pt	B	1659	1934	85%	5B > 3C > 236B > 22C
 rc	A	2016	2662	75%	2A > 2B > 5B > 5CDC > 6C(1) > j.C > j.236C > 5B > 6A > 4B > delay 5CC > 214C > 66 6A > 236A > 3C > 22A
 rc	B	2232	2602	85%	2B > 5B > 5CC > 236C~3D > 9jc > 9D~j.214C > 6A > IADj.B > j.C > 6A > ender
 rg	A	2806	3195	87%	2A > 5B > 5C > 6C > 214D, 665C > jc > j.C > j.D > jc > j.C > j.D > j.214C~214D
-rg	B	2504	4124	60%	5B > (2C) > 5C > 6C > 214D, 665C > 5D(1) > 214B~214D, 5B > (2C) > 6A > hjc > j.C > j.D > jc > j.D > j.214C~214D
+rg	B	2504	4238	59%	5B > 5C > 6D > (whiff) j.D, 665B > 3C > 22C~66, 665C > jc > j.C > j.D > jc > j.C > j.D > j.214C~214D
 rl	A	1252	2847	43%	2A > 3C > HKD214A > 66IAD > j.C > 2C > 6C > 41236B > 5B > 2C > sj > j.B > j.C > j.236C~j.214B
 rl	B	2233	3054	73%	2B > 2C > jump+6D > j.C > 5C(1) > 6C > 41236B > 5B > 2C > 6C > 41236B > 5B > 2C > sj > j.B > j.C > j.236C~j.214B
 rm	A	1246	3619	34%	5A > 3C > 214C > Dash > 5C > 6C > Delay > 236C > Dash > 6C > 236D > Dash > 5C > 2D > 5D > 236B
@@ -67,7 +67,7 @@ tg	A	1425	2700	52%	5A > 5B > 3C > 236A > 5A > 5B > 5C > 623C, 22D
 tg	B	1971	2573	76%	5B > 5C > 6A > 6B > 236A , 5A > 5B > 3C > (236A* ,) 22D
 tk	A	1662	0	-	
 tk	B	1962	0	-	
-tm	A	1909	0	-	
-tm	B	2138	0	-	
+tm	A	1909	2568	74%	2A/5A > 5B/2B > 3C > 22C(Lv2) > 236D(whiff) > 5A/2A > 4D > hjc > j.B > j.C > j.c. > j.C > j.2D
+tm	B	2138	3245	65%	5B/2B > 5C(2) > 3C > 22C(Lv2) > 236D(Whiff) > 5A > 4D > hjc > j.B > j.C > j.c. > j.C > j.2D
 vh	A	1731	2256	76%	2A > 5B > 5C > 236C > 5B > sj.c > j.B > j.A > j.B > djc >j.B > j.C
 vh	B	1283	3524	36%	5B > 5C > 236C > 5C > tk.214B > 9D > w[j.B > j.A] > 5D > 2C > 236A > 5B > 2C > j.B > dj.B > j.C

@@ -97,6 +97,68 @@ func TestBestFair(t *testing.T) {
 	}
 }
 
+// Tabber blocks open wikitables mid-line ("|-| Tab = {| ..."), and a
+// Position of "Not in the corner" must not count as corner. TheoryBox
+// bullets may carry "(NNNN dmg)" instead of a " - NNNN" suffix.
+func TestParseComboTableTabber(t *testing.T) {
+	wt := `
+==Combos==
+<tabber>
+Anywhere or Midscreen =
+{| class="wikitable sortable"
+! Combo !! Damage !! Position
+|-
+| 5B > 5C > 3C
+| 3245 (5B) 2811 (2B)
+| Not in the corner
+|}
+|-|
+Corner =
+{| class="wikitable sortable"
+! Combo !! Damage !! Position
+|-
+| 5B > 5C > 3C > 236D
+| 3829
+| Corner
+|}
+</tabber>
+{{TheoryBox
+| Title = Test Box
+| content =
+Some prose.
+*Crouch Confirm: 5B~B > 6B~B > 2C (3627 dmg)
+}}
+`
+	rows := ParseComboTable(wt)
+	var damaged []ComboRow
+	for _, r := range rows {
+		if r.Damage > 0 {
+			damaged = append(damaged, r)
+		}
+	}
+	if len(damaged) != 3 {
+		t.Fatalf("want 3 damaged rows (2 tabber tables + 1 bullet), got %d: %+v", len(damaged), rows)
+	}
+	if damaged[0].Damage != 3245 {
+		t.Errorf("tabber row damage: %+v", damaged[0])
+	}
+	if _, ok := FairGroup(damaged[0]); !ok {
+		t.Errorf("'Not in the corner' row must be fair: %+v", damaged[0])
+	}
+	if IsCornerText("Corner") != true || IsCornerText("Not in the corner") != false {
+		t.Error("IsCornerText negation broken")
+	}
+	found := false
+	for _, r := range damaged {
+		if r.Damage == 3627 {
+			found = true
+		}
+	}
+	if !found {
+		t.Errorf("(NNNN dmg) bullet not parsed: %+v", damaged)
+	}
+}
+
 func TestParseComboTable(t *testing.T) {
 	rows := ParseComboTable(comboFixture)
 	if len(rows) != 4 {

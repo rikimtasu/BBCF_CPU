@@ -188,6 +188,21 @@ func FetchComboTable(code string) ([]ComboRow, error) {
 	return ParseComboTable(wt), nil
 }
 
+// IsCornerText reports whether free text places a combo in the corner,
+// honoring negations such as "Not in the corner".
+func IsCornerText(s string) bool {
+	l := strings.ToLower(s)
+	if !strings.Contains(l, "corner") {
+		return false
+	}
+	for _, neg := range []string{"not in the corner", "not corner", "not cornered", "no corner", "non-corner", "noncorner"} {
+		if strings.Contains(l, neg) {
+			return false
+		}
+	}
+	return true
+}
+
 // FairGroup reports the starter group ("A" for 5A/2A, "B" for 5B/2B) of a
 // meterless, non-counter-hit, non-corner row with no resource gate. Only
 // these rows are compared against generated meterless routes.
@@ -195,7 +210,7 @@ func FairGroup(r ComboRow) (string, bool) {
 	if r.Metered || r.CounterHit || r.Requires != "" || r.MeterUsed > 0 {
 		return "", false
 	}
-	if strings.Contains(strings.ToLower(r.Position+" "+r.Section+" "+r.Title), "corner") {
+	if IsCornerText(r.Position + " " + r.Section + " " + r.Title) {
 		return "", false
 	}
 	switch r.Starter {
@@ -267,7 +282,9 @@ func parseWikitables(wt string, hs []heading) []ComboRow {
 		pos += len(line) + 1
 		t := strings.TrimSpace(line)
 		switch {
-		case strings.HasPrefix(t, "{|"):
+		case strings.Contains(t, "{|"):
+			// Tables can open mid-line inside <tabber> blocks
+			// ("|-| Anywhere = {| class=..."), not only at line start.
 			inTable, hdr, cells = true, nil, nil
 		case !inTable:
 		case strings.HasPrefix(t, "|}"):
@@ -442,7 +459,10 @@ func parseTemplates(wt string, hs []heading) []ComboRow {
 	return rows
 }
 
-var reBulletDamage = regexp.MustCompile(`\s+-\s*(\d{3,5})\b.*$`)
+var (
+	reBulletDamage      = regexp.MustCompile(`\s+-\s*(\d{3,5})\b.*$`)
+	reBulletDamageParen = regexp.MustCompile(`\s*\(\s*(\d{3,5})\s*dmg\s*\)\s*$`)
+)
 
 type contentBullet struct {
 	notation string
@@ -471,6 +491,9 @@ func extractContentBullets(raw string) []contentBullet {
 			if m := reBulletDamage.FindStringSubmatch(cleaned); m != nil {
 				damage, _ = strconv.Atoi(m[1])
 				cleaned = strings.TrimSpace(reBulletDamage.ReplaceAllString(cleaned, ""))
+			} else if m := reBulletDamageParen.FindStringSubmatch(cleaned); m != nil {
+				damage, _ = strconv.Atoi(m[1])
+				cleaned = strings.TrimSpace(reBulletDamageParen.ReplaceAllString(cleaned, ""))
 			}
 			if cleaned == "" {
 				continue

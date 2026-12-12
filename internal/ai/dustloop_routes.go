@@ -24,7 +24,7 @@ var dlSkipTokens = map[string]bool{
 	"normals": true, "normal": true, "anything": true, "to": true,
 	"with": true, "hit": true, "crouching": true, "standing": true,
 	"lw": true, "hw": true, "hit)": true, "okizeme)": true,
-	"cr.": true, "cr": true, "dash": true,
+	"cr.": true, "cr": true, "dash": true, "dl": true, "md": true,
 }
 
 var (
@@ -127,8 +127,34 @@ func (m *dlMapper) mapNotation(notation string) (dlSeq, bool) {
 		).Replace(seg)
 		_ = lowerSeg
 		subs := strings.FieldsFunc(seg, func(r rune) bool {
-			return r == '~' || r == ' ' || r == '\t'
+			return r == '~' || r == ' ' || r == '\t' || r == '-'
 		})
+		// Follow-up shorthand ("j236A.B", "236A.B"): a dot after a move
+		// token separates a button-only follow-up press.
+		{
+			var expanded []string
+			for _, sub := range subs {
+				if i := strings.Index(sub, "."); i > 0 && !strings.HasPrefix(sub, "j.") && !strings.HasPrefix(sub, "dl.") {
+					hasDigit := false
+					for _, ch := range sub[:i] {
+						if ch >= '0' && ch <= '9' {
+							hasDigit = true
+						}
+					}
+					if hasDigit {
+						for pi, part := range strings.Split(sub, ".") {
+							if pi > 0 {
+								part = strings.TrimPrefix(strings.TrimPrefix(part, "dl"), "d")
+							}
+							expanded = append(expanded, part)
+						}
+						continue
+					}
+				}
+				expanded = append(expanded, sub)
+			}
+			subs = expanded
+		}
 		parenSkip := false
 		for si, raw := range subs {
 			if truncated {
@@ -327,6 +353,29 @@ func (m *dlMapper) mapNotation(notation string) (dlSeq, bool) {
 				afterOD = false
 				continue
 			}
+			if len(tok) == 2 && tok[0] >= 'A' && tok[0] <= 'D' && tok[1] >= 'A' && tok[1] <= 'D' {
+				// Button-only follow-up chain ("63214A-AB" -> A then B).
+				for li := 0; li < 2; li++ {
+					letter := tok[li : li+1]
+					if !air && prevMove != "" {
+						btn := map[byte]int{'A': 16, 'B': 32, 'C': 64, 'D': 128}[letter[0]]
+						if skill, okPick := m.pickFollowupByBtn(prevMove, btn); okPick {
+							appendMove(skill, optional)
+							continue
+						}
+					}
+					skill := "NmlAtk5" + letter
+					if air {
+						skill = "NmlAtkAIR5" + letter
+					}
+					if !m.appendNormal(&seq, &opt, skill, optional) {
+						return m.failWith(s)
+					}
+					prevMove = skill
+					afterOD = false
+				}
+				continue
+			}
 			if air && len(tok) == 1 && tok[0] >= 'A' && tok[0] <= 'D' {
 				skill := "NmlAtkAIR5" + tok
 				if !m.appendNormal(&seq, &opt, skill, optional) {
@@ -340,7 +389,7 @@ func (m *dlMapper) mapNotation(notation string) (dlSeq, bool) {
 				// Button-only follow-up after '~' ("214A~D"): the
 				// follow-up move is the previous move's explicit
 				// cancel pressed with that button, not a 5X normal.
-				if si > 0 && prevMove != "" {
+				if prevMove != "" {
 					btn := map[byte]int{'A': 16, 'B': 32, 'C': 64, 'D': 128}[tok[0]]
 					if skill, okPick := m.pickFollowupByBtn(prevMove, btn); okPick {
 						appendMove(skill, optional)
@@ -579,7 +628,7 @@ func dustloopHasMeterToken(notation string) bool {
 
 func dlTargets(row dustloop.ComboRow) (targets []int, cornerVariants []bool) {
 	ctx := strings.ToLower(row.Section + " " + row.Title + " " + row.Position)
-	isCorner := strings.Contains(ctx, "corner")
+	isCorner := dustloop.IsCornerText(ctx)
 	if row.Starter == "AA" || strings.Contains(ctx, "anti-air") || strings.Contains(ctx, "antiair") ||
 		strings.Contains(ctx, "airborne") || strings.Contains(ctx, "air hit") {
 		return []int{2}, []bool{isCorner}
