@@ -24,6 +24,7 @@ var dlSkipTokens = map[string]bool{
 	"normals": true, "normal": true, "anything": true, "to": true,
 	"with": true, "hit": true, "crouching": true, "standing": true,
 	"lw": true, "hw": true, "hit)": true, "okizeme)": true,
+	"cr.": true, "cr": true, "dash": true,
 }
 
 var (
@@ -226,7 +227,7 @@ func (m *dlMapper) mapNotation(notation string) (dlSeq, bool) {
 				appendTok("OD", optional)
 				afterOD = true
 				continue
-			case "dc":
+			case "dc", "microdash":
 				appendTok("ShortDash", optional)
 				continue
 			case "iad", "ct":

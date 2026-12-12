@@ -4243,6 +4243,160 @@
       "metered": true,
       "counter_hit": true,
       "source": "TheoryBox"
+    },
+    {
+      "section": "Execution tips",
+      "title": "j.214B \u003e Delay AD \u003e Delay j.2C",
+      "notation": "j.214B \u003e Delay AD \u003e Delay j.2C",
+      "starter": "j.214B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Execution tips",
+      "title": "236B \u003e IAD \u003e Delay j.2C \u003e 2B",
+      "notation": "236B \u003e IAD \u003e Delay j.2C \u003e 2B",
+      "starter": "236B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Execution tips",
+      "title": "236B \u003e 6A \u003e 6B \u003e 2B",
+      "notation": "236B \u003e 6A \u003e 6B \u003e 2B",
+      "starter": "236B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Execution tips",
+      "title": "Midscreen: 6A \u003e 6B \u003e 5A \u003e 9jc \u003e j.B",
+      "notation": "Ragna, Litchi, Arakune, Hakumen, Nu, Tsubaki, Hazama, Mu, Valkenhayn, Relius, Izayoi, Amane, Bullet, Azrael, Kagura, Kokonoe, Terumi, Lambda, Hibiki, Nine, Naoto, Izanami, Susanoo, Es, Mai.",
+      "starter": "Ragna, Litchi, Arakune, Hakumen, Nu, Tsubaki, Hazama, Mu, Valkenhayn, Relius, Izayoi, Amane, Bullet, Azrael, Kagura, Kokonoe, Terumi, Lambda, Hibiki, Nine, Naoto, Izanami, Susanoo, Es, Mai.",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Execution tips",
+      "title": "Midscreen: 6A \u003e 6B \u003e 5A \u003e 9jc \u003e j.B",
+      "notation": "Jin, Bang, Noel, Rachel, Taokaka, Tager, Makoto.",
+      "starter": "Jin, Bang, Noel, Rachel, Taokaka, Tager, Makoto.",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Execution tips",
+      "title": "Midscreen: 6A \u003e 6B \u003e 5A \u003e 9jc \u003e j.B",
+      "notation": "Carl, Platinum, Celica.",
+      "starter": "Carl, Platinum, Celica.",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Execution tips",
+      "title": "Midscreen: 6A \u003e 6B \u003e 5A \u003e 5B",
+      "notation": "Ragna, Litchi, Arakune, Nu, Tsubaki, Hazama, Mu, Valkenhayn, Relius, Izayoi, Amane, Bullet, Azrael, Kagura, Kokonoe, Terumi, Lambda, Hibiki, Nine, Naoto, Izanami, Susanoo, Es, Mai.",
+      "starter": "Ragna, Litchi, Arakune, Nu, Tsubaki, Hazama, Mu, Valkenhayn, Relius, Izayoi, Amane, Bullet, Azrael, Kagura, Kokonoe, Terumi, Lambda, Hibiki, Nine, Naoto, Izanami, Susanoo, Es, Mai.",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Execution tips",
+      "title": "Midscreen: 6A \u003e 6B \u003e 5A \u003e 5B",
+      "notation": "Jin, Bang, Noel,Tager.",
+      "starter": "Jin, Bang, Noel,Tager.",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Execution tips",
+      "title": "Midscreen: 6A \u003e 6B \u003e 5A \u003e 5B",
+      "notation": "Rachel, Taokaka, Carl, Hakumen, Makoto, Platinum, Celica.",
+      "starter": "Rachel, Taokaka, Carl, Hakumen, Makoto, Platinum, Celica.",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Execution tips",
+      "title": "623AA \u003e 5B \u003e 214A",
+      "notation": "623AA \u003e 5B \u003e 214A",
+      "starter": "623A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Execution tips",
+      "title": "OTG 2B \u003e 214A \u003e IAD j.B \u003e j.2A \u003e 5C",
+      "notation": "OTG 2B \u003e 214A \u003e IAD j.B \u003e j.2A \u003e 5C",
+      "starter": "2B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Execution tips",
+      "title": "5A \u003e j.B2AC",
+      "notation": "Rachel, Tager, Valkenhayn, Izayoi, Amane, Bullet, Hibiki, Naoto, Izanami.",
+      "starter": "Rachel, Tager, Valkenhayn, Izayoi, Amane, Bullet, Hibiki, Naoto, Izanami.",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Execution tips",
+      "title": "5A \u003e j.B2AC",
+      "notation": "Carl, Azrael, Susanoo, Mai, Jubei",
+      "starter": "Carl, Azrael, Susanoo, Mai, Jubei",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Execution tips",
+      "title": "5A \u003e j.B2AC",
+      "notation": "Celica.",
+      "starter": "Celica.",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
     }
   ]
 }

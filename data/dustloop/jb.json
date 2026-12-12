@@ -2288,6 +2288,32 @@
       "j.214C"
     ],
     [
+      "If your back is close to the wall, once you land the combo and if it allows, perform the corner carry combo by going into 66",
+      "2B (or additionally choose from 5B/3C if done off of Rekka 646C)",
+      "2C",
+      "j.D2A",
+      "66",
+      "2B",
+      "5C(1)",
+      "236B (",
+      "236C)"
+    ],
+    [
+      "If your combo is about to end at the corner, end with 2C",
+      "j.D2A",
+      "236B",
+      "(",
+      "214C)."
+    ],
+    [
+      "j.D2A",
+      "236B for Oki."
+    ],
+    [
+      "j.D8A",
+      "j.214C/j.236236D for damage"
+    ],
+    [
       "Starter",
       "5B",
       "5C",
@@ -2427,52 +2453,6 @@
       "j.D2A",
       "236B (",
       "236C)"
-    ],
-    [
-      "T/4T",
-      "236AB",
-      "646C",
-      "5C",
-      "632146C",
-      "236AAABA",
-      "2C",
-      "j.D2A",
-      "236B (",
-      "236C)"
-    ],
-    [
-      "669",
-      "j.A(1)",
-      "236A[2]"
-    ],
-    [
-      "669",
-      "j.A(1)",
-      "236A[2]",
-      "360A",
-      "5B",
-      "2C",
-      "j.D2A",
-      "dl.2B",
-      "2C",
-      "j.D2A",
-      "2C",
-      "j.D2A",
-      "236B (",
-      "236C)"
-    ],
-    [
-      "669",
-      "j.A(1)",
-      "j.236AA[2]B.646C",
-      "5C",
-      "632146C",
-      "236AAAAA",
-      "2B",
-      "2C",
-      "j.D2A",
-      "236B",
-      "236C"
     ]
   ],
   "blockstrings": null,
@@ -2976,6 +2956,72 @@
       "damage": 0,
       "meter_used": -1,
       "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
+      "title": "Knockdown/Push To The Corner",
+      "notation": "If your back is close to the wall, once you land the combo and if it allows, perform the corner carry combo by going into 66 \u003e 2B (or additionally choose from 5B/3C if done off of Rekka 646C) \u003e 2C \u003e j.D2A \u003e 66 \u003e 2B \u003e 5C(1) \u003e 236B (\u003e 236C)",
+      "starter": "If your back is close to the wall, once you land the combo and if it allows, perform the corner carry combo by going into 66",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
+      "title": "Knockdown/Push To The Corner",
+      "notation": "If your combo is about to end at the corner, end with 2C \u003e j.D2A \u003e 236B \u003e (\u003e 214C).",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
+      "title": "j.D2/8A Branching",
+      "notation": "j.D2A \u003e 236B for Oki.",
+      "starter": "j.D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
+      "title": "j.D2/8A Branching",
+      "notation": "j.D8A \u003e j.214C/j.236236D for damage",
+      "starter": "j.D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
+      "title": "j.D2/8A Branching",
+      "notation": "Can additionally OD cancel from 2C and loop this move to the ceiling to get a massive damage boost off of j.236236D",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
+      "title": "Lotus Corner Carry",
+      "notation": "Lotus Corner Carry",
+      "starter": "Lotus Corner Carry",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
       "counter_hit": false,
       "source": "TheoryBox"
     },

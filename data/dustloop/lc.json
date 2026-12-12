@@ -2230,6 +2230,10 @@
       "623D"
     ],
     [
+      "It's not uncommon for a situation where you know you have the hit to also be a situation with a guaranteed counterhit, such as punishing a DP. Optimally, 5Bm",
+      "6C is the preferred routing on CH, but using this starter with a CH 5Bm brings the damage over 4000 with a simple starter swap. It's great for beginners, but remains worth remembering in situations where you want to prioritize reliability."
+    ],
+    [
       "Midscreen 2D set ender: ...",
       "air hit 6C(1)e",
       "[D]",
@@ -2267,6 +2271,10 @@
       "236B~63214A~B, (ender)"
     ],
     [
+      "Purely midscreen 4Dcombos do exist, however, they often require difficult pickups (3C",
+      "236B~j.236C~236A, 665B)"
+    ],
+    [
       "To Corner: 4Dm, dash 3Ce",
       "421C, dash 6C(1)",
       "236C~dl.236B~236A, 5B",
@@ -2279,12 +2287,27 @@
       "(ender)"
     ],
     [
+      "If staff returns during the j.Be staircase, gatling j.Be/m",
+      "j.Dm for a knockdown."
+    ],
+    [
+      "simply spike the opponent into the staff with j.Ce",
+      "j.236C",
+      "Staff 2",
+      "(j.236C hits)"
+    ],
+    [
       "air hit 5D launch/ground hit 2D launch",
       "j.B",
       "(djc",
       "j.B)",
       "j.C",
       "j.236B~j.236C"
+    ],
+    [
+      "If you can corner your opponent, you can use continue from the given route with ...",
+      "j.236C, 5Be",
+      "..."
     ],
     [
       "anything",
@@ -2308,6 +2331,14 @@
       "421[C], dash 5Bm",
       "214B, 236B~63214A~B",
       "(ender)"
+    ],
+    [
+      "2Ce",
+      "6Ce can replace the dash after 2D to make the combo easier for a small damage loss."
+    ],
+    [
+      "a super ender (623D, 6C(1)e",
+      "v.632146D)"
     ],
     [
       "CH 5B/6Cm",
@@ -2379,8 +2410,74 @@
     {
       "section": "For Beginners",
       "title": "BnB Starter",
+      "notation": "Delaying 214B gives it additional forward momentum from 6D(2). It's a bit like term=kara cancel the second hit.",
+      "starter": "214B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "For Beginners",
+      "title": "BnB Starter",
       "notation": "(5A/2A) \u003e 5Bm \u003e 2C \u003e 6D(1) \u003e dl.214B",
       "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "For Beginners",
+      "title": "BnB Middle",
+      "notation": "Adding a slight delay between the rekkas - 236A~dl.236B - may help with either problem.",
+      "starter": "236A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "For Beginners",
+      "title": "BnB Middle",
+      "notation": "Early techouts can happen if Litchi has not covered enough ground before jumping to the staff, causing 63214A to take too long. Delaying 236B allows Litchi slightly more time to slide forward with 236A.",
+      "starter": "63214A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "For Beginners",
+      "title": "BnB Middle",
+      "notation": "Accidental sideswaps happen when the opponent hasn't passed over the staff before Litchi jumps to it. Delaying 236B allows slightly more time for the opponent to float towards staff.",
+      "starter": "236B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "For Beginners",
+      "title": "BnB Middle",
+      "notation": "23[6]B~]6[3214A...",
+      "starter": "23[6]B~]6[3214A...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "For Beginners",
+      "title": "BnB Middle",
+      "notation": "Accidental sideswaps happen more often if 63214A~B is mashed. Try to relax and time the input. 236B has a LOT of untech time, there's no need to rush.",
+      "starter": "63214A",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -2401,8 +2498,85 @@
     {
       "section": "For Beginners",
       "title": "BnB Ender",
+      "notation": "Difficulty Easy-Medium depending on comfort with .",
+      "starter": "Difficulty Easy-Medium depending on comfort with .",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "For Beginners",
+      "title": "BnB Ender",
+      "notation": "Microdashes may be needed on any of the 6Cs for consistency.",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "For Beginners",
+      "title": "BnB Ender",
+      "notation": "If the opponent is too high, they'll fall out of the combo. 6C(2) knocks them to the ground, so delaying j.236B will correct the height. Delay too long, however, and the opponent will be able to Emergency Tech as soon as they hit the ground!",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "For Beginners",
+      "title": "BnB Ender",
+      "notation": "The release timing depends on the location of the staff, but the provided timing (release as you press the B button of j.236B) should work when the combo is done midscreen (practice with back-to-corner for best results).",
+      "starter": "j.236B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "For Beginners",
+      "title": "BnB Ender",
+      "notation": "In the corner, the D button can simply be held and the release will auto-time. Additionally, the final 6C(1) can be replaced with 4Bm.",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "For Beginners",
+      "title": "BnB Ender",
       "notation": "(BnB Starter) \u003e (BnB Middle) \u003e 6C(1)e \u003e [D] \u003e 6C \u003e j.236B+]D[~j.236C \u003e Staff 1 \u003e (j.236C hits) \u003e Staff 2 \u003e dash 6C(1) \u003e 623D",
       "starter": "BnB Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "The BnB",
+      "notation": "Works midscreen",
+      "starter": "Works midscreen",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "The BnB",
+      "notation": "in the corner. See above section for a breakdown on each part!",
+      "starter": "in the corner. See above section for a breakdown on each part!",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -2423,6 +2597,28 @@
     {
       "section": "Core Combos",
       "title": "Corner BnB",
+      "notation": "The ender to this combo is the standard for nearly all corner-specific combos, and equally important to learn. It requires a manually timed release and is shorter than the midscreen version to compensate for the additional hits at the beginning.",
+      "starter": "The ender to this combo is the standard for nearly all corner-specific combos, and equally important to learn. It requires a manually timed release and is shorter than the midscreen version to compensate for the additional hits at the beginning.",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Corner BnB",
+      "notation": "If the opponent has Burst, using 63214A~D may result in you being burst into the corner. To avoid this, simply use 63214A~B and ignore the \"dash under.\"",
+      "starter": "63214A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Corner BnB",
       "notation": "(5A/2A) \u003e 5Bm \u003e 2C \u003e 41236A, 214B, 6Ce \u003e 236B~63214A~D, dash under 6C(1) \u003e [D] \u003e 6C \u003e j.236C+]D[ \u003e Staff 1 \u003e (j.236C hits) \u003e 5B \u003e Staff 2 \u003e 4B \u003e 623D",
       "starter": "5A",
       "damage": 0,
@@ -2434,8 +2630,107 @@
     {
       "section": "Core Combos",
       "title": "Miscellaneous Routing Adjustments",
+      "notation": "It's not uncommon for a situation where you know you have the hit to also be a situation with a guaranteed counterhit, such as punishing a DP. Optimally, 5Bm \u003e 6C is the preferred routing on CH, but using this starter with a CH 5Bm brings the damage over 4000 with a simple starter swap. It's great for beginners, but remains worth remembering in situations where you want to prioritize reliability.",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Miscellaneous Routing Adjustments",
       "notation": "Midscreen 2D set ender: ... \u003e air hit 6C(1)e \u003e [D] \u003e 6C(1) \u003e 236C+]D[ \u003e Staff 1 \u003e 6C(1) \u003e 623D Corner 2D set ender: ... \u003e air hit 6C(1)e \u003e [D] \u003e 6C+]D[ \u003e Staff 1 \u003e 4B \u003e 623D BnB Damage Increase: ...air hit 214B, 66Ce \u003e j.236B~63214A... \"Punish\" BnB Starter: 5Bm \u003e 5C(1) \u003e 3C \u003e 214B...",
       "starter": "2D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Throw Combo",
+      "notation": "From an air throw, pick up with 5Cm instead for higher damage and a universal OTG!",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Throw Combo",
+      "notation": "Space out your 5Bm slightly on the back throw combo,",
+      "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Throw Combo",
+      "notation": "you may double-sideswap.",
+      "starter": "you may double-sideswap.",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Throw Combo",
+      "notation": "Both players are invincible during a throw animation, so staff won't knock you out of your throw",
+      "starter": "Throw",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Throw Combo",
+      "notation": "Just before",
+      "starter": "Just before",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Throw Combo",
+      "notation": "after a staff hit is an excellent throw reset point. Before the hit, your opponent will be expecting to block the staff, while after the hit the staff only has 12 frames of blockstun, just 1 frame more than a jab. These reset points also ensure that you'll have staff back in order to do this combo!",
+      "starter": "Throw",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Throw Combo",
+      "notation": "Once your opponent is aware of this, you've created two points where you can threaten frametraps to catch their jump",
+      "starter": "Once your opponent is aware of this, you've created two points where you can threaten frametraps to catch their jump",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Throw Combo",
+      "notation": "mash. Make sure they never know what to expect!",
+      "starter": "mash. Make sure they never know what to expect!",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -2456,8 +2751,52 @@
     {
       "section": "Core Combos",
       "title": "IAD j.2D",
+      "notation": "Possible to double sideswap with a deep dash (so 214B sets as far away as possible) and a quick 63214A. Including the optional 6C makes a double swap harder. Refer to the midscreen counterhit video for an example.",
+      "starter": "214B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "IAD j.2D",
       "notation": "Midscreen: j.2Dm, 5Be \u003e 3C \u003e D \u003e Staff 1 \u003e 421C, dash \u003e Staff 2 \u003e 5B/6C(1) \u003e 214B, (6Ce) \u003e 236B~63214A~B, (ender)",
       "starter": "j.2D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "4D Combos",
+      "notation": "In both combos, delay 236B so you use the grounded version. It helps with consistency.",
+      "starter": "236B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "4D Combos",
+      "notation": "Purely midscreen 4Dcombos do exist, however, they often require difficult pickups (3C \u003e 236B~j.236C~236A, 665B)",
+      "starter": "4D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "4D Combos",
+      "notation": "aren't universal (OTG 5B). Due to the already lengthy corner carry on Litchi's standard combos, as well as from the 4D hit itself, it's not a priority to learn those combos.",
+      "starter": "5B",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -2478,8 +2817,107 @@
     {
       "section": "Core Combos",
       "title": "Basic Random Staff Hit Conversion",
+      "notation": "This combo is not a hard-and-fast rule. Depending on height and staff return timings, you may opt to skip the second j.B",
+      "starter": "j.B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Basic Random Staff Hit Conversion",
+      "notation": "If staff returns during the j.Be staircase, gatling j.Be/m \u003e j.Dm for a knockdown.",
+      "starter": "j.B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Basic Random Staff Hit Conversion",
+      "notation": "If a vertical staff launch hits after j.236C, it can ruin your knockdown. Add delay during 236B~j.236C to ensure staff hits before",
+      "starter": "j.236C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Basic Random Staff Hit Conversion",
+      "notation": "between the rekkas,",
+      "starter": "between the rekkas,",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Basic Random Staff Hit Conversion",
+      "notation": "simply spike the opponent into the staff with j.Ce \u003e j.236C \u003e Staff 2 \u003e (j.236C hits)",
+      "starter": "j.C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Basic Random Staff Hit Conversion",
       "notation": "air hit 5D launch/ground hit 2D launch \u003e j.B \u003e (djc \u003e j.B) \u003e j.C \u003e j.236B~j.236C",
       "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Emergency Staffless Combo",
+      "notation": "If you can corner your opponent, you can use continue from the given route with ... \u003e j.236C, 5Be \u003e ...",
+      "starter": "If you can corner your opponent, you can use continue from the given route with ...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Emergency Staffless Combo",
+      "notation": "using a 421C wallbounce.",
+      "starter": "421C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Emergency Staffless Combo",
+      "notation": "236B~236C~236A gives a better knockdown",
+      "starter": "236B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Emergency Staffless Combo",
+      "notation": "even a pickup with 665Be, but often requires manual delays in the rekkas and is overall much more finicky",
+      "starter": "665B",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -2500,6 +2938,50 @@
     {
       "section": "Core Combos",
       "title": "Overdrive 6C \u003e 3D loop",
+      "notation": "Alternatively, end in a 632146C super.",
+      "starter": "632146C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Overdrive 6C \u003e 3D loop",
+      "notation": "236B~j.236C+3D is the standard for setting up the right juggle height, but any method to land an airborne 6C hit will work.",
+      "starter": "236B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Overdrive 6C \u003e 3D loop",
+      "notation": "In the loop, input 3D between the two hits of 6C to account for the delay before the staff thrust.",
+      "starter": "3D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Overdrive 6C \u003e 3D loop",
+      "notation": "The staff briefly hovers in place after thrusting, before returning behind Litchi's back. It should return before every thrust. If the staff is stabbing along the ground, you're inputting 3D too early.",
+      "starter": "3D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Overdrive 6C \u003e 3D loop",
       "notation": "(OD) anything \u003e 236B~j.236C+3D \u003e [66Ce \u003e 3D]xN \u003e 66A \u003e (OD ends) \u003e 623D",
       "starter": "OD) anything",
       "damage": 0,
@@ -2511,11 +2993,99 @@
     {
       "section": "Specialized Combos",
       "title": "Midscreen CH Confirm",
+      "notation": "After 421[C], do a deep dash to swap back to your original side,",
+      "starter": "After 421[C], do a deep dash to swap back to your original side,",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Midscreen CH Confirm",
+      "notation": "a shallow dash to keep the new side. Your spacing from the opponent determines how far behind them 214B will set staff.",
+      "starter": "214B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Midscreen CH Confirm",
+      "notation": "If you feel confident, you can go into the j.BCB route for lengthy corner carry in addition to high damage.",
+      "starter": "j.B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Midscreen CH Confirm",
+      "notation": "This combo can also be done as a crouch confirm from 6Bm. When going for this, bear in mind that most of the cast term=low profile the extended staff while crouching, limiting its range to only Litchi's kick.",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Midscreen CH Confirm",
       "notation": "CH 5Bm \u003e 6C \u003e 2D \u003e D, dash 6C(1)e \u003e 421[C], dash 5Bm \u003e 214B, 236B~63214A~B \u003e (ender)",
       "starter": "5B",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Corner CH Confirm",
+      "notation": "The combo sometimes drops when using j.236B. Delaying to get the grounded version fixes this issue.",
+      "starter": "j.236B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Corner CH Confirm",
+      "notation": "2Ce \u003e 6Ce can replace the dash after 2D to make the combo easier for a small damage loss.",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Corner CH Confirm",
+      "notation": "Breaks 5k damage with a FC 6Cm starter",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Corner CH Confirm",
+      "notation": "a super ender (623D, 6C(1)e \u003e v.632146D)",
+      "starter": "623D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
       "counter_hit": true,
       "source": "TheoryBox"
     },
@@ -2533,6 +3103,17 @@
     {
       "section": "Specialized Combos",
       "title": "Corner Resource Dump",
+      "notation": "Whiffing j.Ce helps to ensure that you're grounded before activating OD while the camera is aimed high from v.632146De. It's important to make sure you're grounded because 6428C cannot be done in the air.",
+      "starter": "j.C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Corner Resource Dump",
       "notation": "... \u003e 623D \u003e 6C(1)e \u003e v.632146D, IAD back whiff j.Ce \u003e OD \u003e 6428C, 66 EA",
       "starter": "...",
       "damage": 0,
@@ -2544,8 +3125,41 @@
     {
       "section": "Specialized Combos",
       "title": "j.BCB",
+      "notation": "When routing for 214B, be sure to buffer the motion as you land for consistency",
+      "starter": "214B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "j.BCB",
       "notation": "(2D set prepared) ... \u003e D \u003e 669j.Be \u003e j.Ce \u003e dl.j.Bm \u003e [5B \u003e 623D]/214B...",
       "starter": "2D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Double Riichi",
+      "notation": "Takes longer than the standard corner BnB, requires a good starter",
+      "starter": "Takes longer than the standard corner BnB, requires a good starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Specialized Combos",
+      "title": "Double Riichi",
+      "notation": "Dash under 236B can be input as 663214B. Due to the sideswap, 214 will have turned into 236.",
+      "starter": "236B",
       "damage": 0,
       "meter_used": -1,
       "metered": false,

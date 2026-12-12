@@ -4431,6 +4431,17 @@
     {
       "section": "Beginner Combos",
       "title": "First Steps",
+      "notation": "200/250",
+      "starter": "200/250",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "First Steps",
       "notation": "... \u003e 5C \u003e 214A~214D ... \u003e 5C \u003e 2D \u003e 623D~236C~214D",
       "starter": "...",
       "damage": 0,
@@ -4453,8 +4464,30 @@
     {
       "section": "Beginner Combos",
       "title": "Comboing After Gauntlet Hades",
+      "notation": "500",
+      "starter": "500",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "Comboing After Gauntlet Hades",
       "notation": "... \u003e 214B~delay 214D \u003e 5B \u003e 5C \u003e sjc \u003e j.CD \u003e jc \u003e j.CD \u003e j.214C~214D ... \u003e 214B~delay 214D \u003e 5B \u003e 6A \u003e sjc \u003e j.CD \u003e jc \u003e j.D \u003e j.214C~214D",
       "starter": "...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "Anywhere Throw Combo",
+      "notation": "500",
+      "starter": "500",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -4475,8 +4508,30 @@
     {
       "section": "Beginner Combos",
       "title": "Basic Corner Combo",
+      "notation": "720",
+      "starter": "720",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "Basic Corner Combo",
       "notation": "... \u003e 5C \u003e 2D \u003e 623D~236C~236C, 5B \u003e 6A \u003e sjc \u003e j.CD \u003e jc \u003e j.D \u003e j.214C~214D",
       "starter": "...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Beginner Combos",
+      "title": "Midscreen Airthrow Conversion",
+      "notation": "500",
+      "starter": "500",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -4497,8 +4552,30 @@
     {
       "section": "Core Combos",
       "title": "B/C Starter Corner Combo",
+      "notation": "720",
+      "starter": "720",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "B/C Starter Corner Combo",
       "notation": "5B \u003e 5C \u003e 2D \u003e 236D \u003e dc, 2C \u003e 5D(1) \u003e 214B~214D, 5B \u003e 5C \u003e sjc \u003e j.CD \u003e jc \u003e j.CD \u003e j.214C~214D",
       "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Corner Throw Combo",
+      "notation": "720",
+      "starter": "720",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -4519,8 +4596,30 @@
     {
       "section": "Core Combos",
       "title": "Midscreen 22C",
+      "notation": "400",
+      "starter": "400",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Midscreen 22C",
       "notation": "... \u003e 3C \u003e 22C \u003e dc, 665C \u003e jc \u003e j.CD \u003e jc \u003e j.CD \u003e j.214C~214D",
       "starter": "...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Situational 5C",
+      "notation": "Lifesteal:",
+      "starter": "Lifesteal:",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -4541,11 +4640,33 @@
     {
       "section": "Core Combos",
       "title": "Rapid Cancel Extensions",
+      "notation": "700",
+      "starter": "700",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Rapid Cancel Extensions",
       "notation": "5B \u003e 5C \u003e 214A~214D \u003e RC, 665C \u003e 5D(1) \u003e 214B~dl.214D, 5B \u003e 5C \u003e sjc \u003e j.CD \u003e jc \u003e j.CD \u003e j.214C~214D",
       "starter": "5B",
       "damage": 0,
       "meter_used": -1,
       "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos",
+      "title": "Rapid Cancel Extensions",
+      "notation": "500",
+      "starter": "500",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
       "counter_hit": false,
       "source": "TheoryBox"
     },

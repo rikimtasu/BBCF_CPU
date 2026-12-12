@@ -1467,6 +1467,12 @@
       "236D"
     ],
     [
+      "j.C instead of j.B(1)",
+      "j.C",
+      "jc",
+      "j.C"
+    ],
+    [
       "(2A)",
       "5B",
       "5C",
@@ -1535,6 +1541,50 @@
       "title": "The Basic Corner BnB Combo",
       "notation": "5B \u003e 5C \u003e 3C \u003e 22CCCC \u003e 236D(1) \u003e 5B \u003e 5C \u003e 3C \u003e 5D \u003e 236D",
       "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / The Midscreen Bread and Butter Combo",
+      "title": "The Midscreen BnB Combo",
+      "notation": "22C instead of 22CCCC",
+      "starter": "22C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / The Midscreen Bread and Butter Combo",
+      "title": "The Midscreen BnB Combo",
+      "notation": "5A instead of 2A after 236D(whiff)",
+      "starter": "5A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / The Midscreen Bread and Butter Combo",
+      "title": "The Midscreen BnB Combo",
+      "notation": ", , ,",
+      "starter": ", , ,",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Core Combos / The Midscreen Bread and Butter Combo",
+      "title": "The Midscreen BnB Combo",
+      "notation": "j.C instead of j.B(1) \u003e j.C \u003e jc \u003e j.C",
+      "starter": "j.C",
       "damage": 0,
       "meter_used": -1,
       "metered": false,

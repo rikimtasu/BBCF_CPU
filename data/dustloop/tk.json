@@ -2153,6 +2153,17 @@
       "source": "TheoryBox"
     },
     {
+      "section": "Combo List / Basic Combos / Common problems",
+      "title": "The Feminism Rule",
+      "notation": "The Feminism Rule",
+      "starter": "The Feminism Rule",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
       "section": "Combo List / Core Combos / Midscreen",
       "title": "Fuzzies",
       "notation": "dl.j.C \u003e djc j.A \u003e j.C \u003e j.2D~B, 5B \u003e 5C \u003e 2D~C, 8D[6], j.C \u003e j.2D~B, (6)6C \u003e 5D~A, 2B \u003e 6A, tk.j.236B(5) \u003e j.2D~B, 3C",

@@ -1713,6 +1713,27 @@
       "IAD j.2C"
     ],
     [
+      "j.C",
+      "IAD",
+      "j.C",
+      "j.2C",
+      "delay",
+      "j.236A",
+      "66 5A"
+    ],
+    [
+      "6C",
+      "jc",
+      "j.D"
+    ],
+    [
+      "6C",
+      "jc j.D",
+      "j.22A",
+      "j.B",
+      "j.C"
+    ],
+    [
       "5A",
       "5B",
       "2B",
@@ -1885,6 +1906,11 @@
       ") j.2C"
     ],
     [
+      "...5C",
+      "2D",
+      "623B"
+    ],
+    [
       "5A",
       "5B",
       "2B",
@@ -2036,6 +2062,49 @@
       "6D",
       "623B",
       "Bumper set"
+    ],
+    [
+      "…2C",
+      "OD cancel",
+      "5B",
+      "2B",
+      "TK j.623B",
+      "5C…"
+    ],
+    [
+      "In OD …2C",
+      "5D",
+      "TK j.623B",
+      "5C"
+    ],
+    [
+      "In OD …2C",
+      "5D",
+      "9 j.D",
+      "3 5C",
+      "6D",
+      "6 5C",
+      "2D",
+      "9 j.C",
+      "j.623B",
+      "5C..."
+    ],
+    [
+      "OD",
+      "5B",
+      "2B",
+      "2C",
+      "6C",
+      "j.623B",
+      "5C…"
+    ],
+    [
+      "OD",
+      "CH 5B",
+      "5C",
+      "5D",
+      "TK j.623B",
+      "5C…"
     ]
   ],
   "blockstrings": [
@@ -2539,6 +2608,39 @@
       "source": "wikitable"
     },
     {
+      "section": "Important Combo Pieces",
+      "title": "j.C \u003e IAD \u003e j.C \u003e j.2C \u003e delay \u003e j.236A \u003e 66 5A",
+      "notation": "j.C \u003e IAD \u003e j.C \u003e j.2C \u003e delay \u003e j.236A \u003e 66 5A",
+      "starter": "j.C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Important Combo Pieces",
+      "title": "6C \u003e jc \u003e j.D",
+      "notation": "6C \u003e jc \u003e j.D",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Important Combo Pieces",
+      "title": "6C \u003e jc j.D \u003e j.22A \u003e j.B \u003e j.C",
+      "notation": "6C \u003e jc j.D \u003e j.22A \u003e j.B \u003e j.C",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
       "section": "Beginner combos",
       "title": "Crouch confirm",
       "notation": "5A \u003e 5B \u003e 2B \u003e 3C/2C",
@@ -2660,6 +2762,17 @@
       "source": "TheoryBox"
     },
     {
+      "section": "Corner / Important Combo Piece",
+      "title": "...5C \u003e 2D \u003e 623B",
+      "notation": "...5C \u003e 2D \u003e 623B",
+      "starter": "...5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
       "section": "Combo list / Standing",
       "title": "5A basic BnB",
       "notation": "5A \u003e 5B \u003e 2B \u003e 6C \u003e j.623B \u003e 5A \u003e 5B \u003e 6C \u003e jc \u003e j.D \u003e j.236C \u003e 5C \u003e 5D \u003e j.D \u003e j.236C \u003e 5C \u003e 6D \u003e 623B \u003e Bumper set",
@@ -2734,6 +2847,116 @@
       "damage": 0,
       "meter_used": -1,
       "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Important Combo Pieces - OD / Midscreen/Fullscreen",
+      "title": "…2C \u003e OD cancel \u003e 5B \u003e 2B \u003e TK j.623B \u003e 5C…",
+      "notation": "…2C \u003e OD cancel \u003e 5B \u003e 2B \u003e TK j.623B \u003e 5C…",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Important Combo Pieces - OD / Midscreen/Fullscreen",
+      "title": "In OD …2C \u003e 5D \u003e TK j.623B \u003e 5C",
+      "notation": "In OD …2C \u003e 5D \u003e TK j.623B \u003e 5C",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Important Combo Pieces - OD / Midscreen/Fullscreen",
+      "title": "In OD …2C \u003e 5D \u003e 9 j.D \u003e 3 5C \u003e 6D \u003e 6 5C \u003e 2D \u003e 9 j.C \u003e j.623B \u003e 5C...",
+      "notation": "In OD …2C \u003e 5D \u003e 9 j.D \u003e 3 5C \u003e 6D \u003e 6 5C \u003e 2D \u003e 9 j.C \u003e j.623B \u003e 5C...",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Important Combo Pieces - OD / Midscreen/Fullscreen",
+      "title": "OD \u003e 5B \u003e 2B \u003e 2C \u003e 6C \u003e j.623B \u003e 5C…",
+      "notation": "OD \u003e 5B \u003e 2B \u003e 2C \u003e 6C \u003e j.623B \u003e 5C…",
+      "starter": "OD",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Important Combo Pieces - OD / Midscreen/Fullscreen",
+      "title": "OD \u003e CH 5B \u003e 5C \u003e 5D \u003e TK j.623B \u003e 5C…",
+      "notation": "OD \u003e CH 5B \u003e 5C \u003e 5D \u003e TK j.623B \u003e 5C…",
+      "starter": "OD",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Important Combo Pieces - OD / Midscreen/Fullscreen",
+      "title": "…6D \u003e OD cancel \u003e 2C \u003e 5D…",
+      "notation": "…6D \u003e OD cancel \u003e 2C \u003e 5D…",
+      "starter": "6D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Important Combo Pieces - OD / Midscreen/Fullscreen",
+      "title": "…OD. 6D \u003e 214D \u003e (…)2B \u003e OD. Ashura (236236A) \u003e 9 bumper dash j.236C \u003e Daifunka (236214C)",
+      "notation": "…OD. 6D \u003e 214D \u003e (…)2B \u003e OD. Ashura (236236A) \u003e 9 bumper dash j.236C \u003e Daifunka (236214C)",
+      "starter": "6D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Important Combo Pieces - OD / Midscreen/Fullscreen",
+      "title": "(In OD) […5C Air hit \u003e 2D \u003e 6dash 5C…] / …[2C \u003e 6C \u003e j.623B \u003e 2D \u003e 6dash 5C…]",
+      "notation": "(In OD) […5C Air hit \u003e 2D \u003e 6dash 5C…] / …[2C \u003e 6C \u003e j.623B \u003e 2D \u003e 6dash 5C…]",
+      "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Important Combo Pieces - OD / Corner",
+      "title": "…2C \u003e OD cancel \u003e 5B \u003e 6C \u003e (9dash) j.D \u003e 2dash 5C…",
+      "notation": "…2C \u003e OD cancel \u003e 5B \u003e 6C \u003e (9dash) j.D \u003e 2dash 5C…",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Important Combo Pieces - OD / Corner",
+      "title": "(In OD) 5D \u003e 6dash 6D \u003e D Bumper \u003e 2C \u003e (6C \u003e j.623B \u003e ) OD. Daifunka (236214C) \u003e 6dash Daifunka (236214C)",
+      "notation": "(In OD) 5D \u003e 6dash 6D \u003e D Bumper \u003e 2C \u003e (6C \u003e j.623B \u003e ) OD. Daifunka (236214C) \u003e 6dash Daifunka (236214C)",
+      "starter": "5D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
       "counter_hit": false,
       "source": "TheoryBox"
     }

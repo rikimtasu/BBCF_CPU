@@ -1,18 +1,18 @@
 # code	group	ours	dustloop	ratio	dustloop_notation
-am	A	1400	3328	42%	2A/5A(1) > 5B(n) > 5C(n) > 6C(1) > 236D~A > microdash 5B > 5C > 6C > 236A, sideswap j.C > j.6C > j.2B > j.236A > j.2C > j.236C
-am	B	1652	4320	38%	5B(n) > 5C > 6C(1) > 236D~A > microdash 5B > 5C > 6C(1) > 236D~D > 2B > 5B(n) > 4C > 6C > 236A > sideswap j.C(1) > j.6C > j.2B > j.236A > j.2C(n) > j.236C
+am	A	1642	3328	49%	2A/5A(1) > 5B(n) > 5C(n) > 6C(1) > 236D~A > microdash 5B > 5C > 6C > 236A, sideswap j.C > j.6C > j.2B > j.236A > j.2C > j.236C
+am	B	1908	4320	44%	5B(n) > 5C > 6C(1) > 236D~A > microdash 5B > 5C > 6C(1) > 236D~D > 2B > 5B(n) > 4C > 6C > 236A > sideswap j.C(1) > j.6C > j.2B > j.236A > j.2C(n) > j.236C
 ar	A	705	0	-	
 ar	B	2316	0	-	
 az	A	2047	2795	73%	Crouching Hit 5A > 5B > 3C~22C, 5C > 236C~6C > 236D/214D
 az	B	2357	0	-	
 bl	A	1657	1941	85%	2A > 2B > 5B > 5C > 2C > 623B
 bl	B	1872	3988	46%	5B cr. > 5C > 6C > jc > j.D > 623C~623D > 66A > 6C > jc > j.D > 623B
-bn	A	2231	3106	71%	5A > 5B > 2B > 6C > delay IAD > j.C > j.2C > j.236A > 665A > 5B > 6C > jc > j.D > Delay j.236C > 665C > 5D > jump > IAD j.2C
-bn	B	2125	0	-	
+bn	A	2280	3106	73%	5A > 5B > 2B > 6C > delay IAD > j.C > j.2C > j.236A > 665A > 5B > 6C > jc > j.D > Delay j.236C > 665C > 5D > jump > IAD j.2C
+bn	B	2347	0	-	
 ca	A	2809	0	-	
 ca	B	2479	0	-	
 ce	A	555	2897	19%	2A > 5B > 2C > 5D > 214B > dash > [6B > 5C > 5D > 214C backfire]x2 > 5B > 6B > 3C > 6D
-ce	B	2688	2911	92%	5B > 2C > 5D > 214B > 6C > jc > delay j.C > 6B > 6D
+ce	B	2732	2911	93%	5B > 2C > 5D > 214B > 6C > jc > delay j.C > 6B > 6D
 es	A	2646	2599	101%	5AA/2AA > 5B > 5C > en623C > falling j.D > microdash 2B > 5B > 2C > 8j.C > delay j.D > 6C > dash 6C > 214[B] > 3C > Ender
 es	B	2035	3225	63%	5B > 5C > 6C > 6D > j.236A > air dash j.C > j.2BBB > 5B > 2C > jc > j.C > j.D
 ha	A	904	1125	80%	2Ax2 > 6A > 6B
@@ -33,41 +33,41 @@ kk	A	1109	3099	35%	2A / 2B > 5B > 6A > 6C > 8D > j.236B > j.B > 236[D]~]D[ > 22B
 kk	B	1094	0	-	
 lc	A	555	0	-	
 lc	B	1439	0	-	
-ma	A	1259	3113	40%	5ACA > 5D~D > 236 > 5B[B]8A > 5B[B]6A > 5AAA > j.236C > j.214C
-ma	B	1592	3921	40%	5BCA > 5D~D > 236 > [5B[B]6A]x3 > 5AAA > j.236C > j.214C
-mi	A	1409	0	-	
-mi	B	1109	0	-	
+ma	A	2261	3113	72%	5ACA > 5D~D > 236 > 5B[B]8A > 5B[B]6A > 5AAA > j.236C > j.214C
+ma	B	2907	3921	74%	5BCA > 5D~D > 236 > [5B[B]6A]x3 > 5AAA > j.236C > j.214C
+mi	A	2099	0	-	
+mi	B	1343	0	-	
 mk	A	1020	3020	33%	2A > 5B > 5C > 6C > 236A~D(2) > 5CC > 2C > 236A~D(3 > 6A > 5D(3) > 2C > 214A~D(3) > 66 > 236A
 mk	B	893	3486	25%	5B > 5C > 6C > 5D(3) > 214A~C > 5CC > 2C > 2D(3) > 5D(3) > 2C > 214A~D(3) > 66 > 214A
-mu	A	2079	0	-	
-mu	B	1779	0	-	
+mu	A	2079	2874	72%	2A 2B 6A 6B2 2D 2C 4D sjc9 j.C dl j.B j.2C 66B1 2D 2C 2D 2C sjc9 j.C j.2C j.2D j.2C 66A 6B1 6D 6C Tachiw
+mu	B	1779	3194	55%	2B 5C 6B2 2D 2C 2D jc9 j.C j.B jc9 j.B j.C j.2C 66B1 2D 2C 2D 2C sjc9 j.C j.2C j.2D j.2C 66A 6B1 6D 6C Tachiw
 no	A	2655	3212	82%	2A > 5B > 5C > 22C > dc > 6C(1) > 5D > d.5B > d.214D > 66C > sjc > j.2C > delay j.D > d.4D > d.2D > d.5B > d.4D > d.236D
 no	B	2161	3726	57%	5B > 5C > 2C > 3C > 22C > dc > 6C(1) > 5D > d.5A > 22C > dc > 6C(1) > delay 5D > d.5C > d.6A > d.5C > d.5A > d.236D
-nt	A	1974	3083	64%	5A 5AA 5C 3C 214A~dc En623C~dl.j.2C(w), (66)2C 5D 2D
-nt	B	2355	4009	58%	5B 5C 3C 21A~dc En623C~dl.j.2C(w), 2C 5D 21A~dc En214D, 2C 5D 6D 21A~dc
+nt	A	2306	3083	74%	5A 5AA 5C 3C 214A~dc En623C~dl.j.2C(w), (66)2C 5D 2D
+nt	B	2474	4009	61%	5B 5C 3C 21A~dc En623C~dl.j.2C(w), 2C 5D 21A~dc En214D, 2C 5D 6D 21A~dc
 ny	A	3521	3326	105%	5A > 6A > 623C > 214B > 5C > 6C > 66 > 5B > 6A > 6C(3) > 66 > 3C > 236D > 214D~C > 3C > 236D > 214A > 6C > 236[D] > 214[D]
 ny	B	4294	3610	118%	2B > 3C > 623C > 214B > 5C > 6C > 66 > 5B > 6A > 6C > 66 > 3C > 236D > 214D~C > 3C > 236D > 214A > 6C > 236[D] > 214[D]
-ph	A	2953	0	-	
-ph	B	2953	0	-	
+ph	A	2564	0	-	
+ph	B	2564	0	-	
 pt	A	1372	2963	46%	5A > 5B > 5C > 3C > 236A~BCA, 663C > 236B, 665C > 6A > 6C > dl.j.236A~BBB, 3C > (dl.)236B or 236A~BCA
 pt	B	1659	1934	85%	5B > 3C > 236B > 22C
 rc	A	2016	2662	75%	2A > 2B > 5B > 5CDC > 6C(1) > j.C > j.236C > 5B > 6A > 4B > delay 5CC > 214C > 66 6A > 236A > 3C > 22A
 rc	B	2232	2602	85%	2B > 5B > 5CC > 236C~3D > 9jc > 9D~j.214C > 6A > IADj.B > j.C > 6A > ender
-rg	A	2194	3195	68%	2A > 5B > 5C > 6C > 214D, 665C > jc > j.C > j.D > jc > j.C > j.D > j.214C~214D
-rg	B	2293	4124	55%	5B > (2C) > 5C > 6C > 214D, 665C > 5D(1) > 214B~214D, 5B > (2C) > 6A > hjc > j.C > j.D > jc > j.D > j.214C~214D
+rg	A	2806	3195	87%	2A > 5B > 5C > 6C > 214D, 665C > jc > j.C > j.D > jc > j.C > j.D > j.214C~214D
+rg	B	2504	4124	60%	5B > (2C) > 5C > 6C > 214D, 665C > 5D(1) > 214B~214D, 5B > (2C) > 6A > hjc > j.C > j.D > jc > j.D > j.214C~214D
 rl	A	1252	2847	43%	2A > 3C > HKD214A > 66IAD > j.C > 2C > 6C > 41236B > 5B > 2C > sj > j.B > j.C > j.236C~j.214B
 rl	B	2233	3054	73%	2B > 2C > jump+6D > j.C > 5C(1) > 6C > 41236B > 5B > 2C > 6C > 41236B > 5B > 2C > sj > j.B > j.C > j.236C~j.214B
 rm	A	1246	3619	34%	5A > 3C > 214C > Dash > 5C > 6C > Delay > 236C > Dash > 6C > 236D > Dash > 5C > 2D > 5D > 236B
 rm	B	1421	4736	30%	5B > (5C) > 3C > 214C > 665C > 6C > Delay > 236C > 214D > 66C > 236D > Forward Walk > 5C > 2D > (Delay) > 5D > 236B
-su	A	1754	0	-	
+su	A	1756	0	-	
 su	B	1738	3873	44%	5B > 5C > 2C > 5D > 6D > 214B Lv1 > delay 5A > 5B > 2C > 6D > 236B > hjc > j.C(1) > jc > j.B > j.C > j.D
-tb	A	1559	1748	89%	(5AA) / (2AA) > 5BB > 5CC > 6BB > 236A~214B~22B
-tb	B	1971	3941	50%	5BB > 5CC > 236D~214B~(dl).22D, 6C > jc. > j.D > j.C ▷ 5C > 2CC > 9sjc. > j.BB > 9jc. > j.BCC > j.236A~j.214A
-tg	A	1051	2700	38%	5A > 5B > 3C > 236A > 5A > 5B > 5C > 623C, 22D
-tg	B	1509	2573	58%	5B > 5C > 6A > 6B > 236A , 5A > 5B > 3C > (236A* ,) 22D
+tb	A	1698	1748	97%	(5AA) / (2AA) > 5BB > 5CC > 6BB > 236A~214B~22B
+tb	B	2036	3941	51%	5BB > 5CC > 236D~214B~(dl).22D, 6C > jc. > j.D > j.C ▷ 5C > 2CC > 9sjc. > j.BB > 9jc. > j.BCC > j.236A~j.214A
+tg	A	1425	2700	52%	5A > 5B > 3C > 236A > 5A > 5B > 5C > 623C, 22D
+tg	B	1971	2573	76%	5B > 5C > 6A > 6B > 236A , 5A > 5B > 3C > (236A* ,) 22D
 tk	A	1662	0	-	
 tk	B	1962	0	-	
-tm	A	2139	0	-	
+tm	A	1909	0	-	
 tm	B	2138	0	-	
 vh	A	1731	2256	76%	2A > 5B > 5C > 236C > 5B > sj.c > j.B > j.A > j.B > djc >j.B > j.C
 vh	B	1283	3524	36%	5B > 5C > 236C > 5C > tk.214B > 9D > w[j.B > j.A] > 5D > 2C > 236A > 5B > 2C > j.B > dj.B > j.C

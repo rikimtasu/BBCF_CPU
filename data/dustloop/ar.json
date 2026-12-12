@@ -1577,6 +1577,32 @@
   ],
   "combo_routes": [
     [
+      "6B",
+      "jc",
+      "j.6D",
+      "dj IAD",
+      "j.B",
+      "j.4C"
+    ],
+    [
+      "j.4C~4/6",
+      "j.5D",
+      "6D"
+    ],
+    [
+      "6D",
+      "delay jc",
+      "j.3D"
+    ],
+    [
+      "j.6B",
+      "j.236[C]~[D]",
+      "]6CD[",
+      "236D",
+      "6[A]",
+      "236[B]"
+    ],
+    [
       "Starter",
       "6B",
       "jc",
@@ -2075,6 +2101,12 @@
       "]6CD[",
       "6[A]",
       "236[B]"
+    ],
+    [
+      "236236C",
+      "OD",
+      "236236C",
+      "EA"
     ]
   ],
   "blockstrings": [
@@ -2084,6 +2116,50 @@
     ]
   ],
   "combo_table": [
+    {
+      "section": "For Beginners",
+      "title": "6B \u003e jc \u003e j.6D \u003e dj IAD \u003e j.B \u003e j.4C",
+      "notation": "6B \u003e jc \u003e j.6D \u003e dj IAD \u003e j.B \u003e j.4C",
+      "starter": "6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "For Beginners",
+      "title": "j.4C~4/6 \u003e j.5D \u003e 6D",
+      "notation": "j.4C~4/6 \u003e j.5D \u003e 6D",
+      "starter": "j.4C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "For Beginners",
+      "title": "6D \u003e delay jc \u003e j.3D",
+      "notation": "6D \u003e delay jc \u003e j.3D",
+      "starter": "6D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "For Beginners",
+      "title": "j.6B \u003e j.236[C]~[D] \u003e ]6CD[ \u003e 236D \u003e 6[A] \u003e 236[B]",
+      "notation": "j.6B \u003e j.236[C]~[D] \u003e ]6CD[ \u003e 236D \u003e 6[A] \u003e 236[B]",
+      "starter": "j.6B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
     {
       "section": "Pre-Curse Midscreen / 5A routes",
       "title": "BnB",
@@ -2386,6 +2462,72 @@
       "title": "Common Curse Combo",
       "notation": "D bug or Launcher \u003e j.236[C]~[D] \u003e ]6CD[ \u003e 6[A] \u003e 236[B]",
       "starter": "D bug or Launcher",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Curse",
+      "title": "236236C \u003e OD \u003e 236236C \u003e EA",
+      "notation": "236236C \u003e OD \u003e 236236C \u003e EA",
+      "starter": "236236C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Curse",
+      "title": "6CCC route",
+      "notation": "6CCC route",
+      "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Curse",
+      "title": "Curse Lockout Combo Midscreen",
+      "notation": "Curse Lockout Combo Midscreen",
+      "starter": "Curse Lockout Combo Midscreen",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Curse",
+      "title": "Curse Lockout Combo Corner",
+      "notation": "Curse Lockout Combo Corner",
+      "starter": "Curse Lockout Combo Corner",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Curse",
+      "title": "Curse Reset Ender 236D",
+      "notation": "Curse Reset Ender 236D",
+      "starter": "236D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Curse",
+      "title": "Curse Reset Ender 6D",
+      "notation": "Curse Reset Ender 6D",
+      "starter": "6D",
       "damage": 0,
       "meter_used": -1,
       "metered": false,

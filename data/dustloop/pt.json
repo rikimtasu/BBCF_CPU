@@ -4541,6 +4541,61 @@
     },
     {
       "section": "Combo Theory",
+      "title": "Piko Hammer j.D",
+      "notation": "At level 1 height, which is about normal jump height, it will only allow a 236B",
+      "starter": "236B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
+      "title": "Piko Hammer j.D",
+      "notation": "22C special cancel.",
+      "starter": "22C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
+      "title": "Piko Hammer j.D",
+      "notation": "At level 2 height, which is about super jump height, it will allow a 5C to link.",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
+      "title": "Piko Hammer j.D",
+      "notation": "At level 3 height, which is about super jump + double jump height, it will allow 214B bubble to combo.",
+      "starter": "214B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
+      "title": "Piko Hammer",
+      "notation": "Piko Hammer",
+      "starter": "Piko Hammer",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
       "title": "5D Counter Hit Astral",
       "notation": "CH 5D \u003e 236236C",
       "starter": "5D",
@@ -4552,6 +4607,17 @@
     },
     {
       "section": "Combo Theory",
+      "title": "Magical Bat",
+      "notation": "Magical Bat",
+      "starter": "Magical Bat",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
       "title": "5D/j.D Astral",
       "notation": "CH 5D \u003e dl.236236C 5D \u003e 236236C",
       "starter": "5D",
@@ -4559,6 +4625,28 @@
       "meter_used": -1,
       "metered": true,
       "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
+      "title": "Magical Cat Hammer",
+      "notation": "Magical Cat Hammer",
+      "starter": "Magical Cat Hammer",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
+      "title": "Magical Frying Pan",
+      "notation": "Magical Frying Pan",
+      "starter": "Magical Frying Pan",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
       "source": "TheoryBox"
     },
     {
@@ -4580,6 +4668,51 @@
       "damage": 0,
       "meter_used": -1,
       "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
+      "title": "Magical Missile",
+      "notation": "Magical Missile",
+      "starter": "Magical Missile",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
+      "title": "Magical Bomb",
+      "notation": "Magical Bomb",
+      "starter": "Magical Bomb",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "requires": "Item",
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
+      "title": "Magical Do-Re-Mi Box",
+      "notation": "Magical Do-Re-Mi Box",
+      "starter": "Magical Do-Re-Mi Box",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory",
+      "title": "Magical Boomerang",
+      "notation": "Magical Boomerang",
+      "starter": "Magical Boomerang",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
       "counter_hit": false,
       "source": "TheoryBox"
     },

@@ -1601,12 +1601,41 @@
     ],
     [
       "B+C",
+      "214B, 6B",
+      "delay j.236B",
+      "66",
+      "5C",
+      "623C (4 stocks and oki. Doesn't work near corner"
+    ],
+    [
+      "B+C",
+      "delay 214B",
+      "5C",
+      "TK j.236B",
+      "623B (4 stocks, low damage but easy)"
+    ],
+    [
+      "B+C",
+      "236B/C~A",
+      "66, 6B",
+      "j.236B",
+      "623B (4 stocks, decently hard but better damage)"
+    ],
+    [
+      "B+C",
       "236B/C~A",
       "66, 6B",
       "delay j.236B",
       "66",
       "5C",
       "623C"
+    ],
+    [
+      "5B",
+      "5C",
+      "236B/j.B/C",
+      "5B",
+      "236B"
     ],
     [
       "B+C",
@@ -1676,6 +1705,11 @@
       "2C(1)",
       "6C",
       "Full Staircase"
+    ],
+    [
+      "3C",
+      "236C will give you 623C if there isn't enough gap between inputs. You can avoid this by inputting 3C",
+      "41236C instead."
     ],
     [
       "...",
@@ -1832,8 +1866,30 @@
     {
       "section": "Normal / Beginner Combos",
       "title": "Basic BNB",
+      "notation": "+4",
+      "starter": "+4",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Normal / Beginner Combos",
+      "title": "Basic BNB",
       "notation": "... \u003e 5C \u003e (6C) \u003e 236B~214A/214B, 2B \u003e 5C \u003e 623C",
       "starter": "...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Normal / Beginner Combos",
+      "title": "Basic Throw Combo",
+      "notation": "+2",
+      "starter": "+2",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -1854,8 +1910,30 @@
     {
       "section": "Normal / Core Combos",
       "title": "TK Crusade Seraphim",
+      "notation": "+6",
+      "starter": "+6",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Normal / Core Combos",
+      "title": "TK Crusade Seraphim",
       "notation": "5B \u003e 5C \u003e 236B~214A \u003e 5C \u003e TK j.236B \u003e 623B",
       "starter": "5B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Normal / Core Combos",
+      "title": "Corner BNB Extension",
+      "notation": "+6",
+      "starter": "+6",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -1876,8 +1954,30 @@
     {
       "section": "Normal / Specialized Combos",
       "title": "6C Fatal, Easy version",
+      "notation": "+6",
+      "starter": "+6",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Normal / Specialized Combos",
+      "title": "6C Fatal, Easy version",
       "notation": "CH 6C \u003e 236B/C~A \u003e 66 \u003e 6A \u003e 236A, 5B \u003e 6C \u003e 236B~214B, 2B \u003e 5C \u003e 623C",
       "starter": "6C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Normal / Specialized Combos",
+      "title": "6C Fatal, Advanced version",
+      "notation": "+8",
+      "starter": "+8",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -1898,8 +1998,30 @@
     {
       "section": "Normal / Specialized Combos",
       "title": "Stock Gain 2C Fatal",
+      "notation": "+6/+8",
+      "starter": "+6/+8",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Normal / Specialized Combos",
+      "title": "Stock Gain 2C Fatal",
       "notation": "CH 2C, 666A \u003e 5C \u003e 6C \u003e 236A, 2B \u003e 5C \u003e (6C) \u003e 236B~214B, 2B \u003e 5C \u003e 623C ... \u003e 236B~214B, 5C \u003e IAS j.236B, 623B",
       "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Normal / Specialized Combos",
+      "title": "Mode Swap 2C Fatal",
+      "notation": "-2",
+      "starter": "-2",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -1920,8 +2042,96 @@
     {
       "section": "Normal / Specialized Combos",
       "title": "Optimal Midscreen Throw Combo",
+      "notation": "+4",
+      "starter": "+4",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Normal / Specialized Combos",
+      "title": "Optimal Midscreen Throw Combo",
+      "notation": "B+C \u003e 214B, 6B \u003e delay j.236B \u003e 66 \u003e 5C \u003e 623C (4 stocks and oki. Doesn't work near corner",
+      "starter": "B+C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Normal / Specialized Combos",
+      "title": "Optimal Midscreen Throw Combo",
+      "notation": "with back to corner. Much more difficult",
+      "starter": "with back to corner. Much more difficult",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Normal / Specialized Combos",
+      "title": "Optimal Midscreen Throw Combo",
+      "notation": "even impossible on some characters.)",
+      "starter": "even impossible on some characters.",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Normal / Specialized Combos",
+      "title": "Optimal Midscreen Throw Combo",
+      "notation": "B+C \u003e delay 214B \u003e 5C \u003e TK j.236B \u003e 623B (4 stocks, low damage but easy)",
+      "starter": "B+C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Normal / Specialized Combos",
+      "title": "Optimal Midscreen Throw Combo",
+      "notation": "B+C \u003e 236B/C~A \u003e 66, 6B \u003e j.236B \u003e 623B (4 stocks, decently hard but better damage)",
+      "starter": "B+C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Normal / Specialized Combos",
+      "title": "Optimal Midscreen Throw Combo",
       "notation": "B+C \u003e 236B/C~A \u003e 66, 6B \u003e delay j.236B \u003e 66 \u003e 5C \u003e 623C",
       "starter": "B+C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Normal / Specialized Combos",
+      "title": "Optimal Corner Throw Combo",
+      "notation": "+6",
+      "starter": "+6",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Normal / Specialized Combos",
+      "title": "Optimal Corner Throw Combo",
+      "notation": "5B \u003e 5C \u003e 236B/j.B/C \u003e 5B \u003e 236B",
+      "starter": "5B",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -1942,8 +2152,30 @@
     {
       "section": "Gain Arts / Beginner Combos",
       "title": "Beginner GA Combo",
+      "notation": "-2",
+      "starter": "-2",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Beginner Combos",
+      "title": "Beginner GA Combo",
       "notation": "... \u003e 5B \u003e 236B~6D, 6C \u003e 623C~D",
       "starter": "...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Core Combos",
+      "title": "Basic GA Throw combo",
+      "notation": "-1",
+      "starter": "-1",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -1964,8 +2196,30 @@
     {
       "section": "Gain Arts / Core Combos",
       "title": "GA 1-Stock",
+      "notation": "-1",
+      "starter": "-1",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Core Combos",
+      "title": "GA 1-Stock",
       "notation": "Confirm \u003e 236B~Teleport, 2B \u003e 5C \u003e sjc \u003e Staircase \u003e j.623B~D",
       "starter": "Confirm",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Core Combos",
+      "title": "Worst Starter Version",
+      "notation": "-1",
+      "starter": "-1",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -1986,8 +2240,30 @@
     {
       "section": "Gain Arts / Core Combos",
       "title": "Slightly Less Bad Starter Version",
+      "notation": "-1",
+      "starter": "-1",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Core Combos",
+      "title": "Slightly Less Bad Starter Version",
       "notation": "Starter \u003e 5C \u003e (2C) \u003e 236B~214A, 2B \u003e 5C \u003e sjc.BC \u003e sjc.BC \u003e j.623B~D",
       "starter": "Starter",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Core Combos",
+      "title": "Poke Version",
+      "notation": "-1",
+      "starter": "-1",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -2008,8 +2284,41 @@
     {
       "section": "Gain Arts / Core Combos",
       "title": "GA 2/3-Stock",
+      "notation": "-2~3",
+      "starter": "-2~3",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Core Combos",
+      "title": "GA 2/3-Stock",
+      "notation": "3C \u003e 236C will give you 623C if there isn't enough gap between inputs. You can avoid this by inputting 3C \u003e 41236C instead.",
+      "starter": "3C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Core Combos",
+      "title": "GA 2/3-Stock",
       "notation": "... \u003e 5C \u003e 3C \u003e 236C~6D~214B \u003e 5C \u003e sjc \u003e j.C \u003e jc \u003e j.B \u003e j.C \u003e j.623B~D \u003e (5C \u003e 623B~D)",
       "starter": "...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Core Combos",
+      "title": "GA 1-Stock Corner",
+      "notation": "-1",
+      "starter": "-1",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -2030,8 +2339,30 @@
     {
       "section": "Gain Arts / Core Combos",
       "title": "GA 2/3-Stock Corner",
+      "notation": "-2~3",
+      "starter": "-2~3",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Core Combos",
+      "title": "GA 2/3-Stock Corner",
       "notation": "... \u003e 5C \u003e 3C \u003e 236C~6D, 6B \u003e j.236B \u003e 5C \u003e sjc \u003e (j.B) \u003e j.C \u003e jc \u003e (j.B) j.C \u003e j.623B~D",
       "starter": "...",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Core Combos",
+      "title": "GA Throw Corner",
+      "notation": "-2",
+      "starter": "-2",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -2052,6 +2383,17 @@
     {
       "section": "Gain Arts / Core Combos",
       "title": "GA Super Extension",
+      "notation": "-1 at most",
+      "starter": "-1 at most",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Core Combos",
+      "title": "GA Super Extension",
       "notation": "... \u003e Staircase \u003e j.623B~D, 5C \u003e 236236C",
       "starter": "...",
       "damage": 0,
@@ -2063,8 +2405,30 @@
     {
       "section": "Gain Arts / Specialized Combos",
       "title": "GA 2C Fatal",
+      "notation": "-1",
+      "starter": "-1",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Specialized Combos",
+      "title": "GA 2C Fatal",
       "notation": "CH 2C (2), 6A \u003e 2C(2) \u003e [5C \u003e 2C(2)]*2 \u003e 6C \u003e sjc \u003e j.B \u003e j.C \u003e jc \u003e j.B \u003e j.C \u003e j.623B~D",
       "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Specialized Combos",
+      "title": "GA Fatal",
+      "notation": "-2",
+      "starter": "-2",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -2085,11 +2449,33 @@
     {
       "section": "Gain Arts / Specialized Combos",
       "title": "CH Phorizor Starter",
+      "notation": "-2",
+      "starter": "-2",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Specialized Combos",
+      "title": "CH Phorizor Starter",
       "notation": "CH 236236C~delay 214D, 2C(2) \u003e 6C \u003e sjc \u003e j.C \u003e jc \u003e j.C \u003e j.623B~D",
       "starter": "236236C",
       "damage": 0,
       "meter_used": -1,
       "metered": true,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Specialized Combos",
+      "title": "OD Phorizor CH",
+      "notation": "net 0",
+      "starter": "net 0",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
       "counter_hit": true,
       "source": "TheoryBox"
     },
@@ -2102,6 +2488,17 @@
       "meter_used": -1,
       "metered": true,
       "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Gain Arts / Specialized Combos",
+      "title": "Kokonoe Reversal Super Punish",
+      "notation": "-2",
+      "starter": "-2",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
       "source": "TheoryBox"
     },
     {

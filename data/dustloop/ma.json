@@ -2605,6 +2605,17 @@
     },
     {
       "section": "Foundations / Alternate Corner Enders",
+      "title": "Preface",
+      "notation": "in the corner",
+      "starter": "in the corner",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Foundations / Alternate Corner Enders",
       "title": "214B Ender",
       "notation": "... 5AA~A \u003e 214B",
       "starter": "5A",
@@ -2672,6 +2683,83 @@
     {
       "section": "Combo Theory / Launcher Combos",
       "title": "Launcher Combo (Close)",
+      "notation": "can be pretty timing-specific. Pressing 8 too much earlier than D will result in a jump cancel probably followed by j.D that will miss. Pressing 8 too late can result in 5DD, which actually will still hit some characters.",
+      "starter": "j.D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Launcher Combo (Close)",
+      "notation": "can be considered optional as it only adds about 100 damage and the follow-up is identical either way. If done too slowly, Mai's backflip will go too far, and the spear hits will miss. If D is pressed too early, 214D may come out instead, and if it does, it will miss.",
+      "starter": "214D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Launcher Combo (Close)",
+      "notation": "The way to execute this is to buffer the backflip during the redirect, then buffer j.2DD during the backflip, as early as possible.",
+      "starter": "j.2D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Launcher Combo (Close)",
+      "notation": "When practicing this in training mode, be sure to set the Heat meter to 50",
+      "starter": "When practicing this in training mode, be sure to set the Heat meter to 50",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Launcher Combo (Close)",
+      "notation": "higher to force accidental 214D to come out.",
+      "starter": "214D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Launcher Combo (Close)",
+      "notation": "To do the close version, you will need to do a short dash before the 2C. It can be hard at first, but there's more wiggle room than one might expect.",
+      "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Launcher Combo (Close)",
+      "notation": "Point-blank 5C hit only.",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Launcher Combo (Close)",
       "notation": "... 2C \u003e 8DD ( \u003e 214 \u003e j.2DD) \u003e j.214~C ...",
       "starter": "2C",
       "damage": 0,
@@ -2696,6 +2784,72 @@
       "title": "Launcher Combo (Corner)",
       "notation": "... 2C \u003e 8DD, 5B[B]6Y, ...",
       "starter": "2C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Air Hit 5XCA",
+      "notation": "On grounded hit, you may have to delay 236 slightly to cross under.",
+      "starter": "On grounded hit, you may have to delay 236 slightly to cross under.",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Air Hit 5XCA",
+      "notation": "Midscreen hard punish, and a pretty flexible route that could be done in a few different ways. Without the first Juncture, the redirect has to be delayed very slightly against some characters, as otherwise the opponent will be too high for 5CC to connect. Alternatively, 236 can be used and the follow-ups will connect just fine, though Mai will cross under the opponent in this case. This doesn't matter a whole lot, however, as the second Juncture can also cross under depending on how much",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Air Hit 5XCA",
+      "notation": "little the preceding redirect is delayed. Thus, the choice of routing largely comes down to corner carry.",
+      "starter": "little the preceding redirect is delayed. Thus, the choice of routing largely comes down to corner carry.",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Air Hit 5XCA",
+      "notation": "At max distance, a microdash",
+      "starter": "At max distance, a microdash",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Air Hit 5XCA",
+      "notation": "delayed Himeyuri may be required, much like in the basic corner combo.",
+      "starter": "delayed Himeyuri may be required, much like in the basic corner combo.",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Launcher Combos",
+      "title": "Air Hit 5XCA",
+      "notation": "The hitstop and hitstun on 5C are long enough to make it possible to hit confirm it by itself, but with only 19-21f to react, you will almost certainly have to commit to inputting 236 if going for this confirm.",
+      "starter": "5C",
       "damage": 0,
       "meter_used": -1,
       "metered": false,
@@ -2754,6 +2908,17 @@
       "damage": 0,
       "meter_used": -1,
       "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Corner Combo Variations",
+      "title": "Preface",
+      "notation": "Preface",
+      "starter": "Preface",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
       "counter_hit": false,
       "source": "TheoryBox"
     },
@@ -2891,6 +3056,17 @@
     },
     {
       "section": "Combo Theory / Fatal Counter",
+      "title": "Preface",
+      "notation": "Preface",
+      "starter": "Preface",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Fatal Counter",
       "title": "Ground FC (Half-Stage)",
       "notation": "Ground FC \u003e 2DD \u003e 236 \u003e 5CC \u003e 236B, 5CCA \u003e 5DD, 5B[B]6Y \u003e 5BC[C](10) \u003e 236C \u003e j.214A",
       "starter": "Ground FC",
@@ -2931,6 +3107,28 @@
       "meter_used": -1,
       "metered": false,
       "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Overdrive",
+      "title": "Far Hit OD",
+      "notation": "5xcA is the only normal starter relevant to this combo, as the jabs don't have enough hitstun, ground throw is a launcher (see the float combos for that), and has no reason to be used up close.",
+      "starter": "Throw",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Overdrive",
+      "title": "Far Hit OD",
+      "notation": "Past a certain distance from the opponent, a microdash may be required. Too far and the 5cC should just be omitted.",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
       "source": "TheoryBox"
     },
     {
@@ -2991,6 +3189,61 @@
     {
       "section": "Combo Theory / Overdrive",
       "title": "OD Low Float Combo",
+      "notation": "On the first rep, 5CC is possible midscreen if the starter is . Air hits from other starters could possibly also convert.",
+      "starter": "AA",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Overdrive",
+      "title": "OD Low Float Combo",
+      "notation": "At any point where Mai has reached the corner, she can link instead of 236 canceling 5DD.",
+      "starter": "5D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Overdrive",
+      "title": "OD Low Float Combo",
+      "notation": "On the second rep, 5CC works in the corner; otherwise, the opponent is pushed too far.",
+      "starter": "5C",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Overdrive",
+      "title": "OD Low Float Combo",
+      "notation": "This combo works off of two hits",
+      "starter": "This combo works off of two hits",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Overdrive",
+      "title": "OD Low Float Combo",
+      "notation": "one normal starter hit in the corner, and in this case only one rep of stance mid is possible. Relevant normal starters are 5xcA, 5D, and both throws.",
+      "starter": "5D",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Combo Theory / Overdrive",
+      "title": "OD Low Float Combo",
       "notation": "1-2 hits \u003e OD, [5BB/5CC \u003e 5D(~)D ( \u003e (dl.)236(236))]x2, 5B[B]6Yx1-2, 5AC[C](11) \u003e j.236C \u003e j.214A",
       "starter": "1-2 hits",
       "damage": 0,
@@ -3035,6 +3288,39 @@
     {
       "section": "Niche Routes / Forced A Tipper",
       "title": "Forced A Tipper",
+      "notation": ", , , , , , , , , , , , , , , , , , , ,",
+      "starter": ", , , , , , , , , , , , , , , , , , , ,",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Forced A Tipper",
+      "title": "Forced A Tipper",
+      "notation": ", , , , , , , , , , , ,",
+      "starter": ", , , , , , , , , , , ,",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Forced A Tipper",
+      "title": "Forced A Tipper",
+      "notation": ",",
+      "starter": ",",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": false,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Forced A Tipper",
+      "title": "Forced A Tipper",
       "notation": "... (2A \u003e) 2B(~)C \u003e 236A!, ...",
       "starter": "2A",
       "damage": 0,
@@ -3068,8 +3354,41 @@
     {
       "section": "Niche Routes / Non-Overdrive Tight Microdashes",
       "title": "Perfect Microdash 5B/C",
+      "notation": "The basic corner combo can be made to work at round start distance.",
+      "starter": "The basic corner combo can be made to work at round start distance.",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Non-Overdrive Tight Microdashes",
+      "title": "Perfect Microdash 5B/C",
+      "notation": "Maybe the most practical use of this is roundstart CH 236A into the 5B corner conversion.",
+      "starter": "236A",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": true,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Non-Overdrive Tight Microdashes",
+      "title": "Perfect Microdash 5B/C",
       "notation": "... 236B, 66 \u003e 5C ... ...5aA, 66 \u003e 5B ...",
       "starter": "236B",
+      "damage": 0,
+      "meter_used": -1,
+      "metered": true,
+      "counter_hit": false,
+      "source": "TheoryBox"
+    },
+    {
+      "section": "Niche Routes / Non-Overdrive Tight Microdashes",
+      "title": "Midscreen Stance Mid",
+      "notation": "(purportedly does work but is very hard)",
+      "starter": "purportedly does work but is very hard",
       "damage": 0,
       "meter_used": -1,
       "metered": true,
