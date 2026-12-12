@@ -208,6 +208,19 @@ func DecodeSkillInput(sk *bbs.SkillBlock) (input string, isAir bool, tension int
 	return "", isAir, tension
 }
 
+// stripLvSuffix removes a trailing charge-level suffix ("lv1", "lv2",
+// ...) from a normalized input key, returning the base input.
+func stripLvSuffix(key string) string {
+	i := len(key)
+	for i > 0 && key[i-1] >= '0' && key[i-1] <= '9' {
+		i--
+	}
+	if i >= 2 && i < len(key) && key[i-2:i] == "lv" && i-2 > 0 {
+		return key[:i-2]
+	}
+	return key
+}
+
 func normalizeInput(s string) string {
 	s = strings.TrimSpace(s)
 	s = strings.ReplaceAll(s, " ", "")
@@ -239,6 +252,14 @@ func BuildCharacterMap(
 		if key != "" {
 			if _, exists := dlByInput[key]; !exists {
 				dlByInput[key] = m
+			}
+			// Charge-level variants ("5D Lv1", "5D Lv2", ...): register
+			// the base input against the Lv1 entry (the tap-level stats
+			// the loader executes).
+			if base := stripLvSuffix(key); base != key {
+				if cur, exists := dlByInput[base]; !exists || (!strings.Contains(cur.Input, "Lv1") && strings.Contains(m.Input, "Lv1")) {
+					dlByInput[base] = m
+				}
 			}
 		}
 		// Handle "(j.)623C" style dual entries on Dustloop

@@ -1817,7 +1817,21 @@ uint16_t EnhanceCpuInput(
         !enemyInSuperOrFlash && !enemyProjectileThreat && !avoidStrike && selfHP > 0 && enemyHP > 0 &&
         selfActionTime >= selfMove->startup) {
         const bool hit = comboLive && st.confirmedThisAction;
-        if (selfMove->swordObject != "NY_SwordDChain" && (hit || (st.pressureHitBlocked && enemyBlockstun > 0))) {
+        // A selected route takes precedence over the generic second-sword
+        // press: peek at the same selection the combo block below will
+        // make, and only salvage with the second sword when no route
+        // fits this confirm (blocked sword pressure keeps its press).
+        bool routeTakesOver = st.activeCombo != nullptr;
+        if (!routeTakesOver && hit && selfMove->swordObject != "NY_SwordDChain") {
+            int swTarget = st.startedVsAir ? 2 : static_cast<int>(st.startedVsCrouch);
+            if (swTarget == 1 && selfMove->whiffsCrouching) swTarget = 0;
+            routeTakesOver = selfPlan->SelectCombo(
+                selfMove->state, swTarget, selfHeat, enemyHP, buildingFlow, flowActive, flowPoints, lowHPFlowBoost,
+                SelfPuppetReady(self, enemyX), burstReady,
+                EnemyCounterableAtConfirm(enemyPlan, prevFrameEnemyAct, prevFrameEnemyActTime),
+                opponentCornered, st.confirmDistance, wallGap) != nullptr;
+        }
+        if (selfMove->swordObject != "NY_SwordDChain" && !routeTakesOver && (hit || (st.pressureHitBlocked && enemyBlockstun > 0))) {
             const auto input = PulseButton(st, 5, kBtnD);
             st.usedSwordFollowup = input != 5;
             return finishOverride(input, "SWORD SUMMONER: SECOND SWORD");

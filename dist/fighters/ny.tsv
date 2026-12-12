@@ -73,12 +73,22 @@ C	NmlAtk2C	1	50	4067	BackAssault	33	665,536,0,472,2394	NmlAtk3C:N:3:64:13	RapidC
 C	NmlAtk2C	1	50	4416	BackAssault_Air	50	665,536,0,316,0,456,400,0,360,1683	NmlAtk3C:N:3:64:13	RapidCancel:RC:5:112:10	NmlAtk6B:N:6:32:1	FJump:J:9:0:9	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	FJump:J:9:0:14	NmlAtkAIR5C:N:5:64:1	BackAssault_Air:623:5:64:8	carry:0	contact:40000:120000:168000	corner
 C	NmlAtk2C	2	0	4508	BackAssault_Air	49	665,0,576,512,0,456,400,1899	FJump:J:9:0:13	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	FJump:J:9:0:14	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	BackAssault_Air:623:5:64:14	carry:120665	contact:0:120000:163335	room:70000
 C	NmlAtk2C	2	0	4508	BackAssault_Air	49	665,0,576,512,0,456,400,1899	FJump:J:9:0:13	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	FJump:J:9:0:14	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	BackAssault_Air:623:5:64:14	carry:0	contact:70000:120000:240000	corner
+C	NmlAtk2D	0	0	1110	NmlAtk2D	2	600,510	NmlAtkAIR2D:N:2:128:10	carry:28000	contact:240000:240000:492000	ch
+C	NmlAtk2D	0	50	3000	UltimateLargeSwordLand	2	600,2400	UltimateLargeSwordLand:632146:5:128:10	carry:28000	contact:240000:240000:422000	ch
+C	NmlAtk2D	1	0	1110	NmlAtk2D	2	600,510	NmlAtkAIR2D:N:2:128:10	carry:28000	contact:240000:240000:492000	ch
+C	NmlAtk2D	1	50	3000	UltimateLargeSwordLand	2	600,2400	UltimateLargeSwordLand:632146:5:128:10	carry:28000	contact:240000:240000:422000	ch
+C	NmlAtk2D	2	0	1110	NmlAtk2D	2	600,510	NmlAtkAIR2D:N:2:128:10	carry:23333	contact:240000:240000:496667	ch
+C	NmlAtk2D	2	50	3000	UltimateLargeSwordLand	2	600,2400	UltimateLargeSwordLand:632146:5:128:10	carry:23333	contact:240000:240000:426667	ch
+C	NmlAtk2D	2	50	3240	UltimateLargeSwordLand	2	600,0,2640	Overdrive:OD:5:240:10	UltimateLargeSwordLand:632146:5:128:1	carry:23333	contact:240000:240000:426667	ch
 C	NmlAtk3C	0	0	3689	BackAssault	17	665,3024	BackAssault:623:5:64:10	carry:23333	contact:0:120000:200667
 C	NmlAtk3C	0	50	4431	BackAssault_Air	50	665,0,355,0,512,456,0,400,360,1683	RapidCancel:RC:5:112:10	NmlAtk6B:N:6:32:1	FJump:J:9:0:9	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	FJump:J:9:0:14	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	BackAssault_Air:623:5:64:14	carry:143998	contact:0:120000:140002	room:70000
 C	NmlAtk3C	0	50	4431	BackAssault_Air	50	665,0,355,0,512,456,0,400,360,1683	RapidCancel:RC:5:112:10	NmlAtk6B:N:6:32:1	FJump:J:9:0:9	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	FJump:J:9:0:14	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	BackAssault_Air:623:5:64:14	carry:0	contact:70000:120000:168000	corner
 C	NmlAtk3C	1	0	3689	BackAssault	17	665,3024	BackAssault:623:5:64:10	carry:23333	contact:0:120000:200667
 C	NmlAtk3C	1	50	4431	BackAssault_Air	50	665,0,355,0,512,456,0,400,360,1683	RapidCancel:RC:5:112:10	NmlAtk6B:N:6:32:1	FJump:J:9:0:9	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	FJump:J:9:0:14	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	BackAssault_Air:623:5:64:14	carry:143998	contact:0:120000:140002	room:70000
 C	NmlAtk3C	1	50	4431	BackAssault_Air	50	665,0,355,0,512,456,0,400,360,1683	RapidCancel:RC:5:112:10	NmlAtk6B:N:6:32:1	FJump:J:9:0:9	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	FJump:J:9:0:14	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	BackAssault_Air:623:5:64:14	carry:0	contact:70000:120000:168000	corner
+C	NmlAtk4D	0	0	1110	NmlAtk4D	2	600,510	NmlAtk2D:N:2:128:26	carry:28000	contact:490000:490000:532000	ch
+C	NmlAtk4D	1	0	1110	NmlAtk4D	2	600,510	NmlAtk2D:N:2:128:26	carry:28000	contact:490000:490000:532000	ch
+C	NmlAtk4D	2	0	1110	NmlAtk4D	2	600,510	NmlAtk5D:N:5:128:26	carry:23333	contact:490000:490000:936667	ch
 C	NmlAtk5A	0	0	3521	BackAssault	19	300,355,472,2394	NmlAtk6B:N:6:32:5	NmlAtk3C:N:3:64:9	BackAssault:623:5:64:10	carry:97333	contact:0:120000:126667
 C	NmlAtk5A	0	0	3675	BackAssault	27	300,355,472,424,2124	NmlAtk6B:N:6:32:5	NmlAtk2C:N:2:64:9	NmlAtk3C:N:3:64:13	BackAssault:623:5:64:10	carry:0	contact:0:120000:160000	corner
 C	NmlAtk5A	0	0	3702	BackAssault	26	300,536,472,2394	NmlAtk2C:N:2:64:5	NmlAtk3C:N:3:64:13	BackAssault:623:5:64:10	carry:97333	contact:0:120000:126667	ch
@@ -94,6 +104,13 @@ C	NmlAtk5B	1	50	4677	BackAssault_Air	43	510,592,0,351,0,504,448,0,400,1872	NmlAt
 C	NmlAtk5B	1	50	4808	BackAssault_Air	51	510,592,528,0,313,0,448,400,0,352,1665	NmlAtk2C:N:2:64:7	NmlAtk3C:N:3:64:13	RapidCancel:RC:5:112:10	NmlAtk6B:N:6:32:1	FJump:J:9:0:9	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	FJump:J:9:0:14	NmlAtkAIR5C:N:5:64:1	BackAssault_Air:623:5:64:8	carry:0	contact:40000:102000:136000	corner
 C	NmlAtk5B	2	0	4776	BackAssault_Air	42	510,0,640,568,0,504,448,2106	FJump:J:9:0:7	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	FJump:J:9:0:14	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	BackAssault_Air:623:5:64:14	carry:120665	contact:0:102000:136000	room:70000
 C	NmlAtk5B	2	0	4776	BackAssault_Air	42	510,0,640,568,0,504,448,2106	FJump:J:9:0:7	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	FJump:J:9:0:14	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	BackAssault_Air:623:5:64:14	carry:0	contact:70000:102000:136000	corner
+C	NmlAtk5D	0	0	1110	NmlAtk5D	2	600,510	NmlAtk2D:N:2:128:14	carry:28000	contact:290000:290000:532000	ch
+C	NmlAtk5D	0	50	3000	UltimateLargeSwordLand	2	600,2400	UltimateLargeSwordLand:632146:5:128:14	carry:28000	contact:290000:290000:422000	ch
+C	NmlAtk5D	1	0	1110	NmlAtk5D	2	600,510	NmlAtk2D:N:2:128:14	carry:28000	contact:290000:290000:532000	ch
+C	NmlAtk5D	1	50	3000	UltimateLargeSwordLand	2	600,2400	UltimateLargeSwordLand:632146:5:128:14	carry:28000	contact:290000:290000:422000	ch
+C	NmlAtk5D	2	0	1110	NmlAtk5D	2	600,510	NmlAtk2D:N:2:128:14	carry:23333	contact:290000:290000:536667	ch
+C	NmlAtk5D	2	50	3000	UltimateLargeSwordLand	2	600,2400	UltimateLargeSwordLand:632146:5:128:14	carry:23333	contact:290000:290000:426667	ch
+C	NmlAtk5D	2	50	3240	UltimateLargeSwordLand	2	600,0,2640	Overdrive:OD:5:240:14	UltimateLargeSwordLand:632146:5:128:1	carry:23333	contact:290000:290000:426667	ch
 C	NmlAtk6A	0	0	3897	BackAssault	18	670,536,2691	NmlAtk2C:N:2:64:10	BackAssault:623:5:64:13	carry:100000	contact:0:108000:124000
 C	NmlAtk6A	0	0	4072	BackAssault	26	670,536,472,2394	NmlAtk2C:N:2:64:10	NmlAtk3C:N:3:64:13	BackAssault:623:5:64:10	carry:0	contact:0:108000:144000	corner
 C	NmlAtk6A	0	50	4072	BackAssault	26	670,536,0,472,2394	NmlAtk3C:N:3:64:10	RapidCancel:RC:5:112:10	NmlAtk3C:N:3:64:1	BackAssault:623:5:64:10	carry:96666	contact:0:108000:127334
@@ -124,3 +141,10 @@ C	NmlAtk6C	2	0	4032	BackAssault	17	936,3096	BackAssault:623:5:64:21	carry:0	cont
 C	NmlAtk6C	2	50	2116	UltimateLargeSwordLand	9	936,1180	UltimateLargeSwordLand:632146:5:128:21	carry:150000	contact:60000:120000:300000
 C	NmlAtk6C	2	50	2234	UltimateLargeSwordLand	9	936,0,1298	Overdrive:OD:5:240:21	UltimateLargeSwordLand:632146:5:128:1	carry:150000	contact:60000:120000:300000
 C	NmlAtk6C	2	50	4796	BackAssault_Air	50	936,0,364,0,520,464,0,416,368,1728	RapidCancel:RC:5:112:21	NmlAtk6B:N:6:32:1	FJump:J:9:0:9	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	FJump:J:9:0:14	NmlAtkAIR5C:N:5:64:1	NmlAtkAIR2C:N:2:64:8	BackAssault_Air:623:5:64:14	carry:0	contact:70000:120000:168000	corner
+C	NmlAtk6D	0	0	1110	NmlAtk6D	2	600,510	NmlAtk2D:N:2:128:12	carry:28000	contact:340000:340000:532000	ch
+C	NmlAtk6D	0	50	3000	UltimateLargeSwordLand	2	600,2400	UltimateLargeSwordLand:632146:5:128:12	carry:28000	contact:340000:340000:422000	ch
+C	NmlAtk6D	1	0	1110	NmlAtk6D	2	600,510	NmlAtk2D:N:2:128:12	carry:28000	contact:340000:340000:532000	ch
+C	NmlAtk6D	1	50	3000	UltimateLargeSwordLand	2	600,2400	UltimateLargeSwordLand:632146:5:128:12	carry:28000	contact:340000:340000:422000	ch
+C	NmlAtk6D	2	0	1110	NmlAtk6D	2	600,510	NmlAtk5D:N:5:128:12	carry:23333	contact:340000:340000:800000	ch
+C	NmlAtk6D	2	50	3000	UltimateLargeSwordLand	2	600,2400	UltimateLargeSwordLand:632146:5:128:12	carry:23333	contact:340000:340000:426667	ch
+C	NmlAtk6D	2	50	3240	UltimateLargeSwordLand	2	600,0,2640	Overdrive:OD:5:240:12	UltimateLargeSwordLand:632146:5:128:1	carry:23333	contact:340000:340000:426667	ch

@@ -698,6 +698,7 @@ func buildReproMoveIndex(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Chara
 		}
 		superPost := startup
 		hasDustloopSuper := false
+		fromDustloopStartup := false
 		// The cancel-press frame must land inside the real active window.
 		// Sprite-timeline startup can overshoot Dustloop's first active
 		// frame, which would make the loader press after the window closed.
@@ -713,6 +714,12 @@ func buildReproMoveIndex(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Chara
 					} else {
 						if tot > startup {
 							startup = tot
+						} else if startup > 24 && tot < startup {
+							// Charge-level sprite timelines run to max
+							// charge (Makoto drives); the loader taps, so
+							// Dustloop's base-level startup is operative.
+							startup = tot
+							fromDustloopStartup = true
 						}
 						cancelStartup = tot
 						superPost = post
@@ -747,7 +754,7 @@ func buildReproMoveIndex(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Chara
 			if startup > 26 {
 				continue
 			}
-		} else if startup > 24 {
+		} else if startup > 24 && !(fromDustloopStartup && startup <= 40) {
 			continue
 		}
 
