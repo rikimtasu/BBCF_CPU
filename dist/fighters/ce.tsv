@@ -1,88 +1,90 @@
 # M state startup lastActive lastFrame onBlock dir button reach damage reachY tags/cancels...
 # C starter target(0:standing,1:crouching,2:airborne) heat damage finisher hits stepDamage(csv) state:motion:dir:btn:minFrame...
-M	NmlAtk5A	6	8	19	-2	5	16	128000	300	232000	near:50000	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
-M	AN_NmlAtk5AAdd	4	0	0	999	5	16	128000	0	232000	near:50000	followup	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
-M	NmlAtk6A	24	40	60	-8	6	16	176000	1060	216000	fwd:4000	low	hkd
-M	NmlAtk2A	6	8	19	-2	2	16	144000	300	144000	near:70000	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
-M	AN_NmlAtk2AAdd	4	0	0	999	2	16	144000	0	144000	near:70000	followup	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
-M	NmlAtk5B	10	14	30	-4	5	32	344000	600	0	near:120000	fwd:60000	poke	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
-M	NmlAtk6B	12	14	37	-9	6	32	224000	700	0	near:50000	fwd:40000	antiair	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6D
-M	NmlAtk2B	9	0	0	-3	2	32	272000	1050	0	near:40000	low	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
-M	NmlAtk5C	13	18	35	-4	5	64	400000	900	0	near:120000	poke	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5D	B:NmlAtk6C	B:NmlAtk6D
-M	NmlAtk6C	21	23	43	-2	6	64	368000	1000	0	near:220000
-M	NmlAtk2C	14	16	33	-1	2	64	312000	850	0	near:60000	poke	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5D	B:NmlAtk6C	B:NmlAtk6D
-M	NmlAtk3C	13	15	40	-11	3	64	328000	750	0	near:50000	low	B:NmlAtk2D	B:NmlAtk5D	B:NmlAtk6D
+M	NmlAtk5A	6	8	19	-2	5	16	128000	300	232000	near:50000	buff:4	B:Assault	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D	H:AntiAir	H:MidAssault	H:UltimateAssault	H:UltimateShot
+M	AN_NmlAtk5AAdd	4	0	0	999	5	16	128000	0	232000	near:50000	followup	buff:4	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk6A	24	40	60	-8	6	16	176000	1060	216000	fwd:4000	low	hkd	airunblock	leavesground	buff:4
+M	NmlAtk2A	6	8	19	-2	2	16	144000	300	144000	near:70000	buff:4	B:Assault	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D	H:AntiAir	H:MidAssault	H:UltimateAssault	H:UltimateShot
+M	AN_NmlAtk2AAdd	4	0	0	999	2	16	144000	0	144000	near:70000	followup	buff:4	B:NmlAtk2A	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5A	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6A	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D
+M	NmlAtk5B	10	14	30	-4	5	32	344000	600	0	near:120000	fwd:60000	poke	airunblock	buff:4	B:Assault	B:NmlAtk2B	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D	H:AntiAir	H:MidAssault	H:UltimateAssault	H:UltimateShot
+M	NmlAtk6B	12	14	37	-9	6	32	224000	700	0	near:50000	fwd:40000	antiair	headinv	airunblock	buff:4	B:Assault	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6D	H:AntiAir	H:MidAssault	H:UltimateAssault	H:UltimateShot
+M	NmlAtk2B	9	0	0	-3	2	32	272000	1050	0	near:40000	low	airunblock	buff:4	B:Assault	B:NmlAtk2C	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5B	B:NmlAtk5C	B:NmlAtk5D	B:NmlAtk6B	B:NmlAtk6C	B:NmlAtk6D	H:AntiAir	H:MidAssault	H:UltimateAssault	H:UltimateShot
+M	NmlAtk5C	13	18	35	-4	5	64	400000	900	0	near:120000	poke	airunblock	buff:4	B:Assault	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5D	B:NmlAtk6C	B:NmlAtk6D	H:AntiAir	H:MidAssault	H:UltimateAssault	H:UltimateShot
+M	NmlAtk6C	21	23	43	-2	6	64	368000	1000	0	near:220000	airunblock	buff:4	B:Assault	H:AntiAir	H:MidAssault	H:UltimateAssault	H:UltimateShot
+M	NmlAtk2C	14	16	33	-1	2	64	312000	850	0	near:60000	poke	airunblock	buff:4	B:Assault	B:NmlAtk2D	B:NmlAtk3C	B:NmlAtk5D	B:NmlAtk6C	B:NmlAtk6D	H:AntiAir	H:MidAssault	H:UltimateAssault	H:UltimateShot
+M	NmlAtk3C	13	15	40	-11	3	64	328000	750	0	near:50000	low	airunblock	buff:4	B:Assault	B:NmlAtk2D	B:NmlAtk5D	B:NmlAtk6D	H:AntiAir	H:MidAssault	H:UltimateAssault	H:UltimateShot
 M	AN_NmlAtk3C_Chain	13	15	40	-11	3	64	320000	750	0	low	followup	B:NmlAtk2D	B:NmlAtk5D	B:NmlAtk6D
-M	NmlAtk5D	11	13	46	-17	5	128	200000	800	216000	near:30000
-M	AN_NmlAtk5DD	7	0	0	999	5	128	120000	1400	104000	fwd:20000	followup
-M	AN_NmlAtk5DDD	13	0	0	999	5	128	232000	1500	256000	near:30000	followup
-M	NmlAtk6D	20	22	55	-17	6	128	96000	850	200000	fwd:30000	hkd
-M	AN_NmlAtk6DD	7	0	0	999	6	128	280000	1200	392000	fwd:6000	followup
-M	NmlAtk2D	19	25	54	-17	2	128	232000	750	72000	near:10000	low
-M	AN_NmlAtk2DD	9	0	0	999	2	128	240000	1500	152000	low	followup
-M	NmlAtkAIR5A	6	0	0	999	5	16	136000	300	256000	near:10000	air
-M	AN_NmlAtkAIR5AAdd	4	0	0	999	5	16	136000	0	256000	near:10000	air	followup
-M	NmlAtkAIR5B	9	0	0	999	5	32	152000	650	0	air
-M	NmlAtkAIR5C	12	0	0	999	5	64	304000	1650	0	air
-M	NmlAtkAIR5D	20	0	0	-17	5	128	96000	1200	240000	fwd:9000	air	hkd
+M	NmlAtk5D	11	13	46	-17	5	128	200000	800	216000	near:30000	airunblock	B:Assault	H:AntiAir	H:MidAssault	H:UltimateAssault	H:UltimateShot
+M	AN_NmlAtk5DD	7	0	0	-14	5	128	120000	1400	104000	fwd:20000	followup	projinv	airunblock
+M	AN_NmlAtk5DDD	13	0	0	3	5	128	232000	1500	256000	near:30000	followup	airunblock
+M	NmlAtk6D	20	22	55	-17	6	128	96000	850	200000	fwd:30000	hkd	footinv	throwinv	airunblock	leavesground	B:Assault	H:AntiAir	H:MidAssault	H:UltimateAssault	H:UltimateShot
+M	AN_NmlAtk6DD	7	0	0	-1	6	128	280000	1200	392000	fwd:6000	followup
+M	NmlAtk2D	19	25	54	-17	2	128	232000	750	72000	near:10000	low	airunblock	B:Assault	H:AntiAir	H:MidAssault	H:UltimateAssault	H:UltimateShot
+M	AN_NmlAtk2DD	9	0	0	-1	2	128	240000	1500	152000	low	followup	airunblock
+M	NmlAtkAIR5A	6	0	0	999	5	16	136000	300	256000	near:10000	air	B:NmlAtkAIR5B	B:NmlAtkAIR5C	B:NmlAtkAIR5D	H:AirAssault
+M	AN_NmlAtkAIR5AAdd	4	0	0	999	5	16	136000	0	256000	near:10000	air	followup	B:NmlAtkAIR5A	B:NmlAtkAIR5B	B:NmlAtkAIR5C	B:NmlAtkAIR5D
+M	NmlAtkAIR5B	9	0	0	999	5	32	152000	650	0	air	B:NmlAtkAIR5A	B:NmlAtkAIR5C	B:NmlAtkAIR5D	H:AirAssault
+M	NmlAtkAIR5C	12	0	0	999	5	64	304000	1650	0	air	B:NmlAtkAIR5D	H:AirAssault
+M	NmlAtkAIR5D	20	0	0	-17	5	128	96000	1200	240000	fwd:9000	air	hkd	H:AirAssault
 M	NmlAtkThrow	7	9	32	999	0	0	152000	0	304000
-M	Shot	18	0	0	-6	0	0	960000	900	0	proj
-M	Assault	15	0	0	-4	5	64	128000	1600	224000	mot:214	hkd
-M	AntiAir	13	0	0	-24	5	64	168000	1200	504000	fwd:40000	mot:236
-M	MidAssault	25	29	0	999	5	32	272000	900	232000	fwd:120000	mot:214	overhead
-M	AirAssault	15	0	0	999	5	16	72000	1000	136000	fwd:20000	air	mot:214	hkd
-M	UltimateHeal	135	0	0	999	5	16	1200000	0	0	mot:632146	heat:50
-M	UltimateHealOD	117	0	0	999	0	0	1200000	0	0	heat:50
-M	UltimateShot	21	0	0	-16	5	32	1312000	750	0	near:250000	mot:632146	heat:50	invuln	proj
-M	UltimateShotOD	21	0	0	-16	0	0	1312000	1000	0	near:250000	fwd:-100000	heat:50	invuln	proj
-M	UltimateAssault	9	0	0	999	5	64	128000	4100	216000	fwd:5000	mot:632146	heat:50	hkd
-M	UltimateAssaultOD	9	0	0	999	0	0	128000	4000	216000	fwd:5000	heat:50	hkd
-C	NmlAtk2A	0	0	555	NmlAtk2A	2	300,255	NmlAtk5A:N:5:16:5	carry:0	contact:10000:108000:128000	corner
-C	NmlAtk2A	0	0	3072	AntiAir	10	0,920,628,676,464,172,212	NmlAtk5B:N:5:32:5	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:172999	contact:96000:108000:135001	room:64000	ch	minerva
-C	NmlAtk2A	0	50	2500	UltimateAssault	12	0,2500	UltimateAssault:632146:5:64:5	carry:24000	contact:10000:108000:144000
-C	NmlAtk2A	0	50	3731	UltimateAssault	15	0,1440,441,1850	NmlAtk5C:N:5:64:5	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:118000	contact:36000:108000:142000	room:24000	ch	minerva
-C	NmlAtk2A	0	50	4176	UltimateAssaultOD	18	0,920,628,676,464,172,0,1316	NmlAtk5B:N:5:32:5	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:172999	contact:96000:108000:135334	room:64000	ch	minerva
-C	NmlAtk2A	1	0	3245	AntiAir	13	0,920,498,533,574,394,146,180	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:182999	contact:96000:108000:125001	room:64000	minerva
-C	NmlAtk2A	1	0	2867	Assault	14	0,728,606,654,448,167,264	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:100000:108000:144000	corner	minerva
-C	NmlAtk2A	1	50	3885	UltimateAssault	24	0,920,498,533,574,394,146,820	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:182166	contact:96000:108000:125334	room:64000	minerva
-C	NmlAtk2A	1	50	4381	UltimateAssaultOD	21	0,920,498,533,574,394,146,0,1316	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:182999	contact:96000:108000:125334	room:64000	minerva
-C	NmlAtk2A	1	50	3543	Assault	17	0,728,826,337,0,457,492,338,125,240	NmlAtk2B:N:2:32:5	NmlAtk5C:N:5:64:8	NmlAtk5D:N:5:128:12	RapidCancel:RC:5:112:10	NmlAtk6B:N:6:32:1	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:100000:108000:144000	corner	minerva
-C	NmlAtk2A	1	50	3919	UltimateAssaultOD	19	0,728,606,654,448,167,0,1316	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:100000:108000:144000	corner	minerva
+M	Shot	18	0	0	-6	5	32	960000	900	0	mot:236	proj	chip	buff:4
+M	Assault	15	0	0	-4	5	64	128000	1600	224000	mot:214	hkd	projinv	guardpoint	chip
+M	AntiAir	13	0	0	-24	5	64	168000	1200	504000	fwd:40000	mot:236	projinv	throwinv	guardpoint	chip	airunblock
+M	MidAssault	25	29	0	-10	5	32	272000	900	232000	fwd:120000	mot:214	overhead	guardpoint	chip	airunblock
+M	AirAssault	15	0	0	999	5	16	72000	1000	136000	fwd:20000	air	mot:214	hkd	chip
+M	UltimateHeal	135	0	0	999	5	16	1200000	0	0	mot:632146	heat:50	noburst	chip
+M	UltimateHealOD	117	0	0	999	0	0	1200000	0	0	heat:50	noburst	chip
+M	UltimateShot	21	0	0	-16	5	32	1312000	750	0	near:250000	mot:632146	heat:50	invuln	proj	noburst	chip
+M	UltimateShotOD	21	0	0	-16	0	0	1312000	1000	0	near:250000	fwd:-100000	heat:50	invuln	proj	noburst	chip
+M	UltimateAssault	9	0	0	999	5	64	128000	4100	216000	fwd:5000	mot:632146	heat:50	hkd	noburst	chip
+M	UltimateAssaultOD	9	0	0	999	0	0	128000	4000	216000	fwd:5000	heat:50	hkd	noburst	chip
+C	MidAssault	0	50	2421	AntiAir	5	900,0,796,325,400	RapidCancel:RC:5:112:24	NmlAtk5C:N:5:64:1	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:54999	contact:36667:120000:153001	room:23333	minerva
+C	MidAssault	0	50	2538	Assault	8	900,0,796,325,517	RapidCancel:RC:5:112:24	NmlAtk5C:N:5:64:1	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:60000:120000:128000	corner	minerva
+C	MidAssault	1	50	2421	AntiAir	5	900,0,796,325,400	RapidCancel:RC:5:112:24	NmlAtk5C:N:5:64:1	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:54999	contact:36667:120000:153001	room:23333	minerva
+C	MidAssault	1	50	2538	Assault	8	900,0,796,325,517	RapidCancel:RC:5:112:24	NmlAtk5C:N:5:64:1	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:60000:120000:128000	corner	minerva
+C	MidAssault	2	50	2421	AntiAir	5	900,0,796,325,400	RapidCancel:RC:5:112:24	NmlAtk5C:N:5:64:1	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:54999	contact:36667:120000:153001	room:23333	minerva
+C	MidAssault	2	50	2576	NmlAtk5D	6	900,0,796,325,0,300,255	RapidCancel:RC:5:112:24	NmlAtk5C:N:5:64:1	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk5A:N:5:16:1	NmlAtk2A:N:2:16:5	carry:0	contact:60000:120000:128000	corner	minerva
+C	NmlAtk2A	0	0	2919	NmlAtk3C	11	0,920,498,533,574,394	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:236000	contact:86000:108000:144000	room:74000	minerva
+C	NmlAtk2A	0	0	2867	Assault	14	0,728,606,654,448,167,264	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:100000:108000:144000	corner	minerva
+C	NmlAtk2A	0	50	3722	UltimateAssault	21	0,920,498,533,574,1197	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	UltimateAssault:632146:5:64:12	carry:236000	contact:86000:108000:144000	room:74000	minerva
+C	NmlAtk2A	0	50	4235	UltimateAssaultOD	20	0,920,498,533,574,394,0,1316	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:242666	contact:86000:108000:144000	room:74000	minerva
+C	NmlAtk2A	0	50	3450	Assault	17	0,728,606,654,267,0,492,338,125,240	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk5D:N:5:128:12	RapidCancel:RC:5:112:10	NmlAtk5C:N:5:64:1	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:100000:108000:144000	corner	minerva
+C	NmlAtk2A	0	50	3919	UltimateAssaultOD	19	0,728,606,654,448,167,0,1316	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:100000:108000:144000	corner	minerva
+C	NmlAtk2A	1	0	3022	NmlAtk3C	12	0,800,0,516,473,437,472,324	NmlAtk5D:N:5:128:5	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:296000	contact:10000:108000:132000	room:150000	minerva
+C	NmlAtk2A	1	0	3392	Assault	17	0,728,826,337,0,0,363,389,418,331	NmlAtk2B:N:2:32:5	NmlAtk5C:N:5:64:8	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	Assault:214:5:64:12	carry:0	contact:100000:108000:144000	corner	minerva
+C	NmlAtk2A	1	50	3842	UltimateAssault	24	0,800,0,516,473,437,472,324,820	NmlAtk5D:N:5:128:5	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	UltimateAssault:632146:5:64:12	carry:302000	contact:10000:108000:132000	room:150000	minerva
+C	NmlAtk2A	1	50	4338	UltimateAssaultOD	21	0,800,0,516,473,437,472,324,0,1316	NmlAtk5D:N:5:128:5	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:302666	contact:10000:108000:132000	room:150000	minerva
+C	NmlAtk2A	1	50	4340	UltimateAssaultOD	20	0,800,0,516,552,596,408,152,0,1316	NmlAtk5D:N:5:128:5	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:100000:108000:144000	corner	minerva
 C	NmlAtk2A	2	0	555	NmlAtk2A	2	300,255	NmlAtk5A:N:5:16:5	carry:14000	contact:10000:108000:114000
 C	NmlAtk2A	2	0	2424	AntiAir	4	0,1440,441,543	NmlAtk5C:N:5:64:5	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:54999	contact:36667:108000:144000	room:23333	ch	minerva
 C	NmlAtk2A	2	50	3699	UltimateAssault	14	0,1440,2259	NmlAtk5C:N:5:64:5	UltimateAssault:632146:5:64:12	carry:44333	contact:36667:108000:144000	room:23333	ch	minerva
 C	NmlAtk2A	2	50	3915	UltimateAssault	15	0,1440,441,0,2034	NmlAtk5C:N:5:64:5	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:54999	contact:36667:108000:144000	room:23333	ch	minerva
-C	NmlAtk2B	0	0	2912	AntiAir	13	728,520,480,518,354,132,180	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:158999	contact:110000:120000:149001	room:50000	minerva
-C	NmlAtk2B	0	0	2781	Assault	14	728,520,654,448,167,264	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:120000:120000:188000	corner	minerva
-C	NmlAtk2B	0	50	3552	UltimateAssault	24	728,520,480,518,354,132,820	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:158166	contact:110000:120000:149334	room:50000	minerva
-C	NmlAtk2B	0	50	4048	UltimateAssaultOD	21	728,520,480,518,354,132,0,1316	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:158999	contact:110000:120000:149334	room:50000	minerva
-C	NmlAtk2B	0	50	3364	Assault	17	728,520,654,267,0,492,338,125,240	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk5D:N:5:128:12	RapidCancel:RC:5:112:10	NmlAtk5C:N:5:64:1	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:120000:120000:188000	corner	minerva
-C	NmlAtk2B	0	50	3833	UltimateAssaultOD	19	728,520,654,448,167,0,1316	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:120000:120000:260000	corner	minerva
-C	NmlAtk2B	1	0	2912	AntiAir	13	728,520,480,518,354,132,180	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:158999	contact:110000:120000:149001	room:50000	minerva
-C	NmlAtk2B	1	0	3695	Assault	20	728,826,337,0,0,363,389,418,287,107,240	NmlAtk5C:N:5:64:8	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk5A:N:5:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:100000:120000:128000	corner	minerva
-C	NmlAtk2B	1	50	3552	UltimateAssault	24	728,520,480,518,354,132,820	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:158166	contact:110000:120000:149334	room:50000	minerva
-C	NmlAtk2B	1	50	4048	UltimateAssaultOD	21	728,520,480,518,354,132,0,1316	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:158999	contact:110000:120000:149334	room:50000	minerva
-C	NmlAtk2B	1	50	4219	UltimateAssault	28	728,826,337,0,0,363,333,418,287,107,820	NmlAtk5C:N:5:64:8	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk5A:N:5:16:1	NmlAtk2B:N:2:32:5	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:0	contact:120000:120000:128000	corner	minerva
-C	NmlAtk2B	1	50	4715	UltimateAssaultOD	25	728,826,337,0,0,363,333,418,287,107,0,1316	NmlAtk5C:N:5:64:8	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:5	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:120000:120000:144000	corner	minerva
+C	NmlAtk2B	0	0	2600	NmlAtk3C	11	728,520,480,518,354	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:202000	contact:78000:120000:226000	room:82000	minerva
+C	NmlAtk2B	0	0	3034	Assault	18	728,367,0,0,393,422,456,312,116,240	NmlAtk5D:N:5:128:8	Link:LK:5:0:10	NmlAtk5A:N:5:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:100000:120000:128000	corner	minerva
+C	NmlAtk2B	0	50	3349	UltimateAssault	19	728,606,654,1361	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	UltimateAssault:632146:5:64:12	carry:152000	contact:8000:120000:222000	room:92000	minerva
+C	NmlAtk2B	0	50	3916	UltimateAssaultOD	20	728,520,480,518,354,0,1316	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:208666	contact:78000:120000:226000	room:82000	minerva
+C	NmlAtk2B	0	50	3576	Assault	20	728,606,654,0,351,376,367,254,240	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	RapidCancel:RC:5:112:12	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:13	Assault:214:5:64:12	carry:0	contact:100000:120000:208000	corner	minerva
+C	NmlAtk2B	0	50	3919	UltimateAssaultOD	19	728,606,654,448,167,0,1316	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:100000:120000:240000	corner	minerva
+C	NmlAtk2B	1	0	3028	NmlAtk3C	19	728,520,480,230,0,246,227,210,226,161	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:404000	contact:78000:120000:124000	room:182000	minerva
+C	NmlAtk2B	1	0	3695	Assault	20	728,826,337,0,363,389,418,287,107,240	NmlAtk5C:N:5:64:8	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:100000:120000:168000	corner	minerva
+C	NmlAtk2B	1	50	3659	UltimateAssault	26	728,606,290,0,337,312,336,230,820	NmlAtk6B:N:6:32:8	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	UltimateAssault:632146:5:64:12	carry:318000	contact:8000:120000:148000	room:192000	minerva
+C	NmlAtk2B	1	50	4155	UltimateAssaultOD	23	728,606,290,0,337,312,336,230,0,1316	NmlAtk6B:N:6:32:8	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:318666	contact:8000:120000:148000	room:192000	minerva
+C	NmlAtk2B	1	50	4771	UltimateAssaultOD	25	728,826,337,0,363,389,418,287,107,0,1316	NmlAtk5C:N:5:64:8	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:100000:120000:200000	corner	minerva
 C	NmlAtk2C	0	0	2563	AntiAir	6	1319,680,253,311	NmlAtk3C:N:3:64:13	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:74999	contact:0:120000:133001	minerva
-C	NmlAtk2C	0	0	2652	Assault	9	1319,680,253,400	NmlAtk3C:N:3:64:13	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:0:120000:128000	corner	minerva
-C	NmlAtk2C	0	50	3428	UltimateAssault	15	1319,406,1703	NmlAtk5D:N:5:128:13	UltimateAssault:632146:5:64:10	carry:120000	contact:0:120000:140000	minerva
-C	NmlAtk2C	0	50	3596	UltimateAssault	15	1319,406,0,1871	NmlAtk5D:N:5:128:13	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:120000	contact:0:120000:140000	minerva
-C	NmlAtk2C	0	50	3778	Assault	17	1319,406,0,435,401,504,345,128,240	NmlAtk5D:N:5:128:13	RapidCancel:RC:5:112:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:120000:120000:188000	corner	minerva
-C	NmlAtk2C	0	50	3609	NmlAtk3C	13	1319,0,531,488,452,486,333	RapidCancel:RC:5:112:13	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:204000	contact:50000:120000:204000	room:110000	ch	minerva
-C	NmlAtk2C	1	0	2563	AntiAir	6	1319,680,253,311	NmlAtk3C:N:3:64:13	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:74999	contact:0:120000:133001	minerva
-C	NmlAtk2C	1	0	3844	Assault	17	1319,406,0,0,435,467,504,345,128,240	NmlAtk5D:N:5:128:13	Link:LK:5:0:10	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:100000:120000:144000	corner	minerva
-C	NmlAtk2C	1	0	2803	NmlAtkAIR5C	7	1319,923,0,561	NmlAtk6C:N:6:64:13	FHighJump:HJ:9:0:20	NmlAtkAIR5C:N:5:64:1	carry:83333	contact:100000:120000:250667	room:60000	ch	minerva
-C	NmlAtk2C	1	50	3428	UltimateAssault	15	1319,406,1703	NmlAtk5D:N:5:128:13	UltimateAssault:632146:5:64:10	carry:120000	contact:0:120000:140000	minerva
-C	NmlAtk2C	1	50	3601	UltimateAssault	14	1319,0,2282	Overdrive:OD:5:240:13	UltimateAssault:632146:5:64:1	carry:60000	contact:0:120000:312000	minerva
-C	NmlAtk2C	1	50	4424	UltimateAssault	25	1319,406,0,0,435,467,504,345,128,820	NmlAtk5D:N:5:128:13	Link:LK:5:0:10	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:0	contact:100000:120000:144000	corner	minerva
-C	NmlAtk2C	1	50	4920	UltimateAssaultOD	22	1319,406,0,0,435,467,504,345,128,0,1316	NmlAtk5D:N:5:128:13	Link:LK:5:0:10	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:100000:120000:144000	corner	minerva
-C	NmlAtk2C	1	50	3638	UltimateAssault	16	1319,923,1396	NmlAtk6C:N:6:64:13	UltimateAssault:632146:5:64:20	carry:81000	contact:100000:120000:308000	room:60000	ch	minerva
+C	NmlAtk2C	0	0	3844	Assault	17	1319,406,0,0,435,467,504,345,128,240	NmlAtk5D:N:5:128:13	Link:LK:5:0:10	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:100000:120000:144000	corner	minerva
+C	NmlAtk2C	0	0	3167	NmlAtkAIR5B	9	1319,923,0,561,0,364	NmlAtk6C:N:6:64:13	FHighJump:HJ:9:0:20	NmlAtkAIR5C:N:5:64:1	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	carry:106666	contact:100000:120000:150334	room:60000	ch	minerva
+C	NmlAtk2C	0	50	3609	NmlAtk3C	13	1319,0,531,488,452,486,333	RapidCancel:RC:5:112:13	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:262000	contact:18000:120000:166000	room:142000	minerva
+C	NmlAtk2C	0	50	4920	UltimateAssaultOD	22	1319,406,0,0,435,467,504,345,128,0,1316	NmlAtk5D:N:5:128:13	Link:LK:5:0:10	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:100000:120000:144000	corner	minerva
+C	NmlAtk2C	0	50	3638	UltimateAssault	16	1319,923,1396	NmlAtk6C:N:6:64:13	UltimateAssault:632146:5:64:20	carry:81000	contact:100000:120000:308000	room:60000	ch	minerva
+C	NmlAtk2C	1	0	3423	NmlAtk3C	11	1319,406,0,471,435,470,322	NmlAtk5D:N:5:128:13	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:280000	contact:0:120000:140000	room:160000	minerva
+C	NmlAtk2C	1	0	4238	Assault	19	1319,406,0,435,636,260,0,302,380,260,240	NmlAtk5D:N:5:128:13	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5C:N:5:64:8	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	Assault:214:5:64:12	carry:0	contact:120000:120000:188000	corner	minerva
+C	NmlAtk2C	1	0	3610	NmlAtkAIR5C	13	1319,406,0,435,576,544,0,330	NmlAtk5D:N:5:128:13	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk2C:N:2:64:8	NmlAtk6C:N:6:64:13	FHighJump:HJ:9:0:20	NmlAtkAIR5C:N:5:64:1	carry:245333	contact:95000:120000:133667	room:65000	ch	minerva
+C	NmlAtk2C	1	50	4243	UltimateAssault	23	1319,406,0,471,435,470,322,820	NmlAtk5D:N:5:128:13	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	UltimateAssault:632146:5:64:12	carry:286000	contact:0:120000:140000	room:160000	minerva
+C	NmlAtk2C	1	50	4739	UltimateAssaultOD	20	1319,406,0,471,435,470,322,0,1316	NmlAtk5D:N:5:128:13	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:286666	contact:0:120000:140000	room:160000	minerva
 C	NmlAtk2C	2	0	2224	AntiAir	4	1319,406,499	NmlAtk5D:N:5:128:13	AntiAir:236:5:64:10	carry:31666	contact:0:120000:176334	minerva
 C	NmlAtk2C	2	0	2369	Assault	7	1319,406,644	NmlAtk5D:N:5:128:13	Assault:214:5:64:10	carry:0	contact:0:120000:128000	corner	minerva
-C	NmlAtk2C	2	50	3428	UltimateAssault	15	1319,406,1703	NmlAtk5D:N:5:128:13	UltimateAssault:632146:5:64:10	carry:30833	contact:0:120000:176667	minerva
+C	NmlAtk2C	2	50	3394	UltimateAssault	14	1319,2075	UltimateAssault:632146:5:64:13	carry:21000	contact:0:120000:312000	minerva
 C	NmlAtk2C	2	50	3596	UltimateAssault	15	1319,406,0,1871	NmlAtk5D:N:5:128:13	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:31666	contact:0:120000:176667	minerva
-C	NmlAtk2C	2	50	3601	UltimateAssault	14	1319,0,2282	Overdrive:OD:5:240:13	UltimateAssault:632146:5:64:1	carry:23333	contact:0:120000:312000	ch	minerva
+C	NmlAtk2C	2	50	3825	NmlAtkAIR5C	12	1319,0,828,781,0,474,0,423	RapidCancel:RC:5:112:13	NmlAtk2C:N:2:64:1	NmlAtk6C:N:6:64:13	FJump:J:9:0:20	NmlAtkAIR5C:N:5:64:1	FJump:J:9:0:11	NmlAtkAIR5C:N:5:64:1	carry:93332	contact:113334:120000:264001	room:46666	ch	minerva
 C	NmlAtk2D	0	0	1216	AntiAir	2	750,466	AntiAir:236:5:64:18	carry:8333	contact:0:120000:199667
 C	NmlAtk2D	0	0	1351	Assault	5	750,601	Assault:214:5:64:18	carry:0	contact:0:120000:128000	corner
 C	NmlAtk2D	0	50	2335	UltimateAssault	13	750,1585	UltimateAssault:632146:5:64:18	carry:7500	contact:0:120000:232000
@@ -93,104 +95,102 @@ C	NmlAtk2D	1	50	2335	UltimateAssault	13	750,1585	UltimateAssault:632146:5:64:18	
 C	NmlAtk2D	1	50	2497	UltimateAssault	13	750,0,1747	Overdrive:OD:5:240:18	UltimateAssault:632146:5:64:1	carry:8333	contact:0:120000:232000
 C	NmlAtk3C	0	0	1683	Assault	6	1105,578	Assault:214:5:64:12	carry:6666	contact:0:120000:121334	minerva
 C	NmlAtk3C	0	0	1879	Assault	7	1105,299,475	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:0:120000:128000	corner	minerva
-C	NmlAtk3C	0	50	2658	UltimateAssault	15	1105,299,1254	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:14166	contact:0:120000:193334	minerva
-C	NmlAtk3C	0	50	2843	UltimateAssaultOD	12	1105,299,0,1439	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:14999	contact:0:120000:193334	minerva
+C	NmlAtk3C	0	50	2630	UltimateAssault	14	1105,1525	UltimateAssault:632146:5:64:12	carry:6000	contact:0:120000:328000	minerva
+C	NmlAtk3C	0	50	2789	UltimateAssault	14	1105,0,1684	Overdrive:OD:5:240:12	UltimateAssault:632146:5:64:1	carry:6666	contact:0:120000:328000	minerva
 C	NmlAtk3C	1	0	1683	Assault	6	1105,578	Assault:214:5:64:12	carry:6666	contact:0:120000:121334	minerva
 C	NmlAtk3C	1	0	1879	Assault	7	1105,299,475	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:0:120000:128000	corner	minerva
-C	NmlAtk3C	1	50	2658	UltimateAssault	15	1105,299,1254	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:14166	contact:0:120000:193334	minerva
-C	NmlAtk3C	1	50	2843	UltimateAssaultOD	12	1105,299,0,1439	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:14999	contact:0:120000:193334	minerva
-C	NmlAtk5A	0	0	2633	NmlAtk5D	7	0,920,854,349,304,206	NmlAtk5B:N:5:32:5	NmlAtk5C:N:5:64:9	NmlAtk5D:N:5:128:12	NmlAtk6D:N:6:128:10	NmlAtk5D:N:5:128:19	carry:0	contact:0:96000:128000	minerva
-C	NmlAtk5A	0	0	555	NmlAtk5A	2	300,255	NmlAtk2A:N:2:16:5	carry:0	contact:10000:96000:128000	corner
-C	NmlAtk5A	0	0	3072	AntiAir	10	0,920,628,676,464,172,212	NmlAtk5B:N:5:32:5	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:172999	contact:96000:96000:128000	room:64000	ch	minerva
-C	NmlAtk5A	0	50	2500	UltimateAssault	12	0,2500	UltimateAssault:632146:5:64:5	carry:24000	contact:0:96000:128000
-C	NmlAtk5A	0	50	3731	UltimateAssault	15	0,1440,441,1850	NmlAtk5C:N:5:64:5	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:118000	contact:36000:96000:128000	room:24000	ch	minerva
-C	NmlAtk5A	0	50	4176	UltimateAssaultOD	18	0,920,628,676,464,172,0,1316	NmlAtk5B:N:5:32:5	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:172999	contact:96000:96000:128000	room:64000	ch	minerva
-C	NmlAtk5A	1	0	3245	AntiAir	13	0,920,498,533,574,394,146,180	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:182999	contact:96000:96000:125001	room:64000	minerva
-C	NmlAtk5A	1	0	2739	Assault	14	0,728,606,593,412,153,247	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:13	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:0:96000:128000	corner	minerva
-C	NmlAtk5A	1	50	3885	UltimateAssault	24	0,920,498,533,574,394,146,820	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:182166	contact:96000:96000:125334	room:64000	minerva
-C	NmlAtk5A	1	50	4381	UltimateAssaultOD	21	0,920,498,533,574,394,146,0,1316	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:182999	contact:96000:96000:125334	room:64000	minerva
-C	NmlAtk5A	1	50	3351	Assault	15	0,728,826,337,0,622,426,159,253	NmlAtk2B:N:2:32:5	NmlAtk5C:N:5:64:8	NmlAtk5D:N:5:128:12	RapidCancel:RC:5:112:10	NmlAtk5C:N:5:64:1	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:60000:96000:128000	corner	minerva
-C	NmlAtk5A	1	50	3808	UltimateAssaultOD	19	0,728,606,593,412,153,0,1316	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:13	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:0:96000:128000	corner	minerva
+C	NmlAtk3C	1	50	2630	UltimateAssault	14	1105,1525	UltimateAssault:632146:5:64:12	carry:6000	contact:0:120000:328000	minerva
+C	NmlAtk3C	1	50	2789	UltimateAssault	14	1105,0,1684	Overdrive:OD:5:240:12	UltimateAssault:632146:5:64:1	carry:6666	contact:0:120000:328000	minerva
+C	NmlAtk5A	0	0	2947	AntiAir	9	0,920,628,676,464,259	NmlAtk5B:N:5:32:5	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	AntiAir:236:5:64:12	carry:200666	contact:86000:96000:107334	room:74000	minerva
+C	NmlAtk5A	0	0	2739	Assault	14	0,728,606,593,412,153,247	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:13	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:0:96000:128000	corner	minerva
+C	NmlAtk5A	0	50	3722	UltimateAssault	21	0,920,498,533,574,1197	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	UltimateAssault:632146:5:64:12	carry:236000	contact:86000:96000:128000	room:74000	minerva
+C	NmlAtk5A	0	50	4235	UltimateAssaultOD	20	0,920,498,533,574,394,0,1316	NmlAtk5B:N:5:32:5	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:242666	contact:86000:96000:128000	room:74000	minerva
+C	NmlAtk5A	0	50	3312	UltimateAssault	22	0,728,606,593,412,153,820	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:13	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:0	contact:0:96000:128000	corner	minerva
+C	NmlAtk5A	0	50	3808	UltimateAssaultOD	19	0,728,606,593,412,153,0,1316	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:13	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:0:96000:128000	corner	minerva
+C	NmlAtk5A	1	0	3058	NmlAtk3C	14	0,920,380,0,408,374,346,374,256	NmlAtk5B:N:5:32:5	NmlAtk5D:N:5:128:9	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:346000	contact:86000:96000:128000	room:134000	minerva
+C	NmlAtk5A	1	0	3328	Assault	17	0,728,826,337,0,0,363,389,380,305	NmlAtk2B:N:2:32:5	NmlAtk5C:N:5:64:8	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk5A:N:5:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk2C:N:2:64:11	Assault:214:5:64:13	carry:0	contact:60000:96000:128000	corner	minerva
+C	NmlAtk5A	1	0	3725	NmlAtk3C	11	0,1440,441,0,512,473,510,349	NmlAtk5C:N:5:64:5	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:314000	contact:26000:96000:106000	room:134000	ch	minerva
+C	NmlAtk5A	1	50	3842	UltimateAssault	24	0,800,0,516,473,437,472,324,820	NmlAtk5D:N:5:128:5	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	UltimateAssault:632146:5:64:12	carry:302000	contact:0:96000:128000	room:160000	minerva
+C	NmlAtk5A	1	50	4338	UltimateAssaultOD	21	0,800,0,516,473,437,472,324,0,1316	NmlAtk5D:N:5:128:5	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:302666	contact:0:96000:128000	room:160000	minerva
+C	NmlAtk5A	1	50	4239	UltimateAssaultOD	20	0,800,0,516,552,540,376,139,0,1316	NmlAtk5D:N:5:128:5	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:8	NmlAtk2C:N:2:64:11	NmlAtk3C:N:3:64:13	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:0:96000:128000	corner	minerva
+C	NmlAtk5A	1	50	4486	UltimateAssault	22	0,1440,441,0,474,435,548,1148	NmlAtk5C:N:5:64:5	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	UltimateAssault:632146:5:64:12	carry:306000	contact:26000:96000:106000	room:94000	ch	minerva
+C	NmlAtk5A	1	50	5041	UltimateAssaultOD	20	0,1440,441,0,512,473,510,349,0,1316	NmlAtk5C:N:5:64:5	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:320666	contact:26000:96000:106000	room:134000	ch	minerva
 C	NmlAtk5A	2	0	555	NmlAtk5A	2	300,255	NmlAtk2A:N:2:16:5	carry:14000	contact:0:96000:128000	room:10000
 C	NmlAtk5A	2	0	555	NmlAtk5A	2	300,255	NmlAtk2A:N:2:16:5	carry:0	contact:10000:96000:128000	corner
 C	NmlAtk5A	2	0	2424	AntiAir	4	0,1440,441,543	NmlAtk5C:N:5:64:5	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:54999	contact:36667:96000:128000	room:23333	ch	minerva
 C	NmlAtk5A	2	50	3699	UltimateAssault	14	0,1440,2259	NmlAtk5C:N:5:64:5	UltimateAssault:632146:5:64:12	carry:44333	contact:36667:96000:128000	room:23333	ch	minerva
 C	NmlAtk5A	2	50	3915	UltimateAssault	15	0,1440,441,0,2034	NmlAtk5C:N:5:64:5	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:54999	contact:36667:96000:128000	room:23333	ch	minerva
-C	NmlAtk5B	0	0	2688	NmlAtk3C	8	920,628,676,464	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:134000	contact:60000:120000:214000	room:40000	minerva
-C	NmlAtk5B	0	0	3133	Assault	13	920,628,676,464,172,273	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:100000:120000:168000	corner	minerva
-C	NmlAtk5B	0	50	3640	UltimateAssault	18	920,628,676,1416	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	UltimateAssault:632146:5:64:12	carry:134000	contact:60000:120000:214000	room:40000	minerva
-C	NmlAtk5B	0	50	4004	UltimateAssaultOD	17	920,628,676,464,0,1316	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:140666	contact:60000:120000:214000	room:40000	minerva
-C	NmlAtk5B	0	50	3923	Assault	19	920,854,349,0,375,344,434,297,110,240	NmlAtk5C:N:5:64:9	NmlAtk5D:N:5:128:12	RapidCancel:RC:5:112:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:120000:120000:188000	corner	minerva
-C	NmlAtk5B	0	50	4176	UltimateAssaultOD	18	920,628,676,464,172,0,1316	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:100000:120000:240000	corner	minerva
-C	NmlAtk5B	1	0	2919	NmlAtk3C	11	920,498,533,574,394	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:144000	contact:60000:120000:204000	room:40000	minerva
-C	NmlAtk5B	1	0	3981	Assault	19	920,854,349,0,0,375,402,434,297,110,240	NmlAtk5C:N:5:64:9	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk5A:N:5:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:100000:120000:128000	corner	minerva
-C	NmlAtk5B	1	50	3722	UltimateAssault	21	920,498,533,574,1197	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	UltimateAssault:632146:5:64:12	carry:144000	contact:60000:120000:204000	room:40000	minerva
-C	NmlAtk5B	1	50	4235	UltimateAssaultOD	20	920,498,533,574,394,0,1316	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:150666	contact:60000:120000:204000	room:40000	minerva
-C	NmlAtk5B	1	50	4063	Assault	21	920,498,726,0,0,390,417,450,308,114,240	NmlAtk2B:N:2:32:9	NmlAtk5C:N:5:64:8	RapidCancel:RC:5:112:12	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:100000:120000:144000	corner	minerva
-C	NmlAtk5B	1	50	4235	UltimateAssaultOD	20	920,498,533,574,394,0,1316	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:0	contact:100000:120000:264000	corner	minerva
-C	NmlAtk5B	2	0	2553	AntiAir	6	920,854,349,430	NmlAtk5C:N:5:64:9	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:54999	contact:60000:120000:153001	minerva
-C	NmlAtk5B	2	0	2676	Assault	9	920,854,349,553	NmlAtk5C:N:5:64:9	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:60000:120000:128000	corner	minerva
+C	NmlAtk5B	0	0	2919	NmlAtk3C	11	920,498,533,574,394	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:202000	contact:60000:120000:166000	room:40000	minerva
+C	NmlAtk5B	0	0	3871	Assault	18	920,854,349,0,0,375,402,434,297,240	NmlAtk5C:N:5:64:9	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Assault:214:5:64:12	carry:0	contact:100000:120000:144000	corner	minerva
+C	NmlAtk5B	0	50	3722	UltimateAssault	21	920,498,533,574,1197	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	UltimateAssault:632146:5:64:12	carry:202000	contact:60000:120000:172000	room:40000	minerva
+C	NmlAtk5B	0	50	4235	UltimateAssaultOD	20	920,498,533,574,394,0,1316	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:208666	contact:60000:120000:166000	room:40000	minerva
+C	NmlAtk5B	0	50	4235	UltimateAssaultOD	20	920,498,533,574,394,0,1316	NmlAtk2B:N:2:32:9	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:0	contact:100000:120000:264000	corner	minerva
+C	NmlAtk5B	1	0	3107	NmlAtk3C	13	920,628,301,0,349,323,348,238	NmlAtk6B:N:6:32:9	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:320000	contact:60000:120000:140000	room:140000	minerva
+C	NmlAtk5B	1	0	3981	Assault	19	920,854,349,0,375,402,434,297,110,240	NmlAtk5C:N:5:64:9	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:100000:120000:168000	corner	minerva
+C	NmlAtk5B	1	50	3927	UltimateAssault	25	920,628,301,0,349,323,348,238,820	NmlAtk6B:N:6:32:9	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	UltimateAssault:632146:5:64:12	carry:326000	contact:60000:120000:140000	room:140000	minerva
+C	NmlAtk5B	1	50	4423	UltimateAssaultOD	22	920,628,301,0,349,323,348,238,0,1316	NmlAtk6B:N:6:32:9	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:326666	contact:60000:120000:140000	room:140000	minerva
+C	NmlAtk5B	1	50	5057	UltimateAssaultOD	24	920,854,349,0,375,402,434,297,110,0,1316	NmlAtk5C:N:5:64:9	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:100000:120000:200000	corner	minerva
+C	NmlAtk5B	2	0	2445	MidAssault	6	920,854,349,322	NmlAtk5C:N:5:64:9	NmlAtk5D:N:5:128:12	MidAssault:214:5:32:10	carry:54999	contact:60000:120000:153334	minerva
 C	NmlAtk5B	2	50	3561	UltimateAssault	16	920,854,1787	NmlAtk5C:N:5:64:9	UltimateAssault:632146:5:64:12	carry:44333	contact:60000:120000:344000	minerva
 C	NmlAtk5B	2	50	3730	UltimateAssault	17	920,854,349,0,1607	NmlAtk5C:N:5:64:9	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:54999	contact:60000:120000:153334	minerva
-C	NmlAtk5C	0	0	2794	AntiAir	6	1440,741,275,338	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:48999	contact:60000:120000:159001	minerva
-C	NmlAtk5C	0	0	2891	Assault	9	1440,741,275,435	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:60000:120000:128000	corner	minerva
-C	NmlAtk5C	0	50	3731	UltimateAssault	15	1440,441,1850	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:94000	contact:60000:120000:166000	minerva
-C	NmlAtk5C	0	50	3915	UltimateAssault	15	1440,441,0,2034	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:94000	contact:60000:120000:166000	minerva
-C	NmlAtk5C	0	50	4093	Assault	17	1440,441,0,474,435,548,376,139,240	NmlAtk5D:N:5:128:12	RapidCancel:RC:5:112:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:120000:120000:188000	corner	minerva
-C	NmlAtk5C	0	50	4134	AntiAir	14	1440,0,579,531,491,528,363,202	RapidCancel:RC:5:112:12	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	AntiAir:236:5:64:12	carry:184666	contact:76000:120000:123334	room:84000	ch	minerva
-C	NmlAtk5C	1	0	2794	AntiAir	6	1440,741,275,338	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:48999	contact:60000:120000:159001	minerva
-C	NmlAtk5C	1	0	4166	Assault	17	1440,441,0,0,474,508,548,376,139,240	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk5A:N:5:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:100000:120000:128000	corner	minerva
-C	NmlAtk5C	1	50	3731	UltimateAssault	15	1440,441,1850	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:94000	contact:60000:120000:166000	minerva
-C	NmlAtk5C	1	50	3924	UltimateAssault	14	1440,0,2484	Overdrive:OD:5:240:12	UltimateAssault:632146:5:64:1	carry:34000	contact:60000:120000:400000	minerva
-C	NmlAtk5C	1	50	4746	UltimateAssault	25	1440,441,0,0,474,508,548,376,139,820	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk5A:N:5:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:0	contact:100000:120000:128000	corner	minerva
-C	NmlAtk5C	1	50	5242	UltimateAssaultOD	22	1440,441,0,0,474,508,548,376,139,0,1316	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:100000:120000:144000	corner	minerva
-C	NmlAtk5C	1	50	4306	NmlAtkAIR5C	14	1440,0,579,620,668,621,0,378	RapidCancel:RC:5:112:12	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk6C:N:6:64:12	FHighJump:HJ:9:0:20	NmlAtkAIR5C:N:5:64:1	carry:151333	contact:72000:120000:220000	room:128000	ch	minerva
-C	NmlAtk5C	2	0	2794	AntiAir	6	1440,741,275,338	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:38332	contact:60000:120000:169668	minerva
+C	NmlAtk5C	0	0	2794	AntiAir	6	1440,741,275,338	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:74999	contact:60000:120000:133001	minerva
+C	NmlAtk5C	0	0	4166	Assault	17	1440,441,0,0,474,508,548,376,139,240	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:100000:120000:144000	corner	minerva
+C	NmlAtk5C	0	0	3452	NmlAtkAIR5B	9	1440,1004,0,612,0,396	NmlAtk6C:N:6:64:12	FHighJump:HJ:9:0:20	NmlAtkAIR5C:N:5:64:1	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	carry:106666	contact:100000:120000:150334	room:60000	ch	minerva
+C	NmlAtk5C	0	50	3932	NmlAtk3C	13	1440,0,579,531,491,528,363	RapidCancel:RC:5:112:12	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:262000	contact:60000:120000:166000	room:100000	minerva
+C	NmlAtk5C	0	50	5242	UltimateAssaultOD	22	1440,441,0,0,474,508,548,376,139,0,1316	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk5A:N:5:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:100000:120000:128000	corner	minerva
+C	NmlAtk5C	0	50	4306	NmlAtkAIR5C	14	1440,0,579,620,668,621,0,378	RapidCancel:RC:5:112:12	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk6C:N:6:64:12	FHighJump:HJ:9:0:20	NmlAtkAIR5C:N:5:64:1	carry:235333	contact:95000:120000:162000	room:105000	ch	minerva
+C	NmlAtk5C	1	0	3725	NmlAtk3C	11	1440,441,0,512,473,510,349	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:280000	contact:60000:120000:140000	room:100000	minerva
+C	NmlAtk5C	1	0	4531	Assault	20	1440,441,0,474,692,283,0,303,325,318,255	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5C:N:5:64:8	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:8	NmlAtk2C:N:2:64:11	Assault:214:5:64:13	carry:0	contact:60000:120000:168000	corner	minerva
+C	NmlAtk5C	1	0	4080	NmlAtkAIR5C	13	1440,441,0,474,692,643,0,390	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5C:N:5:64:8	NmlAtk6C:N:6:64:12	FHighJump:HJ:9:0:20	NmlAtkAIR5C:N:5:64:1	carry:245333	contact:95000:120000:133667	room:65000	ch	minerva
+C	NmlAtk5C	1	50	4489	UltimateAssault	20	1440,441,0,474,692,1442	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5C:N:5:64:8	UltimateAssault:632146:5:64:12	carry:222000	contact:60000:120000:140000	minerva
+C	NmlAtk5C	1	50	5041	UltimateAssaultOD	20	1440,441,0,512,473,510,349,0,1316	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:286666	contact:60000:120000:140000	room:100000	minerva
+C	NmlAtk5C	2	0	2710	MidAssault	6	1440,741,275,254	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	MidAssault:214:5:32:10	carry:38332	contact:60000:120000:170001	minerva
 C	NmlAtk5C	2	0	2891	Assault	9	1440,741,275,435	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:60000:120000:128000	corner	minerva
-C	NmlAtk5C	2	50	3731	UltimateAssault	15	1440,441,1850	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:30833	contact:60000:120000:176667	minerva
+C	NmlAtk5C	2	50	3699	UltimateAssault	14	1440,2259	UltimateAssault:632146:5:64:12	carry:21000	contact:60000:120000:400000	minerva
 C	NmlAtk5C	2	50	3915	UltimateAssault	15	1440,441,0,2034	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:31666	contact:60000:120000:176667	minerva
-C	NmlAtk5C	2	50	3924	UltimateAssault	14	1440,0,2484	Overdrive:OD:5:240:12	UltimateAssault:632146:5:64:1	carry:23333	contact:60000:120000:400000	ch	minerva
+C	NmlAtk5C	2	50	4212	NmlAtkAIR5B	12	1440,441,0,814,757,0,462,0,298	NmlAtk5D:N:5:128:12	RapidCancel:RC:5:112:10	NmlAtk5C:N:5:64:1	NmlAtk6C:N:6:64:12	FHighJump:HJ:9:0:20	NmlAtkAIR5C:N:5:64:1	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	carry:101665	contact:105001:120000:155335	room:54999	ch	minerva
 C	NmlAtk5D	0	0	1390	AntiAir	2	800,590	AntiAir:236:5:64:10	carry:60000	contact:0:120000:148000
-C	NmlAtk5D	0	0	1561	Assault	5	800,761	Assault:214:5:64:10	carry:0	contact:0:120000:128000	corner
-C	NmlAtk5D	0	0	2805	NmlAtk3C	9	800,0,557,514,554,380	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:194000	contact:60000:120000:200000	room:100000	ch	minerva
-C	NmlAtk5D	0	50	2812	UltimateAssault	13	800,2012	UltimateAssault:632146:5:64:10	carry:60000	contact:0:120000:200000
-C	NmlAtk5D	0	50	3016	UltimateAssault	13	800,0,2216	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:60000	contact:0:120000:200000
-C	NmlAtk5D	0	50	3190	Assault	15	800,0,516,473,596,408,152,245	RapidCancel:RC:5:112:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:120000:120000:188000	corner	minerva
-C	NmlAtk5D	0	50	3624	UltimateAssault	20	800,0,516,473,596,1239	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	UltimateAssault:632146:5:64:12	carry:154000	contact:50000:120000:200000	room:70000	ch	minerva
-C	NmlAtk5D	0	50	4121	UltimateAssaultOD	18	800,0,557,514,554,380,0,1316	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:200666	contact:60000:120000:200000	room:100000	ch	minerva
-C	NmlAtk5D	1	0	1390	AntiAir	2	800,590	AntiAir:236:5:64:10	carry:60000	contact:0:120000:148000
-C	NmlAtk5D	1	0	3190	Assault	15	800,0,0,516,473,596,408,152,245	Link:LK:5:0:10	NmlAtk5A:N:5:16:1	NmlAtk2B:N:2:32:5	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:120000:120000:128000	corner	minerva
-C	NmlAtk5D	1	0	3417	NmlAtk3C	20	800,0,516,473,437,209,0,225,206,191,206,154	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:374000	contact:50000:120000:130000	room:210000	ch	minerva
-C	NmlAtk5D	1	50	3022	NmlAtk3C	12	800,0,516,473,437,472,324	RapidCancel:RC:5:112:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:204000	contact:50000:120000:200000	room:110000	minerva
-C	NmlAtk5D	1	50	3765	UltimateAssault	23	800,0,0,516,473,596,408,152,820	Link:LK:5:0:10	NmlAtk5A:N:5:16:1	NmlAtk2B:N:2:32:5	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:0	contact:120000:120000:128000	corner	minerva
-C	NmlAtk5D	1	50	4261	UltimateAssaultOD	20	800,0,0,516,473,596,408,152,0,1316	Link:LK:5:0:10	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:5	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:120000:120000:144000	corner	minerva
-C	NmlAtk5D	1	50	4237	UltimateAssault	32	800,0,516,473,437,209,0,225,206,191,206,154,820	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	UltimateAssault:632146:5:64:12	carry:380000	contact:50000:120000:130000	room:210000	ch	minerva
-C	NmlAtk5D	1	50	4733	UltimateAssaultOD	29	800,0,516,473,437,209,0,225,206,191,206,154,0,1316	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:380666	contact:50000:120000:130000	room:210000	ch	minerva
+C	NmlAtk5D	0	0	3190	Assault	15	800,0,0,516,473,596,408,152,245	Link:LK:5:0:10	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:5	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:120000:120000:144000	corner	minerva
+C	NmlAtk5D	0	0	3146	NmlAtk3C	14	800,0,557,514,246,0,286,264,284,195	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:380000	contact:60000:120000:140000	room:200000	ch	minerva
+C	NmlAtk5D	0	50	3022	NmlAtk3C	12	800,0,516,473,437,472,324	RapidCancel:RC:5:112:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:262000	contact:18000:120000:166000	room:142000	minerva
+C	NmlAtk5D	0	50	3765	UltimateAssault	23	800,0,0,516,473,596,408,152,820	Link:LK:5:0:10	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:5	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	UltimateAssault:632146:5:64:10	carry:0	contact:120000:120000:144000	corner	minerva
+C	NmlAtk5D	0	50	4261	UltimateAssaultOD	20	800,0,0,516,473,596,408,152,0,1316	Link:LK:5:0:10	NmlAtk5A:N:5:16:1	NmlAtk2B:N:2:32:5	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:120000:120000:128000	corner	minerva
+C	NmlAtk5D	0	50	3966	UltimateAssault	26	800,0,557,514,246,0,286,264,284,195,820	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	UltimateAssault:632146:5:64:12	carry:386000	contact:60000:120000:140000	room:200000	ch	minerva
+C	NmlAtk5D	0	50	4462	UltimateAssaultOD	23	800,0,557,514,246,0,286,264,284,195,0,1316	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:386666	contact:60000:120000:140000	room:200000	ch	minerva
+C	NmlAtk5D	1	0	3022	NmlAtk3C	12	800,0,516,473,437,472,324	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:262000	contact:18000:120000:166000	room:142000	minerva
+C	NmlAtk5D	1	0	3741	Assault	18	800,0,516,752,307,0,0,330,354,382,300	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5C:N:5:64:8	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk5A:N:5:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	Assault:214:5:64:12	carry:0	contact:100000:120000:128000	corner	minerva
+C	NmlAtk5D	1	0	3146	NmlAtk3C	14	800,0,557,514,246,0,286,264,284,195	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:380000	contact:60000:120000:140000	room:200000	ch	minerva
+C	NmlAtk5D	1	50	3842	UltimateAssault	24	800,0,516,473,437,472,324,820	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	UltimateAssault:632146:5:64:12	carry:268000	contact:18000:120000:166000	room:142000	minerva
+C	NmlAtk5D	1	50	4338	UltimateAssaultOD	21	800,0,516,473,437,472,324,0,1316	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:268666	contact:18000:120000:166000	room:142000	minerva
+C	NmlAtk5D	1	50	4340	UltimateAssaultOD	20	800,0,516,552,596,408,152,0,1316	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:100000:120000:200000	corner	minerva
+C	NmlAtk5D	1	50	4462	UltimateAssaultOD	23	800,0,557,514,246,0,286,264,284,195,0,1316	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:386666	contact:60000:120000:140000	room:200000	ch	minerva
 C	NmlAtk5D	2	0	1390	AntiAir	2	800,590	AntiAir:236:5:64:10	carry:8333	contact:0:120000:199667
 C	NmlAtk5D	2	0	1561	Assault	5	800,761	Assault:214:5:64:10	carry:0	contact:0:120000:128000	corner
 C	NmlAtk5D	2	50	2812	UltimateAssault	13	800,2012	UltimateAssault:632146:5:64:10	carry:7500	contact:0:120000:200000
 C	NmlAtk5D	2	50	3016	UltimateAssault	13	800,0,2216	Overdrive:OD:5:240:10	UltimateAssault:632146:5:64:1	carry:8333	contact:0:120000:200000
-C	NmlAtk6A	0	0	3382	AirAssault	22	774,0,462,425,393,384,239,237,153,165,150	ShortDash:66:6:0:23	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk2C:N:2:64:11	NmlAtkAIR5B:N:5:32:13	NmlAtkAIR5C:N:5:64:8	NmlAtkAIR5B:N:5:32:11	NmlAtkAIR5C:N:5:64:8	AirAssault:214:5:16:11	carry:0	contact:0:120000:160000	minerva
-C	NmlAtk6A	1	0	3382	AirAssault	22	774,0,462,425,393,384,239,237,153,165,150	ShortDash:66:6:0:23	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk6B:N:6:32:9	NmlAtk2C:N:2:64:11	NmlAtkAIR5B:N:5:32:13	NmlAtkAIR5C:N:5:64:8	NmlAtkAIR5B:N:5:32:11	NmlAtkAIR5C:N:5:64:8	AirAssault:214:5:16:11	carry:0	contact:0:120000:160000	minerva
-C	NmlAtk6B	0	0	2152	NmlAtk3C	6	999,684,469	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:84000	contact:10000:120000:224000	room:50000	minerva
-C	NmlAtk6B	0	0	2601	Assault	11	999,684,469,174,275	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:60000:120000:128000	corner	minerva
-C	NmlAtk6B	0	0	2306	AntiAir	6	999,684,279,344	NmlAtk5C:N:5:64:11	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:54999	contact:36667:120000:153001	room:23333	ch	minerva
-C	NmlAtk6B	0	50	3106	UltimateAssault	16	999,684,1423	NmlAtk5C:N:5:64:11	UltimateAssault:632146:5:64:12	carry:84000	contact:10000:120000:224000	room:50000	minerva
-C	NmlAtk6B	0	50	3468	UltimateAssaultOD	15	999,684,469,0,1316	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:90666	contact:10000:120000:224000	room:50000	minerva
-C	NmlAtk6B	0	50	3450	Assault	19	999,684,279,0,300,276,346,238,88,240	NmlAtk5C:N:5:64:11	NmlAtk5D:N:5:128:12	RapidCancel:RC:5:112:10	NmlAtk2B:N:2:32:1	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:120000:120000:188000	corner	minerva
-C	NmlAtk6B	0	50	3642	UltimateAssaultOD	16	999,684,469,174,0,1316	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:60000:120000:200000	corner	minerva
-C	NmlAtk6B	1	0	2152	NmlAtk3C	6	999,684,469	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:84000	contact:10000:120000:224000	room:50000	minerva
-C	NmlAtk6B	1	0	3495	Assault	19	999,684,279,0,0,300,321,346,238,88,240	NmlAtk5C:N:5:64:11	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2A:N:2:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Assault:214:5:64:10	carry:0	contact:100000:120000:144000	corner	minerva
-C	NmlAtk6B	1	0	2306	AntiAir	6	999,684,279,344	NmlAtk5C:N:5:64:11	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:54999	contact:36667:120000:153001	room:23333	ch	minerva
-C	NmlAtk6B	1	50	3106	UltimateAssault	16	999,684,1423	NmlAtk5C:N:5:64:11	UltimateAssault:632146:5:64:12	carry:84000	contact:10000:120000:224000	room:50000	minerva
-C	NmlAtk6B	1	50	3468	UltimateAssaultOD	15	999,684,469,0,1316	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:90666	contact:10000:120000:224000	room:50000	minerva
-C	NmlAtk6B	1	50	3642	UltimateAssaultOD	16	999,684,469,174,0,1316	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	NmlAtk5D:N:5:128:12	Overdrive:OD:5:240:10	UltimateAssaultOD:632146:5:64:1	carry:0	contact:60000:120000:200000	corner	minerva
-C	NmlAtk6B	2	0	2306	AntiAir	6	999,684,279,344	NmlAtk5C:N:5:64:11	NmlAtk5D:N:5:128:12	AntiAir:236:5:64:10	carry:54999	contact:36667:120000:153001	room:23333	ch	minerva
-C	NmlAtk6B	2	50	3106	UltimateAssault	16	999,684,1423	NmlAtk5C:N:5:64:11	UltimateAssault:632146:5:64:12	carry:44333	contact:36667:120000:224000	room:23333	ch	minerva
-C	NmlAtk6C	0	0	2427	NmlAtkAIR5B	7	1442,0,597,0,388	FHighJump:HJ:9:0:20	NmlAtkAIR5C:N:5:64:1	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	carry:46666	contact:160000:160000:165334	minerva
+C	NmlAtk6B	0	0	2152	NmlAtk3C	6	999,684,469	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:110000	contact:10000:120000:218000	room:50000	minerva
+C	NmlAtk6B	0	0	3407	Assault	18	999,684,279,0,0,300,321,346,238,240	NmlAtk5C:N:5:64:11	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk5A:N:5:16:1	NmlAtk2B:N:2:32:5	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Assault:214:5:64:12	carry:0	contact:100000:120000:128000	corner	minerva
+C	NmlAtk6B	0	0	2220	MidAssault	6	999,684,279,258	NmlAtk5C:N:5:64:11	NmlAtk5D:N:5:128:12	MidAssault:214:5:32:10	carry:54999	contact:36667:120000:153334	room:23333	ch	minerva
+C	NmlAtk6B	0	50	3106	UltimateAssault	16	999,684,1423	NmlAtk5C:N:5:64:11	UltimateAssault:632146:5:64:12	carry:110000	contact:10000:120000:224000	room:50000	minerva
+C	NmlAtk6B	0	50	3468	UltimateAssaultOD	15	999,684,469,0,1316	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:116666	contact:10000:120000:218000	room:50000	minerva
+C	NmlAtk6B	0	50	4438	UltimateAssaultOD	23	999,684,279,0,0,300,276,346,238,0,1316	NmlAtk5C:N:5:64:11	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk5A:N:5:16:1	NmlAtk2B:N:2:32:5	NmlAtk5B:N:5:32:8	NmlAtk5C:N:5:64:9	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:0	contact:120000:120000:128000	corner	minerva
+C	NmlAtk6B	1	0	2573	NmlAtk3C	11	999,304,0,353,325,352,240	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	carry:270000	contact:10000:120000:150000	room:150000	minerva
+C	NmlAtk6B	1	0	3407	Assault	18	999,684,279,0,300,321,346,238,240	NmlAtk5C:N:5:64:11	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Assault:214:5:64:12	carry:0	contact:100000:120000:168000	corner	minerva
+C	NmlAtk6B	1	50	3393	UltimateAssault	23	999,304,0,353,325,352,240,820	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	UltimateAssault:632146:5:64:12	carry:276000	contact:10000:120000:150000	room:150000	minerva
+C	NmlAtk6B	1	50	3889	UltimateAssaultOD	20	999,304,0,353,325,352,240,0,1316	NmlAtk5D:N:5:128:11	Link:LK:5:0:10	NmlAtk5B:N:5:32:1	NmlAtk6B:N:6:32:9	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:276666	contact:10000:120000:150000	room:150000	minerva
+C	NmlAtk6B	1	50	3987	UltimateAssault	26	999,684,279,0,300,321,346,238,820	NmlAtk5C:N:5:64:11	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	UltimateAssault:632146:5:64:12	carry:0	contact:100000:120000:200000	corner	minerva
+C	NmlAtk6B	1	50	4483	UltimateAssaultOD	23	999,684,279,0,300,321,346,238,0,1316	NmlAtk5C:N:5:64:11	NmlAtk5D:N:5:128:12	Link:LK:5:0:10	NmlAtk2B:N:2:32:1	NmlAtk6B:N:6:32:8	NmlAtk5C:N:5:64:11	NmlAtk3C:N:3:64:12	Overdrive:OD:5:240:12	UltimateAssaultOD:632146:5:64:1	carry:0	contact:100000:120000:200000	corner	minerva
+C	NmlAtk6B	2	0	2102	AntiAir	5	999,684,419	NmlAtk5C:N:5:64:11	AntiAir:236:5:64:12	carry:46666	contact:36667:120000:161334	room:23333	ch	minerva
+C	NmlAtk6B	2	50	2557	UltimateAssault	14	999,1558	UltimateAssault:632146:5:64:11	carry:21000	contact:0:120000:224000	ch	minerva
+C	NmlAtk6B	2	50	2706	UltimateAssault	14	999,0,1707	Overdrive:OD:5:240:11	UltimateAssault:632146:5:64:1	carry:23333	contact:0:120000:224000	ch	minerva
+C	NmlAtk6C	0	0	2427	NmlAtkAIR5B	7	1442,0,597,0,388	FHighJump:HJ:9:0:20	NmlAtkAIR5C:N:5:64:1	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	carry:46666	contact:160000:160000:210334	minerva
 C	NmlAtk6C	0	50	2924	UltimateAssault	14	1442,1482	UltimateAssault:632146:5:64:20	carry:21000	contact:160000:160000:368000	minerva
-C	NmlAtk6C	1	0	2427	NmlAtkAIR5B	7	1442,0,597,0,388	FHighJump:HJ:9:0:20	NmlAtkAIR5C:N:5:64:1	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	carry:46666	contact:160000:160000:165334	minerva
+C	NmlAtk6C	1	0	2427	NmlAtkAIR5B	7	1442,0,597,0,388	FHighJump:HJ:9:0:20	NmlAtkAIR5C:N:5:64:1	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	carry:46666	contact:160000:160000:210334	minerva
 C	NmlAtk6C	1	50	2924	UltimateAssault	14	1442,1482	UltimateAssault:632146:5:64:20	carry:21000	contact:160000:160000:368000	minerva
-C	NmlAtk6C	2	0	2427	NmlAtkAIR5B	7	1442,0,597,0,388	FHighJump:HJ:9:0:20	NmlAtkAIR5C:N:5:64:1	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	carry:46666	contact:160000:160000:165334	minerva
-C	NmlAtk6C	2	50	2504	NmlAtkAIR5C	7	1442,0,660,0,402	RapidCancel:RC:5:112:20	NmlAtk6C:N:6:64:1	FHighJump:HJ:9:0:20	NmlAtkAIR5C:N:5:64:1	carry:46666	contact:160000:160000:287334	minerva
-C	NmlAtk6C	2	50	2765	NmlAtkAIR5B	9	1442,0,660,0,402,0,261	RapidCancel:RC:5:112:20	NmlAtk6C:N:6:64:1	FHighJump:HJ:9:0:20	NmlAtkAIR5C:N:5:64:1	FJump:J:9:0:11	NmlAtkAIR5B:N:5:32:1	carry:0	contact:160000:160000:212000	corner	minerva
+C	NmlAtk6C	2	0	2570	NmlAtkAIR5C	8	1442,0,597,0,531	FJump:J:9:0:20	NmlAtkAIR5C:N:5:64:1	FJump:J:9:0:11	NmlAtkAIR5C:N:5:64:1	carry:46666	contact:160000:160000:310667	minerva
+C	NmlAtk6D	0	0	1316	AntiAir	2	850,466	AntiAir:236:5:64:19	carry:60000	contact:0:72000:96000
+C	NmlAtk6D	0	0	1451	Assault	5	850,601	Assault:214:5:64:19	carry:0	contact:0:72000:96000	corner
+C	NmlAtk6D	0	50	2435	UltimateAssault	13	850,1585	UltimateAssault:632146:5:64:19	carry:60000	contact:0:72000:96000
+C	NmlAtk6D	1	0	1316	AntiAir	2	850,466	AntiAir:236:5:64:19	carry:60000	contact:0:72000:96000
+C	NmlAtk6D	1	0	1451	Assault	5	850,601	Assault:214:5:64:19	carry:0	contact:0:72000:96000	corner
+C	NmlAtk6D	1	50	2435	UltimateAssault	13	850,1585	UltimateAssault:632146:5:64:19	carry:60000	contact:0:72000:96000

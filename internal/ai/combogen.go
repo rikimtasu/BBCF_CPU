@@ -105,7 +105,8 @@ type GameMove struct {
 	StartupFrames  int
 	ActiveFrames   int
 	RecoveryFrames int
-	TotalFrames    int
+	TotalFrames        int
+	PrimaryTotalFrames int // TotalFrames of primary branch (before any post-Recovery alternate Label)
 	// ParentEntryFrames: frames a direct-input entry (Mai 236X) spends in its
 	// motion-only parent state before the parent enters this move's state.
 	ParentEntryFrames int
@@ -160,6 +161,20 @@ type GameMove struct {
 	IsLow                         bool
 	IsOverhead                    bool
 	IsInvuln                      bool
+	InvulnMask                    uint32 // BBCF.exe CharData+0x998 startup invuln bits
+	HasGuardPoint                 bool   // Op22020 GuardPoint (CharData+0x99C)
+	IgnoresBurst                  bool   // Op11044 AttackIgnoresBurst (CharData+0x4F8) or Super default
+	BlockstunOverride             int    // Op11028 Blockstun (CharData+0x4C0), -1 = AttackLevel default
+	AirBlockstunOverride          int    // Op11029 AirBlockstun, -1 = unset
+	ChipPct                       int    // Op11031 ChipPercentage (CharData+0x4CC), -1 = default
+	DealsChip                     bool   // Special/Super AttackDefaults (CharData+0x661) or ChipPct > 0
+	AirBlockAttr                  int    // Op11037 AttackAirAttributeLevel (CharData+0x4EC), >0 = air-unblockable
+	IsGuardCrush                  bool   // Op11087 / Op17020 GuardCrush
+	LeavesGround                  bool   // Grounded move that launches self airborne (SetSpeedY/AddPosY > 0)
+	HasLandingUpon                bool   // Has upon(2)/upon(6) landing transition
+	SpawnsDelayedHit              bool   // Body hit + delayed spawned attack object (e.g. Es Crests)
+	BuffsSlot                     int    // StoreValue(2, slot, 0, >0) for character buff slot (e.g. Es Chage -> 31)
+	RequiredSlot                  int    // Move_Condition SLOT_4..11 / SLOT_31..34 required by engine
 	IsLauncher                    bool
 	AllowsJugglePickup            bool
 
@@ -170,8 +185,9 @@ type GameMove struct {
 	LateCancels       map[string]int  // CancelEntryStart target -> sprite frames elapsed before the entry opens
 	LateBuffered      map[string]bool // CancelBufferStart targets: a press made early fires on the entry frame
 	CanJumpCancel     bool
-	CanSpecialCancel  bool
-	CanSuperCancel    bool
+	CanSpecialCancel   bool
+	CanBlockSpecCancel bool
+	CanSuperCancel     bool
 }
 
 // MoveDB holds all combat moves and cancel/juggle metadata parsed directly from one character's BBCF binary data.
@@ -313,6 +329,13 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 
 	mainStates := indexBinStates(scrBin)
 	mainSubs := indexBinSubroutines(scrBin)
+	if eaBin != nil {
+		for k, v := range indexBinSubroutines(eaBin) {
+			if mainSubs[k] == nil {
+				mainSubs[k] = v
+			}
+		}
+	}
 	eaStates := indexBinStates(eaBin)
 	db.eaStates = eaStates
 	db.mainStates = mainStates
@@ -413,6 +436,15 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 					strings.HasSuffix(name, "_Hammer") || strings.HasSuffix(name, "_Bomb") ||
 					strings.HasSuffix(name, "_Missile") || strings.HasSuffix(name, "_FryingPan") {
 					cur.HasSpecialCond = true
+				}
+				// Es Type:Enhancer (214D Crest buff) unlocks _2nd special follow-ups;
+				// they do not exist in unbuffed combos and drop reliably without Crest.
+				if code == "es" {
+					switch name {
+					case "Assault_2nd", "ShotA_2nd", "ShotB_2nd", "AirShotA_2nd", "AirShotB_2nd", "AntiAir_2nd":
+						cur.HasSpecialCond = true
+						cur.RequiredSlot = 31
+					}
 				}
 				if strings.HasSuffix(name, "_OD") || strings.HasSuffix(name, "OD") || strings.Contains(name, "OverDrive") {
 					cur.IsODVariant = true
@@ -526,10 +558,44 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 					if cur.HeatCost < 50 {
 						cur.HeatCost = 50
 					}
-				case "TOUCH_WALL", "TOUCH_SCREENEDGE", "KNOCKED_DOWN1", "KNOCKED_DOWN2",
-					"SLOT_4", "SLOT_5", "SLOT_6", "SLOT_7", "SLOT_8", "SLOT_9", "SLOT_10", "SLOT_11",
-					"SLOT_4_IS_1", "SLOT_31", "SLOT_32", "SLOT_33", "SLOT_34":
+				case "TOUCH_WALL", "TOUCH_SCREENEDGE", "KNOCKED_DOWN1", "KNOCKED_DOWN2":
 					cur.HasSpecialCond = true
+				case "SLOT_4", "SLOT_4_IS_1":
+					cur.HasSpecialCond = true
+					cur.RequiredSlot = 4
+				case "SLOT_5":
+					cur.HasSpecialCond = true
+					cur.RequiredSlot = 5
+				case "SLOT_6":
+					cur.HasSpecialCond = true
+					cur.RequiredSlot = 6
+				case "SLOT_7":
+					cur.HasSpecialCond = true
+					cur.RequiredSlot = 7
+				case "SLOT_8":
+					cur.HasSpecialCond = true
+					cur.RequiredSlot = 8
+				case "SLOT_9":
+					cur.HasSpecialCond = true
+					cur.RequiredSlot = 9
+				case "SLOT_10":
+					cur.HasSpecialCond = true
+					cur.RequiredSlot = 10
+				case "SLOT_11":
+					cur.HasSpecialCond = true
+					cur.RequiredSlot = 11
+				case "SLOT_31":
+					cur.HasSpecialCond = true
+					cur.RequiredSlot = 31
+				case "SLOT_32":
+					cur.HasSpecialCond = true
+					cur.RequiredSlot = 32
+				case "SLOT_33":
+					cur.HasSpecialCond = true
+					cur.RequiredSlot = 33
+				case "SLOT_34":
+					cur.HasSpecialCond = true
+					cur.RequiredSlot = 34
 				}
 				// PreSkillCheckID0 is default stance (e.g. Litchi Staff Held); ID1+ are alternate stances
 				if strings.HasPrefix(cname, "PreSkillCheckID") && cname != "PreSkillCheckID0" {
@@ -599,6 +665,9 @@ func ExtractMoveDB(code string, scrBin *bbtools.BinScript, eaBin *bbtools.BinScr
 				if base.CanSpecialCancel {
 					m.CanSpecialCancel = true
 				}
+				if base.CanBlockSpecCancel {
+					m.CanBlockSpecCancel = true
+				}
 				if base.CanSuperCancel {
 					m.CanSuperCancel = true
 				}
@@ -641,9 +710,10 @@ type parsedStateMetrics struct {
 	HeatCost        int
 	StartupFrames   int
 	ActiveFrames    int
-	RecoveryFrames  int
-	TotalFrames     int
-	ReachMaxX       int
+	RecoveryFrames     int
+	TotalFrames        int
+	PrimaryTotalFrames int
+	ReachMaxX          int
 	ReachMinX       int
 	ReachMaxY       int
 	ReachMinY       int
@@ -682,6 +752,20 @@ type parsedStateMetrics struct {
 	IsLow                 bool
 	IsOverhead            bool
 	IsInvuln              bool
+	InvulnMask            uint32
+	HasAttrRestrict       bool
+	HasGuardPoint         bool
+	IgnoresBurst          bool
+	BlockstunOverride     int
+	AirBlockstunOverride  int
+	ChipPct               int
+	DealsChip             bool
+	AirBlockAttr          int
+	IsGuardCrush          bool
+	LeavesGround          bool
+	HasLandingUpon        bool
+	SpawnsDelayedHit      bool
+	BuffsSlot             int
 	HitOrBlockCancels     []string
 	HitCancels            []string
 	WhiffCancels          []string
@@ -690,6 +774,10 @@ type parsedStateMetrics struct {
 	CanJumpCancel         bool
 	SpecialCancelSet      bool
 	CanSpecialCancel      bool
+	OpenedSpecCancel      bool
+	BlockSpecCancelSet    bool
+	CanBlockSpecCancel    bool
+	OpenedBlockSpecCancel bool
 	CanSuperCancel        bool
 }
 
@@ -898,6 +986,7 @@ func analyzeMoveState(
 	m.ActiveFrames = pm.ActiveFrames
 	m.RecoveryFrames = pm.RecoveryFrames
 	m.TotalFrames = pm.TotalFrames
+	m.PrimaryTotalFrames = pm.PrimaryTotalFrames
 	m.ReachMaxX = pm.ReachMaxX
 	m.ReachMinX = pm.ReachMinX
 	m.ReachMaxY = pm.ReachMaxY
@@ -941,6 +1030,19 @@ func analyzeMoveState(
 	m.IsLow = pm.IsLow
 	m.IsOverhead = pm.IsOverhead
 	m.IsInvuln = pm.IsInvuln
+	m.InvulnMask = pm.InvulnMask
+	m.HasGuardPoint = pm.HasGuardPoint
+	m.IgnoresBurst = pm.IgnoresBurst
+	m.BlockstunOverride = pm.BlockstunOverride
+	m.AirBlockstunOverride = pm.AirBlockstunOverride
+	m.ChipPct = pm.ChipPct
+	m.DealsChip = pm.DealsChip
+	m.AirBlockAttr = pm.AirBlockAttr
+	m.IsGuardCrush = pm.IsGuardCrush
+	m.LeavesGround = pm.LeavesGround
+	m.HasLandingUpon = pm.HasLandingUpon
+	m.SpawnsDelayedHit = pm.SpawnsDelayedHit
+	m.BuffsSlot = pm.BuffsSlot
 
 	// Celica Minerva command normals: the main state only signals the
 	// Minerva puppet (NoAttackDuringAction + SendSignal); all damage,
@@ -1035,6 +1137,13 @@ func analyzeMoveState(
 	} else {
 		m.CanSpecialCancel = m.Kind.IsNormal()
 	}
+	if pm.BlockSpecCancelSet {
+		m.CanBlockSpecCancel = pm.CanBlockSpecCancel
+	} else if pm.SpecialCancelSet {
+		m.CanBlockSpecCancel = false
+	} else {
+		m.CanBlockSpecCancel = m.Kind == KindGroundNormal
+	}
 	if m.Kind.IsNormal() {
 		m.CanSuperCancel = pm.CanSuperCancel || m.CanSpecialCancel
 	} else {
@@ -1111,6 +1220,10 @@ func parseStateRecursive(
 	var pm parsedStateMetrics
 	pm.CHGroundedHitReaction = -1
 	pm.CHAirHitReaction = -1
+	pm.BlockstunOverride = -1
+	pm.AirBlockstunOverride = -1
+	pm.ChipPct = -1
+	pm.AirBlockAttr = -1
 	if st == nil || depth > 3 || visited[st.Name] {
 		return pm
 	}
@@ -1128,6 +1241,7 @@ func parseStateRecursive(
 	attackOff := false
 	noAttackThisSprite := false
 	inRecovery := false
+	seenPostRecoveryLabel := false
 	seenActive := false
 	seenRefresh := false
 	hitConsumed := false
@@ -1161,6 +1275,7 @@ func parseStateRecursive(
 	hasHitLoop := false
 	createdObjects := make([]string, 0, 4)
 	enteredStates := make([]string, 0, 4)
+	subFallbackHits := make([]HitSpec, 0, 4)
 	firstSpriteSeen := false
 	activeSpriteStart := 0
 	seenConditionalBranch := false
@@ -1190,7 +1305,8 @@ func parseStateRecursive(
 	}
 
 	for _, ins := range st.Insns {
-		// Track StoreValue(2, dst, 2, 110) copying IsInOverdrive into a local slot
+		// Track StoreValue(2, dst, 2, 110) copying IsInOverdrive into a local slot,
+		// and StoreValue(2, slot, 0, >0) setting a character buff/install slot (e.g. Es Chage -> SLOT_31).
 		if ins.Opcode == bbtools.OpStoreValue && skipDepth == 0 {
 			a0, _ := ins.PayloadI32(0)
 			a1, _ := ins.PayloadI32(1)
@@ -1198,6 +1314,11 @@ func parseStateRecursive(
 			a3, _ := ins.PayloadI32(3)
 			if a0 == 2 && a2 == 2 && odAliasSlots[a3] {
 				odAliasSlots[a1] = true
+			}
+			if a0 == 2 && a2 == 0 && a3 > 0 && !inEventUpon() {
+				if (a1 >= 31 && a1 <= 34) || (a1 >= 4 && a1 <= 11) {
+					pm.BuffsSlot = a1
+				}
 			}
 		}
 
@@ -1298,9 +1419,12 @@ func parseStateRecursive(
 			continue
 		}
 
-		// Event upon handlers (e.g., upon(3) damage override on hit 2+, upon(12) hit limit counter)
+		// Event upon handlers (e.g., upon(2/6) landing, upon(3) damage override, upon(10/11/12/61) hit/block)
 		if inEventUpon() {
 			topUpon := uponStack[len(uponStack)-1]
+			if topUpon == 2 || topUpon == 6 {
+				pm.HasLandingUpon = true
+			}
 			switch ins.Opcode {
 			case bbtools.OpDamage:
 				if d, ok := ins.PayloadI32(0); ok && d > 0 && (topUpon == 3 || topUpon == 11 || topUpon == 12) {
@@ -1320,6 +1444,37 @@ func parseStateRecursive(
 						enteredStates = appendUniqueStr(enteredStates, target)
 					}
 				}
+			case bbtools.OpCreateObject:
+				if obj, ok := ins.PayloadStr32(0); ok && obj != "" {
+					if topUpon == 10 || topUpon == 11 || topUpon == 12 || topUpon == 61 {
+						createdObjects = append(createdObjects, obj)
+					}
+				}
+			case bbtools.OpAddChain:
+				if target, ok := ins.PayloadStr32(0); ok && target != "" && (topUpon == 10 || topUpon == 11 || topUpon == 12 || topUpon == 61) {
+					pm.HitOrBlockCancels = appendUniqueStr(pm.HitOrBlockCancels, target)
+				}
+			case bbtools.OpHitCancel:
+				if target, ok := ins.PayloadStr32(0); ok && target != "" && (topUpon == 10 || topUpon == 11 || topUpon == 12) {
+					pm.HitCancels = appendUniqueStr(pm.HitCancels, target)
+				}
+			case bbtools.OpHitOrBlockSpecCancel, bbtools.OpGroundSpecCancel:
+				if v, ok := ins.PayloadI32(0); ok && v != 0 && (topUpon == 10 || topUpon == 11 || topUpon == 12 || topUpon == 61) {
+					pm.SpecialCancelSet = true
+					pm.CanSpecialCancel = true
+					pm.OpenedSpecCancel = true
+					if topUpon == 10 || topUpon == 61 {
+						pm.BlockSpecCancelSet = true
+						pm.CanBlockSpecCancel = true
+						pm.OpenedBlockSpecCancel = true
+					}
+				}
+			case bbtools.OpHitSpecialCancel, bbtools.OpGroundHitSpecCancel:
+				if v, ok := ins.PayloadI32(0); ok && v != 0 && (topUpon == 10 || topUpon == 11 || topUpon == 12) {
+					pm.SpecialCancelSet = true
+					pm.CanSpecialCancel = true
+					pm.OpenedSpecCancel = true
+				}
 			}
 			continue
 		}
@@ -1328,6 +1483,10 @@ func parseStateRecursive(
 		case bbtools.OpAtkDefStandNormal, bbtools.OpAtkDefCrouchNormal, bbtools.OpAtkDefSweep:
 			if pm.Kind == KindUnknown {
 				pm.Kind = KindGroundNormal
+			}
+			// Proven in BBCF.exe 0x5d3910 / 0x5d3280: standing/crouching normals default AirAttr=3 (air-unblockable).
+			if pm.AirBlockAttr < 0 {
+				pm.AirBlockAttr = 3
 			}
 			if ins.Opcode == bbtools.OpAtkDefSweep {
 				pm.IsLow = true
@@ -1340,14 +1499,25 @@ func parseStateRecursive(
 			if pm.Kind == KindUnknown {
 				pm.Kind = KindGroundSpecial
 			}
+			// Proven in BBCF.exe 0x5d3a20: sets CanChipDamage (CharData+0x661)=1, DefaultChipPct=10.
+			pm.DealsChip = true
 		case bbtools.OpAtkDefAirSpecial:
 			if pm.Kind == KindUnknown {
 				pm.Kind = KindAirSpecial
 			}
+			pm.DealsChip = true
 		case bbtools.OpAtkDefStandSuper, bbtools.OpAtkDefSuperProj:
 			pm.Kind = KindGroundSuper
+			// Proven in BBCF.exe 0x5d3b10: sets AttackIgnoresBurst (CharData+0x4F8)=1, CanChipDamage=1.
+			pm.DealsChip = true
+			pm.IgnoresBurst = true
 		case bbtools.OpAtkDefAirSuper:
 			pm.Kind = KindAirSuper
+			pm.DealsChip = true
+			pm.IgnoresBurst = true
+		case bbtools.OpAtkDefGuardCrush:
+			pm.IsGuardCrush = true
+			pm.DealsChip = true
 		case bbtools.OpAtkDefGroundThrow, bbtools.OpAtkDefAirThrow, bbtools.OpAtkDefGrab, bbtools.OpAtkDefThrow:
 			if pm.Kind == KindUnknown {
 				pm.Kind = KindThrow
@@ -1401,6 +1571,10 @@ func parseStateRecursive(
 			noAttackThisSprite = true
 		case bbtools.OpRecovery:
 			inRecovery = true
+		case bbtools.OpLabel:
+			if inRecovery {
+				seenPostRecoveryLabel = true
+			}
 		case bbtools.OpMaxObjectHits:
 			if v, ok := ins.PayloadI32(0); ok && v >= 1 && v <= 12 {
 				loopHitLimit = v
@@ -1474,6 +1648,35 @@ func parseStateRecursive(
 			if v, ok := ins.PayloadI32(0); ok && v > 0 && !seenActive && !inRecovery {
 				pm.ForwardMoveX += v
 			}
+		case bbtools.OpSetPosY, bbtools.OpAddPosY, bbtools.OpSetSpeedY, bbtools.OpAddSpeedY:
+			if v, ok := ins.PayloadI32(0); ok && v > 0 && !inRecovery && len(branchStack) == 0 {
+				pm.LeavesGround = true
+			}
+		case bbtools.OpBlockstun:
+			if v, ok := ins.PayloadI32(0); ok && v >= 0 && v <= 120 {
+				pm.BlockstunOverride = v
+			}
+		case bbtools.OpAirBlockstun:
+			if v, ok := ins.PayloadI32(0); ok && v >= 0 && v <= 120 {
+				pm.AirBlockstunOverride = v
+			}
+		case bbtools.OpChipPercentage:
+			if v, ok := ins.PayloadI32(0); ok && v >= 0 {
+				pm.ChipPct = v
+				if v > 0 {
+					pm.DealsChip = true
+				}
+			}
+		case bbtools.OpAttackAirAttr:
+			if v, ok := ins.PayloadI32(0); ok && v >= 0 {
+				pm.AirBlockAttr = v
+			}
+		case bbtools.OpAttackIgnoresBurst:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 {
+				pm.IgnoresBurst = true
+			}
+		case bbtools.OpGuardCrush:
+			pm.IsGuardCrush = true
 		case bbtools.OpGroundedHitReaction:
 			if v, ok := ins.PayloadI32(0); ok && v != 0 {
 				pm.GroundHitReaction = v
@@ -1567,8 +1770,67 @@ func parseStateRecursive(
 				pm.IsOverhead = true
 			}
 		case bbtools.OpInvincibility:
-			if v, ok := ins.PayloadI32(0); ok && v != 0 && !seenActive {
-				pm.IsInvuln = true
+			if v, ok := ins.PayloadI32(0); ok && v != 0 && !seenActive && !inRecovery {
+				pm.InvulnMask |= 0x0002
+			}
+		case bbtools.OpAttrInvincibility:
+			// Proven in BBCF.exe 0x597030: p0=Head(0x08), p1=Body(0x10), p2=Foot(0x20), p3=Proj(0x80000), p4=Throw(0x40).
+			// Check !inRecovery (not !seenActive) because head-invuln anti-airs like Es 2C activate
+			// AttributeInvincibility(1,0,0,0,0) on their active anti-air swing sprite!
+			if !inRecovery {
+				pm.HasAttrRestrict = true
+				if p0, ok := ins.PayloadI32(0); ok && p0 != 0 {
+					pm.InvulnMask |= 0x0008
+				}
+				if p1, ok := ins.PayloadI32(1); ok && p1 != 0 {
+					pm.InvulnMask |= 0x0010
+				}
+				if p2, ok := ins.PayloadI32(2); ok && p2 != 0 {
+					pm.InvulnMask |= 0x0020
+				}
+				if p3, ok := ins.PayloadI32(3); ok && p3 != 0 {
+					pm.InvulnMask |= 0x80000
+				}
+				if p4, ok := ins.PayloadI32(4); ok && p4 != 0 {
+					pm.InvulnMask |= 0x0040
+				}
+			}
+		case bbtools.OpGuardPoint:
+			// Proven in BBCF.exe 0x5973c0: writes CharData+0x99C.
+			if v, ok := ins.PayloadI32(0); ok && v != 0 && !inRecovery {
+				pm.HasGuardPoint = true
+			}
+		case bbtools.OpStrikeProjInv:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 && !seenActive && !inRecovery {
+				pm.InvulnMask |= 0x0080
+			}
+		case bbtools.OpProjectileInvincibility:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 && !inRecovery {
+				pm.InvulnMask |= 0x0100
+			}
+		case bbtools.OpBurstInvincibility:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 && !inRecovery {
+				pm.InvulnMask |= 0x0200
+			}
+		case bbtools.OpHighInvincibility:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 && !inRecovery {
+				pm.InvulnMask |= 0x0400
+			}
+		case bbtools.OpMidInvincibility:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 && !inRecovery {
+				pm.InvulnMask |= 0x0800
+			}
+		case bbtools.OpLowInvincibility:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 && !inRecovery {
+				pm.InvulnMask |= 0x1000
+			}
+		case bbtools.OpThrowInvincibility:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 && !inRecovery {
+				pm.InvulnMask |= 0x8000
+			}
+		case bbtools.OpAirAttackInvincibility:
+			if v, ok := ins.PayloadI32(0); ok && v != 0 && !inRecovery {
+				pm.InvulnMask |= 0x10000
 			}
 		case bbtools.OpAddChain:
 			if target, ok := ins.PayloadStr32(0); ok && target != "" {
@@ -1597,10 +1859,36 @@ func parseStateRecursive(
 			if v, ok := ins.PayloadI32(0); ok && v != 0 {
 				pm.CanJumpCancel = true
 			}
-		case bbtools.OpHitOrBlockSpecCancel, bbtools.OpHitSpecialCancel, bbtools.OpGroundSpecCancel, bbtools.OpGroundHitSpecCancel:
+		case bbtools.OpHitOrBlockSpecCancel, bbtools.OpGroundSpecCancel:
 			if v, ok := ins.PayloadI32(0); ok {
-				pm.SpecialCancelSet = true
-				pm.CanSpecialCancel = (v != 0)
+				if v != 0 {
+					pm.SpecialCancelSet = true
+					pm.CanSpecialCancel = true
+					pm.OpenedSpecCancel = true
+					pm.BlockSpecCancelSet = true
+					pm.CanBlockSpecCancel = true
+					pm.OpenedBlockSpecCancel = true
+				} else {
+					if !pm.OpenedSpecCancel {
+						pm.SpecialCancelSet = true
+						pm.CanSpecialCancel = false
+					}
+					if !pm.OpenedBlockSpecCancel {
+						pm.BlockSpecCancelSet = true
+						pm.CanBlockSpecCancel = false
+					}
+				}
+			}
+		case bbtools.OpHitSpecialCancel, bbtools.OpGroundHitSpecCancel:
+			if v, ok := ins.PayloadI32(0); ok {
+				if v != 0 {
+					pm.SpecialCancelSet = true
+					pm.CanSpecialCancel = true
+					pm.OpenedSpecCancel = true
+				} else if !pm.OpenedSpecCancel {
+					pm.SpecialCancelSet = true
+					pm.CanSpecialCancel = false
+				}
 			}
 		case bbtools.OpAttackOff:
 			attackOff = true
@@ -1628,6 +1916,10 @@ func parseStateRecursive(
 						pm.SpecialCancelSet = true
 						pm.CanSpecialCancel = sub.CanSpecialCancel
 					}
+					if sub.BlockSpecCancelSet {
+						pm.BlockSpecCancelSet = true
+						pm.CanBlockSpecCancel = sub.CanBlockSpecCancel
+					}
 					if sub.FreezeTime > pm.FreezeTime {
 						pm.FreezeTime = sub.FreezeTime
 					}
@@ -1639,6 +1931,87 @@ func parseStateRecursive(
 					}
 					if sub.HardKnockdown {
 						pm.HardKnockdown = true
+					}
+					if sub.AttackLevel > pm.AttackLevel {
+						pm.AttackLevel = sub.AttackLevel
+					}
+					if sub.Hitstun > pm.Hitstun {
+						pm.Hitstun = sub.Hitstun
+					}
+					if sub.AirUntechable > pm.AirUntechable {
+						pm.AirUntechable = sub.AirUntechable
+					}
+					if sub.BlockstunOverride >= 0 && pm.BlockstunOverride < 0 {
+						pm.BlockstunOverride = sub.BlockstunOverride
+					}
+					if sub.AirBlockstunOverride >= 0 && pm.AirBlockstunOverride < 0 {
+						pm.AirBlockstunOverride = sub.AirBlockstunOverride
+					}
+					if sub.ChipPct >= 0 && pm.ChipPct < 0 {
+						pm.ChipPct = sub.ChipPct
+					}
+					if sub.DealsChip {
+						pm.DealsChip = true
+					}
+					if sub.AirBlockAttr >= 0 && pm.AirBlockAttr < 0 {
+						pm.AirBlockAttr = sub.AirBlockAttr
+					}
+					if sub.IsGuardCrush {
+						pm.IsGuardCrush = true
+					}
+					if sub.InvulnMask != 0 {
+						pm.InvulnMask |= sub.InvulnMask
+					}
+					if sub.HasAttrRestrict {
+						pm.HasAttrRestrict = true
+					}
+					if sub.IsInvuln {
+						pm.IsInvuln = true
+					}
+					if sub.HasGuardPoint {
+						pm.HasGuardPoint = true
+					}
+					if sub.IgnoresBurst {
+						pm.IgnoresBurst = true
+					}
+					if sub.IsLow {
+						pm.IsLow = true
+					}
+					if sub.IsOverhead {
+						pm.IsOverhead = true
+					}
+					if sub.Restand {
+						pm.Restand = true
+					}
+					if sub.Stagger > pm.Stagger {
+						pm.Stagger = sub.Stagger
+					}
+					if sub.Crumple > pm.Crumple {
+						pm.Crumple = sub.Crumple
+					}
+					if sub.LeavesGround {
+						pm.LeavesGround = true
+					}
+					if sub.HasLandingUpon {
+						pm.HasLandingUpon = true
+					}
+					if sub.SpawnsDelayedHit {
+						pm.SpawnsDelayedHit = true
+					}
+					if sub.BuffsSlot > 0 && pm.BuffsSlot == 0 {
+						pm.BuffsSlot = sub.BuffsSlot
+					}
+					if sub.GroundPushback > pm.GroundPushback {
+						pm.GroundPushback = sub.GroundPushback
+					}
+					if sub.HasAirPushbackY && !pm.HasAirPushbackY {
+						pm.AirPushbackY, pm.HasAirPushbackY = sub.AirPushbackY, true
+					}
+					if sub.GravityOnHit > pm.GravityOnHit {
+						pm.GravityOnHit = sub.GravityOnHit
+					}
+					if len(sub.Hits) > 0 && len(subFallbackHits) == 0 {
+						subFallbackHits = append(subFallbackHits, sub.Hits...)
 					}
 				}
 			}
@@ -1672,6 +2045,9 @@ func parseStateRecursive(
 			}
 			firstSpriteSeen = true
 			pm.TotalFrames += dur
+			if !seenPostRecoveryLabel {
+				pm.PrimaryTotalFrames += dur
+			}
 			if inRecovery {
 				pm.RecoveryFrames += dur
 			} else {
@@ -1724,6 +2100,19 @@ func parseStateRecursive(
 		recordHit()
 		hitConsumed = true
 	}
+	// Generic OpCallSubroutine hit fallback: if the parent state delegated its hit specs to a subroutine
+	// (e.g. Jubei HexaEdge, Susanoo/Hakumen shared attack subs) and recorded no direct hits, inherit them.
+	if len(pm.Hits) == 0 && len(subFallbackHits) > 0 {
+		pm.Hits = append(pm.Hits, subFallbackHits...)
+	}
+
+	// Resolve full startup invulnerability from exact BBCF.exe CharData+0x998 bitmask:
+	// AttributeInvincibility(1,0,0,0,0) (head-only, e.g. Es 2C/6B) and (0,0,1,0,0) (foot-only, e.g. Es 6A)
+	// are NOT full strike-invulnerable reversals; only unrestricted Invincibility(1), full H+B+F, or StrikeProjInv are.
+	if ((pm.InvulnMask&0x0002) != 0 && (!pm.HasAttrRestrict || (pm.InvulnMask&0x0038) == 0x0038)) ||
+		(pm.InvulnMask&0x0080) != 0 {
+		pm.IsInvuln = true
+	}
 
 	// Handle bounded multi-hit projectile loops (e.g., Jin UltimateSlashShotObj: hit 1 = 1600, hits 2..5 = 400!)
 	if hasHitLoop && loopHitLimit > 1 && len(pm.Hits) > 0 {
@@ -1744,7 +2133,8 @@ func parseStateRecursive(
 		}
 	}
 
-	// Resolve spawned attack objects (scr_XXea.bin -> e.g. projectiles, Nu swords, Distortion beams)
+	// Resolve spawned attack objects (scr_XXea.bin -> e.g. projectiles, Nu swords, Distortion beams, Es Crests)
+	parentDirectHits := len(pm.Hits)
 	if depth < 2 && len(createdObjects) > 0 {
 		seenObjCount := make(map[string]int)
 		distinctAttackObjs := 0
@@ -1779,6 +2169,9 @@ func parseStateRecursive(
 				distinctAttackObjs++
 			}
 			seenObjCount[objName]++
+			if parentDirectHits > 0 && (sub.StartupFrames >= 6 || sub.TotalFrames >= 12) {
+				pm.SpawnsDelayedHit = true
+			}
 			pm.Hits = append(pm.Hits, sub.Hits...)
 			if sub.AttackLevel > pm.AttackLevel {
 				pm.AttackLevel = sub.AttackLevel

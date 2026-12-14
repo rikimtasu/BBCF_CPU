@@ -148,6 +148,11 @@ func parseDustloopStartup(raw string) (int, int, bool) {
 		if lo, _, ok := strings.Cut(p, "~"); ok {
 			p = strings.TrimSpace(lo)
 		}
+		// Labeled values ("Ground: 19" of "Ground: 19<br/>Air: 15"): the
+		// label was cut at <br> but the text before the colon remains.
+		if i := strings.LastIndex(p, ":"); i >= 0 {
+			p = strings.TrimSpace(p[i+1:])
+		}
 		n, err := strconv.Atoi(p)
 		if err != nil || n < 0 || n > 120 {
 			return 0, 0, false
@@ -174,6 +179,7 @@ type reproMoveInfo struct {
 	whiffsCrouch   bool
 	minCancelFrame int
 	puppet         bool // attack belongs to the puppet entity, not the main character
+	entry          bool // non-damaging stance/movement entry (e.g. Amane Kamae) whose follow-ups carry the damage
 	chargeFrames   int  // >0: grounded 2[8]X down-charge move needing this many held frames
 }
 
@@ -631,6 +637,18 @@ func buildReproMoveIndex(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Chara
 		// them puppet-actor measured zero route change, so they stay plain.
 		isPup := m.IsPuppet
 
+		// Stance/movement entries (Amane's Kamae 236D, Naoto's Dodge
+		// 214A, Makoto's Bunshin steps) deal no damage themselves;
+		// their follow-up attacks do. Admitting them lets wiki
+		// sequences map and ship through the damage-gated wiki path
+		// (the strict verifier cannot prove them: the entry refreshes
+		// no hitstun). Post-filtered below to entries with at least
+		// one admitted follow-up target. A move whose damage comes
+		// from the Dustloop fallback below (e.g. Bullet's 5A, whose
+		// db hits are empty) is a damaging normal, not an entry.
+		isEntryCandidate := m.TotalRawDamage <= 0 && len(m.Hits) == 0 && !m.FollowupOnly && !m.Kind.IsSuper() &&
+			(len(m.LateCancels) > 0 || len(m.HitOrBlockCancels)+len(m.HitCancels) > 0)
+
 		fallbackDmg := 0
 		if m.TotalRawDamage <= 0 || len(m.Hits) == 0 {
 			// Puppet normals (e.g., Celica's Minerva normals) store damage on the child entity.
@@ -641,10 +659,11 @@ func buildReproMoveIndex(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Chara
 					}
 				}
 			}
-			if fallbackDmg == 0 {
+			if fallbackDmg == 0 && !isEntryCandidate {
 				continue
 			}
 		}
+		isEntry := isEntryCandidate && fallbackDmg == 0
 
 		// Require a verified .jonbin hitbox on normals/specials; allow mapped vanilla range on supers/puppet normals.
 		reachMaxX := m.ReachMaxX
@@ -685,6 +704,21 @@ func buildReproMoveIndex(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Chara
 				}
 			}
 		}
+		if !hasBox && isEntry {
+			// Entries have no hitbox of their own; the follow-up
+			// carries the reach. Use the mapped vanilla range when
+			// present so the entry's nominal spacing stays sane.
+			if cm != nil {
+				if sm := cm.Skills[name]; sm != nil && sm.VanillaRange != nil && sm.VanillaRange[1] > 0 {
+					reachMaxX = min(sm.VanillaRange[1], 450000)
+					reachMinX = 0
+				}
+			}
+			if reachMaxX <= 0 {
+				reachMaxX = 200000
+			}
+			hasBox = true
+		}
 		if !hasBox || reachMaxX <= 0 {
 			continue
 		}
@@ -712,12 +746,21 @@ func buildReproMoveIndex(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Chara
 						superPost = post
 						hasDustloopSuper = true
 					} else {
+						spriteStartup := startup
 						if tot > startup {
 							startup = tot
 						} else if startup > 24 && tot < startup {
 							// Charge-level sprite timelines run to max
 							// charge (Makoto drives); the loader taps, so
 							// Dustloop's base-level startup is operative.
+							startup = tot
+							fromDustloopStartup = true
+						}
+						// Sprite and Dustloop startups agree but sit just
+						// over the 24f cap (e.g. Noel 2D at 26f, Lambda
+						// AssaultC at 30f): two sources measuring the
+						// same first-active frame is enough to trust it.
+						if tot <= 30 && spriteStartup-tot <= 4 && tot-spriteStartup <= 4 {
 							startup = tot
 							fromDustloopStartup = true
 						}
@@ -754,6 +797,12 @@ func buildReproMoveIndex(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Chara
 			if startup > 26 {
 				continue
 			}
+		} else if isEntry {
+			// Entries are held stances/steps; their timelines run to
+			// the follow-up window, not a first active frame.
+			if startup > 90 {
+				continue
+			}
 		} else if startup > 24 && !(fromDustloopStartup && startup <= 40) {
 			continue
 		}
@@ -771,6 +820,7 @@ func buildReproMoveIndex(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Chara
 			whiffsCrouch:   whiffs[shortName],
 			minCancelFrame: max(1, cancelStartup-1),
 			puppet:         isPup,
+			entry:          isEntry,
 			chargeFrames:   reproChargeFrames(m),
 		}
 		if isPup {
@@ -779,6 +829,41 @@ func buildReproMoveIndex(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Chara
 			info.minCancelFrame = 1
 		}
 		out[name] = info
+	}
+	// Drop entries with no admitted follow-up target: without one the
+	// stance leads nowhere the verifier/loader can prove.
+	byState := map[string]string{}
+	for name, info := range out {
+		byState[info.mv.StateName] = name
+	}
+	for name, info := range out {
+		if !info.entry {
+			continue
+		}
+		targets := append(append([]string{}, info.mv.HitOrBlockCancels...), info.mv.HitCancels...)
+		for t := range info.mv.LateCancels {
+			targets = append(targets, t)
+		}
+		ok := false
+		for _, t := range targets {
+			// A late-cancel into the dash bridge counts: the entry's
+			// follow-up is a dash-cancelled attack (Naoto 214A~dc).
+			if t == "ShortDash" {
+				ok = true
+				break
+			}
+			if _, exists := out[t]; exists {
+				ok = true
+				break
+			}
+			if skill, exists := byState[t]; exists && skill != name {
+				ok = true
+				break
+			}
+		}
+		if !ok {
+			delete(out, name)
+		}
 	}
 	return out
 }
@@ -913,9 +998,6 @@ func starterConsumed(rating int) int {
 }
 
 func groundPushbackFor(m *GameMove) int {
-	if m.GroundPushback > 0 {
-		return m.GroundPushback * 2
-	}
 	byLvl := []int{28000, 34000, 42000, 50000, 60000, 72000}
 	lvl := m.AttackLevel
 	if lvl < 0 {
@@ -924,7 +1006,11 @@ func groundPushbackFor(m *GameMove) int {
 	if lvl >= len(byLvl) {
 		lvl = len(byLvl) - 1
 	}
-	return byLvl[lvl]
+	base := byLvl[lvl]
+	if m.GroundPushback > 0 {
+		return max(m.GroundPushback*2, base)
+	}
+	return base
 }
 
 func hitstopFor(m *GameMove) int {
@@ -1020,7 +1106,7 @@ func verifyReproducibleCombo(
 	// verifier's contact model assumes a melee body hitbox at nominal range.
 	isNormalStart := first != nil && first.mv.Kind == KindGroundNormal && first.mv.ExecMotion == "N"
 	isSpecialStart := first != nil && first.mv.Kind == KindGroundSpecial
-	if first == nil || first.puppet || first.mv.FollowupOnly || first.mv.NeutralOnly || first.mv.ParentEntryFrames > 0 || (!isNormalStart && !isSpecialStart) {
+	if first == nil || first.puppet || first.entry || first.mv.FollowupOnly || first.mv.NeutralOnly || first.mv.ParentEntryFrames > 0 || (!isNormalStart && !isSpecialStart) {
 		return 0, 0, false
 	}
 	// A weakpoint-consumed variant cannot open a route (no weakpoint is
@@ -1155,11 +1241,12 @@ func verifyReproducibleCombo(
 			chargeAlive = false // system actions leave the down direction
 		}
 		if tok == "OD" {
-			// Overdrive activation cancelled out of the current move. Costs
-			// no Heat; the following attack must fit the remaining stun
-			// after the activation freeze (charged below like RC).
+			// Overdrive activation cancelled out of a grounded normal. In BBCF,
+			// specials (e.g. Es AntiAir 623C, Ragna Assault 214A) and air moves
+			// cannot be Overdrive-cancelled, so restrict OD bridges strictly to
+			// grounded normals.
 			if pendingJump != "" || rcPending || dashPending || linkPending || odPending || odConsumed || cur.puppet ||
-				cur.mv.HardKnockdown || cur.mv.Kind.IsSuper() {
+				inAir || cur.mv.Kind != KindGroundNormal || cur.mv.HardKnockdown || cur.mv.Kind.IsSuper() {
 				return 0, 0, false
 			}
 			odPending = true
@@ -1206,7 +1293,7 @@ func verifyReproducibleCombo(
 			// the RC freeze is charged against the remaining stun below with
 			// a wider safety margin than a normal cancel.
 			if pendingJump != "" || rcPending || dashPending || linkPending || odPending || rcCount >= 2 || cur.puppet ||
-				cur.mv.HardKnockdown || cur.mv.Kind.IsSuper() || heatSpent+50 > maxHeat {
+				cur.mv.HardKnockdown || cur.mv.Kind.IsSuper() || (cur.mv.IsInvuln && cur.mv.Kind.IsSpecial()) || heatSpent+50 > maxHeat {
 				return 0, 0, false
 			}
 			rcPending = true
@@ -1507,6 +1594,9 @@ func verifyReproducibleCombo(
 		// dropped mid-juggles (e.g. Ragna j.5B > j.5C).
 		if oppAirborne && !isLate && !cur.puppet && !next.puppet {
 			margin = max(margin, 4)
+			if rcPending {
+				margin = max(margin, 6)
+			}
 		}
 		availStun := decayStun(comboStunWindow(cur.mv, oppAirborne, oppCrouching), max(0, comboFrames+decayOffset))
 		if dt+margin > availStun {
@@ -1557,8 +1647,17 @@ func verifyReproducibleCombo(
 			}
 			actorDist = oppAbs - pupAbs
 		} else {
-			if pendingJump != "" {
-				// Forward jump/high-jump carries attacker horizontally toward the opponent.
+			if pendingJump == "FHighJump" {
+				// Forward super-jump covers much more horizontal ground than a
+				// regular jump; at close range it crosses over the opponent and
+				// forces CmnActAirTurn, dropping the air combo.
+				if initDist < 95000 || oppAbs-carlAbs < 90000 || carlAbs+75000 > oppAbs+10000 {
+					return 0, 0, false
+				}
+				minContact = max(minContact, 95000)
+				carlAbs += 75000
+			} else if pendingJump != "" {
+				// Forward jump carries attacker horizontally toward the opponent.
 				carlAbs += 30000
 			}
 			if dashPending {
@@ -1651,12 +1750,22 @@ func verifyReproducibleCombo(
 				}
 				selfVelY -= gravityDefault * airT
 			}
+			if inAir && next.mv.Kind.IsAir() && nextOppY < 20000 {
+				// Opponent is already scraping the ground; air-only follow-ups
+				// drop into CmnActBDownDown before they can connect.
+				return 0, 0, false
+			}
+			if !inAir && oppAirborne && next.mv.Kind.IsSuper() && next.mv.ForwardMoveX >= 25000 && nextOppY >= 90000 {
+				// Grounded lunging supers (e.g. Es 632146C after 2C) dash
+				// underneath a vertically launched opponent and whiff past them.
+				return 0, 0, false
+			}
 			actorY := nextSelfY
 			if next.puppet {
 				actorY = 0 // grounded puppet attacks (v1)
 			}
-			boxLow := actorY + next.reachMinY - 40000
-			boxHigh := actorY + next.reachMaxY + 40000
+			boxLow := actorY + next.reachMinY - 18000
+			boxHigh := actorY + next.reachMaxY + 18000
 			oppLow := max(0, nextOppY)
 			oppHigh := oppLow + oppHurtboxHeight
 			if oppHigh < boxLow || oppLow > boxHigh {
@@ -1768,6 +1877,9 @@ func verifyReproducibleCombo(
 		}
 	}
 	if totalDmg <= 0 || totalHits < 2 {
+		return 0, 0, false
+	}
+	if maxContact < minContact || maxContact < initDist || (!corner && maxContact-minContact < 20000) {
 		return 0, 0, false
 	}
 	if end != nil {
@@ -2053,9 +2165,9 @@ func generateBeamCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Charac
 				}
 			}
 		}
-		// OD bridges: activate Overdrive out of this move, then a Distortion
-		// Drive (including OD-only variants) at the boosted damage.
-		if allowOD && maxHeat >= 50 && !cur.mv.HardKnockdown && !cur.mv.Kind.IsSuper() {
+		// OD bridges: activate Overdrive out of a grounded normal, then a
+		// Distortion Drive (including OD-only variants) at boosted damage.
+		if allowOD && maxHeat >= 50 && !inAir && cur.mv.Kind == KindGroundNormal && !cur.mv.HardKnockdown && !cur.mv.Kind.IsSuper() {
 			for _, name := range db.MoveOrder {
 				ni := index[name]
 				if ni != nil && !ni.puppet && ni.mv.Kind.IsSuper() && ni.mv.Kind.IsAir() == inAir &&
@@ -2141,7 +2253,8 @@ func generateBeamCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Charac
 		// continue with any move of the current plane. Pre-filtered on raw
 		// stun so the startup+freeze can plausibly fit (the verifier's decay
 		// and margin checks make the final call).
-		if maxHeat >= 50 && !cur.mv.HardKnockdown && !cur.mv.Kind.IsSuper() {
+		if maxHeat >= 50 && !cur.mv.HardKnockdown && !cur.mv.Kind.IsSuper() &&
+			!(cur.mv.IsInvuln && cur.mv.Kind.IsSpecial()) {
 			stun := groundWindow(cur.mv)
 			if inAir || cur.mv.GroundHitReactionIsLaunch() {
 				stun = max(stun, cur.mv.AirUntechable)
@@ -2232,14 +2345,26 @@ func generateBeamCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Charac
 			return v
 		}
 
-		const maxDepth = 16
+		// Keep combos crisp and tournament-stable (at most 8 expansions):
+		// longer chains accumulate spacing/height drift in live matches.
+		const maxDepth = 8
 		const beamWidth = 512
 		for depth := 0; depth < maxDepth; depth++ {
 			var nextBeam []node
 			for _, b := range beam {
 				curInfo := idx[b.seq[len(b.seq)-1]]
-				if curInfo == nil || curInfo.mv.HardKnockdown || curInfo.mv.Kind.IsSuper() {
+				if curInfo == nil || curInfo.mv.Kind.IsSuper() {
 					continue
+				}
+				// Grounded normals with HardKnockdown (e.g. Es 6A overhead, 3C sweeps)
+				// can still cancel on hit into explicit BBScript chains/specials before
+				// the knockdown resolves; only non-cancellable HKD enders stop expansion.
+				if curInfo.mv.HardKnockdown {
+					canHKDCancel := curInfo.mv.Kind == KindGroundNormal &&
+						(len(curInfo.mv.HitOrBlockCancels) > 0 || len(curInfo.mv.HitCancels) > 0 || curInfo.mv.CanSpecialCancel)
+					if !canHKDCancel {
+						continue
+					}
 				}
 				remHeat := maxHeat - b.heat
 				for _, ext := range cachedNext(curInfo, b.inAir, b.oppAirborne, remHeat, b.pupCount, b.wpU, b.wpL, b.jbStocks) {
@@ -2291,18 +2416,17 @@ func generateBeamCombos(db *MoveDB, cm *mapper.CharacterMap, dl *dustloop.Charac
 					}
 					n := node{seq: candSeq, inAir: newAir, oppAirborne: end.oppAirborne, pupCount: b.pupCount + boolToInt(last.puppet), wpU: nwpU, wpL: nwpL, jbStocks: nStocks, dmg: dmg, hits: hits, heat: newHeat, tier: tier, carry: end.carry, score: score}
 					cp := n
-					// Damage first, but a route that is within 25 damage of the
-					// incumbent does not win by being longer: the verifier's
-					// nominal-distance model accumulates error over extra
-					// steps, so near-ties go to the shorter, same-tier route.
+					// Prefer shorter, rock-solid routes on near-ties (within 100
+					// damage): long chains accumulate spacing/height drift in live
+					// matches and drop far more often than crisp high-damage routes.
 					better := func(cand, cur *node) bool {
 						if cur == nil {
 							return true
 						}
-						if cand.dmg > cur.dmg+25 {
+						if cand.dmg > cur.dmg+100 {
 							return true
 						}
-						if cur.dmg > cand.dmg+25 {
+						if cur.dmg > cand.dmg+100 {
 							return false
 						}
 						if cand.tier != cur.tier {

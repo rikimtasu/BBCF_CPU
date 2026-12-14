@@ -8,10 +8,16 @@
 // - Live CharData memory fields (hitboxes, guard levels, invuln, blockstun/hitstun,
 //   Heat, Overdrive, Barrier, Active Flow points/timer/locked)
 //
-// Priorities:
-// - Single profile (Modded AI vs Vanilla CPU for CPU vs CPU).
-// - Always attack first over defense; guard only reactively against real threats.
-// - Prioritize building Active Flow over everything else.
+// Priorities (win-first fighting game architecture):
+// 1. Ironclad defense & survival: throw tech, chip-kill Barrier (down to 1 gauge),
+//    Counter Assault guard-cancel, survival Blue Burst, zero-Barrier emergency OD/DP,
+//    corner Barrier pushback, and safe tactical Instant Block on punishable moves.
+// 2. Guaranteed punishes & lethal/HKD conversions: full-kit whiff/block punishes,
+//    smart Heat/Overdrive conservation, unburstable lethal Exceed Accel cashouts.
+// 3. Space control & counter-hit interrupts: fast interrupts, projected anti-airs,
+//    turn retakes, and command-throw jump evades.
+// 4. Always-on adaptive offense & okizeme: safe special blockstrings, frame traps,
+//    high/low/throw/command-throw/shimmy/Crush-Trigger/RC mixups regardless of Flow.
 
 #include "ai_config.h"
 #include "version.h"
@@ -80,11 +86,15 @@ constexpr uintptr_t kOffStateBitflags = 0x025C;  // (flags & 0x600) == 0 -> hitb
 constexpr uintptr_t kOffFacingLeft = 0x0264;
 constexpr uintptr_t kOffPosX = 0x0268;
 constexpr uintptr_t kOffPosY = 0x026C;
-constexpr uintptr_t kOffTypeOfAttack = 0x0488;   // 1=normal, 2=special, 3=DD/EA, 5=AH
-constexpr uintptr_t kOffAtkLowLevel = 0x04EA;    // > 0 => Low (crouch guard)
-constexpr uintptr_t kOffAtkMidLevel = 0x04EB;    // > 0 => Overhead (stand guard)
-constexpr uintptr_t kOffAtkAirLevel = 0x04EC;    // > 0 => Air-unblockable (air barrier)
-constexpr uintptr_t kOffInvulnBitfield = 0x0998;
+constexpr uintptr_t kOffTypeOfAttack = 0x0488;        // 1=normal, 2=special, 3=DD/EA, 5=AH
+constexpr uintptr_t kOffChipPct = 0x04CC;             // Op11031 ChipPercentage (0x58e8c0; 0x7fffffff=default)
+constexpr uintptr_t kOffAtkLowLevel = 0x04EA;         // > 0 => Low (crouch guard)
+constexpr uintptr_t kOffAtkMidLevel = 0x04EB;         // > 0 => Overhead (stand guard)
+constexpr uintptr_t kOffAtkAirLevel = 0x04EC;         // > 0 => Air-unblockable (air barrier)
+constexpr uintptr_t kOffAttackIgnoresBurst = 0x04F8;  // Op11044 AttackIgnoresBurst (0x58e820)
+constexpr uintptr_t kOffCanChipDamage = 0x0661;       // uint8_t AttackDefaults_Special/Super (0x5d3a20/0x5d3b10)
+constexpr uintptr_t kOffInvulnBitfield = 0x0998;      // 0x02=master, 0x08/10/20/40/80000=attr, 0x80=SP, 0x100=proj, 0x200=burst, 0x8000=throw, 0x10000=air
+constexpr uintptr_t kOffGuardPoint = 0x099C;          // Op22020 GuardPoint (0x5973c0; >0 active at 0x573eca)
 constexpr uintptr_t kOffCurrentHP = 0x09D4;
 constexpr uintptr_t kOffMaxHP = 0x09D8;
 constexpr uintptr_t kOffCurrentAction = 0x2070;
@@ -99,10 +109,13 @@ constexpr uintptr_t kOffOverdriveMeter = 0x5AE4; // 0..100000
 constexpr int kFullBurstGauge = 100000;
 constexpr uintptr_t kOffBarrier = 0x5B04;        // 0..10000
 
-// Verified Steam x86 Active Flow fields (read-only):
+// Verified Steam x86 Active Flow & Script/Gauge Slot offsets (BBCF.exe via zword):
+constexpr uintptr_t kOffScriptSlotsBase = 0x1E9C0;    // SLOT_4..SLOT_11 (stride 4, 0x580c95)
 constexpr uintptr_t kOffActiveFlowPoints = 0x2005C;
 constexpr uintptr_t kOffActiveFlowTimer = 0x200D8;
 constexpr uintptr_t kOffActiveFlowLocked = 0x200EC;
+constexpr uintptr_t kOffGaugeSlotBase = 0x2010C;      // SLOT_31..SLOT_35 (stride 0x24, 0x5c3eb0; Es Type:Enhancer = 0x2010C)
+constexpr uintptr_t kGaugeSlotStride = 0x24;
 constexpr int kFlowThreshold = 10000;
 
 // Native CPU state offsets (verified on sub_5c5aa0 / sub_5ca700):
@@ -190,6 +203,9 @@ struct CpuTacticalState {
 
     int brakeHoldFrames = 0;
     int ibCooldownFrames = 0;
+    int prevFlowPoints = -1;
+    bool ibPrimedForEnemyState = false;
+    bool ibBlockedCurrentEnemyState = false;
     int throwTechPulse = 0;
     uint16_t lastInput = 5;
 
@@ -200,6 +216,7 @@ struct CpuTacticalState {
     int flowMixupCooldown = 0;
     int throwCooldown = 0;
     int rcCooldown = 0;
+    int caCooldown = 0;
     int iadFrames = 0;
     int iadProjectileState = -1; // opposing action this jump was chosen to clear
     int iadCooldown = 0;
@@ -271,6 +288,7 @@ struct CpuTacticalState {
     size_t comboStepIdx = 0;
     int comboLastHitCount = 0;
     int comboLastHitAction = -1;
+    int comboLastPuppetAction = -1;
     int comboDealtDamage = 0;
     char lastStepFiredAct[32] = {};
     uint32_t lastStepFiredTick = 0;
@@ -351,6 +369,7 @@ inline void ClearActiveCombo(CpuTacticalState& st) {
     st.comboStepIdx = 0;
     st.comboLastHitCount = 0;
     st.comboLastHitAction = -1;
+    st.comboLastPuppetAction = -1;
     st.comboDealtDamage = 0;
     st.lastStepFiredAct[0] = '\0';
     st.lastStepFiredTick = 0;
@@ -509,6 +528,22 @@ inline uint32_t ReadU32(const uint8_t* p, uintptr_t off) {
 
 inline int8_t ReadI8(const uint8_t* p, uintptr_t off) {
     return *reinterpret_cast<const int8_t*>(p + off);
+}
+
+inline uint8_t ReadU8(const uint8_t* p, uintptr_t off) {
+    return *(p + off);
+}
+
+// Reads a BBCF script/gauge slot directly from CharData (proven via BBCF.exe 0x580c40 & 0x5c3eb0):
+// SLOT_4..11 at 0x1E9C0 + (slot-4)*4; SLOT_31..35 at 0x2010C + (slot-31)*0x24.
+inline int32_t ReadScriptSlot(const uint8_t* p, int slot) {
+    if (slot >= 4 && slot <= 11) {
+        return ReadI32(p, kOffScriptSlotsBase + static_cast<uintptr_t>(slot - 4) * 4);
+    }
+    if (slot >= 31 && slot <= 35) {
+        return ReadI32(p, kOffGaugeSlotBase + static_cast<uintptr_t>(slot - 31) * kGaugeSlotStride);
+    }
+    return 0;
 }
 
 inline const char* ReadActionName(const uint8_t* p) {
@@ -818,7 +853,8 @@ bool HasComboAction(const CpuTacticalState& st, const char* action) {
     return false;
 }
 
-bool HasEnemyProjectileThreat(const uint8_t* enemy, int32_t selfX, int32_t selfY, bool& outChildOverhead) {
+bool HasEnemyProjectileThreat(const uint8_t* enemy, int32_t selfX, int32_t selfY, bool& outChildOverhead,
+                              int32_t maxDx = 280000) {
     outChildOverhead = false;
     bool threat = false;
     __try {
@@ -837,7 +873,7 @@ bool HasEnemyProjectileThreat(const uint8_t* enemy, int32_t selfX, int32_t selfY
                 const int32_t cy = ReadI32(child, kOffPosY);
                 const auto dx = std::abs(static_cast<int64_t>(cx) - selfX);
                 const auto dy = std::abs(static_cast<int64_t>(cy) - selfY);
-                if (dx < 280000 && dy < 280000) {
+                if (dx < maxDx && dy < 280000) {
                     threat = true;
                     if (ReadI8(child, kOffAtkMidLevel) > 0 && ReadI8(child, kOffAtkLowLevel) <= 0) {
                         outChildOverhead = true;
@@ -851,17 +887,20 @@ bool HasEnemyProjectileThreat(const uint8_t* enemy, int32_t selfX, int32_t selfY
     return threat;
 }
 
-// Main-child (puppet) action name, or "" when no plausible child entity exists.
-bool ReadChildAction(const uint8_t* self, const char*& outAct) {
+// Main-child (puppet) action name and state-change counter, or "" when no plausible child entity exists.
+bool ReadChildAction(const uint8_t* self, const char*& outAct, int32_t* outStateChange = nullptr) {
     outAct = "";
+    if (outStateChange) *outStateChange = -1;
     __try {
         const uint8_t* child = *reinterpret_cast<const uint8_t* const*>(self + kOffMainChildEntity);
         const uintptr_t pv = reinterpret_cast<uintptr_t>(child);
         if (pv < 0x100000u || pv > 0x7FFF0000u || (pv & 3u) != 0u) return false;
         outAct = ReadActionName(child);
+        if (outStateChange) *outStateChange = ReadI32(child, kOffStateChangedCount);
         return outAct != nullptr && outAct[0] != '\0';
     } __except (EXCEPTION_EXECUTE_HANDLER) {
         outAct = "";
+        if (outStateChange) *outStateChange = -1;
         return false;
     }
 }
@@ -1005,8 +1044,13 @@ bool IsOpponentLockedForUnbaitableBurst(const uint8_t* enemy, int32_t dx) {
     const uint32_t hitboxes = ReadU32(enemy, kOffHitboxCount);
     const char* act = ReadActionName(enemy);
     if (!act || act[0] == '\0' || StartsWithA(act, "CmnAct")) return false;
-    if (atkType == 2 && actTime >= 4 && actTime <= 18 && dx < 285000) return true;
+    if (atkType == 2 && actTime >= 4 && actTime <= 20 && dx < 285000) return true;
     if (enemyY > 40000 && hitboxes > 0 && StartsWithA(act, "NmlAtkAIR") && dx < 255000) return true;
+    if (hitboxes > 0 && dx < 260000 &&
+        (EqualsA(act, "NmlAtk3C") || EqualsA(act, "NmlAtk6C") ||
+         EqualsA(act, "NmlAtk2D") || EqualsA(act, "NmlAtk6D") || EqualsA(act, "NmlAtk5D"))) {
+        return true;
+    }
     return false;
 }
 
@@ -1101,6 +1145,8 @@ uint16_t EnhanceCpuInput(
     constexpr int32_t nearWallX = kCornerBoundX - kCornerNearX;
     const bool opponentCornered = facingRight ? (enemyX > selfX && enemyX >= nearWallX)
                                              : (enemyX < selfX && enemyX <= -nearWallX);
+    const bool selfCornered = facingRight ? (selfX < enemyX && selfX <= -nearWallX)
+                                          : (selfX > enemyX && selfX >= nearWallX);
     const int64_t forwardWallGap = kCornerBoundX - (facingRight ? int64_t(enemyX) : -int64_t(enemyX));
     const int wallGap = static_cast<int>((std::max<int64_t>)(0, (std::min<int64_t>)(2 * kCornerBoundX, forwardWallGap)));
 
@@ -1141,7 +1187,8 @@ uint16_t EnhanceCpuInput(
     const char* selfAct = ReadActionName(self);
     const char* selfAbbr = ReadCharAbbr(self);
     const char* selfChildAct = "";
-    ReadChildAction(self, selfChildAct);
+    int32_t selfChildStateChange = -1;
+    ReadChildAction(self, selfChildAct, &selfChildStateChange);
 
     const int32_t enemyStateChange = ReadI32(enemy, kOffStateChangedCount);
     const int32_t enemyActionTime = ReadI32(enemy, kOffActionTime);
@@ -1153,7 +1200,18 @@ uint16_t EnhanceCpuInput(
     const int32_t enemyBarrier = ReadI32(enemy, kOffBarrier);
     const int32_t enemyHitCount = ReadI32(enemy, kOffHitCount);
     const int32_t enemyInvuln = ReadI32(enemy, kOffInvulnBitfield);
-    const int32_t activeInvulnAttributes = (enemyInvuln & 0x02) ? enemyInvuln : 0;
+    // Proven in BBCF.exe 0x5975c0 (OBJ_CBase::slot_19): CharData+0x998 resets to 0xBBDF9
+    // at rest (all attribute bits 0x08/10/20/40/80/100/8000/10000/80000 = 1, master gate 0x06 = 0)!
+    // Every attribute bit MUST be gated by master invuln bits (0x02 | 0x04, proven at 0x573f1a).
+    const int32_t activeInvulnAttributes = (enemyInvuln & 0x06) ? enemyInvuln : 0;
+    const int32_t enemyGuardPoint = ReadI32(enemy, kOffGuardPoint);
+    const bool enemyThrowInvuln = (activeInvulnAttributes & (0x0040 | 0x8000)) != 0;
+    const bool enemyHeadOrAirInvuln = (activeInvulnAttributes & (0x0008 | 0x10000)) != 0;
+    const bool enemyProjInvuln = (activeInvulnAttributes & (0x0100 | 0x80000)) != 0;
+    const int32_t enemyIgnoresBurst = ReadI32(enemy, kOffAttackIgnoresBurst);
+    const int32_t enemyChipPct = ReadI32(enemy, kOffChipPct);
+    const bool enemyEngineCanChip = (ReadU8(enemy, kOffCanChipDamage) != 0) ||
+        (enemyChipPct > 0 && enemyChipPct != 0x7fffffff);
     const int32_t enemyMoveSuperflash = ReadI32(enemy, kOffMoveSuperflashTime);
     const int32_t enemySuperflash = ReadI32(enemy, kOffSuperflashTime);
     const int32_t enemyAtkType = ReadI32(enemy, kOffTypeOfAttack);
@@ -1267,7 +1325,8 @@ uint16_t EnhanceCpuInput(
     const bool unfundedSuper = superCost > 0 && !enemyInSuperOrFlash;
 
     bool enemyChildOverhead = false;
-    const bool enemyProjectileThreat = HasEnemyProjectileThreat(enemy, selfX, selfY, enemyChildOverhead);
+    const int32_t projThreatDx = (selfHP > 0 && selfHP <= 1800) ? 340000 : 280000;
+    const bool enemyProjectileThreat = HasEnemyProjectileThreat(enemy, selfX, selfY, enemyChildOverhead, projThreatDx);
     const bool enemyHarmlessNonAttack = !enemyInSuperOrFlash && !enemyProjectileThreat &&
         IsEnemyNonAttackState(enemy, enemyMove, effectiveEnemyMoveFrame, effectiveEnemyHitboxSeen);
     const bool enemyAttackAction = rawEnemyAttack && !enemyHarmlessNonAttack && !unfundedSuper;
@@ -1294,22 +1353,28 @@ uint16_t EnhanceCpuInput(
 
     const bool enemyGuardCrushed = IsEnemyGuardCrushed(enemyAct);
     const bool enemyEvading = StartsWithA(enemyAct, "CmnActBDash") || StartsWithA(enemyAct, "CmnActBackStep");
-    const bool avoidStrike = enemyEvading || (activeInvulnAttributes & 0x38) != 0;
-    const int32_t enemyTrueReach = (enemyMove && enemyMove->reach > 0) ? (enemyMove->reach * 5 / 4) : 0;
+    const bool avoidStrike = enemyEvading || (activeInvulnAttributes & (0x0038 | 0x0080)) != 0 ||
+        (enemyGuardPoint > 0);
+    const int32_t enemyPendingLunge = (enemyMove && !st.enemyHitboxSeen && enemyHitboxes == 0)
+        ? (std::max)(0, enemyMove->fwdMove)
+        : 0;
+    const int32_t enemyTrueReach = (enemyMove && enemyMove->reach > 0)
+        ? (enemyMove->reach * 5 / 4 + enemyPendingLunge)
+        : 0;
     const bool beyondNormal = enemyMove && !enemyMove->isProj && (enemyMove->button || enemyMove->lastActive > 0) &&
         enemyY == 0 && !enemyProjectileThreat && !enemyInSuperOrFlash && dx > enemyTrueReach + 45000;
     const bool groundedThrowTarget = enemyY == 0 && !enemyAttacking && !enemyEvading && !enemyGuardCrushed &&
         (IsSelfNeutralIdle(enemyAct) || IsSelfGuardingAction(enemyAct)) &&
         !StartsWithA(enemyAct, "CmnActJump") && !IsEnemyKnockedDownOrWaking(enemyAct);
 
-    const bool safeBarrierGauge = (selfBarrier > 2000);
+    const bool hasAnyBarrier = (selfBarrier > 0);
+    const bool healthyBarrierGauge = (selfBarrier > 2500);
     const bool selfODActive = (selfODLeft > 0);
     const bool odAnimation = StartsWithA(selfAct, "CmnActOverDrive") || StartsWithA(selfAct, "CmnActAirOverDrive");
     const int availableBurst = selfODActive || odAnimation ? 0 : selfOD;
     const bool burstReady = availableBurst >= kFullBurstGauge;
-    const bool lowHPFlowBoost = (selfMaxHP > 0 && selfHP * 100 < selfMaxHP * 35);
-    const bool buildingFlow = !flowActive && ReadI32(self, kOffActiveFlowLocked) == 0 &&
-        flowPoints >= 0 && flowPoints < kFlowThreshold * 2 && selfHP > 0 && enemyHP > 0;
+    const int32_t enemyOD = ReadI32(enemy, kOffOverdriveMeter);
+    const bool selfLowHP = (selfMaxHP > 0 && selfHP * 100 <= selfMaxHP * 35);
     const bool running = StartsWithA(selfAct, "CmnActFDash") && !StartsWithA(selfAct, "CmnActFDashStop");
 
     if (!cpuVsCpuActive || playerIndex == 0) {
@@ -1515,6 +1580,8 @@ uint16_t EnhanceCpuInput(
     const bool oppMashesPostBlock = st.oppPostBlockMashes >= 2;
 
     const bool blockedContact = selfBlockstun > 0 && selfBlockstun > st.prevSelfBlockstun;
+    const bool ibFlowGain = st.prevFlowPoints >= 0 && flowPoints - st.prevFlowPoints >= 700;
+    st.prevFlowPoints = flowPoints;
     st.prevSelfBlockstun = selfBlockstun;
     st.framesOutOfBlock = selfBlockstun > 0 ? 0 : (std::min)(st.framesOutOfBlock + 1, 120);
     if (selfHitstun > 0 || enemyHitstun > 0 || st.framesOutOfBlock > 15 || selfHP <= 0 || enemyHP <= 0) {
@@ -1533,6 +1600,8 @@ uint16_t EnhanceCpuInput(
         st.lastEnemyStateChange = enemyStateChange;
         st.enemyHitboxSeen = (enemyHitboxes > 0) || blockedContact;
         st.blockedCurrentEnemyState = blockedContact;
+        st.ibBlockedCurrentEnemyState = blockedContact && ibFlowGain;
+        st.ibPrimedForEnemyState = false;
         st.hitByCurrentEnemyState = selfHitstun > 0;
         st.enemyZeroHitboxStreak = 0;
     } else {
@@ -1548,6 +1617,10 @@ uint16_t EnhanceCpuInput(
         if (blockedContact) {
             st.enemyHitboxSeen = true;
             st.blockedCurrentEnemyState = true;
+            if (st.ibPrimedForEnemyState || ibFlowGain) {
+                st.ibBlockedCurrentEnemyState = true;
+                st.ibPrimedForEnemyState = false;
+            }
         }
     }
 
@@ -1558,6 +1631,7 @@ uint16_t EnhanceCpuInput(
     if (st.throwCooldown > 0) st.throwCooldown--;
     if (st.flowMixupCooldown > 0) st.flowMixupCooldown--;
     if (st.rcCooldown > 0) st.rcCooldown--;
+    if (st.caCooldown > 0) st.caCooldown--;
     if (st.iadCooldown > 0) st.iadCooldown--;
     if (st.projCooldown > 0) st.projCooldown--;
     if (st.shimmyFrames > 0) st.shimmyFrames--;
@@ -1611,19 +1685,27 @@ uint16_t EnhanceCpuInput(
     };
 
     // -------------------------------------------------------------------------
-    // 0. FRAME-1 THROW REJECT (1700p Active Flow Catalyst)
+    // 0. FRAME-1 THROW TECH
     // -------------------------------------------------------------------------
     const bool normalThrow = IsNormalThrowAttempt(enemyAct);
     const bool throwInRecovery = normalThrow && enemyMove && enemyMove->lastActive > 0 &&
         st.enemyMoveFrame > enemyMove->lastActive && !enemyHitboxes;
     const bool knownActive = enemyMove && enemyMove->lastActive > 0 && st.enemyMoveFrame <= enemyMove->lastActive;
     const bool knownBlock = enemyMove && st.blockedCurrentEnemyState && enemyMove->onBlock != 999;
-    const bool knownPlusOnBlock = knownBlock && enemyMove->onBlock > 0;
+    const bool knownPlusOnBlock = knownBlock && enemyMove->onBlock > (st.ibBlockedCurrentEnemyState ? 3 : 0);
     const bool knownWindow = enemyMove && (enemyMove->lastFrame > 0 || knownBlock);
     int window = 0;
     if (knownWindow && !knownActive) {
         window = enemyMove->lastFrame ? enemyMove->lastFrame - st.enemyMoveFrame + 1 : 120;
-        if (knownBlock) window = (std::min)(window, -enemyMove->onBlock - (std::max)(0, st.framesOutOfBlock - 1));
+        if (knownBlock) {
+            int blockAdv = -enemyMove->onBlock - (std::max)(0, st.framesOutOfBlock - 1);
+            if (st.ibBlockedCurrentEnemyState) {
+                // Instant Block cuts blockstun by 3..6F; with known lastFrame the
+                // remaining enemy frames already measure the true punish window.
+                blockAdv = enemyMove->lastFrame > 0 ? window : (blockAdv + 3);
+            }
+            window = (std::min)(window, blockAdv);
+        }
     }
     const bool enemyInRecoveryAfterHitbox = !knownActive && !knownPlusOnBlock &&
         !avoidStrike && selfHitstop == 0 && enemyHitstop == 0 &&
@@ -1658,13 +1740,13 @@ uint16_t EnhanceCpuInput(
             st.shimmyFrames = 0;
             st.throwTechPulse++;
             const uint16_t techWord = (st.throwTechPulse & 1) ? static_cast<uint16_t>(5 | kBtnThrow) : 5;
-            return finishOverride(techWord, "FLOW: THROW REJECT");
+            return finishOverride(techWord, "THROW REJECT");
         }
         st.throwTechPulse = 0;
     }
 
     // -------------------------------------------------------------------------
-    // 1. HITSTUN -> NEVER BURST WHILE BUILDING/HOLDING ACTIVE FLOW; AIR TECH
+    // 1. HITSTUN SURVIVAL -> SMART BLUE BURST (WIN-FIRST) & ANTI-TRAP AIR TECH
     // -------------------------------------------------------------------------
     if (selfHitstun > 0) {
         ClearMacro(st);
@@ -1672,19 +1754,34 @@ uint16_t EnhanceCpuInput(
         st.shimmyFrames = 0;
         st.brakeHoldFrames = 0;
         const bool enemyBurstSafe = (enemySuperflash > 0) || (enemyMoveSuperflash > 0) ||
-            (selfSuperflash > 0) || ((enemyInvuln & 0x200) != 0);
-        const bool heavyDamageThreat = (selfHP < (selfMaxHP * 58 / 100)) || (selfComboDmgTaken >= 2200);
-        // Burst subtracts 10000p and locks Active Flow for the rest of the round.
-        if (!buildingFlow && !flowActive && burstReady && !enemyBurstSafe &&
-            selfHitCount >= 5 && enemyHP > 1500 && heavyDamageThreat &&
-            IsOpponentLockedForUnbaitableBurst(enemy, dx)) {
+            (selfSuperflash > 0) || ((enemyInvuln & 0x200) != 0) ||
+            (enemyIgnoresBurst != 0) || (enemyMove && enemyMove->ignoresBurst);
+        // Never die with a full Burst gauge: escape lethal combos immediately on any
+        // committed hit, regardless of enemy HP or Active Flow status.
+        const bool lethalBurstEmergency = (selfHP > 0) &&
+            (selfHP <= 2500 || (selfMaxHP > 0 && selfHP * 100 <= selfMaxHP * 25)) &&
+            (selfHitCount >= 3);
+        const bool committedForLethalBurst = IsOpponentLockedForUnbaitableBurst(enemy, dx) ||
+            (dx < 260000 && enemyHitboxes > 0 && !StartsWithA(enemyAct, "CmnAct"));
+        // Mid-combo Burst: break heavy combos and corner carry before dropping into chip range.
+        const bool heavyComboThreat =
+            ((selfComboDmgTaken >= 1800 && selfHitCount >= 4) ||
+             (selfHitCount >= 5) ||
+             (selfCornered && selfHitCount >= 3 && selfComboDmgTaken >= 1200)) &&
+            (selfMaxHP <= 0 || selfHP * 100 < selfMaxHP * 75);
+        if (burstReady && !enemyBurstSafe &&
+            ((lethalBurstEmergency && committedForLethalBurst) ||
+             (heavyComboThreat && enemyHP > 1000 && IsOpponentLockedForUnbaitableBurst(enemy, dx)))) {
             return finishOverride(static_cast<uint16_t>(5 | kBtnBurstOD), "BLUE BURST");
         }
         if (selfY == 0 && !IsEnemyKnockedDownOrWaking(selfAct) && !StartsWithA(selfAct, "CmnActAir")) {
             return finishOverride(MustStandGuard(enemy, enemyMove, enemyChildOverhead) ? backStand : backCrouch,
                                   "GUARD: GROUNDED HITSTUN");
         }
-        const uint16_t techDir = (selfX < -750000) ? 6 : ((selfX > 750000) ? 4 : backStand);
+        uint16_t techDir = backStand;
+        if (selfX < -750000) techDir = 6;
+        else if (selfX > 750000) techDir = 4;
+        else if (((st.frameTick / 12u) + static_cast<uint32_t>(selfHitCount)) % 3u == 0u) techDir = 5;
         return finishOverride(static_cast<uint16_t>(techDir | kBtnA), "AIR TECH");
     }
 
@@ -1695,50 +1792,129 @@ uint16_t EnhanceCpuInput(
         selfHitstop == 0 && enemyHitstop == 0 && selfBlockstun == 0 && enemyHitstun == 0;
     if ((whiffRecovery || blockRecovery || atWhiffRange) && !replayOwnsSlot && selfPlan && !st.activeCombo && selfY == 0 &&
         selfHP > 0 && enemyHP > 0 && (running || IsSelfGroundedActionable(selfAct))) {
-        const FighterMove* best = nullptr;
-        int bestDamage = -1, furthest = 0;
-        bool bestConverts = false;
+        const FighterMove* bestNormal = nullptr;
+        int bestNormalDamage = -1;
+        bool bestNormalConverts = false;
+        const FighterMove* bestSpecial = nullptr;
+        int bestSpecialDamage = -1;
+        bool bestSpecialConverts = false;
+        const FighterMove* bestPaid = nullptr;
+        int bestPaidDamage = -1;
+        int furthest = 0;
         const bool crouching = IsEnemyCrouching(enemyAct);
         const bool puppetReady = SelfPuppetReady(self, enemyX);
         const int budget = atWhiffRange ? enemyMove->lastFrame - enemyMove->lastActive : window;
         for (const auto& entry : selfPlan->moves) {
             const FighterMove& m = entry.second;
-            if (!m.button || m.isAir || m.isFollowup || m.isCmdThrow || m.motion != "N" ||
-                m.heat != 0 || (crouching && m.whiffsCrouching) || m.FramesToContact(st.lastInput) > budget) continue;
-            furthest = (std::max)(furthest, m.reach);
+            if (!m.button || m.isAir || m.isFollowup || (crouching && m.whiffsCrouching)) continue;
+            if (m.heat * 100 > selfHeat) continue;
+            if (m.heat > 0 && m.heat != 50) continue;
+            if (m.isCmdThrow && (activeInvulnAttributes & 0x40) != 0) continue;
+            if (m.FramesToContact(st.lastInput) > budget) continue;
+            const bool isNormal = m.motion == "N" && !m.isCmdThrow;
+            const int lunge = isNormal ? 0 : (std::max)(0, m.fwdMove);
+            if (m.heat == 0) furthest = (std::max)(furthest, m.reach + lunge);
             const int64_t atHit = contactDistanceFor(m);
             if (dx && facingRight != enemyOnRight) continue;
-            if (!m.InRange(dx) || !m.InRange(atHit) || atHit < 0) continue;
-            const auto* route = selfPlan->SelectCombo(m.state, crouching, selfHeat, enemyHP, buildingFlow, flowActive,
-                flowPoints, lowHPFlowBoost, puppetReady, burstReady, false, opponentCornered, atHit, wallGap);
+            const int64_t effDx = (std::max)(int64_t(0), int64_t(dx) - lunge);
+            const int64_t effAtHit = (std::max)(int64_t(0), atHit - lunge);
+            if (!m.InRange(effDx) || !m.InRange(effAtHit) || atHit < 0) continue;
+            const auto* route = selfPlan->SelectCombo(m.state, crouching, selfHeat, enemyHP, flowActive,
+                puppetReady, burstReady, false, opponentCornered, effAtHit, wallGap, selfLowHP);
             // A projectile-attribute normal (e.g. Nine 5B) can hit inside
             // its verified box. Don't assume extra projectile travel or
             // choose a zero-damage stance/setup when it has no conversion.
-            if (m.isProj && (dx > m.reach || atHit > m.reach ||
+            if (m.isProj && (effDx > m.reach || effAtHit > m.reach ||
                 (!route && (m.rangeUse != RangeUse::None || m.reachY <= 0)))) continue;
             if (!route && m.damage <= 0) continue;
             const int damage = route ? route->damage : m.damage;
             const bool converts = route != nullptr;
-            if (!best || (converts != bestConverts ? converts :
-                    damage > bestDamage || (damage == bestDamage && m.startup < best->startup))) {
-                best = &m;
-                bestDamage = damage;
-                bestConverts = converts;
+            if (m.heat == 0 && isNormal) {
+                if (!bestNormal || (converts != bestNormalConverts ? converts :
+                        damage > bestNormalDamage || (damage == bestNormalDamage && m.startup < bestNormal->startup))) {
+                    bestNormal = &m;
+                    bestNormalDamage = damage;
+                    bestNormalConverts = converts;
+                }
+            } else if (m.heat == 0) {
+                if (!bestSpecial || (converts != bestSpecialConverts ? converts :
+                        damage > bestSpecialDamage || (damage == bestSpecialDamage && m.startup < bestSpecial->startup))) {
+                    bestSpecial = &m;
+                    bestSpecialDamage = damage;
+                    bestSpecialConverts = converts;
+                }
+            } else if (!bestPaid || damage > bestPaidDamage || (damage == bestPaidDamage && m.startup < bestPaid->startup)) {
+                bestPaid = &m;
+                bestPaidDamage = damage;
+            }
+        }
+        // Prefer reliable 1-frame-input normals when they convert into a route;
+        // escalate to meterless specials/cmd-throws when no normal reaches, when
+        // they convert over a stray normal, or when they cleanly out-damage/kill.
+        const FighterMove* bestFree = bestNormal;
+        int bestFreeDamage = bestNormalDamage;
+        bool bestFreeConverts = bestNormalConverts;
+        if (bestSpecial) {
+            const int normEff = bestNormal ? (flowActive ? bestNormalDamage * 11 / 10 : bestNormalDamage) : 0;
+            const int specEff = flowActive ? bestSpecialDamage * 11 / 10 : bestSpecialDamage;
+            const bool specKills = specEff >= enemyHP && normEff < enemyHP;
+            if (!bestNormal || specKills ||
+                (!bestNormalConverts && bestSpecialConverts && !bestSpecial->isInvuln &&
+                 bestSpecialDamage >= bestNormalDamage + 800)) {
+                bestFree = bestSpecial;
+                bestFreeDamage = bestSpecialDamage;
+                bestFreeConverts = bestSpecialConverts;
+            }
+        }
+        // Spend 50 Heat on a super punish only when it kills cleanly (and free does not),
+        // when no free punish reaches and the super lands heavy damage, or when the super
+        // dramatically out-damages a non-converting free poke.
+        const FighterMove* best = bestFree;
+        if (bestPaid) {
+            const int paidEff = flowActive ? bestPaidDamage * 11 / 10 : bestPaidDamage;
+            const int freeEff = bestFree ? (flowActive ? bestFreeDamage * 11 / 10 : bestFreeDamage) : 0;
+            const bool paidKills = paidEff >= enemyHP && freeEff < enemyHP;
+            if (paidKills || (!bestFree && (bestPaidDamage >= 1600 || (selfHeat >= 8500 && bestPaidDamage >= 1200))) ||
+                (bestFree && !bestFreeConverts && bestPaidDamage >= bestFreeDamage + 1200)) {
+                best = bestPaid;
             }
         }
         if (best || whiffRecovery) {
             ClearMacro(st);
             st.iadFrames = 0;
             if (atWhiffRange) return finishOverride(MustStandGuard(enemy, enemyMove, false) ? backStand : backCrouch, "SPACE: WAIT FOR WHIFF");
-            if (best) return poke(RelDir(best->dir, facingRight), best->button, 4, whiffRecovery ? "WHIFF PUNISH" : "BLOCK PUNISH");
-            // Re-evaluate after walking; a dash or a late button cannot count as a punish.
-            if (furthest > 0 && dx > furthest) return finishOverride(fwdStand, "PUNISH: STEP INTO RANGE");
+            if (best) return execMove(best, 4, whiffRecovery ? "WHIFF PUNISH" : "BLOCK PUNISH");
+            if (furthest > 0 && dx > furthest) {
+                if (budget >= 18 && !running && !EqualsA(selfAbbr, "tg") && dx > furthest + 55000 && st.neutralDashCooldown == 0) {
+                    st.neutralDashCooldown = 5;
+                    QueueDash(st, enemyOnRight);
+                    return finishOverride(st.macroSteps[st.macroIdx++], "PUNISH: DASH INTO RANGE");
+                }
+                return finishOverride(fwdStand, "PUNISH: STEP INTO RANGE");
+            }
             return finishOverride(backCrouch, "PUNISH: NO STRIKE FITS");
         }
     }
 
+    // Airborne whiffed-DP / recovery chase: when opponent whiffed an invuln or long-recovery
+    // rising move and is falling helplessly, close distance underneath for a guaranteed punish!
+    if (!replayOwnsSlot && selfPlan && !st.activeCombo && selfY == 0 && enemyY > 0 &&
+        enemyInRecoveryAfterHitbox && rawEnemyAttack && !st.blockedCurrentEnemyState &&
+        !st.hitByCurrentEnemyState && !enemyInSuperOrFlash && !enemyProjectileThreat &&
+        enemyMove && (enemyMove->isInvuln || (enemyMove->lastActive > 0 && enemyMove->lastFrame > enemyMove->lastActive + 12)) &&
+        selfHP > 0 && enemyHP > 0 && (running || IsSelfGroundedActionable(selfAct))) {
+        if (dx > 165000) {
+            if (!running && !EqualsA(selfAbbr, "tg") && dx > 250000 && st.neutralDashCooldown == 0) {
+                st.neutralDashCooldown = 5;
+                QueueDash(st, enemyOnRight);
+                return finishOverride(st.macroSteps[st.macroIdx++], "PUNISH: CHASE WHIFFED DP");
+            }
+            return finishOverride(fwdStand, "PUNISH: POSITION UNDER DP");
+        }
+    }
+
     // -------------------------------------------------------------------------
-    // 2. ACTIVE FLOW & LETHAL OVERDRIVE / EXCEED ACCEL (10000p CATALYST + KILL)
+    // 2. UNBURSTABLE LETHAL & EXPIRING OVERDRIVE / EXCEED ACCEL CASHOUT
     // -------------------------------------------------------------------------
     const bool playingRoute = st.activeCombo && st.comboStepIdx < st.activeCombo->steps.size();
     if (!playingRoute && !replayOwnsSlot && selfBlockstun == 0 && selfY == 0 && selfHP > 0 && enemyHP > 0 &&
@@ -1753,49 +1929,35 @@ uint16_t EnhanceCpuInput(
 
         if (st.flowODBuffer > 0 && enoughForEA && (odAnimation || (normalHit && !selfODActive))) {
             if (!odAnimation) --st.flowODBuffer;
-            return finishOverride(5 | kBtnBurstOD,
-                                  buildingFlow ? "FLOW: OD INTO EXCEED ACCEL" : "LETHAL: OD INTO EXCEED ACCEL");
+            return finishOverride(5 | kBtnBurstOD, "LETHAL: OD INTO EXCEED ACCEL");
         }
         st.flowODBuffer = 0;
 
-        const int eaLethalThreshold = flowActive ? 2400 : 1700;
-        const bool lethalEAOpportunity = !buildingFlow && enoughForEA && enemyHP <= eaLethalThreshold;
+        const int eaLethalThreshold = flowActive ? 2400 : 1850;
+        const bool lethalEAOpportunity = enoughForEA && enemyHP <= eaLethalThreshold;
+        const bool expiringODCashout = selfODActive && selfODLeft > 0 && selfODLeft <= 35 && enoughForEA;
         // A route that already plans its own OD activation must not be
-        // pre-empted by the generic OD-cancel / Exceed Accel conversions.
+        // pre-empted by generic OD-cancel / Exceed Accel conversions.
         const bool activeRouteUsesOD = st.activeCombo && FighterPlan::RouteUsesOD(*st.activeCombo);
-        if (!activeRouteUsesOD && selfODActive && (buildingFlow || lethalEAOpportunity) && enoughForEA &&
+        if (!activeRouteUsesOD && selfODActive && (lethalEAOpportunity || expiringODCashout) && enoughForEA &&
             (normalHit || odAnimation || (IsSelfGroundedActionable(selfAct) && enemyHitstun >= 20))) {
             ClearMacro(st);
             ClearActiveCombo(st);
             const auto input = odAnimation ? static_cast<uint16_t>(5 | kBtnBurstOD) : PulseButton(st, 5, kBtnBurstOD);
-            return finishOverride(input, buildingFlow ? "FLOW: EXCEED ACCEL" : "LETHAL: EXCEED ACCEL");
+            return finishOverride(input, lethalEAOpportunity ? "LETHAL: EXCEED ACCEL" : "OD CASHOUT: EXCEED ACCEL");
         }
 
-        if (buildingFlow) {
-            const int odCatalystGain = lowHPFlowBoost ? 200 : 100;
-            const bool activateAlone = flowPoints >= kFlowThreshold - odCatalystGain &&
-                (normalHit || (IsSelfNeutralIdle(selfAct) && !selfHitstop));
-            // Only cancel a combo into OD when Exceed Accel is actually in range (10,000p catalyst + high damage)
-            // or OD's own 100p/200p catalyst immediately triggers Active Flow — never drop a 4,000+ dmg combo out of EA range!
-            const bool cancelIntoEA = normalHit && hittable && enemyHitstun >= 16;
-            if (!activeRouteUsesOD && burstReady && st.odCancelCooldown == 0 &&
-                (activateAlone || cancelIntoEA)) {
-                const auto input = PulseButton(st, 5, kBtnBurstOD);
-                if (input != 5) {
-                    ClearMacro(st);
-                    ClearActiveCombo(st);
-                    st.odCancelCooldown = 45;
-                    st.flowODBuffer = (!activateAlone && cancelIntoEA) ? 8 : 0;
-                }
-                return finishOverride(input, activateAlone ? "FLOW: OD CATALYST" : "FLOW: OD CANCEL");
-            }
-        } else if (!activeRouteUsesOD && burstReady && st.odCancelCooldown == 0 &&
-                   normalHit && hittable && enemyHitstun >= 16 && enemyHP <= eaLethalThreshold) {
+        // Cancel confirmed grounded hit into OD -> Exceed Accel ONLY to close out a round
+        // cleanly: either normal combo won't kill, OR opponent has Burst ready and Exceed
+        // Accel's unburstable lethal guarantees the win without letting them Burst out.
+        if (!activeRouteUsesOD && burstReady && st.odCancelCooldown == 0 &&
+            normalHit && hittable && enemyHitstun >= 16 && enemyHP <= eaLethalThreshold) {
             int target = st.startedVsAir ? 2 : static_cast<int>(st.startedVsCrouch);
             if (target == 1 && selfMove->whiffsCrouching) target = 0;
-            const auto* bestRoute = selfPlan ? selfPlan->Combo(selfMove->state, target, selfHeat) : nullptr;
+            const auto* bestRoute = selfPlan ? selfPlan->Combo(selfMove->state, target, selfHeat, false, opponentCornered) : nullptr;
             const int routeDmg = bestRoute ? bestRoute->DamageAfterStarter(selfMove->damage, flowActive) : 0;
-            if (routeDmg < enemyHP) {
+            const bool enemyCanBurstCombo = enemyOD >= kFullBurstGauge && (!bestRoute || bestRoute->steps.size() >= 2);
+            if (routeDmg < enemyHP || enemyCanBurstCombo) {
                 const auto input = PulseButton(st, 5, kBtnBurstOD);
                 if (input != 5) {
                     ClearMacro(st);
@@ -1826,10 +1988,10 @@ uint16_t EnhanceCpuInput(
             int swTarget = st.startedVsAir ? 2 : static_cast<int>(st.startedVsCrouch);
             if (swTarget == 1 && selfMove->whiffsCrouching) swTarget = 0;
             routeTakesOver = selfPlan->SelectCombo(
-                selfMove->state, swTarget, selfHeat, enemyHP, buildingFlow, flowActive, flowPoints, lowHPFlowBoost,
+                selfMove->state, swTarget, selfHeat, enemyHP, flowActive,
                 SelfPuppetReady(self, enemyX), burstReady,
                 EnemyCounterableAtConfirm(enemyPlan, prevFrameEnemyAct, prevFrameEnemyActTime),
-                opponentCornered, st.confirmDistance, wallGap) != nullptr;
+                opponentCornered, st.confirmDistance, wallGap, selfLowHP) != nullptr;
         }
         if (selfMove->swordObject != "NY_SwordDChain" && !routeTakesOver && (hit || (st.pressureHitBlocked && enemyBlockstun > 0))) {
             const auto input = PulseButton(st, 5, kBtnD);
@@ -1908,8 +2070,8 @@ uint16_t EnhanceCpuInput(
             // contact gate ranges over the activation spacing it could
             // have come from (contact .. contact + starter fwdMove).
             st.activeCombo = selfPlan->SelectCombo(
-                selfMove->state, target, selfHeat, enemyHP, buildingFlow, flowActive, flowPoints, lowHPFlowBoost,
-                puppetReadyNow, burstReady, counterHit, opponentCornered, st.confirmDistance, wallGap);
+                selfMove->state, target, selfHeat, enemyHP, flowActive,
+                puppetReadyNow, burstReady, counterHit, opponentCornered, st.confirmDistance, wallGap, selfLowHP);
             if (!st.activeCombo && !replayOwnsSlot && selfY == 0 && enemyY == 0 &&
                 selfMove->lastActive > 0 && selfActionTime <= selfMove->lastActive && !IsEnemyKnockedDownOrWaking(enemyAct)) {
                 if (const auto* ender = selfPlan->HitCancelEnder(*selfMove, dx, enemyHitstun,
@@ -1996,6 +2158,7 @@ uint16_t EnhanceCpuInput(
                 st.comboStepIdx = 0;
                 st.comboLastHitCount = enemyHitCount;
                 st.comboLastHitAction = selfStateChange;
+                st.comboLastPuppetAction = -1;
                 st.comboDealtDamage = (st.activeCombo->stepDamage.size() > 1) ? st.activeCombo->stepDamage[0] : st.activeCombo->damage;
                 st.lastStepFiredAct[0] = '\0';
                 st.lastStepFiredTick = 0;
@@ -2017,9 +2180,12 @@ uint16_t EnhanceCpuInput(
                 bool reached;
                 if (FighterPlan::IsPuppetStepState(cur.state)) {
                     reached = stepHit(cur);
-                    if (reached) st.comboLastHitCount = enemyHitCount;
-                    else if (EqualsA(selfChildAct, cur.state.c_str())) return finishOverride(5, "COMBO WAIT PUPPET HIT");
-                    else if (strstr(selfChildAct, "Die")) {
+                    if (reached) {
+                        st.comboLastHitCount = enemyHitCount;
+                        st.comboLastPuppetAction = selfChildStateChange;
+                    } else if (selfChildStateChange != st.comboLastPuppetAction && EqualsA(selfChildAct, cur.state.c_str())) {
+                        return finishOverride(5, "COMBO WAIT PUPPET HIT");
+                    } else if (strstr(selfChildAct, "Die")) {
                         ClearActiveCombo(st);
                         ClearMacro(st);
                         return finishBbScript(true, "NATIVE COMBO");
@@ -2498,7 +2664,7 @@ uint16_t EnhanceCpuInput(
             if (enemyAttacking || selfBlockstun > 0) {
                 publishReplay(whiffRecovery ? "no route fits this recovery" : "waiting for recovery");
                 const bool stand = selfY > 0 || MustStandGuard(enemy, enemyMove, enemyChildOverhead);
-                return finishOverride((stand ? backStand : backCrouch) | (selfY > 0 && safeBarrierGauge ? kBtnBarrier : 0), "REPLAY GUARD");
+                return finishOverride((stand ? backStand : backCrouch) | (selfY > 0 && hasAnyBarrier ? kBtnBarrier : 0), "REPLAY GUARD");
             }
             sprintf_s(statusBuf, "waiting for usable target (dx=%d height=%d)", dx, enemyY);
             publishReplay(statusBuf);
@@ -2543,14 +2709,14 @@ uint16_t EnhanceCpuInput(
         } else {
             st.iadFrames--;
             if (selfY == 0) {
-                return finishOverride(RelDir(9, enemyOnRight), "FLOW: IAD PREJUMP");
+                return finishOverride(RelDir(9, enemyOnRight), "IAD PREJUMP");
             }
             st.iadFrames = 0;
             if (!StartsWithA(selfAct, "CmnActAirFDash")) {
                 QueueDash(st, enemyOnRight, false);
                 st.macroIsAttack = true;
                 st.macroStartedInAir = true;
-                return finishOverride(st.macroSteps[st.macroIdx++], "FLOW: IAD AIR DASH");
+                return finishOverride(st.macroSteps[st.macroIdx++], "IAD AIR DASH");
             }
         }
     }
@@ -2561,7 +2727,7 @@ uint16_t EnhanceCpuInput(
             st.comboActionCount = 0;
             if (enemyY == 0) {
                 int maxReach = 0;
-                if (const auto* m = selfPlan->Starter(dx, enemyHitstun, st.startedVsCrouch, selfHeat, false, 0, &maxReach)) {
+                if (const auto* m = selfPlan->Starter(dx, enemyHitstun, st.startedVsCrouch, selfHeat, false, 0, &maxReach, false, 0, opponentCornered)) {
                     return finishOverride(PulseButton(st, RelDir(m->dir, facingRight), m->button), "COMBO PICKUP");
                 }
                 if (dx > maxReach && enemyHitstun >= 10 && !EqualsA(selfAbbr, "tg")) {
@@ -2578,16 +2744,57 @@ uint16_t EnhanceCpuInput(
         if (selfMove && selfMove->button && selfMove->motion == "N" && !st.confirmedThisAction) {
             return finishOverride(5, "WAIT HIT CONFIRM");
         }
+        if (selfMove && selfMove->isAir && selfMove->button && selfMove->motion == "N" &&
+            selfY > 0 && !st.activeCombo && st.confirmedThisAction) {
+            const FighterMove* airLink = nullptr;
+            int bestAirScore = -100000;
+            for (const auto& name : selfMove->hitCancels) {
+                const auto* next = selfPlan->Move(name.c_str());
+                if (!next || !next->isAir || !next->button || next->motion != "N" ||
+                    HasComboAction(st, name.c_str()) || dx > next->reach + 45000) continue;
+                if (enemyY == 0 && next->startup > enemyHitstun + 2) continue;
+                const int score = (std::min)(next->damage, 1800) - next->startup * 12;
+                if (score > bestAirScore) {
+                    bestAirScore = score;
+                    airLink = next;
+                }
+            }
+            if (airLink) {
+                if (selfHitstop > 2) return finishOverride(5, "AIR HITSTOP SYNC");
+                return finishOverride(PulseButton(st, RelDir(airLink->dir, facingRight), airLink->button), "AIR HIT CANCEL");
+            }
+            // Finish air-to-air chains into a reachable meterless air special (e.g. Es j.623C)!
+            if (enemyY > 30000) {
+                const FighterMove* airSpec = nullptr;
+                int bestSpecScore = -100000;
+                for (const auto& name : selfMove->hitCancels) {
+                    const auto* next = selfPlan->Move(name.c_str());
+                    if (!next || !next->isAir || !next->button || next->motion == "N" || next->heat > 0 ||
+                        next->damage <= 0 || HasComboAction(st, name.c_str()) || dx > next->reach + 45000) continue;
+                    const int score = next->damage + (next->isHKD ? 300 : 0) - next->startup * 10;
+                    if (score > bestSpecScore) {
+                        bestSpecScore = score;
+                        airSpec = next;
+                    }
+                }
+                if (airSpec) {
+                    const int lead = static_cast<int>(airSpec->motion.size()) - 1;
+                    if (selfHitstop > 2 + lead) return finishOverride(5, "AIR HITSTOP SYNC");
+                    return execMove(airSpec, 4, "AIR HIT CANCEL: SPECIAL", true);
+                }
+            }
+        }
         if (selfMove && selfMove->button && selfMove->motion == "N" && selfY == 0 && enemyY == 0 && !st.activeCombo) {
             const FighterMove* link = nullptr;
             int bestScore = -100000;
             for (const auto& name : selfMove->hitCancels) {
                 const auto* next = selfPlan->Move(name.c_str());
-                if (!next || !next->button || next->motion != "N" || !next->InRange(dx) || HasComboAction(st, name.c_str())) continue;
-                const auto* route = selfPlan->Combo(name, st.startedVsCrouch, selfHeat);
+                const int64_t nextDx = next ? (std::max)(int64_t(0), int64_t(dx) - (std::max)(0, next->fwdMove)) : dx;
+                if (!next || next->isAir || !next->button || next->motion != "N" || !next->InRange(nextDx) || HasComboAction(st, name.c_str())) continue;
+                const auto* route = selfPlan->Combo(name, st.startedVsCrouch, selfHeat, false, opponentCornered);
                 if (st.startedVsCrouch && next->whiffsCrouching && !route) continue;
-                if (!route && next->startup > enemyHitstun + 1) continue;
-                const int score = (route ? 1000 : 0) + (std::min)(next->damage, 1800) / 8 - next->startup * 5;
+                if (next->startup > enemyHitstun + 2) continue;
+                const int score = (route ? 1000 + route->damage / 4 : 0) + (std::min)(next->damage, 1800) / 8 - next->startup * 5;
                 if (score > bestScore) {
                     bestScore = score;
                     link = next;
@@ -2596,6 +2803,15 @@ uint16_t EnhanceCpuInput(
             if (link) {
                 if (selfHitstop > 2) return finishOverride(5, "HITSTOP SYNC");
                 return finishOverride(PulseButton(st, RelDir(link->dir, facingRight), link->button), "HIT CANCEL");
+            }
+            // Tip-range / overhead confirm fallback: cancel stray grounded hits (e.g. Es 5C at dx=350k,
+            // 6A overhead, 3C sweep) into a verified reachable special or lethal 50-Heat super!
+            if (const auto* spec = selfPlan->SpecialHitCancelEnder(
+                    *selfMove, dx, enemyHitstun, st.startedVsCrouch || IsEnemyCrouching(enemyAct),
+                    selfHeat, enemyHP, flowActive, st.lastInput)) {
+                const int lead = static_cast<int>(spec->motion.size()) - 1;
+                if (selfHitstop > 2 + lead) return finishOverride(5, "HITSTOP SYNC");
+                return execMove(spec, 4, "HIT CANCEL: SPECIAL", true);
             }
         }
         return finishBbScript(true, "NATIVE COMBO");
@@ -2621,28 +2837,85 @@ uint16_t EnhanceCpuInput(
                     st.shimmyFrames = 0;
                     return execMove(rev, 10, "WAKEUP REVERSAL");
                 }
+            } else if (burstReady && st.odCancelCooldown == 0 && dx <= 260000 &&
+                       (selfCornered || (selfMaxHP > 0 && selfHP * 100 <= selfMaxHP * 70))) {
+                // Frame-1 fully invulnerable raw Overdrive reversal for characters
+                // without an available DP: freezes the meaty for a full punish!
+                const auto input = PulseButton(st, 5, kBtnBurstOD);
+                if (input != 5) {
+                    ClearMacro(st);
+                    st.iadFrames = 0;
+                    st.shimmyFrames = 0;
+                    st.odCancelCooldown = 45;
+                }
+                return finishOverride(input, "WAKEUP OVERDRIVE");
             }
         }
     }
 
     // -------------------------------------------------------------------------
-    // 5. PROVEN FRAME-DATA PUNISH, CMD-THROW EVADE, TURN RETAKE & INTERRUPTS
+    // 5. IRONCLAD CHIP/BLOCKSTUN DEFENSE, PUNISHES, INTERRUPTS & ANTI-AIRS
     // -------------------------------------------------------------------------
     const bool standGuardNeeded = (selfY > 0) || MustStandGuard(enemy, enemyMove, enemyChildOverhead);
     const uint16_t idealGuardDir = standGuardNeeded ? backStand : backCrouch;
     const uint16_t ibNeutralDir = standGuardNeeded ? 5 : 2;
 
-    if (st.defendedHits >= 3 && selfBlockstun > 0 && selfY == 0 && dx <= 260000 && safeBarrierGauge) {
-        return finishOverride(idealGuardDir | kBtnBarrier, "BARRIER: PUSHBACK");
-    }
+    // Never Barrier-pushback a heavily unsafe non-cancellable move (-10 or worse),
+    // EXCEPT when mandatory survival Barrier (chip-kill, super, guard crush, air-unblockable) applies.
+    const bool enemyUnsafeOnBlock = enemyMove && enemyMove->onBlock != 999 && enemyMove->onBlock <= -10 &&
+        enemyMove->blockCancels.empty();
 
     const bool airUnblockable = (selfY > 0) &&
-        ((ReadI8(enemy, kOffAtkAirLevel) > 0) || (enemyY == 0 && enemyAttackAction) ||
+        ((ReadI8(enemy, kOffAtkAirLevel) > 0) ||
+         (enemyY == 0 && enemyAttackAction && (!enemyMove || enemyMove->isAirUnblock)) ||
          enemyInSuperOrFlash || enemyProjectileThreat);
-    const bool chipKillDanger = (selfHP <= 1400) && (enemyAtkType >= 2 || enemyInSuperOrFlash || enemyProjectileThreat);
+    // Comprehensive BBCF chip-damage detection: live engine CanChipDamage (0x661) &
+    // ChipPercentage (0x4CC), BBScript AttackDefaults (dealsChip), specials, Drives, projectiles, supers.
+    const bool enemyMoveCanChip = (enemyAtkType >= 2) || enemyEngineCanChip || enemyInSuperOrFlash || enemyProjectileThreat ||
+        (enemyMove && (enemyMove->dealsChip || enemyMove->motion != "N" || enemyMove->isProj || enemyMove->heat > 0 || enemyMove->button == kBtnD)) ||
+        (enemyAttackAction && !StartsWithA(enemyAct, "NmlAtk") && !StartsWithA(enemyAct, "CmnAct"));
+    // At <= 1000 HP any normal->special/Drive cancel can chip-kill on frame 1 of contact;
+    // hold Barrier through any active threat or blockstun so chip can never sneak through.
+    const bool criticalChipHP = (selfHP > 0 && selfHP <= 1000);
+    const bool chipKillDanger = (selfHP > 0 && selfHP <= 1800 && enemyMoveCanChip) ||
+        (criticalChipHP && (enemyAttacking || selfBlockstun > 0));
     const bool guardCrushThreat = StartsWithA(enemyAct, "NmlAtkGuardCrush") && (dx < 260000);
-    const bool lowHpSuperDanger = enemyInSuperOrFlash && (selfHP <= 2400);
-    const bool mustUseBarrier = safeBarrierGauge && (airUnblockable || chipKillDanger || guardCrushThreat || lowHpSuperDanger);
+    const bool lowHpSuperDanger = enemyInSuperOrFlash && (selfHP > 0 && selfHP <= 3000);
+    // Survival Barrier uses ANY remaining Barrier gauge (> 0), NEVER refusing at <= 2000!
+    const bool mustUseBarrier = hasAnyBarrier && (airUnblockable || chipKillDanger || guardCrushThreat || lowHpSuperDanger);
+
+    // Counter Assault (6 + A + B, 50 Heat in blockstun): blow opponent away to escape
+    // chip-kill pressure with low/empty Barrier, imminent Danger State, or sustained corner lockdown.
+    if (!replayOwnsSlot && selfBlockstun >= 3 && selfY == 0 && dx <= 240000 &&
+        selfHeat >= 5000 && !enemyInSuperOrFlash && st.caCooldown == 0) {
+        const bool chipCrisisCA = (selfHP > 0 && selfHP <= 1800 && selfBarrier <= 2000);
+        const bool barrierCrisisCA = (selfBarrier <= 1500 && st.defendedHits >= 2 && !enemyUnsafeOnBlock);
+        const bool cornerEscapeCA = (selfCornered && st.defendedHits >= 3 && !enemyUnsafeOnBlock &&
+            (selfMaxHP <= 0 || selfHP * 100 <= selfMaxHP * 60));
+        if (chipCrisisCA || barrierCrisisCA || cornerEscapeCA) {
+            const uint16_t caWord = PulseButton(st, fwdStand, kBtnA | kBtnB);
+            if ((caWord & (kBtnA | kBtnB)) == (kBtnA | kBtnB)) {
+                st.caCooldown = 90;
+                ClearMacro(st);
+                return finishOverride(caWord, "DEFENSE: COUNTER ASSAULT");
+            }
+            return finishOverride(idealGuardDir | (hasAnyBarrier ? kBtnBarrier : 0), "DEFENSE: PREPARE CA");
+        }
+    }
+
+    // Mandatory survival Barrier in blockstun takes priority over everything else.
+    if (selfBlockstun > 0 && mustUseBarrier) {
+        return finishOverride(idealGuardDir | kBtnBarrier,
+                              chipKillDanger ? "BARRIER: PREVENT CHIP"
+                                             : (selfY > 0 ? "AIR BARRIER" : "MANDATORY BARRIER"));
+    }
+
+    // Proactive Barrier Pushback: start on hit 2 when cornered, hit 3 midscreen (only on safe strings).
+    const int pushbackMinHits = selfCornered ? 2 : 3;
+    if (st.defendedHits >= pushbackMinHits && selfBlockstun > 0 && selfY == 0 && dx <= 260000 &&
+        healthyBarrierGauge && !enemyUnsafeOnBlock) {
+        return finishOverride(idealGuardDir | kBtnBarrier, "BARRIER: PUSHBACK");
+    }
 
     if (recoveryCancelled) {
         return finishOverride(idealGuardDir | (mustUseBarrier ? kBtnBarrier : 0), "GUARD: RAPID CANCEL");
@@ -2705,6 +2978,20 @@ uint16_t EnhanceCpuInput(
             if (const auto* m = selfPlan->Starter(dx, gap, IsEnemyCrouching(enemyAct), selfHeat, false, retreatPerFrame)) {
                 return poke(RelDir(m->dir, facingRight), m->button, 4, "ATTACK FIRST: INTERRUPT");
             }
+            // Projectile-invulnerable reaction punish (e.g. Op22023/Op22019 projinv moves):
+            // blow straight through the opponent's fireball startup!
+            if (enemyMove && enemyMove->isProj && st.enemyMoveFrame <= 10) {
+                if (const auto* pi = selfPlan->ProjInvPunish(dx, gap + 8, selfHeat)) {
+                    return execMove(pi, 6, "ATTACK FIRST: PROJ-INV PUNISH");
+                }
+            }
+            // Foot-invulnerable low-crush counter (e.g. Es 6A) against slower low startup when
+            // no faster normal interrupt beat it!
+            if (enemyMove && enemyMove->isLow && enemyMove->startup >= 12 && st.enemyMoveFrame <= 4) {
+                if (const auto* lc = selfPlan->LowCrush(dx, enemyMove->startup + 2, selfHeat)) {
+                    return execMove(lc, 5, "ATTACK FIRST: LOW CRUSH");
+                }
+            }
             // If opponent starts a slow projectile (>=22F, e.g. Dead Spike) outside grounded poke reach,
             // Instant Air Dash over the projectile to land an air combo starter on their recovery!
             if (enemyMove && enemyMove->isProj && enemyMove->startup >= 22 && st.enemyMoveFrame <= 7 &&
@@ -2737,55 +3024,85 @@ uint16_t EnhanceCpuInput(
             }
         }
     }
+    const bool airborneSpecial = enemyAttackAction && enemyMove && !enemyMove->isInvuln && !enemyMove->isProj &&
+        !StartsWithA(enemyAct, "NmlAtkAIR");
     if (selfPlan && selfY == 0 && selfBlockstun == 0 && !avoidStrike &&
-        !enemyProjectileThreat && !enemyInSuperOrFlash && IsSelfGroundedActionable(selfAct) &&
-        enemyY >= 45000 && enemyY <= 325000 && closingSpeed >= -400 && enemyHitboxes == 0 &&
-        (!enemyAttackAction || StartsWithA(enemyAct, "CmnActAirFDash") || StartsWithA(enemyAct, "NmlAtkAIR")) &&
-        st.neutralPokeCooldown == 0) {
+        !enemyProjectileThreat && !enemyInSuperOrFlash &&
+        (IsSelfGroundedActionable(selfAct, selfBlockstun) || running) &&
+        enemyY >= (airborneSpecial ? 1 : 45000) && enemyY <= (airborneSpecial ? 440000 : 325000) &&
+        closingSpeed >= (airborneSpecial ? -1200 : -400) && enemyHitboxes == 0 &&
+        (!enemyAttackAction || !st.enemyHitboxSeen) &&
+        (!enemyAttackAction || StartsWithA(enemyAct, "CmnActAirFDash") || StartsWithA(enemyAct, "NmlAtkAIR") || airborneSpecial) &&
+        (st.neutralPokeCooldown == 0 || airborneSpecial)) {
         // Deadline-aware pick: a descending opponent reaches the ground in
-        // roughly enemyY/|velY| frames, so an anti-air slower than that
-        // (plus a small active-frame grace) is a whiff into a landing
-        // attack — guard instead. Within the deadline, prefer the
-        // strongest verified conversion over the absolute fastest starter.
-        const int aaDeadline = enemyVelY < -1000
+        // roughly enemyY/|velY| frames, and a leaping/air special (e.g. Ragna
+        // Blood Scythe 214D / j.214D) becomes active at startup - enemyMoveFrame.
+        // Normal AAs must beat both deadlines; an invuln meterless DP can still
+        // beat a late airborne special cleanly when normal AAs would trade.
+        const int landDeadline = enemyVelY < -1000
             ? (std::max)(8, (std::min)(40, static_cast<int>(enemyY / -enemyVelY) + 6))
             : 40;
+        const int specialHitDeadline = (airborneSpecial && enemyMove->startup > 0)
+            ? (enemyMove->startup - st.enemyMoveFrame - 1)
+            : 40;
+        const int aaDeadline = (std::min)(landDeadline, specialHitDeadline);
+        const bool puppetReadyNow = SelfPuppetReady(self, enemyX);
+        const int clampedClose = (std::max)(-18000, (std::min)(18000, closingSpeed));
+        const auto aaInReach = [&](const FighterMove& m) -> bool {
+            const int effReach = m.reach + (std::max)(0, m.fwdMove);
+            const int64_t projDx = (std::max)(int64_t(0), int64_t(dx) - static_cast<int64_t>(clampedClose) * m.startup);
+            const bool hitsNowOrIncoming = dx <= effReach ||
+                (clampedClose > 1000 && projDx <= effReach && dx <= effReach + 95000);
+            const bool heightOk = m.reachY == 0 ? (enemyY <= 325000) : (enemyY <= m.reachY);
+            return hitsNowOrIncoming && projDx <= effReach + 45000 && heightOk;
+        };
         const FighterMove* aa = nullptr;
         int aaScore = -1000000000;
-        for (const auto& c : selfPlan->combos) {
-            if (c.target != 2 || c.heat * 100 > selfHeat) continue;
-            const auto* m = selfPlan->Move(c.starter.c_str());
-            if (m && !m->isAir && m->button && m->motion == "N" && dx <= m->reach && enemyY <= m->reachY &&
-                m->startup <= aaDeadline) {
-                const int score = c.damage - m->startup * 20 - m->heat * 2;
-                if (score > aaScore) { aaScore = score; aa = m; }
-            }
-        }
-        if (!aa) {
-            for (const auto& entry : selfPlan->moves) {
-                const auto& m = entry.second;
-                if (!m.isAir && m.isAntiAir && m.button && m.heat == 0 && dx <= m.reach &&
-                    (m.reachY == 0 || enemyY <= m.reachY) && m.startup <= aaDeadline) {
-                    const int score = m.damage - m.startup * 20;
-                    if (score > aaScore) { aaScore = score; aa = &m; }
+        if (aaDeadline > 0) {
+            for (const auto& c : selfPlan->combos) {
+                if (c.target != 2 || c.heat * 100 > selfHeat) continue;
+                if (c.counter || (c.corner && !opponentCornered) || (c.minerva && !puppetReadyNow)) continue;
+                if ((!puppetReadyNow && FighterPlan::RouteUsesPuppet(c)) || (!burstReady && FighterPlan::RouteUsesOD(c))) continue;
+                const auto* m = selfPlan->Move(c.starter.c_str());
+                if (m && !m->isAir && m->button && m->motion == "N" && aaInReach(*m) && m->startup <= aaDeadline) {
+                    const int score = c.damage + (m->isHeadInv ? 400 : 0) - m->startup * 20 - m->heat * 2;
+                    if (score > aaScore) { aaScore = score; aa = m; }
                 }
             }
-        }
-        if (!aa && selfCT && selfCT->aaBtn) {
-            for (const auto& entry : selfPlan->moves) {
-                const auto& m = entry.second;
-                if (!m.isAir && m.motion == "N" && m.dir == selfCT->aaDir && m.button == selfCT->aaBtn &&
-                    dx <= m.reach && enemyY <= m.reachY && m.startup <= aaDeadline) {
-                    aa = &m;
-                    break;
+            if (!aa) {
+                for (const auto& entry : selfPlan->moves) {
+                    const auto& m = entry.second;
+                    if (!m.isAir && m.isAntiAir && m.button && m.heat == 0 && aaInReach(m) && m.startup <= aaDeadline) {
+                        const int score = m.damage + (m.isHeadInv ? 400 : 0) - m.startup * 20;
+                        if (score > aaScore) { aaScore = score; aa = &m; }
+                    }
+                }
+            }
+            if (!aa && selfCT && selfCT->aaBtn) {
+                for (const auto& entry : selfPlan->moves) {
+                    const auto& m = entry.second;
+                    if (!m.isAir && m.motion == "N" && m.dir == selfCT->aaDir && m.button == selfCT->aaBtn &&
+                        aaInReach(m) && m.startup <= aaDeadline) {
+                        aa = &m;
+                        break;
+                    }
                 }
             }
         }
         if (aa) return execMove(aa, 12, "ATTACK FIRST: ANTI-AIR");
+        // Late-startup or mid-range airborne special (e.g. Blood Scythe): blow right
+        // through it with an invulnerable meterless DP anti-air if no normal AA fits!
+        if (airborneSpecial && specialHitDeadline >= 0 && specialHitDeadline <= 16) {
+            if (const auto* rev = selfPlan->Reversal(dx, 0)) {
+                if (aaInReach(*rev) && rev->FramesToContact(st.lastInput) <= landDeadline + 6) {
+                    return execMove(rev, 12, "ATTACK FIRST: ANTI-AIR DP");
+                }
+            }
+        }
     }
 
     // -------------------------------------------------------------------------
-    // 6. REACTIVE DEFENSE + FRAME-EXACT INSTANT BLOCK (+750p ACTIVE FLOW)
+    // 6. REACTIVE DEFENSE, ZERO-BARRIER SURVIVAL & TACTICAL INSTANT BLOCK
     // -------------------------------------------------------------------------
     const bool superStillDangerous = enemyInSuperOrFlash &&
         (enemySuperflash > 0 || enemyMoveSuperflash > 0 || enemyHitboxes > 0 ||
@@ -2793,10 +3110,12 @@ uint16_t EnhanceCpuInput(
     if (superStillDangerous) {
         ClearMacro(st);
         st.brakeHoldFrames = 0;
-        if (!mustUseBarrier && selfY == 0 && enemySuperflash >= 2 && enemyHitboxes == 0 &&
-            st.prevSentBack && st.ibCooldownFrames == 0) {
-            st.ibCooldownFrames = 5;
-            return finishOverride(ibNeutralDir, "SUPER IB PRIME");
+        // If blocking a super with empty Barrier will chip-kill us, pop Frame-1 invuln Overdrive!
+        if (!replayOwnsSlot && selfY == 0 && selfBlockstun == 0 && IsSelfGroundedActionable(selfAct) &&
+            chipKillDanger && selfBarrier <= 300 && burstReady && st.odCancelCooldown == 0 && dx <= 280000) {
+            const auto input = PulseButton(st, 5, kBtnBurstOD);
+            if (input != 5) st.odCancelCooldown = 45;
+            return finishOverride(input, "SURVIVAL: DEFENSIVE OD");
         }
         return finishOverride(idealGuardDir | (mustUseBarrier ? kBtnBarrier : 0), "GUARD: SUPER");
     }
@@ -2809,7 +3128,7 @@ uint16_t EnhanceCpuInput(
     const bool dashThreat = enemyProjectileThreat ||
         (enemyAttacking && !beyondNormal && !enemyInRecoveryAfterHitbox && startupImminent &&
          (enemyHitboxes > 0 ? dx < (enemyTrueReach > 0 ? enemyTrueReach + 90000 : 480000) : dx < startupGuardRange));
-    if (safeBarrierGauge) {
+    if (healthyBarrierGauge || mustUseBarrier) {
         if (st.brakeHoldFrames > 0) {
             st.brakeHoldFrames--;
             return finishOverride(idealGuardDir | kBtnBarrier, "BARRIER BRAKE");
@@ -2834,44 +3153,90 @@ uint16_t EnhanceCpuInput(
         (enemyY > 15000 && enemyAttackAction && !enemyInRecoveryAfterHitbox && dx < 350000);
     if (enemyThreatInRange) {
         if (mustUseBarrier) {
-            return finishOverride(idealGuardDir | kBtnBarrier, selfY > 0 ? "AIR BARRIER" : "MANDATORY BARRIER");
+            return finishOverride(idealGuardDir | kBtnBarrier,
+                                  chipKillDanger ? "BARRIER: PREVENT CHIP"
+                                                 : (selfY > 0 ? "AIR BARRIER" : "MANDATORY BARRIER"));
         }
-        // Frame-exact Instant Block prime: tap neutral 4 frames before a known move's first active frame
-        // so re-engaging back guard 3 frames before impact earns +750p Active Flow and +3..6F punish advantage!
-        if (!mustUseBarrier && selfY == 0 && selfBlockstun == 0 && !enemyProjectileThreat &&
-            enemyMove && enemyMove->startup >= 10 && !enemyMove->isCmdThrow &&
+        // Zero-Barrier chip-kill emergency: blocking will kill us, so escape with Frame-1
+        // invulnerable Overdrive or an invulnerable reversal DP rather than dying to chip!
+        if (!replayOwnsSlot && selfY == 0 && selfBlockstun == 0 && IsSelfGroundedActionable(selfAct) &&
+            chipKillDanger && selfBarrier <= 300) {
+            if (burstReady && st.odCancelCooldown == 0 && dx <= 280000) {
+                const auto input = PulseButton(st, 5, kBtnBurstOD);
+                if (input != 5) {
+                    ClearMacro(st);
+                    st.odCancelCooldown = 45;
+                }
+                return finishOverride(input, "SURVIVAL: DEFENSIVE OD");
+            }
+            if (selfPlan && !enemyInSuperOrFlash && enemyMove && !enemyMove->isInvuln && enemyHitboxes == 0) {
+                if (const auto* rev = selfPlan->Reversal(dx, selfHeat)) {
+                    ClearMacro(st);
+                    return execMove(rev, 10, "SURVIVAL: REVERSAL");
+                }
+            }
+        }
+        // Tactical Instant Block: only attempt at healthy HP (>2200) on non-projectile,
+        // single-hit punishable-band moves (-2..-10 on block, startup >= 8) where cutting
+        // blockstun by 3..6F converts a safe/barely-minus move into a guaranteed block punish!
+        if (!mustUseBarrier && selfHP > 2200 && selfY == 0 && selfBlockstun == 0 && !enemyProjectileThreat &&
+            enemyMove && enemyMove->startup >= 8 && !enemyMove->isCmdThrow &&
+            enemyMove->onBlock != 999 && enemyMove->onBlock <= -2 && enemyMove->onBlock >= -10 &&
             !st.enemyHitboxSeen && enemyHitboxes == 0 &&
             st.enemyMoveFrame == enemyMove->startup - 4 &&
             st.prevSentBack && st.ibCooldownFrames == 0) {
             st.ibCooldownFrames = 8;
-            return finishOverride(ibNeutralDir, "FLOW: INSTANT BLOCK PRIME");
+            st.ibPrimedForEnemyState = true;
+            return finishOverride(ibNeutralDir, "INSTANT BLOCK PRIME");
         }
         return finishOverride(idealGuardDir, standGuardNeeded ? "STAND GUARD" : "CROUCH GUARD");
     }
 
     // -------------------------------------------------------------------------
-    // 7. ADAPTIVE ACTIVE-FLOW OFFENSE, RAPID CANCEL, SHIMMY & MIXUP PENTAGON
+    // 7. ALWAYS-ON ADAPTIVE OFFENSE, RAPID CANCEL, SHIMMY & MIXUP ENGINE
     // -------------------------------------------------------------------------
+    const bool oppWakeupMashHeavy = st.oppWakeupMashes >= 1 && st.oppWakeupMashes >= st.oppWakeupCalm;
+    const bool oppWakeupJumpHeavy = st.oppWakeupJumps >= 1 && st.oppWakeupJumps >= st.oppWakeupCalm;
+    const bool enemyDangerState = (enemyBarrier == 0);
+    const uint16_t smartThrowDir = selfCornered ? backStand : fwdStand;
     const int32_t trueThrowRange = EqualsA(selfAbbr, "tg") ? 216000 : 160000;
+    const bool opponentGuardingOrConditioned = (st.enemyGuardMeter >= 2 || IsSelfGuardingAction(enemyAct));
     const bool canThrow =
-        (st.enemyGuardMeter >= 2 || buildingFlow || (flowActive && st.enemyGuardMeter >= 1)) &&
+        (opponentGuardingOrConditioned || enemyGuardPoint > 0) &&
         groundedThrowTarget &&
         (enemyBlockstun == 0) &&
-        (st.enemyPostBlockFrames >= 6) &&
-        (st.enemyPostWakeupFrames >= 6) &&
-        ((activeInvulnAttributes & 0x40) == 0) &&
+        (enemyGuardPoint > 0 || st.enemyPostBlockFrames >= 6) &&
+        (st.enemyPostWakeupFrames >= (oppWakeupJumpHeavy ? 14 : 6)) &&
+        !enemyThrowInvuln &&
         (pokeDistance <= trueThrowRange) &&
         (st.throwCooldown == 0);
 
     if (selfPlan && selfY == 0 && selfBlockstun == 0 && selfHitstop <= 2 && selfHP > 0 && enemyHP > 0) {
-        // Offensive Rapid Cancel (50 Heat = +1000p Active Flow): erase heavily-unsafe blocked recovery (-11+)
-        // and convert straight into point-blank +4 high/low/throw pressure!
-        if (enemyBlockstun >= 7 && enemyY == 0 && selfMove && st.pressureHitBlocked &&
-            selfMove->onBlock != 999 && selfMove->onBlock <= -11 && selfMove->blockCancels.empty() &&
-            selfHeat >= 5000 && st.rcCooldown == 0 && (buildingFlow || flowActive)) {
+        bool hasSafeBlockCancel = false;
+        if (selfMove && st.pressureHitBlocked && !selfMove->blockCancels.empty()) {
+            const bool enemyCrouchBlockCheck = IsEnemyCrouching(enemyAct) || StartsWithA(enemyAct, "CmnActCrouchGuard");
+            for (const auto& name : selfMove->blockCancels) {
+                const auto* next = selfPlan->Move(name.c_str());
+                if (!next || next->isAir || !next->button || next->heat > 0 || next->isInvuln || next->isCmdThrow) continue;
+                if (enemyCrouchBlockCheck && next->whiffsCrouching) continue;
+                const int64_t nextDx = (std::max)(int64_t(0), int64_t(dx) - (std::max)(0, next->fwdMove));
+                if (!next->InRange(nextDx)) continue;
+                if (next->isProj || (next->onBlock != 999 && next->onBlock >= -5)) {
+                    hasSafeBlockCancel = true;
+                    break;
+                }
+            }
+        }
+        // Offensive Rapid Cancel (50 Heat): erase heavily-unsafe blocked recovery (-11+)
+        // whenever no safe meterless cancel exists (or spend excess meter >= 85% on close
+        // unsafe strings) to turn punishable recovery into +frame point-blank mixups!
+        const bool rcWorthwhile = selfMove && selfMove->onBlock != 999 && !hasSafeBlockCancel &&
+            (selfMove->onBlock <= -11 || (selfHeat >= 8500 && selfMove->onBlock <= -5 && dx <= 220000));
+        if (enemyBlockstun >= 7 && enemyY == 0 && st.pressureHitBlocked &&
+            rcWorthwhile && selfHeat >= 5000 && st.rcCooldown == 0) {
             const auto input = PulseButton(st, 5, kBtnA | kBtnB | kBtnC);
             if (input != 5) st.rcCooldown = 90;
-            return finishOverride(input, "FLOW: RAPID CANCEL MIXUP");
+            return finishOverride(input, "PRESSURE: RAPID CANCEL");
         }
 
         // Active anti-throw-tech shimmy walk-back to bait and whiff-punish opponent throw attempts.
@@ -2879,23 +3244,24 @@ uint16_t EnhanceCpuInput(
             return finishOverride(backStand, "SHIMMY: BAIT THROW");
         }
 
-        // Crush Trigger (+2500p guard break + 500p Heat = 3000p Flow; also Guard-Crushes turtles in Active Flow!).
+        // Crush Trigger (25 Heat): crack stubborn turtles who aren't Barrier-blocking (or are
+        // nearly out of Barrier) into a full Guard-Crush combo! Never wasted on hit 1.
         const bool canCrushCancel = enemyBlockstun > 0 && enemyY == 0 && selfMove && selfMove->button &&
             selfMove->motion == "N" && st.pressureHitBlocked;
         const bool canCrushIdle = groundedThrowTarget && IsSelfGroundedActionable(selfAct) &&
             (IsSelfGuardingAction(enemyAct) || st.enemyPostBlockFrames <= 6);
-        const bool wantCrush = (buildingFlow && flowPoints < kFlowThreshold && st.enemyGuardMeter >= 1) ||
-            (flowActive && st.enemyGuardMeter >= 2 && !oppMashesPostBlock);
+        const bool wantCrush = (st.enemyGuardMeter >= 2 && !oppMashesPostBlock) ||
+            (enemyBarrier <= 1500 && st.enemyGuardMeter >= 1 && !oppMashesPostBlock);
         if (wantCrush && selfCT && selfCT->crushReach > 0 &&
             pokeDistance <= selfCT->crushReach && selfHeat >= 2500 && st.flowMixupCooldown == 0 &&
             !avoidStrike && !st.waitingForTickThrow &&
-            (canCrushCancel || canCrushIdle) && (!st.barrierOnLastBlock || enemyBarrier == 0)) {
+            (canCrushCancel || canCrushIdle) && (!st.barrierOnLastBlock || enemyBarrier <= 1500)) {
             const auto input = PulseButton(st, 5, kBtnA | kBtnB);
             if (input != 5) {
                 st.flowMixupCooldown = 45;
                 st.waitingForTickThrow = false;
             }
-            return finishOverride(input, buildingFlow ? "FLOW: CRUSH TRIGGER" : "ACTIVE FLOW: CRUSH TRIGGER");
+            return finishOverride(input, "PRESSURE: CRUSH TRIGGER");
         }
 
         // Tick-throw / Adaptive Shimmy / Untechable Command-Throw mixup after blocked jab.
@@ -2923,7 +3289,8 @@ uint16_t EnhanceCpuInput(
                 st.throwCooldown = 35;
                 st.enemyGuardMeter = 0;
                 st.recentThrowAttemptFrames = 22;
-                return finishOverride(static_cast<uint16_t>(fwdStand | kBtnThrow), "TICK THROW");
+                return finishOverride(static_cast<uint16_t>(smartThrowDir | kBtnThrow),
+                                      selfCornered ? "TICK BACK THROW" : "TICK THROW");
             }
             if ((jab || IsSelfGroundedActionable(selfAct)) && pokeDistance <= trueThrowRange + 45000 &&
                 st.enemyPostBlockFrames <= 10) {
@@ -2933,11 +3300,10 @@ uint16_t EnhanceCpuInput(
         }
 
         // Unblockable Command Throw mixup against conditioned blockers on characters with command grabs.
-        if (groundedThrowTarget && enemyBlockstun == 0 && st.enemyGuardMeter >= 2 &&
+        if (groundedThrowTarget && enemyBlockstun == 0 && opponentGuardingOrConditioned &&
             st.enemyPostBlockFrames >= 6 && st.enemyPostWakeupFrames >= 6 &&
             ((activeInvulnAttributes & 0x40) == 0) && st.throwCooldown == 0 &&
-            !oppMashesPostBlock && IsSelfGroundedActionable(selfAct) &&
-            (!buildingFlow || st.oppThrowTechs >= 1)) {
+            !oppMashesPostBlock && IsSelfGroundedActionable(selfAct)) {
             if (const auto* cmdGrab = selfPlan->CommandThrow(dx, 26, selfHeat)) {
                 st.throwCooldown = 45;
                 st.enemyGuardMeter = 0;
@@ -2945,18 +3311,15 @@ uint16_t EnhanceCpuInput(
             }
         }
 
-        // Throw Catalyst (1420p even if teched): prioritize when opponent is guarding or Flow is near threshold;
-        // when dashing in against a non-guarding opponent, prefer 4,000+ damage combo starters first so matches end fast!
-        const bool opponentGuardingOrConditioned =
-            st.enemyGuardMeter >= 1 || IsSelfGuardingAction(enemyAct) || flowPoints >= 8000;
-        if (canThrow && IsSelfGroundedActionable(selfAct, selfBlockstun) &&
-            (opponentGuardingOrConditioned || !running)) {
-            if (st.lastInput & kBtnThrow) return finishOverride(fwdStand, "RELEASE FOR THROW");
-            st.throwCooldown = opponentGuardingOrConditioned ? 55 : 150;
+        // Throw mixup against conditioned/guarding opponents (back-throw when own back is to wall!).
+        if (canThrow && IsSelfGroundedActionable(selfAct, selfBlockstun)) {
+            if (st.lastInput & kBtnThrow) return finishOverride(smartThrowDir, "RELEASE FOR THROW");
+            st.throwCooldown = 55;
             st.enemyGuardMeter = 0;
             st.neutralPokeCooldown = 6;
             st.recentThrowAttemptFrames = 22;
-            return finishOverride(static_cast<uint16_t>(fwdStand | kBtnThrow), "FLOW: THROW CATALYST");
+            return finishOverride(static_cast<uint16_t>(smartThrowDir | kBtnThrow),
+                                  selfCornered ? "BACK THROW TO CORNER" : "MIXUP: THROW");
         }
 
         // Adaptive Okizeme: dash close, bait wakeup DPs if opponent abuses reversals, else high/low/meaty!
@@ -2979,6 +3342,15 @@ uint16_t EnhanceCpuInput(
                     if (setup->motion != "N" || !(st.lastInput & setup->button)) st.projCooldown = 90;
                     return execMove(setup, 6, "KNOCKDOWN SETUP");
                 }
+                // Safe mid/far knockdown install/buff (e.g. Es 214D Type: Enhancer when SLOT_31 == 0).
+                if (dx >= 340000) {
+                    if (const auto* buff = selfPlan->BuffMove(selfHeat)) {
+                        if (ReadScriptSlot(self, buff->buffsSlot) == 0) {
+                            st.projCooldown = 120;
+                            return execMove(buff, 8, "OKI: INSTALL BUFF");
+                        }
+                    }
+                }
             }
             if (dx > 185000 && IsSelfGroundedActionable(selfAct) && st.neutralDashCooldown == 0 && !EqualsA(selfAbbr, "tg")) {
                 st.neutralDashCooldown = 5;
@@ -2990,17 +3362,21 @@ uint16_t EnhanceCpuInput(
             }
             if (dx <= 185000 && IsEnemyWakingUp(enemyAct) && IsSelfGroundedActionable(selfAct) &&
                 ((activeInvulnAttributes & 0x38) == 0) && st.neutralPokeCooldown == 0) {
-                const bool wantOkiHigh = (buildingFlow || flowActive || !oppPrefersStandGuard) && st.flowMixupCooldown == 0;
+                const bool wantOkiHigh = !oppWakeupMashHeavy && !oppWakeupJumpHeavy &&
+                    (enemyDangerState || !oppPrefersStandGuard) && st.flowMixupCooldown == 0;
                 if (wantOkiHigh) {
                     if (const auto* high = selfPlan->Overhead(dx, 30, selfHeat, 0, selfCT ? selfCT->overheadAct : nullptr)) {
                         st.flowMixupCooldown = 35;
-                        return execMove(high, 3, "OKI: FLOW OVERHEAD");
+                        return execMove(high, 3, "OKI: OVERHEAD");
                     }
                 }
-                if (const auto* m = selfPlan->Starter(dx, 14, IsEnemyCrouching(enemyAct), selfHeat, true,
-                                                      0, nullptr, oppPrefersStandGuard)) {
+                const int meatyMaxStartup = (oppWakeupMashHeavy || oppWakeupJumpHeavy) ? 10 : 14;
+                if (const auto* m = selfPlan->Starter(dx, meatyMaxStartup, IsEnemyCrouching(enemyAct), selfHeat, true,
+                                                      0, nullptr, oppPrefersStandGuard, 0, opponentCornered)) {
                     return poke(RelDir(m->dir, facingRight), m->button, 3,
-                                oppPrefersStandGuard ? "OKI: LOW MEATY" : "OKI: MEATY");
+                                oppWakeupMashHeavy ? "OKI: ANTI-MASH MEATY"
+                                                   : (oppWakeupJumpHeavy ? "OKI: CATCH JUMP MEATY"
+                                                                         : (oppPrefersStandGuard ? "OKI: LOW MEATY" : "OKI: MEATY")));
                 }
             }
             if (dx > 140000 && IsSelfGroundedActionable(selfAct)) return finishOverride(fwdStand, "OKI: WALK TIGHT");
@@ -3011,7 +3387,7 @@ uint16_t EnhanceCpuInput(
             if (IsSelfGroundedActionable(selfAct)) {
                 if (st.neutralPokeCooldown == 0) {
                     const bool enemyCrouchBlock = IsEnemyCrouching(enemyAct) || StartsWithA(enemyAct, "CmnActCrouchGuard");
-                    if ((buildingFlow || flowActive) && enemyCrouchBlock && !oppMashesPostBlock && st.flowMixupCooldown == 0) {
+                    if (enemyCrouchBlock && !oppMashesPostBlock && st.flowMixupCooldown == 0) {
                         if (const auto* high = selfPlan->Overhead(pokeDistance, 28, selfHeat, 0, selfCT ? selfCT->overheadAct : nullptr)) {
                             st.flowMixupCooldown = 35;
                             return execMove(high, 3, "PRESSURE: OVERHEAD MIXUP");
@@ -3026,26 +3402,68 @@ uint16_t EnhanceCpuInput(
             }
             if (selfMove && st.pressureHitBlocked && st.blockStringHits < 4 && selfHitstop <= 2 && !avoidStrike) {
                 // Adaptation vs post-block mashers: hold gatling until 2F of blockstun remain to open a
-                // tight 3-4F counter-hit frame trap (+1350p Active Flow + full combo)!
+                // tight 3-4F counter-hit frame trap into full combo!
                 if (oppMashesPostBlock && enemyBlockstun > 3 && selfActionTime < selfMove->lastActive + 4) {
                     return finishOverride(5, "PRESSURE: FRAME TRAP DELAY");
                 }
+                // Against passive blockers, occasionally stagger after a safe light/medium
+                // hit so we keep point-blank pressure instead of pushing ourselves out.
+                const bool selfUnsafeNow = selfMove->onBlock != 999 && selfMove->onBlock <= -5;
+                if (!oppMashesPostBlock && !selfUnsafeNow && selfMove->onBlock != 999 && selfMove->onBlock >= -2 &&
+                    st.blockStringHits == 1 && dx <= trueThrowRange + 35000 && !enemyDangerState &&
+                    ((st.frameTick / 8u + static_cast<uint32_t>(st.enemyGuardMeter)) & 3u) == 0u) {
+                    return finishOverride(5, "PRESSURE: STAGGER RESET");
+                }
                 const bool enemyCrouchBlock = IsEnemyCrouching(enemyAct) || StartsWithA(enemyAct, "CmnActCrouchGuard");
+                // A minus normal (e.g. Es 5B -9, 2B -9, 5C -7) is completely safe to gatling into
+                // on hits 1-2 as long as it has its own safe block-cancel exit (e.g. ShotB / ShotA / 5D)!
+                const auto normalHasSafeExit = [&](const FighterMove* mv) -> bool {
+                    if (!mv || mv->blockCancels.empty()) return false;
+                    for (const auto& exitName : mv->blockCancels) {
+                        const auto* ex = selfPlan->Move(exitName.c_str());
+                        if (!ex || ex->isAir || !ex->button || ex->heat > 0 || ex->isInvuln || ex->isCmdThrow) continue;
+                        if (ex->isProj || (ex->onBlock != 999 && ex->onBlock >= -5)) return true;
+                    }
+                    return false;
+                };
                 const FighterMove* best = nullptr;
                 int bestScore = -100000;
                 for (const auto& name : selfMove->blockCancels) {
                     const auto* next = selfPlan->Move(name.c_str());
-                    if (!next || next->isAir || !next->button || next->motion != "N" || !next->InRange(dx) ||
+                    if (!next || next->isAir || !next->button || next->heat > 0 || next->isInvuln || next->isCmdThrow ||
                         (enemyCrouchBlock && next->whiffsCrouching)) continue;
+                    const int64_t nextDx = (std::max)(int64_t(0), int64_t(dx) - (std::max)(0, next->fwdMove));
+                    if (!next->InRange(nextDx)) continue;
+                    const bool isSpecialCancel = next->motion != "N";
                     const bool isOverheadMix = next->isOverhead && enemyCrouchBlock && !oppMashesPostBlock &&
-                        st.flowMixupCooldown == 0 && (buildingFlow || flowActive) && next->onBlock >= -8;
-                    if (!isOverheadMix && (next->startup > enemyBlockstun + 3 || next->onBlock == 999 || next->onBlock < -4)) {
+                        st.flowMixupCooldown == 0 && (next->onBlock == 999 || next->onBlock >= -8);
+                    const bool isSafeSpecialEnder = isSpecialCancel && (next->isProj || (next->onBlock != 999 && next->onBlock >= -5));
+                    const bool isSafeSetupNormal = !isSpecialCancel &&
+                        (next->rangeUse == RangeUse::Setup || next->spawnsDelayedHit) &&
+                        next->onBlock != 999 && next->onBlock >= -6 && !oppMashesPostBlock &&
+                        next->startup <= enemyBlockstun + 12;
+                    const bool isChainableNormal = !isSpecialCancel && st.blockStringHits < 3 &&
+                        next->startup <= enemyBlockstun + 4 &&
+                        (((next->onBlock != 999 && next->onBlock >= -10) || (next->onBlock == 999 && next->startup <= 8)) &&
+                         normalHasSafeExit(next));
+                    if (!isOverheadMix && !isSafeSpecialEnder && !isSafeSetupNormal && !isChainableNormal &&
+                        (next->startup > enemyBlockstun + 3 || next->onBlock == 999 || next->onBlock < -4)) {
                         continue;
                     }
-                    int score = (next->onBlock != 999 ? next->onBlock * 20 : -80);
+                    if (isSpecialCancel && !isSafeSpecialEnder && !isOverheadMix) continue;
+                    if (isSpecialCancel && next->FramesToContact(st.lastInput) > enemyBlockstun + 6 && !next->isProj) continue;
+                    int score = (next->onBlock != 999 ? next->onBlock * 20 : (next->isProj ? -20 : -50));
+                    if (isChainableNormal && next->onBlock != 999 && next->onBlock < -4) {
+                        // Don't over-penalize mid-string cancellable normals (5B/2B/5C) that have a safe exit.
+                        score = (std::max)(score, -55);
+                        if (next->button > selfMove->button && next->damage > selfMove->damage) score += 110;
+                    }
                     if (next->preferredPoke) score += 45;
                     if (isOverheadMix) score += 220;
                     if (!enemyCrouchBlock && next->isLow) score += 140;
+                    if (isSafeSetupNormal) score += 95;
+                    if (selfUnsafeNow && isSafeSpecialEnder) score += 200; // Make unsafe normals safe on block!
+                    if (st.blockStringHits >= 3 && isSafeSpecialEnder) score += 130;
                     if (oppMashesPostBlock && next->startup >= enemyBlockstun + 2 && next->startup <= enemyBlockstun + 4) {
                         score += 160; // Natural frame-trap gap
                     }
@@ -3056,16 +3474,19 @@ uint16_t EnhanceCpuInput(
                 }
                 if (best) {
                     if (best->isOverhead) st.flowMixupCooldown = 35;
-                    return finishOverride(PulseButton(st, RelDir(best->dir, facingRight), best->button),
-                                          best->isOverhead ? "PRESSURE: GATLING OVERHEAD" : "BLOCK CANCEL");
+                    return execMove(best, 3,
+                                    best->isOverhead ? "PRESSURE: GATLING OVERHEAD"
+                                                     : (best->motion != "N" ? "PRESSURE: SAFE SPECIAL" : "BLOCK CANCEL"));
                 }
             }
-            return finishOverride(5, "PRESSURE: RECOVER");
+            const bool recoverUnsafeClose = selfMove && selfMove->onBlock != 999 && selfMove->onBlock <= -4 && dx <= 360000;
+            return finishOverride(recoverUnsafeClose ? static_cast<uint16_t>(idealGuardDir | (mustUseBarrier ? kBtnBarrier : 0)) : 5,
+                                  "PRESSURE: RECOVER");
         }
     }
 
     // -------------------------------------------------------------------------
-    // 8. MULTI-MODAL NEUTRAL (OVERHEADS / IAD / LOWS / ZONING COVER / FLOW CHASE)
+    // 8. MULTI-MODAL NEUTRAL (POKES / HIGH-LOW / IAD / ZONING / APPROACH)
     // -------------------------------------------------------------------------
     const bool lateWhiffTail = enemyInRecoveryAfterHitbox && !st.blockedCurrentEnemyState &&
         knownWindow && window <= 4;
@@ -3084,7 +3505,19 @@ uint16_t EnhanceCpuInput(
         const bool targetStandGuard = !crouching && (IsSelfGuardingAction(enemyAct) || oppPrefersStandGuard);
         const auto* move = selfPlan->Starter(
             dx, 18, IsEnemyCrouching(enemyAct), selfHeat, true, retreatPerFrame, &outerReach,
-            targetStandGuard, pokeSalt);
+            targetStandGuard, pokeSalt, opponentCornered);
+
+        // Safe full-screen install/buff (e.g. Es 214D Type: Enhancer when SLOT_31 == 0)
+        // takes priority over long-range fireball zoning so subsequent projectiles are enhanced!
+        if (!lateWhiffTail && !backingAway && !running && IsSelfNeutralIdle(selfAct) && dx >= 750000 &&
+            st.projCooldown == 0 && st.neutralPokeCooldown == 0 && !enemyAttacking && !enemyProjectileThreat) {
+            if (const auto* buff = selfPlan->BuffMove(selfHeat)) {
+                if (ReadScriptSlot(self, buff->buffsSlot) == 0) {
+                    st.projCooldown = 120;
+                    return execMove(buff, 8, "NEUTRAL: INSTALL BUFF");
+                }
+            }
+        }
 
         if (!lateWhiffTail && (dx >= 350000 || !move) && (!enemyAttacking || beyondNormal)) {
             const bool mixHigh = crouching && st.flowMixupCooldown == 0 && !enemyAttacking;
@@ -3100,48 +3533,61 @@ uint16_t EnhanceCpuInput(
             }
         }
 
-        // 1. Grounded Overhead mixup (+1850p Flow; both normal & motion overheads like 214B/214C!)
-        //    Active while building Flow AND while cashing out Active Flow!
-        if (!lateWhiffTail && (buildingFlow || flowActive) && crouching && !enemyAttacking &&
+        // 1. Grounded & IAD Overhead mixups against crouching opponents (mix IAD at mid-range even
+        //    on characters with a grounded overhead like Es so they use their strong j.B/j.C air game!).
+        if (!lateWhiffTail && crouching && !enemyAttacking &&
             st.flowMixupCooldown == 0 && st.neutralPokeCooldown == 0) {
-            if (const auto* high = selfPlan->Overhead(dx, 30, selfHeat, retreatPerFrame,
-                                                      selfCT ? selfCT->overheadAct : nullptr)) {
-                if (high->motion != "N" || !(st.lastInput & high->button)) st.flowMixupCooldown = 35;
-                return execMove(high, 3, "FLOW: OVERHEAD MIXUP");
+            const bool canIAD = selfCT && selfCT->airDash > 0 && IsSelfNeutralIdle(selfAct) &&
+                st.iadCooldown == 0 && dx >= 175000 && dx <= 365000;
+            const bool preferIADNow = canIAD && dx >= 225000 && (((st.frameTick / 12u) & 1u) != 0u);
+            if (!preferIADNow) {
+                if (const auto* high = selfPlan->Overhead(dx, 30, selfHeat, retreatPerFrame,
+                                                          selfCT ? selfCT->overheadAct : nullptr)) {
+                    if (high->motion != "N" || !(st.lastInput & high->button)) st.flowMixupCooldown = 35;
+                    return execMove(high, 3, "MIXUP: OVERHEAD");
+                }
             }
-            // 2. Instant Air Dash (IAD) Overhead (+10p*dist Air-Dash Flow + 1850p Overhead Catalyst!)
-            //    Gives characters without a grounded overhead (Amane, Litchi, Mai) and mid-range air-dashers
-            //    a true unreactable air overhead into Frame-1 landing combo!
-            if (selfCT && selfCT->airDash > 0 && IsSelfNeutralIdle(selfAct) && st.iadCooldown == 0 &&
-                dx >= 175000 && dx <= 365000) {
+            if (canIAD && !enemyHeadOrAirInvuln) {
                 st.iadFrames = 14;
                 st.iadProjectileState = -1;
                 st.iadCooldown = 55;
                 st.flowMixupCooldown = 35;
-                return finishOverride(RelDir(9, enemyOnRight), "FLOW: IAD OVERHEAD");
+                return finishOverride(RelDir(9, enemyOnRight), "MIXUP: IAD OVERHEAD");
             }
         }
+        // Proactive mid-range IAD jump-in when outside grounded poke range or vs a conditioned turtle.
+        if (!lateWhiffTail && !crouching && !enemyAttacking && !backingAway && !enemyHeadOrAirInvuln &&
+            selfCT && selfCT->airDash > 0 && IsSelfNeutralIdle(selfAct) &&
+            st.iadCooldown == 0 && st.neutralPokeCooldown == 0 &&
+            dx >= 235000 && dx <= 345000 &&
+            ((!move && IsSelfGuardingAction(enemyAct)) || st.enemyGuardMeter >= 2)) {
+            st.iadFrames = 14;
+            st.iadProjectileState = -1;
+            st.iadCooldown = 75;
+            return finishOverride(RelDir(9, enemyOnRight), "MIXUP: IAD JUMP-IN");
+        }
         if (!lateWhiffTail && move && st.neutralPokeCooldown == 0) {
-            return poke(RelDir(move->dir, facingRight), move->button, 3,
+            return poke(RelDir(move->dir, facingRight), move->button, 2,
                         move->isLow ? "ATTACK: LOW STARTER" : "ATTACK IN RANGE");
         }
         if (!move || dx > outerReach * 4 / 5) {
             const int gap = dx - outerReach;
-            // Cover long-range approach with a fast meterless projectile when far out & not chasing backwalk.
-            if (!backingAway && !running && IsSelfNeutralIdle(selfAct) && dx >= 560000 &&
-                gap > 180000 && st.projCooldown == 0 && st.neutralPokeCooldown == 0 && !enemyAttacking) {
+            // Control mid-long neutral with fast meterless fireballs when outside poke range & not chasing backwalk.
+            if (!backingAway && !running && IsSelfNeutralIdle(selfAct) && dx >= 450000 && !enemyProjInvuln &&
+                gap > 75000 && st.projCooldown == 0 && st.neutralPokeCooldown == 0 && !enemyAttacking) {
                 if (const auto* proj = selfPlan->Projectile(dx, selfHeat)) {
-                    st.projCooldown = 90;
-                    return execMove(proj, 8, "NEUTRAL: PROJECTILE COVER");
+                    st.projCooldown = 55;
+                    return execMove(proj, 6, "NEUTRAL: PROJECTILE COVER");
                 }
             }
             if (!running && IsSelfGroundedActionable(selfAct, selfBlockstun) && !EqualsA(selfAbbr, "tg") &&
-                st.neutralDashCooldown == 0 && (gap > 65000 || (gap > 15000 && distanceChange >= 0))) {
+                st.neutralDashCooldown == 0 &&
+                (gap > (st.oppBarrierUses >= 3 ? 40000 : 65000) || (gap > 15000 && distanceChange >= 0))) {
                 st.neutralDashCooldown = 6;
                 QueueDash(st, enemyOnRight);
                 return finishOverride(st.macroSteps[st.macroIdx++], "DASH TO RANGE");
             }
-            return finishOverride(fwdStand, "ADVANCE FOR FLOW");
+            return finishOverride(fwdStand, "ADVANCE TO RANGE");
         }
         return finishOverride(dx > trueThrowRange ? fwdStand : 5, "STAY ON OFFENSE");
     }
@@ -3165,6 +3611,14 @@ uint16_t EnhanceCpuInput(
                     return finishOverride(5, "HOLD FIRING RANGE");
                 }
             }
+            if (vsAir && selfY > 40000 && enemyY > 40000 && dx <= 155000 &&
+                std::abs(selfY - enemyY) <= 125000 && enemyHitstun == 0 && enemyBlockstun == 0 &&
+                enemyHitboxes == 0 && !enemyThrowInvuln &&
+                !IsEnemyKnockedDownOrWaking(enemyAct) && st.throwCooldown == 0) {
+                const auto input = PulseButton(st, 5, kBtnThrow);
+                if (input != 5) st.throwCooldown = 35;
+                return finishOverride(input, "AIR THROW");
+            }
             if ((vsAir && dx <= 250000) || (!vsAir && dx <= 260000 && selfY <= 195000)) {
                 if (selfPlan) {
                     if (const auto* airMv = selfPlan->AirAttack(dx, enemyY - selfY, vsAir)) {
@@ -3180,6 +3634,14 @@ uint16_t EnhanceCpuInput(
         const bool airThreat = enemyInSuperOrFlash || enemyProjectileThreat ||
             (enemyAttacking && !enemyInRecoveryAfterHitbox && dx < 420000);
         return finishOverride(airThreat ? backStand : fwdStand, airThreat ? "AIR GUARD" : "AIR ADVANCE");
+    }
+
+    // Close the standing-neutral defensive hole: if an opponent started an attack inside
+    // reach that we could not interrupt (e.g. invuln reversal or out of interrupt reach),
+    // pre-hold guard instead of idling at neutral 5.
+    if (selfY == 0 && selfHP > 0 && enemyHP > 0 && selfBlockstun == 0 &&
+        enemyAttacking && !beyondNormal && !enemyInRecoveryAfterHitbox) {
+        return finishOverride(idealGuardDir | (mustUseBarrier ? kBtnBarrier : 0), "GUARD: INCOMING");
     }
 
     if (selfPlan && !StartsWithA(selfAct, "CmnAct") && (!selfMove || !selfMove->button)) {

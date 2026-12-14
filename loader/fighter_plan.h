@@ -39,6 +39,18 @@ struct FighterMove {
     bool isProj = false;
     bool isHKD = false;
     bool isFollowup = false;
+    bool isHeadInv = false;
+    bool isFootInv = false;
+    bool isProjInv = false;
+    bool isThrowInv = false;
+    bool hasGuardPoint = false;
+    bool ignoresBurst = false;
+    bool dealsChip = false;
+    bool isAirUnblock = false;
+    bool spawnsDelayedHit = false;
+    bool leavesGround = false;
+    int buffsSlot = 0;    // StoreValue(2, slot, 0, >0): e.g. Es Chage -> 31
+    int requiredSlot = 0; // Move_Condition SLOT_4..11 / SLOT_31..34
     bool preferredPoke = false;
     RangeUse rangeUse = RangeUse::None;
     int minX = 0, maxX = 0, minY = 0, maxY = 0;
@@ -258,39 +270,74 @@ struct FighterPlan {
         return best;
     }
 
-    // Smart resource-aware combo selector: avoids wasting 25/50 Heat when a meterless route is
-    // already lethal (unless the Heat spend pushes Active Flow to activation), while aggressively
-    // cashing in Heat for kills, Active Flow generation (+20p per Heat%), and high-damage conversions.
-    // Puppet-segment routes are only eligible when puppetReady (puppet alive, actionable and
-    // in position); otherwise the main-character fallback route of the same class is used.
+    // Mid-range / tip-range hit-confirm special cancel: when no recorded combo
+    // fits the live spacing (e.g. Es 5C at dx=320k, or 6A overhead confirm) and
+    // no normal gatling reaches, convert into a verified reachable special/super!
+    const FighterMove* SpecialHitCancelEnder(const FighterMove& from, int distance, int stun, bool crouching,
+                                             int heat, int enemyHP, bool flowActive, uint16_t lastInput) const {
+        const FighterMove* bestFree = nullptr;
+        const FighterMove* bestPaid = nullptr;
+        for (const auto& name : from.hitCancels) {
+            const auto* m = Move(name.c_str());
+            if (!m || m->isAir || m->isFollowup || !m->button || m->motion == "N" || m->isCmdThrow ||
+                m->damage <= 0 || m->heat * 100 > heat || (m->heat > 0 && m->heat != 50) ||
+                (crouching && m->whiffsCrouching) || name == from.state) continue;
+            if (m->FramesToContact(lastInput) > stun + 2) continue;
+            const int lunge = (std::max)(0, m->fwdMove);
+            const int64_t effDx = (std::max)(int64_t(0), int64_t(distance) - lunge);
+            const bool reaches = (m->rangeUse == RangeUse::None || m->isProj)
+                ? (effDx + kOppHurtboxHalfWidth >= m->nearReach && effDx <= m->reach)
+                : m->InRange(effDx);
+            if (!reaches) continue;
+            if (m->heat == 0) {
+                const int candScore = m->damage + (m->isHKD ? 250 : 0) - (m->isProj ? 180 : 0);
+                const int curScore = bestFree ? (bestFree->damage + (bestFree->isHKD ? 250 : 0) - (bestFree->isProj ? 180 : 0)) : -100000;
+                if (!bestFree || candScore > curScore) bestFree = m;
+            } else {
+                if (!bestPaid || m->damage > bestPaid->damage) bestPaid = m;
+            }
+        }
+        if (bestPaid) {
+            const int paidEff = flowActive ? bestPaid->damage * 11 / 10 : bestPaid->damage;
+            const int freeEff = bestFree ? (flowActive ? bestFree->damage * 11 / 10 : bestFree->damage) : 0;
+            const bool paidKills = enemyHP > 0 && paidEff >= enemyHP && freeEff < enemyHP;
+            if (paidKills || (!bestFree && (bestPaid->damage >= 1800 || heat >= 8500)) ||
+                (heat >= 9000 && bestFree && bestPaid->damage >= bestFree->damage + 1200)) {
+                return bestPaid;
+            }
+        }
+        return bestFree;
+    }
+
+    // Win-first resource-aware combo selector:
+    // - Conserves Heat whenever a meterless route already kills cleanly.
+    // - Always spends Heat/OD when it secures an immediate lethal kill.
+    // - On non-lethal hits, prefers hard-knockdown (HKD) routes within 5% damage
+    //   tolerance, only spends Heat for meaningful damage/kill-setup gains (or near
+    //   meter cap), and preserves Overdrive/Burst unless OD kills or delivers a
+    //   major comeback/finishing damage spike.
     const GeneratedCombo* SelectCombo(const std::string& starter, int target, int heat, int enemyHP,
-                                      bool buildingFlow, bool flowActive, int flowPoints,
-                                      bool lowHPFlowBoost, bool puppetReady, bool odReady,
-                                      bool counterHit, bool cornerNear = false, int64_t contact = -1, int wallGap = kCornerBoundX) const {
+                                      bool flowActive, bool puppetReady, bool odReady,
+                                      bool counterHit, bool cornerNear = false, int64_t contact = -1,
+                                      int wallGap = kCornerBoundX, bool selfLowHP = false) const {
         // `contact` is the live separation at the starter's contact;
         // the activation spacing it came from lies within one starter
         // lunge above it (see FitsContactRange).
         const FighterMove* starterContactMove = Move(starter.c_str());
         const int64_t starterFwd = starterContactMove ? starterContactMove->fwdMove : 0;
-        const auto eligible = [&](const GeneratedCombo& c) {
-            return (puppetReady || !RouteUsesPuppet(c)) && (odReady || !RouteUsesOD(c)) &&
+        const int starterDmg = starterContactMove ? starterContactMove->damage : 0;
+        const auto eligibleBase = [&](const GeneratedCombo& c) {
+            return (puppetReady || !RouteUsesPuppet(c)) &&
                    (counterHit || !RouteUsesCounter(c)) && (cornerNear || !RouteUsesCorner(c)) &&
                    (puppetReady || !c.minerva) && (contact < 0 || c.FitsContactRange(contact, starterFwd, wallGap));
         };
-        const GeneratedCombo* bestFree = nullptr;
-        const GeneratedCombo* bestPaid = nullptr;
-        int paidHeat = -1;
-        for (const auto& c : combos) {
-            if (c.starter != starter || c.target != target || c.heat * 100 > heat) continue;
-            if (!eligible(c)) continue;
-            if (c.heat > paidHeat) paidHeat = c.heat;
-        }
-        const auto pickClass = [this, starter, target, heat, &eligible](bool paid, int tierHeat) {
+        const auto pickClass = [&](bool paid, int tierHeat, bool allowOD) {
             const GeneratedCombo* best = nullptr;
             const GeneratedCombo* bestHKD = nullptr;
             for (const auto& c : combos) {
                 if (c.starter != starter || c.target != target || c.heat * 100 > heat) continue;
-                if (!eligible(c)) continue;
+                if (!eligibleBase(c)) continue;
+                if (RouteUsesOD(c) != allowOD) continue;
                 if ((c.heat > 0) != paid || (paid && c.heat != tierHeat)) continue;
                 if (!best || c.damage > best->damage ||
                     (c.damage == best->damage && c.carry > best->carry)) best = &c;
@@ -305,82 +352,85 @@ struct FighterPlan {
             }
             return best;
         };
-        bestFree = pickClass(false, 0);
-        bestPaid = pickClass(true, paidHeat);
-        if (!bestPaid) return bestFree;
-        if (!bestFree) return bestPaid;
-
-        // Cheapest paid tier within the usual 5%/120 tolerance of the top
-        // tier's damage wins: same payoff for less Heat.
-        {
-            const auto* topPaid = bestPaid;
-            const int tol = (std::max)(120, topPaid->damage / 20);
-            int cheapestHeat = paidHeat;
+        const auto pickBestForODFlag = [&](bool allowOD) -> const GeneratedCombo* {
+            int paidHeat = -1;
+            int cheapestHeat = 1000;
             for (const auto& c : combos) {
-                if (c.starter != starter || c.target != target || c.heat * 100 > heat || c.heat == 0) continue;
-                if (eligible(c)) cheapestHeat = (std::min)(cheapestHeat, c.heat);
-            }
-            for (int tier = cheapestHeat; tier < paidHeat; ++tier) {
-                const auto* cand = pickClass(true, tier);
-                if (cand && cand->damage >= topPaid->damage - tol) { bestPaid = cand; break; }
-            }
-        }
-
-        const auto* move = Move(starter.c_str());
-        if (enemyHP > 0 && bestFree->DamageAfterStarter(move ? move->damage : 0, flowActive) >= enemyHP + 120) {
-            // Free route already kills cleanly: conserve Heat unless spending it triggers Active Flow now.
-            if (buildingFlow) {
-                const int heatFlow = bestPaid->heat * (lowHPFlowBoost ? 40 : 20);
-                const int estHitFlow = bestPaid->hits * (lowHPFlowBoost ? 800 : 400);
-                if (flowPoints + heatFlow + estHitFlow >= 10000 &&
-                    flowPoints + bestFree->hits * (lowHPFlowBoost ? 800 : 400) < 10000) {
-                    return bestPaid;
+                if (c.starter != starter || c.target != target || c.heat * 100 > heat) continue;
+                if (!eligibleBase(c) || RouteUsesOD(c) != allowOD) continue;
+                if (c.heat > 0) {
+                    if (c.heat > paidHeat) paidHeat = c.heat;
+                    if (c.heat < cheapestHeat) cheapestHeat = c.heat;
                 }
             }
-            return bestFree;
-        }
-        // Cross-family guard: a free puppet route can out-damage a paid
-        // main-character route. Never spend Heat on a strictly worse route
-        // unless only the paid one kills.
-        if (bestFree->damage >= bestPaid->damage) {
-            const int paidRem = bestPaid->DamageAfterStarter(move ? move->damage : 0, flowActive);
-            if (enemyHP > 0 && paidRem >= enemyHP + 120) return bestPaid;
-            return bestFree;
-        }
-        // Marginal paid gain: conserve Heat unless the paid route alone
-        // kills, triggers Active Flow now, or beats the free route by a
-        // real margin (same 5%/120 tolerance as above).
-        {
-            const int freeRem = bestFree->DamageAfterStarter(move ? move->damage : 0, flowActive);
-            const int paidRem = bestPaid->DamageAfterStarter(move ? move->damage : 0, flowActive);
-            const bool paidKills = enemyHP > 0 && paidRem >= enemyHP + 120 && freeRem < enemyHP + 120;
-            bool flowTrigger = false;
-            if (buildingFlow && !paidKills) {
-                const int heatFlow = bestPaid->heat * (lowHPFlowBoost ? 40 : 20);
-                const int estHitFlow = bestPaid->hits * (lowHPFlowBoost ? 800 : 400);
-                flowTrigger = flowPoints + heatFlow + estHitFlow >= 10000 &&
-                    flowPoints + bestFree->hits * (lowHPFlowBoost ? 800 : 400) < 10000;
+            const GeneratedCombo* bestFree = pickClass(false, 0, allowOD);
+            const GeneratedCombo* bestPaid = paidHeat > 0 ? pickClass(true, paidHeat, allowOD) : nullptr;
+            if (!bestPaid) return bestFree;
+            if (!bestFree) return bestPaid;
+
+            // Cheapest paid tier within 5%/120 tolerance of the top tier wins.
+            {
+                const auto* topPaid = bestPaid;
+                const int tol = (std::max)(120, topPaid->damage / 20);
+                for (int tier = cheapestHeat; tier < paidHeat; ++tier) {
+                    const auto* cand = pickClass(true, tier, allowOD);
+                    if (cand && cand->damage >= topPaid->damage - tol) { bestPaid = cand; break; }
+                }
             }
-            const int tol = (std::max)(120, bestFree->damage / 20);
-            if (!paidKills && !flowTrigger && bestPaid->damage < bestFree->damage + tol) return bestFree;
+
+            const int freeRem = bestFree->DamageAfterStarter(starterDmg, flowActive);
+            const int paidRem = bestPaid->DamageAfterStarter(starterDmg, flowActive);
+            // Free route already kills cleanly: always conserve Heat.
+            if (enemyHP > 0 && freeRem >= enemyHP + 120) return bestFree;
+            // Paid route alone secures a lethal kill: always cash out Heat.
+            if (enemyHP > 0 && paidRem >= enemyHP + 120) return bestPaid;
+            // Never spend Heat on a lower-or-equal-damage route.
+            if (bestFree->damage >= bestPaid->damage) return bestFree;
+
+            // Non-lethal Heat economy: spend Heat when it adds real damage
+            // (>= max(400, 15% of free route)), puts opponent into 1-touch kill range,
+            // or when Heat is nearly capped (>= 85%) so we don't waste meter gain.
+            const int minGain = (heat >= 8500) ? 200 : (std::max)(400, bestFree->damage * 15 / 100);
+            const bool setsUpKill = enemyHP > 0 && (enemyHP - paidRem <= 2000) && (enemyHP - freeRem > 2800);
+            if (bestPaid->damage >= bestFree->damage + minGain || setsUpKill) return bestPaid;
+            return bestFree;
+        };
+
+        const GeneratedCombo* bestNoOD = pickBestForODFlag(false);
+        if (!odReady) return bestNoOD;
+
+        const GeneratedCombo* bestOD = pickBestForODFlag(true);
+        if (!bestOD) return bestNoOD;
+        if (!bestNoOD) return bestOD;
+
+        // Preserve Burst/Overdrive unless an OD route kills cleanly (when non-OD doesn't)
+        // or delivers a decisive comeback/finishing damage jump.
+        const int noODRem = bestNoOD->DamageAfterStarter(starterDmg, flowActive);
+        const int odRem = bestOD->DamageAfterStarter(starterDmg, flowActive);
+        if (enemyHP > 0 && noODRem >= enemyHP + 120) return bestNoOD;
+        if (enemyHP > 0 && odRem >= enemyHP + 120) return bestOD;
+        if ((selfLowHP || (enemyHP > 0 && enemyHP <= 4500)) && bestOD->damage >= bestNoOD->damage + 700) {
+            return bestOD;
         }
-        return bestPaid;
+        return bestNoOD;
     }
 
     const FighterMove* Starter(int distance, int availableFrames, bool crouching, int heat, bool neutral,
                                int retreatPerFrame = 0, int* maxReach = nullptr,
-                               bool preferLow = false, uint32_t varietySalt = 0) const {
+                               bool preferLow = false, uint32_t varietySalt = 0,
+                               bool cornerNear = false) const {
         const FighterMove* best = nullptr;
         int bestScore = -100000;
         if (maxReach) *maxReach = 0;
         for (const auto& entry : moves) {
             const FighterMove& m = entry.second;
-            if (m.isAir || m.isFollowup || !m.button || m.motion != "N" || m.heat != 0 || m.startup > availableFrames) continue;
+            if (m.isAir || m.isFollowup || m.requiredSlot != 0 || !m.button || m.motion != "N" || m.heat != 0 || m.startup > availableFrames) continue;
             // Opener scoring must not assume a counter hit; CH routes are only
             // reachable through SelectCombo's counter latch.
-            const auto* c = Combo(m.state, crouching, heat, false);
+            const auto* c = Combo(m.state, crouching, heat, false, cornerNear);
             if (crouching && m.whiffsCrouching && !c) continue;
             const bool atTip = m.preferredPoke && distance >= m.reach * 3 / 4;
+            const bool atMid = m.preferredPoke && distance >= m.reach * 3 / 5;
             if (neutral && (m.onBlock < (atTip ? -12 : -9) || (m.onBlock == 999 && !c))) continue;
             if (m.rangeUse != RangeUse::None && (m.minY > 0 || m.maxY < 0)) continue;
             const int reach = (m.rangeUse == RangeUse::None ? m.reach : m.maxX) - retreatPerFrame * m.startup;
@@ -389,7 +439,7 @@ struct FighterPlan {
             int score = (c ? 450 : (!m.hitCancels.empty() ? 150 : 0)) +
                 (std::min)(m.damage, 1800) / 4 - m.startup * (neutral ? 24 : 8);
             if (preferLow && m.isLow) score += 230;
-            if (neutral && m.preferredPoke) score += atTip ? 240 : 90;
+            if (neutral && m.preferredPoke) score += atTip ? 240 : (atMid ? 50 : 0);
             if (!neutral && c) score += c->damage; // A guaranteed opening buys the whole conversion.
             if (neutral && varietySalt != 0 && m.onBlock >= -5) {
                 const uint32_t h = static_cast<uint32_t>(m.dir * 131 + m.button * 17) ^ (varietySalt * 2654435761u);
@@ -414,7 +464,7 @@ struct FighterPlan {
         int bestScore = -100000;
         for (const auto& entry : moves) {
             const FighterMove& m = entry.second;
-            if (m.isAir || m.isFollowup || !m.isOverhead || !m.button || m.heat * 100 > heat || m.startup > maxStartup) continue;
+            if (m.isAir || m.isFollowup || m.requiredSlot != 0 || !m.isOverhead || !m.button || m.heat * 100 > heat || m.startup > maxStartup) continue;
             if (!m.InRange(distance + retreatPerFrame * m.startup)) continue;
             const int score = (m.onBlock != 999 ? (std::max)(-14, m.onBlock) * 12 : -60) -
                 m.startup * 14 + (m.motion == "N" ? 60 : 0) - m.heat * 4;
@@ -428,7 +478,7 @@ struct FighterPlan {
         int bestScore = -100000;
         for (const auto& entry : moves) {
             const FighterMove& m = entry.second;
-            if (!m.isAir || m.isFollowup || !m.button || m.motion != "N" || m.heat != 0) continue;
+            if (!m.isAir || m.isFollowup || m.requiredSlot != 0 || !m.button || m.motion != "N" || m.heat != 0) continue;
             if (m.rangeUse == RangeUse::None ? dx > m.reach + 35000 : !m.InRange(dx, relEnemyY)) continue;
             int score = (std::min)(m.reach, 320000) / 1000 - m.startup * (vsAir ? 26 : 12);
             if (!vsAir && (m.dir == 5 || m.dir == 2)) score += 60;
@@ -443,7 +493,7 @@ struct FighterPlan {
         const FighterMove* best = nullptr;
         for (const auto& entry : moves) {
             const FighterMove& m = entry.second;
-            if (m.isAir || m.isFollowup || !m.isCmdThrow || !m.button || m.heat * 100 > heat || m.startup > maxStartup) continue;
+            if (m.isAir || m.isFollowup || m.requiredSlot != 0 || !m.isCmdThrow || !m.button || m.heat * 100 > heat || m.startup > maxStartup) continue;
             if (distance > m.reach) continue;
             if (!best || m.startup < best->startup || (m.startup == best->startup && m.damage > best->damage)) {
                 best = &m;
@@ -456,7 +506,7 @@ struct FighterPlan {
         const FighterMove* best = nullptr;
         for (const auto& entry : moves) {
             const FighterMove& m = entry.second;
-            if (m.isAir || m.isFollowup || !m.isInvuln || !m.button || m.damage <= 0 || m.heat * 100 > heat) continue;
+            if (m.isAir || m.isFollowup || m.requiredSlot != 0 || !m.isInvuln || !m.button || m.damage <= 0 || m.heat * 100 > heat) continue;
             if (distance > m.reach) continue;
             // Prefer meterless DP reversals first, then fastest startup.
             if (!best || (m.heat < best->heat) || (m.heat == best->heat && m.startup < best->startup)) {
@@ -468,12 +518,16 @@ struct FighterPlan {
 
     const FighterMove* Projectile(int distance, int heat) const {
         const FighterMove* best = nullptr;
+        int bestScore = -100000;
+        const int maxStartup = distance >= 560000 ? 28 : 22;
         for (const auto& entry : moves) {
             const FighterMove& m = entry.second;
-            if (m.isAir || m.isFollowup || !m.isProj || !m.button || m.heat > 0 || m.heat * 100 > heat || m.startup > 24) continue;
+            if (m.isAir || m.isFollowup || m.requiredSlot != 0 || !m.isProj || !m.button || m.heat > 0 || m.heat * 100 > heat || m.startup > maxStartup) continue;
             if (m.onBlock != 999 && m.onBlock < -12) continue;
-            if (m.rangeUse != RangeUse::None || !m.InRange(distance)) continue;
-            if (!best || m.startup < best->startup) best = &m;
+            if (m.rangeUse != RangeUse::None && m.rangeUse != RangeUse::Zoning) continue;
+            if (distance > m.reach) continue;
+            const int score = (m.onBlock != 999 ? m.onBlock * 12 : -60) - m.startup * 6;
+            if (!best || score > bestScore) { best = &m; bestScore = score; }
         }
         return best;
     }
@@ -486,13 +540,58 @@ struct FighterPlan {
         const int speed = (std::max)(-18000, (std::min)(18000, closingSpeed));
         for (const auto& entry : moves) {
             const FighterMove& m = entry.second;
-            if (m.rangeUse != use || m.isAir != inAir || m.isFollowup || !m.button || m.heat || !m.InRange(dx, relY)) continue;
+            if (m.rangeUse != use || m.isAir != inAir || m.isFollowup || m.requiredSlot != 0 || !m.button || m.heat || !m.InRange(dx, relY)) continue;
             if (!m.InRange(dx - speed * m.startup, relY)) continue;
             if (best && (m.dir == preferredDir) != (best->dir == preferredDir)) {
                 if (m.dir == preferredDir) best = &m;
             } else if (!best || m.startup < best->startup) {
                 best = &m;
             }
+        }
+        return best;
+    }
+
+    // Meterless ground special install/buff move (gauge slots 31..34, e.g. Es Chage 214D,
+    // Bullet CompulsionHeatUp 214D; excludes internal stance flags 4..11 and ultra-slow 100F+ charges).
+    const FighterMove* BuffMove(int heat = 0) const {
+        const FighterMove* best = nullptr;
+        for (const auto& entry : moves) {
+            const FighterMove& m = entry.second;
+            if (m.isAir || m.isFollowup || m.requiredSlot != 0 || m.buffsSlot < 31 || m.damage > 0 ||
+                m.motion == "N" || !m.button || m.heat * 100 > heat || m.startup > 60) continue;
+            if (!best || m.startup < best->startup) best = &m;
+        }
+        return best;
+    }
+
+    // Grounded foot-invulnerable low-crush move in range (e.g. Es 6A).
+    const FighterMove* LowCrush(int distance, int maxStartup, int heat) const {
+        const FighterMove* best = nullptr;
+        int bestScore = -100000;
+        for (const auto& entry : moves) {
+            const FighterMove& m = entry.second;
+            if (m.isAir || m.isFollowup || m.requiredSlot != 0 || !m.isFootInv || !m.button ||
+                m.damage <= 0 || m.heat * 100 > heat || m.startup > maxStartup) continue;
+            const int effDx = (std::max)(0, distance - (std::max)(0, m.fwdMove));
+            if (!m.InRange(effDx)) continue;
+            const int score = m.damage - m.startup * 25 + (m.motion == "N" ? 120 : 0);
+            if (!best || score > bestScore) { best = &m; bestScore = score; }
+        }
+        return best;
+    }
+
+    // Grounded projectile-invulnerable move in range to punish fireballs on reaction.
+    const FighterMove* ProjInvPunish(int distance, int maxStartup, int heat) const {
+        const FighterMove* best = nullptr;
+        int bestScore = -100000;
+        for (const auto& entry : moves) {
+            const FighterMove& m = entry.second;
+            if (m.isAir || m.isFollowup || m.requiredSlot != 0 || !m.isProjInv || !m.button ||
+                m.damage <= 0 || m.heat * 100 > heat || m.startup > maxStartup) continue;
+            const int effDx = (std::max)(0, distance - (std::max)(0, m.fwdMove));
+            if (!m.InRange(effDx)) continue;
+            const int score = m.damage - m.startup * 20 - m.heat * 15;
+            if (!best || score > bestScore) { best = &m; bestScore = score; }
         }
         return best;
     }
@@ -585,6 +684,26 @@ struct FighterPlan {
                     if (link == "proj") { m.isProj = true; continue; }
                     if (link == "hkd") { m.isHKD = true; continue; }
                     if (link == "followup") { m.isFollowup = true; continue; }
+                    if (link == "headinv") { m.isHeadInv = true; continue; }
+                    if (link == "footinv") { m.isFootInv = true; continue; }
+                    if (link == "projinv") { m.isProjInv = true; continue; }
+                    if (link == "throwinv") { m.isThrowInv = true; continue; }
+                    if (link == "guardpoint") { m.hasGuardPoint = true; continue; }
+                    if (link == "noburst") { m.ignoresBurst = true; continue; }
+                    if (link == "chip") { m.dealsChip = true; continue; }
+                    if (link == "airunblock") { m.isAirUnblock = true; continue; }
+                    if (link == "delayed") { m.spawnsDelayedHit = true; continue; }
+                    if (link == "leavesground") { m.leavesGround = true; continue; }
+                    if (tag == "buff" && colon != std::string::npos) {
+                        std::istringstream value(link.substr(colon + 1));
+                        if (!(value >> m.buffsSlot) || !value.eof() || m.buffsSlot <= 0) return false;
+                        continue;
+                    }
+                    if (tag == "reqslot" && colon != std::string::npos) {
+                        std::istringstream value(link.substr(colon + 1));
+                        if (!(value >> m.requiredSlot) || !value.eof() || m.requiredSlot <= 0) return false;
+                        continue;
+                    }
                     if (link.compare(0, 5, "late:") == 0) {
                         std::istringstream names(link.substr(5));
                         std::string name;

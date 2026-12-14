@@ -25,6 +25,31 @@ var dlSkipTokens = map[string]bool{
 	"with": true, "hit": true, "crouching": true, "standing": true,
 	"lw": true, "hw": true, "hit)": true, "okizeme)": true,
 	"cr.": true, "cr": true, "dash": true, "dl": true, "md": true,
+	"or": true, "stuff": true, "airhit": true, "falling": true,
+	"sideswap": true, "ender": true, "tk": true, "superjump": true,
+}
+
+// isDlAnnotationToken reports repeat-count / charge-level annotation
+// tokens ("x3", "Lv1") that carry no move of their own.
+func isDlAnnotationToken(low string) bool {
+	rest := ""
+	switch {
+	case len(low) >= 2 && low[0] == 'x':
+		rest = low[1:]
+	case len(low) >= 3 && low[:2] == "lv":
+		rest = low[2:]
+	default:
+		return false
+	}
+	if rest == "" {
+		return false
+	}
+	for i := 0; i < len(rest); i++ {
+		if rest[i] < '0' || rest[i] > '9' {
+			return false
+		}
+	}
+	return true
 }
 
 var (
@@ -40,8 +65,12 @@ type dlMapper struct {
 	db       *MoveDB
 	index    map[string]*reproMoveInfo
 	byMotion map[string][]string // "motion/btn" -> skill names
-	metered  bool
-	fail     string // last subtoken that failed to map (diagnostics)
+	// puppetByCmd maps a grounded direction+button command ("6/128")
+	// to the synthesized puppet skill answering it (Relius 6D is an
+	// Ignis command with no main-character normal of its own).
+	puppetByCmd map[string]string
+	metered     bool
+	fail        string // last subtoken that failed to map (diagnostics)
 }
 
 func (m *dlMapper) failWith(tok string) (dlSeq, bool) {
@@ -50,7 +79,17 @@ func (m *dlMapper) failWith(tok string) (dlSeq, bool) {
 }
 
 func newDlMapper(db *MoveDB, index map[string]*reproMoveInfo, metered bool) *dlMapper {
-	m := &dlMapper{db: db, index: index, metered: metered, byMotion: map[string][]string{}}
+	m := &dlMapper{db: db, index: index, metered: metered, byMotion: map[string][]string{}, puppetByCmd: map[string]string{}}
+	for name, info := range index {
+		if info.puppet && info.mv.ExecMotion == "N" && info.mv.ExecBtn != 0 {
+			key := itoa(info.mv.ExecDir) + "/" + itoa(info.mv.ExecBtn)
+			if cur, ok := m.puppetByCmd[key]; ok && cur != name {
+				m.puppetByCmd[key] = "" // ambiguous command
+			} else {
+				m.puppetByCmd[key] = name
+			}
+		}
+	}
 	for _, name := range db.MoveOrder {
 		info := index[name]
 		if info == nil || !info.mv.HasValidExec || info.mv.ExecBtn == 0 {
@@ -93,6 +132,9 @@ type dlSeq struct {
 // ok=false means the notation uses something the verifier/loader cannot
 // express (throws, Crush Trigger, instant air dashes, ambiguous inputs).
 func (m *dlMapper) mapNotation(notation string) (dlSeq, bool) {
+	// Some wiki pages use ▷/ᐅ (and its mojibake ᐁE) as a plain
+	// sequence separator alongside ">".
+	notation = strings.NewReplacer("ᐁE", ">", "▷", ">", "ᐅ", ">").Replace(notation)
 	seq := []string{}
 	opt := []bool{}
 	appendTok := func(tok string, optional bool) {
@@ -114,7 +156,7 @@ func (m *dlMapper) mapNotation(notation string) (dlSeq, bool) {
 			break
 		}
 		seg = strings.TrimSpace(seg)
-		if seg == "" {
+		if seg == "" || seg == ")" {
 			continue
 		}
 		lowerSeg := strings.ToLower(seg)
@@ -162,6 +204,7 @@ func (m *dlMapper) mapNotation(notation string) (dlSeq, bool) {
 			}
 			s := strings.Trim(strings.TrimSpace(raw), ",")
 			s = strings.TrimLeft(s, "*")
+			s = strings.TrimPrefix(s, ")")
 			optional := false
 			if parenSkip {
 				// Inside a multi-word parenthetical annotation that
@@ -210,8 +253,26 @@ func (m *dlMapper) mapNotation(notation string) (dlSeq, bool) {
 				break
 			}
 			low := strings.ToLower(s)
-			if dlSkipTokens[low] {
+			if dlSkipTokens[low] || isDlAnnotationToken(low) {
 				continue
+			}
+			// "jump+6D": a jump cancel into the following move.
+			if strings.HasPrefix(low, "jump+") {
+				appendTok("FJump", optional)
+				s = s[len("jump+"):]
+				low = strings.ToLower(s)
+				if s == "" {
+					continue
+				}
+			}
+			// Drive-enhanced / knockdown-prefixed specials ("En623C",
+			// "HKD214A"): the prefix carries no separate input.
+			for _, pre := range []string{"en", "hkd"} {
+				if strings.HasPrefix(low, pre) && len(s) > len(pre) && s[len(pre)] >= '0' && s[len(pre)] <= '9' {
+					s = s[len(pre):]
+					low = strings.ToLower(s)
+					break
+				}
 			}
 			if strings.Contains(s, "+") {
 				return m.failWith(s)
@@ -242,8 +303,11 @@ func (m *dlMapper) mapNotation(notation string) (dlSeq, bool) {
 					appendTok("FJump", optional)
 					continue
 				}
-			case "hjc", "sjc", "hj":
+			case "hjc", "sjc", "hj", "sj":
 				appendTok("FHighJump", optional)
+				continue
+			case "djc":
+				appendTok("FJump", optional)
 				continue
 			case "rc":
 				appendTok("RC", optional)
@@ -341,13 +405,45 @@ func (m *dlMapper) mapNotation(notation string) (dlSeq, bool) {
 				afterOD = false
 				continue
 			}
+			// Shorthand "21A" for the 214 motion (Naoto's wiki dialect).
+			if len(tok) == 3 && tok[:2] == "21" && tok[2] >= 'A' && tok[2] <= 'D' {
+				tok = "214" + tok[2:]
+			}
 			if nm := reDlNormal.FindStringSubmatch(tok); nm != nil {
 				skill := "NmlAtk" + nm[1] + nm[2]
 				if air {
 					skill = "NmlAtkAIR" + nm[1] + nm[2]
 				}
 				if !m.appendNormal(&seq, &opt, skill, optional) {
-					return m.failWith(s)
+					// Grounded dir+btn commands with no main-character
+					// normal of their own (Relius's Ignis commands)
+					// resolve to the synthesized puppet skill.
+					resolved := false
+					btnVal := map[string]int{"A": 16, "B": 32, "C": 64, "D": 128}[nm[2]]
+					if !air {
+						if pup := m.puppetByCmd[nm[1]+"/"+itoa(btnVal)]; pup != "" {
+							if m.appendNormal(&seq, &opt, pup, optional) {
+								prevMove = pup
+								resolved = true
+							}
+						}
+					}
+					// Follow-up states whose notation repeats the
+					// button ("623C~j.2C" is AntiAir2nd, pressed with
+					// C) resolve via the previous move's cancel list.
+					if !resolved && prevMove != "" {
+						if fol, okPick := m.pickFollowupByBtn(prevMove, btnVal); okPick {
+							if m.appendNormal(&seq, &opt, fol, optional) {
+								prevMove = fol
+								resolved = true
+							}
+						}
+					}
+					if !resolved {
+						return m.failWith(s)
+					}
+					afterOD = false
+					continue
 				}
 				prevMove = skill
 				afterOD = false
@@ -803,8 +899,23 @@ func dlAlignStepDamage(db *MoveDB, index map[string]*reproMoveInfo, seq []string
 // the model) as a shipped route, ranked by its documented damage.
 // executability is gated by the loader playback harness, not here.
 func buildWikiRoute(db *MoveDB, index map[string]*reproMoveInfo, seq []string, target int, counter, corner bool, documentedDmg int) *dlCandidate {
+	// Trim trailing bridge or zero-damage movement/utility steps (e.g. Naoto
+	// "Dodge > ShortDash") that cannot finish a combo or deal a final hit.
+	for len(seq) > 1 {
+		last := seq[len(seq)-1]
+		switch last {
+		case "RC", "OD", "ShortDash", "Link", "FJump", "FHighJump":
+			seq = seq[:len(seq)-1]
+			continue
+		}
+		if li := index[last]; li != nil && li.mv != nil && li.mv.TotalRawDamage <= 0 {
+			seq = seq[:len(seq)-1]
+			continue
+		}
+		break
+	}
 	first := index[seq[0]]
-	if first == nil || first.mv.FollowupOnly || first.mv.Kind.IsAir() || first.mv.StateName == "" || len(first.mv.StateName) > 32 {
+	if first == nil || first.entry || first.mv.FollowupOnly || first.mv.Kind.IsAir() || first.mv.StateName == "" || len(first.mv.StateName) > 32 {
 		return nil
 	}
 	if target == 1 && first.whiffsCrouch {
@@ -837,6 +948,14 @@ func buildWikiRoute(db *MoveDB, index map[string]*reproMoveInfo, seq []string, t
 	// A mapping whose simulated damage is far below the documented
 	// damage is probably the wrong moves; do not ship it.
 	if documentedDmg > 0 && sim.TotalDamage*10 < documentedDmg*7 {
+		return nil
+	}
+	// Symmetric guard: sim far above documented means the mapping
+	// picked moves whose modeled hits mostly whiff in the documented
+	// route (e.g. distant drive normals counted at point-blank).
+	// Shipping it would displace honest beam routes with inflated
+	// damage the route does not deal in game.
+	if documentedDmg > 0 && sim.TotalDamage*10 > documentedDmg*13 {
 		return nil
 	}
 	stepDamage := dlAlignStepDamage(db, index, seq, simSteps, sim.TotalDamage)
@@ -1188,19 +1307,40 @@ func pruneDominated(routes []ReproCombo) []ReproCombo {
 				continue
 			}
 			aPup, aOD := flagsOf(a)
-			if a.Heat > b.Heat || a.Damage < b.Damage ||
+			if a.Heat > b.Heat ||
 				less(b.Counter, a.Counter) || less(b.Corner, a.Corner) || less(b.Minerva, a.Minerva) ||
 				less(bPup, aPup) || less(bOD, aOD) ||
-				a.MinWallRoom > b.MinWallRoom || (b.Corner && a.MinWallRoom != 0) {
+				a.MinWallRoom > b.MinWallRoom || (b.Corner && a.MinWallRoom != 0) ||
+				(b.ContactMaxX > 0 && a.ContactMaxX > 0 && b.ContactMaxX >= a.ContactMaxX+60000) {
 				continue
 			}
-			if a.Damage > b.Damage || a.Heat < b.Heat || a.Counter != b.Counter || a.Corner != b.Corner ||
-				a.Minerva != b.Minerva || aPup != bPup || aOD != bOD || a.MinWallRoom < b.MinWallRoom {
+			if a.Damage >= b.Damage && (a.Damage > b.Damage || a.Heat < b.Heat || a.Counter != b.Counter || a.Corner != b.Corner ||
+				a.Minerva != b.Minerva || aPup != bPup || aOD != bOD || a.MinWallRoom < b.MinWallRoom) {
 				dominated = true
 				break
 			}
+			// Prune costlier paid routes whose gain over an eligible cheaper
+			// route is marginal (not worth the Heat or extra execution risk).
+			if a.Heat < b.Heat {
+				minGain := max(300, a.Damage/6)
+				if b.Damage < a.Damage+minGain {
+					dominated = true
+					break
+				}
+			}
+			// Prune stricter-condition variants (corner/CH/OD) whose gain over
+			// an already-eligible route is marginal.
+			if (!a.Corner && b.Corner) || (!a.Counter && b.Counter) || (!aOD && bOD) {
+				if b.Damage < a.Damage+120 {
+					dominated = true
+					break
+				}
+			}
 		}
 		if !dominated {
+			if b.Heat >= 50 && b.Damage < 2000 {
+				continue
+			}
 			out = append(out, *b)
 		}
 	}
@@ -1258,8 +1398,6 @@ func generateDustloopCombos(db *MoveDB, index map[string]*reproMoveInfo, dl *dus
 							}
 						}
 						cand = &dlCandidate{combo: combo, seqKey: seqKey, puppet: puppet, od: od}
-					} else if wc := buildWikiRoute(db, index, seq, target, row.CounterHit, corner, row.Damage); wc != nil {
-						cand = wc
 					}
 					if cand == nil {
 						continue

@@ -33,8 +33,14 @@ const (
 	OpElse                       uint32 = 56
 	OpEndElse                    uint32 = 57
 	OpAddPosXRelative            uint32 = 1002
+	OpSetPosY                    uint32 = 1006
+	OpAddPosY                    uint32 = 1007
 	OpSetSpeedXRelative          uint32 = 1013
 	OpAddSpeedXRelative          uint32 = 1015
+	OpSetSpeedY                  uint32 = 1020
+	OpAddSpeedY                  uint32 = 1021
+	OpSetGravity                 uint32 = 1035
+	OpAddGravity                 uint32 = 1036
 	OpRefreshHit                 uint32 = 2000
 	OpEndAttack                  uint32 = 2001
 	OpNoAttackDuringSprite       uint32 = 2002
@@ -94,9 +100,16 @@ const (
 	OpCHAirHitReaction           uint32 = 9336 // CHAirHitReaction(i): counter-hit air reaction override
 	OpResetCHAirHitReaction      uint32 = 9337
 	OpDamageMultiplier           uint32 = 10000
-	OpAttackLowAttr              uint32 = 11035
-	OpAttackHighAttr             uint32 = 11036
+	OpBlockstun                  uint32 = 11028 // CharData+0x4C0 override (vtab+0x828 = 0x58e6e0)
+	OpAirBlockstun               uint32 = 11029 // vtab+0x82C = 0x58de80
+	OpGuardCrushTime             uint32 = 11030 // CharData+0x4C8 override (vtab+0x830 = 0x58e6a0)
+	OpChipPercentage             uint32 = 11031 // CharData+0x4CC override (vtab+0x834 = 0x58e8c0)
+	OpAttackLowAttr              uint32 = 11035 // CharData+0x4EA
+	OpAttackHighAttr             uint32 = 11036 // CharData+0x4EB
+	OpAttackAirAttr              uint32 = 11037 // CharData+0x4EC (0 = air-blockable, >0 = air-unblockable)
+	OpAttackIgnoresBurst         uint32 = 11044 // CharData+0x4F8 (vtab+0x864 = 0x58e820)
 	OpEnterStateIfThrow          uint32 = 11047
+	OpGuardCrush                 uint32 = 11087
 	OpSameMoveProration          uint32 = 11089
 	OpMinimumDamage              uint32 = 11091
 	OpSingleProration            uint32 = 11092
@@ -165,8 +178,18 @@ const (
 	OpAtkDefSweep                uint32 = 17016
 	OpAtkDefAstral               uint32 = 17017
 	OpAtkDefAirAstral            uint32 = 17018
-	OpInvincibility              uint32 = 22007
-	OpAttrInvincibility          uint32 = 22019
+	OpAtkDefGuardCrush           uint32 = 17020
+	OpInvincibility              uint32 = 22007 // CharData+0x998 bit 0x0002 (0x597010)
+	OpAttrInvincibility          uint32 = 22019 // CharData+0x998 bits 0x08/0x10/0x20/0x80000/0x40 (0x597030)
+	OpGuardPoint                 uint32 = 22020 // CharData+0x99C (0x5973c0)
+	OpStrikeProjInv              uint32 = 22022 // CharData+0x998 bit 0x0080 (0x5972c0)
+	OpProjectileInvincibility    uint32 = 22023 // CharData+0x998 bit 0x0100 (0x597350)
+	OpBurstInvincibility         uint32 = 22026 // CharData+0x998 bit 0x0200 (0x5970e0)
+	OpHighInvincibility          uint32 = 22027 // CharData+0x998 bit 0x0400 (0x597250)
+	OpMidInvincibility           uint32 = 22028 // CharData+0x998 bit 0x0800 (0x597150)
+	OpLowInvincibility           uint32 = 22029 // CharData+0x998 bit 0x1000 (0x5971c0)
+	OpThrowInvincibility         uint32 = 22033 // CharData+0x998 bit 0x8000 (0x597290)
+	OpAirAttackInvincibility     uint32 = 22034 // CharData+0x998 bit 0x10000 (0x5970b0)
 	OpAttackOff                  uint32 = 23027
 	OpSendSignal                 uint32 = 23029
 )

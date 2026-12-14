@@ -171,6 +171,45 @@ func TestRagnaTrainingDropPrefixes(t *testing.T) {
 	}
 }
 
+func TestEsTrainingDropPrefixes(t *testing.T) {
+	if _, err := os.Stat(filepath.Join("..", "..", "work", "vanilla", "es", "scr_es.bin")); os.IsNotExist(err) {
+		t.Skip("Es vanilla script not present")
+	}
+	db, cm, dl := loadReproTestData(t, "es")
+	index := buildReproMoveIndex(db, cm, dl)
+	// Real Training Mode drops logged in BBCF loader.log:
+	// - AntiAir (623C) > OD > UltimateAssaultOD (rising DP cannot OD-cancel)
+	// - AntiAir (623C) > RC > grounded 2C (attacker is airborne after DP RC)
+	// - Assault (214C) > Assault_2nd (Crest-only follow-up unavailable unbuffed)
+	// - 5A > 2A > 5B > 2C midscreen (pushback pushes out of 2C reach)
+	// - 2C > UltimateAssault on airborne launch (lunging super whiffs under)
+	for _, tc := range []struct {
+		seq    []string
+		target int
+		heat   int
+	}{
+		{[]string{"AntiAir", "OD", "UltimateAssaultOD"}, 0, 50},
+		{[]string{"NmlAtk2C", "AntiAir", "OD", "UltimateAssaultOD"}, 0, 50},
+		{[]string{"AntiAir", "RC", "NmlAtk2C"}, 0, 50},
+		{[]string{"Assault", "Assault_2nd"}, 0, 0},
+		{[]string{"NmlAtk5A", "NmlAtk2A", "NmlAtk5B", "NmlAtk2C"}, 0, 0},
+		{[]string{"NmlAtk2C", "UltimateAssault"}, 2, 50},
+	} {
+		if _, _, ok := VerifyReproducibleCombo(db, index, tc.seq, tc.target, tc.heat); ok {
+			t.Errorf("accepted dropped Es prefix %v (target=%d heat=%d)", tc.seq, tc.target, tc.heat)
+		}
+	}
+	// Crisp, rock-solid Es midscreen conversions must still verify.
+	for _, seq := range [][]string{
+		{"NmlAtk5B", "NmlAtk5C", "NmlAtk3C", "AntiAir"},
+		{"NmlAtk2C", "NmlAtk5C", "NmlAtk3C", "AntiAir"},
+	} {
+		if _, _, ok := VerifyReproducibleCombo(db, index, seq, 0, 0); !ok {
+			t.Errorf("lost reliable Es midscreen route %v", seq)
+		}
+	}
+}
+
 // The defender's hurtbox front extends ~60,000 units toward the attacker
 // (median hurtbox width 122k-129k in the collision PACs). A follow-up whose
 // hitbox near edge is 210,000 from the attacker's center therefore connects

@@ -219,6 +219,75 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 			starterAA[strings.ToUpper(strings.TrimSpace(input))] = true
 		}
 	}
+	// Precompute executable grounded specials/supers for special/super-cancellable normals
+	// and damaging meterless air specials for air normals.
+	var safeBlockSpecials []string
+	var hitSpecials []string
+	var hitSupers []string
+	var airHitSpecials []string
+	{
+		seenSafe := make(map[string]bool)
+		seenHit := make(map[string]bool)
+		seenSup := make(map[string]bool)
+		seenAir := make(map[string]bool)
+		for _, sname := range db.MoveOrder {
+			next := db.Moves[sname]
+			if next == nil || next.StateName == "" || len(next.StateName) > 32 {
+				continue
+			}
+			if _, _, _, ok := specialExecInput(next); !ok ||
+				next.FollowupOnly || next.IsPuppet || next.RequiresOD {
+				continue
+			}
+			var nmv *dustloop.Move
+			if nsm := cm.Skills[next.SkillName]; nsm != nil {
+				nmv = nsm.Move
+			}
+			if next.Kind.IsAir() || (nmv != nil && nmv.IsAirMove) {
+				if next.HeatCost == 0 && next.TotalRawDamage > 0 && !seenAir[next.StateName] {
+					seenAir[next.StateName] = true
+					airHitSpecials = append(airHitSpecials, next.StateName)
+				}
+				continue
+			}
+			nextProj := nmv != nil && strings.Contains(nmv.Attribute, "P")
+			nextCmdThrow := isTrueGroundedCmdThrow(next.SkillName, next, nmv)
+			nextInvuln := nmv != nil && (nmv.IsReversal || nmv.IsAstral)
+			if nextCmdThrow || (nmv != nil && nmv.IsAstral) {
+				continue
+			}
+			if next.HeatCost == 50 && next.Kind.IsSuper() && next.TotalRawDamage > 0 && !seenSup[next.StateName] {
+				seenSup[next.StateName] = true
+				hitSupers = append(hitSupers, next.StateName)
+				continue
+			}
+			if next.HeatCost != 0 || (next.TotalRawDamage <= 0 && !nextProj) {
+				continue
+			}
+			if next.Kind.IsSpecial() && next.TotalRawDamage > 0 && !seenHit[next.StateName] {
+				seenHit[next.StateName] = true
+				hitSpecials = append(hitSpecials, next.StateName)
+			}
+			if next.IsInvuln || nextInvuln || seenSafe[next.StateName] {
+				continue
+			}
+			safe := nextProj
+			if !safe && nmv != nil {
+				blk := strings.ReplaceAll(strings.TrimSpace(nmv.OnBlock), "±0", "0")
+				if n, e := strconv.Atoi(blk); e == nil && n >= -5 && n <= 150 {
+					safe = true
+				}
+			}
+			if safe {
+				seenSafe[next.StateName] = true
+				safeBlockSpecials = append(safeBlockSpecials, next.StateName)
+			}
+		}
+		sort.Strings(safeBlockSpecials)
+		sort.Strings(hitSpecials)
+		sort.Strings(hitSupers)
+		sort.Strings(airHitSpecials)
+	}
 	for _, name := range db.MoveOrder {
 		m := db.Moves[name]
 		if m == nil || m.IsStoryOrDebug || m.StateName == "" || len(m.StateName) > 32 {
@@ -238,6 +307,22 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 		dir, btn, starter := normalInput(m)
 		airDir, airBtn, airStarter := airNormalInput(m)
 		specMot, specDir, specBtn, specExec := specialExecInput(m)
+		// Buff/install moves (e.g. Es Chage 214D -> StoreValue(2, 31, 0, 1))
+		// and slot-gated followups (e.g. Es Assault_2nd -> SLOT_31) export
+		// with their real inputs and buff:N / reqslot:N tags for live checks.
+		isBuffMove := !isAir && m.BuffsSlot > 0 && m.HasValidExec && m.ExecBtn != 0 &&
+			!m.IsChargeMove && !m.IsStoryOrDebug && !m.RequiresOD && m.HeatCost == 0 &&
+			(m.ExecMotion == "N" || isSupportedMotion(m.ExecMotion))
+		isSlotGated := m.RequiredSlot > 0 && m.HasValidExec && m.ExecBtn != 0 &&
+			!m.IsChargeMove && !m.IsStoryOrDebug && !m.RequiresOD && m.HeatCost <= 50 &&
+			(m.ExecMotion == "N" || isSupportedMotion(m.ExecMotion))
+		if (isBuffMove || isSlotGated) && !specExec {
+			specMot, specDir, specBtn, specExec = m.ExecMotion, m.ExecDir, m.ExecBtn, true
+			if specDir < 1 || specDir > 9 {
+				specDir = 5
+			}
+		}
+
 		// Jubei HexaEdge moves carry a stock condition that specialExecInput
 		// rejects; their rows must still export with the real input.
 		isHexa := db.Code == "jb" && strings.HasPrefix(name, "HexaEdge")
@@ -250,12 +335,14 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 		if isAir && !airStarter && use != "air-mix" {
 			starter = false
 		}
-		// Air normal follow-ups (e.g. Hazama j.5C_2) are continuation-only in
-		// neutral, but their rows must carry the real input for combo playback.
+		// Air normal follow-ups (e.g. Hazama j.5C_2, Jubei AN_NmlAtkAIR6D) are
+		// continuation-only in neutral, but their rows must carry the real input for combo playback.
 		airFollowup := false
 		if isAir && !airStarter && !specExec && m.HasValidExec && m.ExecMotion == "N" {
 			if d, b, ok := parseNormalDirBtn(strings.TrimPrefix(name, "NmlAtkAIR")); ok {
 				airDir, airBtn, airFollowup = d, b, true
+			} else if m.ExecDir >= 1 && m.ExecDir <= 9 && m.ExecBtn != 0 {
+				airDir, airBtn, airFollowup = m.ExecDir, m.ExecBtn, true
 			}
 		}
 		// Continuation-only skills (chain follow-ups like AZcombo2,
@@ -327,16 +414,50 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 		isCmdThrow := !isAir && isTrueGroundedCmdThrow(name, m, mv)
 		isLow := !isAir && ((mv != nil && mv.IsLow) || (mv == nil && m.IsLow))
 		isOverhead := !isAir && !isLow && ((mv != nil && mv.IsOverhead) || (mv == nil && m.IsOverhead))
-		isInvuln := !isAir && damage > 0 && !strings.HasPrefix(name, "NmlAtk") && mv != nil && mv.IsReversal && !mv.IsAstral
+		isInvuln := !isAir && damage > 0 && !strings.HasPrefix(name, "NmlAtk") &&
+			((mv != nil && mv.IsReversal && !mv.IsAstral) || (mv == nil && m.IsInvuln))
 		inpUpper := strings.ToUpper(strings.TrimSpace(strings.TrimPrefix(name, "NmlAtk")))
 		if mv != nil && mv.Input != "" {
 			inpUpper = strings.ToUpper(strings.TrimSpace(mv.Input))
 		}
-		isAntiAir := !isAir && ((mv != nil && mv.IsAntiAir) || starterAA[inpUpper])
+		isHeadInv := !isAir && damage > 0 && (m.InvulnMask&0x0008) != 0 && (m.InvulnMask&0x0010) == 0 && !isInvuln
+		isFootInv := !isAir && damage > 0 && (m.InvulnMask&0x0020) != 0 && (m.InvulnMask&0x0010) == 0 && !isInvuln
+		isProjInv := (m.InvulnMask & (0x0100 | 0x80000)) != 0
+		isThrowInv := (m.InvulnMask & (0x0040 | 0x8000)) != 0
+		isAntiAir := !isAir && ((mv != nil && mv.IsAntiAir) || starterAA[inpUpper] || isHeadInv)
 		isProj := !isAir && mv != nil && strings.Contains(mv.Attribute, "P")
 
+		// Close BBScript blind spot #5: derive exact onBlock from BBCF.exe's proven
+		// sub_572630 AttackLevel blockstun table ([9,11,13,16,18,20]) + Op11028 override
+		// whenever Dustloop omits OnBlock (999) on a grounded non-projectile strike.
+		if onBlock == 999 && !isAir && !isProj && !isCmdThrow && !m.SpawnsDelayedHit && !m.HasLandingUpon &&
+			damage > 0 && m.AttackLevel >= 0 {
+			tot := lastFrame
+			if tot <= startup {
+				tot = m.PrimaryTotalFrames
+			}
+			if tot <= startup {
+				tot = m.TotalFrames
+			}
+			if tot > startup {
+				defaultBlockstun := [6]int{9, 11, 13, 16, 18, 20}
+				al := m.AttackLevel
+				if al > 5 {
+					al = 5
+				}
+				bs := defaultBlockstun[al]
+				if m.BlockstunOverride >= 0 {
+					bs = m.BlockstunOverride
+				}
+				est := bs - (tot - startup)
+				if est >= -150 && est <= 150 {
+					onBlock = est
+				}
+			}
+		}
+
 		driveChain := db.Code == "ny" && strings.HasPrefix(name, "NmlAtk") && strings.HasSuffix(name, "D_2nd")
-		if !starter && !airStarter && !specExec && !followExec && !airFollowup && !m.IsPuppet && !isHexa && onBlock == 999 && lastActive == 0 && !isCmdThrow && !isOverhead && !isInvuln && !driveChain && m.HeatCost < 50 {
+		if !starter && !airStarter && !specExec && !followExec && !airFollowup && !m.IsPuppet && !isHexa && !isBuffMove && !isSlotGated && onBlock == 999 && lastActive == 0 && !isCmdThrow && !isOverhead && !isInvuln && !driveChain && m.HeatCost < 50 {
 			continue
 		}
 		if !starter && !airStarter && !specExec && !followExec && !airFollowup && !m.IsPuppet {
@@ -418,19 +539,129 @@ func WriteFighterPlan(path string, db *MoveDB, cm *mapper.CharacterMap, dl *dust
 		if m.HardKnockdown {
 			out.WriteString("\thkd")
 		}
+		if isHeadInv {
+			out.WriteString("\theadinv")
+		}
+		if isFootInv {
+			out.WriteString("\tfootinv")
+		}
+		if isProjInv {
+			out.WriteString("\tprojinv")
+		}
+		if isThrowInv {
+			out.WriteString("\tthrowinv")
+		}
+		if m.HasGuardPoint {
+			out.WriteString("\tguardpoint")
+		}
+		if m.IgnoresBurst {
+			out.WriteString("\tnoburst")
+		}
+		if m.DealsChip {
+			out.WriteString("\tchip")
+		}
+		if !isAir && m.AirBlockAttr > 0 && damage > 0 {
+			out.WriteString("\tairunblock")
+		}
+		if m.SpawnsDelayedHit {
+			out.WriteString("\tdelayed")
+		}
+		if !isAir && m.LeavesGround {
+			out.WriteString("\tleavesground")
+		}
+		if isBuffMove {
+			fmt.Fprintf(&out, "\tbuff:%d", m.BuffsSlot)
+		}
+		if m.RequiredSlot > 0 {
+			fmt.Fprintf(&out, "\treqslot:%d", m.RequiredSlot)
+		}
 		var links []string
 		seen := make(map[string]bool)
 		if !isAir {
 			for group, cancels := range [][]string{m.HitOrBlockCancels, m.HitCancels} {
 				for _, target := range cancels {
 					next := db.Moves[target]
-					if _, _, ok := normalInput(next); ok && next.StateName != m.StateName && !seen[next.StateName] {
+					if next == nil || next.StateName == "" || next.StateName == m.StateName || seen[next.StateName] {
+						continue
+					}
+					allowed := false
+					if _, _, ok := normalInput(next); ok {
+						allowed = true
+					} else if _, _, _, ok := specialExecInput(next); ok && !next.Kind.IsAir() &&
+						next.HeatCost == 0 && !next.IsInvuln && !next.FollowupOnly && !next.IsPuppet && !next.RequiresOD {
+						var nmv *dustloop.Move
+						if nsm := cm.Skills[next.SkillName]; nsm != nil {
+							nmv = nsm.Move
+						}
+						nextProj := nmv != nil && strings.Contains(nmv.Attribute, "P")
+						nextCmdThrow := isTrueGroundedCmdThrow(next.SkillName, next, nmv)
+						nextInvuln := nmv != nil && (nmv.IsReversal || nmv.IsAstral)
+						if !nextCmdThrow && !nextInvuln && (next.TotalRawDamage > 0 || nextProj) {
+							if group == 1 {
+								allowed = true
+							} else if nextProj {
+								allowed = true
+							} else if nmv != nil {
+								blk := strings.ReplaceAll(strings.TrimSpace(nmv.OnBlock), "±0", "0")
+								if n, e := strconv.Atoi(blk); e == nil && n >= -6 && n <= 150 {
+									allowed = true
+								}
+							}
+						}
+					}
+					if allowed {
 						seen[next.StateName] = true
 						prefix := "B:"
 						if group == 1 {
 							prefix = "H:"
 						}
 						links = append(links, prefix+next.StateName)
+					}
+				}
+			}
+			if m.CanBlockSpecCancel && m.Kind == KindGroundNormal && !m.FollowupOnly {
+				for _, specState := range safeBlockSpecials {
+					if specState != m.StateName && !seen[specState] {
+						seen[specState] = true
+						links = append(links, "B:"+specState)
+					}
+				}
+			}
+			if m.CanSpecialCancel && m.Kind == KindGroundNormal && !m.FollowupOnly {
+				for _, specState := range hitSpecials {
+					if specState != m.StateName && !seen[specState] {
+						seen[specState] = true
+						links = append(links, "H:"+specState)
+					}
+				}
+			}
+			if m.CanSuperCancel && m.Kind == KindGroundNormal && !m.FollowupOnly {
+				for _, supState := range hitSupers {
+					if supState != m.StateName && !seen[supState] {
+						seen[supState] = true
+						links = append(links, "H:"+supState)
+					}
+				}
+			}
+		} else {
+			for group, cancels := range [][]string{m.HitOrBlockCancels, m.HitCancels} {
+				for _, target := range cancels {
+					next := db.Moves[target]
+					if _, _, ok := airNormalInput(next); ok && next.StateName != m.StateName && !seen[next.StateName] {
+						seen[next.StateName] = true
+						prefix := "B:"
+						if group == 1 {
+							prefix = "H:"
+						}
+						links = append(links, prefix+next.StateName)
+					}
+				}
+			}
+			if m.CanSpecialCancel && m.Kind == KindAirNormal && !m.FollowupOnly {
+				for _, specState := range airHitSpecials {
+					if specState != m.StateName && !seen[specState] {
+						seen[specState] = true
+						links = append(links, "H:"+specState)
 					}
 				}
 			}
