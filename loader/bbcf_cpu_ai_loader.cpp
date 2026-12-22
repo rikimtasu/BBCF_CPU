@@ -1234,7 +1234,9 @@ uint16_t EnhanceCpuInput(
 
     const FighterPlan* selfPlan = FindFighterPlan(selfAbbr);
     const FighterPlan* enemyPlan = FindFighterPlan(enemyAbbr);
-    const GhostProfile* ghostProfile = cfg.enableGhostStyle && selfPlan ? &selfPlan->ghostProfile : nullptr;
+    const GhostStyle ghostSettings{cfg.enableGhostStyle && selfPlan ? &selfPlan->ghostProfile : nullptr,
+                                   cfg.ghostStyleWeight};
+    const GhostStyle* ghostStyle = ghostSettings.profile ? &ghostSettings : nullptr;
     // The training replay driver owns this slot's inputs (Training, modded
     // role; P2 dummy slot, or any slot when not in CPU-vs-CPU). Sections
     // that would otherwise spend OD/Flow or hijack confirm follow-ups are
@@ -2768,7 +2770,7 @@ uint16_t EnhanceCpuInput(
                     HasComboAction(st, name.c_str()) || dx > next->reach + 45000) continue;
                 if (enemyY == 0 && next->startup > enemyHitstun + 2) continue;
                 int score = (std::min)(next->damage, 1800) - next->startup * 12;
-                if (ghostProfile) score += GhostScoreBias(ghostProfile->TransitionScore(*selfMove, *next), cfg.ghostStyleWeight);
+                if (ghostStyle) score += ghostStyle->TransitionBias(*selfMove, *next);
                 if (score > bestAirScore) {
                     bestAirScore = score;
                     airLink = next;
@@ -2787,7 +2789,7 @@ uint16_t EnhanceCpuInput(
                     if (!next || !next->isAir || !next->button || next->motion == "N" || next->heat > 0 ||
                         next->damage <= 0 || HasComboAction(st, name.c_str()) || dx > next->reach + 45000) continue;
                     int score = next->damage + (next->isHKD ? 300 : 0) - next->startup * 10;
-                    if (ghostProfile) score += GhostScoreBias(ghostProfile->TransitionScore(*selfMove, *next), cfg.ghostStyleWeight);
+                    if (ghostStyle) score += ghostStyle->TransitionBias(*selfMove, *next);
                     if (score > bestSpecScore) {
                         bestSpecScore = score;
                         airSpec = next;
@@ -2811,7 +2813,7 @@ uint16_t EnhanceCpuInput(
                 if (st.startedVsCrouch && next->whiffsCrouching && !route) continue;
                 if (next->startup > enemyHitstun + 2) continue;
                 int score = (route ? 1000 + route->damage / 4 : 0) + (std::min)(next->damage, 1800) / 8 - next->startup * 5;
-                if (ghostProfile) score += GhostScoreBias(ghostProfile->TransitionScore(*selfMove, *next), cfg.ghostStyleWeight);
+                if (ghostStyle) score += ghostStyle->TransitionBias(*selfMove, *next);
                 if (score > bestScore) {
                     bestScore = score;
                     link = next;
@@ -2965,7 +2967,7 @@ uint16_t EnhanceCpuInput(
         int outerReach = 0;
         if (const auto* m = selfPlan->Starter(dx, counterBudget, IsEnemyCrouching(enemyAct),
                                               selfHeat, true, retreatPerFrame, &outerReach, false, 0,
-                                              opponentCornered, ghostProfile, cfg.ghostStyleWeight)) {
+                                              opponentCornered, ghostStyle)) {
             return poke(RelDir(m->dir, facingRight), m->button, 3, "RETAKE TURN");
         }
         if (dx > outerReach && !running && !EqualsA(selfAbbr, "tg") && st.neutralDashCooldown == 0 && dx > 220000) {
@@ -3391,7 +3393,7 @@ uint16_t EnhanceCpuInput(
                 const int meatyMaxStartup = (oppWakeupMashHeavy || oppWakeupJumpHeavy) ? 10 : 14;
                 if (const auto* m = selfPlan->Starter(dx, meatyMaxStartup, IsEnemyCrouching(enemyAct), selfHeat, true,
                                                       0, nullptr, oppPrefersStandGuard, 0, opponentCornered,
-                                                      ghostProfile, cfg.ghostStyleWeight)) {
+                                                      ghostStyle)) {
                     return poke(RelDir(m->dir, facingRight), m->button, 3,
                                 oppWakeupMashHeavy ? "OKI: ANTI-MASH MEATY"
                                                    : (oppWakeupJumpHeavy ? "OKI: CATCH JUMP MEATY"
@@ -3414,7 +3416,7 @@ uint16_t EnhanceCpuInput(
                     }
                     if (const auto* m = selfPlan->Starter(pokeDistance, 12, IsEnemyCrouching(enemyAct), selfHeat, true,
                                                           0, nullptr, oppPrefersStandGuard || !enemyCrouchBlock,
-                                                          0, opponentCornered, ghostProfile, cfg.ghostStyleWeight)) {
+                                                          0, opponentCornered, ghostStyle)) {
                         return poke(RelDir(m->dir, facingRight), m->button, 3, "PRESSURE: CONTINUE");
                     }
                 }
@@ -3489,8 +3491,8 @@ uint16_t EnhanceCpuInput(
                     }
                     // Replay style may shape safe gatlings, but cannot weaken
                     // the explicit crouch-block overhead mixup bonus.
-                    if (ghostProfile && !isOverheadMix) {
-                        score += GhostScoreBias(ghostProfile->TransitionScore(*selfMove, *next), cfg.ghostStyleWeight);
+                    if (ghostStyle && !isOverheadMix) {
+                        score += ghostStyle->TransitionBias(*selfMove, *next);
                     }
                     if (score > bestScore) {
                         bestScore = score;
@@ -3530,7 +3532,7 @@ uint16_t EnhanceCpuInput(
         const bool targetStandGuard = !crouching && (IsSelfGuardingAction(enemyAct) || oppPrefersStandGuard);
         const auto* move = selfPlan->Starter(
             dx, 18, IsEnemyCrouching(enemyAct), selfHeat, true, retreatPerFrame, &outerReach,
-            targetStandGuard, pokeSalt, opponentCornered, ghostProfile, cfg.ghostStyleWeight);
+            targetStandGuard, pokeSalt, opponentCornered, ghostStyle);
 
         // Safe full-screen install/buff (e.g. Es 214D Type: Enhancer when SLOT_31 == 0)
         // takes priority over long-range fireball zoning so subsequent projectiles are enhanced!
@@ -3547,7 +3549,7 @@ uint16_t EnhanceCpuInput(
         if (!lateWhiffTail && (dx >= 350000 || !move) && (!enemyAttacking || beyondNormal)) {
             const bool mixHigh = crouching && st.flowMixupCooldown == 0 && !enemyAttacking;
             if (const auto* shot = selfPlan->RangedMove(RangeUse::Zoning, dx, 0, closingSpeed, false,
-                                                       mixHigh ? 4 : 5, ghostProfile, cfg.ghostStyleWeight)) {
+                                                       mixHigh ? 4 : 5, ghostStyle)) {
                 // A slow projectile never preempts an in-range poke starter.
                 if (!move || shot->startup < 22) {
                     if (st.neutralPokeCooldown == 0) {

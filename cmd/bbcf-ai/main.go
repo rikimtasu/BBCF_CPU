@@ -343,12 +343,16 @@ func cmdReplays(root string, args []string) {
 	reportPath := filepath.Join(root, "dist", "replay_options.txt")
 	_ = os.MkdirAll(filepath.Dir(reportPath), 0o755)
 	_ = os.WriteFile(reportPath, []byte(report.String()), 0o644)
-	ghostOut := filepath.Join(root, "dist", "ghost_profiles.tsv")
-	ghostCount, ghostErr := replay.WriteGhostProfiles(minedDir, ghostOut, replay.CharIDToCode[:])
-	if ghostErr != nil {
-		fatal(fmt.Errorf("ghost profiles: %w", ghostErr))
-	}
+	exportGhostProfiles(root, minedDir)
 	fmt.Printf("\n[REPLAYS] Mined & cherry-picked options for %d/%d characters -> %s\n", minedCount, len(chars), reportPath)
+}
+
+func exportGhostProfiles(root, minedDir string) {
+	ghostOut := filepath.Join(root, "dist", "ghost_profiles.tsv")
+	ghostCount, err := replay.WriteGhostProfiles(minedDir, ghostOut, replay.CharIDToCode[:])
+	if err != nil {
+		fatal(fmt.Errorf("ghost profiles: %w", err))
+	}
 	fmt.Printf("[GHOST] Exported replay profiles for %d characters -> %s\n", ghostCount, ghostOut)
 }
 
@@ -550,13 +554,7 @@ func cmdBuild(root string, args []string) {
 	// from the cached replay insights and consumed by the native loader only in
 	// offline matches.  Keep all available character profiles in the artifact,
 	// even when the caller asked for a one-character plan rebuild.
-	ghostOut := filepath.Join(root, "dist", "ghost_profiles.tsv")
-	ghostCount, ghostErr := replay.WriteGhostProfiles(
-		filepath.Join(root, "data", "replays", "mined"), ghostOut, replay.CharIDToCode[:])
-	if ghostErr != nil {
-		fatal(fmt.Errorf("ghost profiles: %w", ghostErr))
-	}
-	fmt.Printf("[GHOST] Exported replay profiles for %d characters -> %s\n", ghostCount, ghostOut)
+	exportGhostProfiles(root, filepath.Join(root, "data", "replays", "mined"))
 }
 
 func cmdVerify(root string, args []string) {

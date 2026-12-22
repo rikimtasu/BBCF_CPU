@@ -98,11 +98,25 @@ struct GhostProfile {
 // the old cap without increasing the maximum influence on tactical scoring.
 inline int GhostScoreBias(int score, int weight) {
     if (score <= 0 || weight <= 0) return 0;
-    const int cappedScore = (std::min)(1000, score);
     const int cappedWeight = (std::min)(100, weight);
-    const int shrunkScore = 120 * cappedScore / (cappedScore + 120);
+    const int64_t positiveScore = score;
+    const int shrunkScore = static_cast<int>(120LL * positiveScore / (positiveScore + 120));
     return shrunkScore * cappedWeight / 100;
 }
+
+// Keep profile data and its influence setting together at selection callsites.
+struct GhostStyle {
+    const GhostProfile* profile = nullptr;
+    int weight = 0;
+
+    int MoveBias(const FighterMove& move) const {
+        return profile ? GhostScoreBias(profile->MoveScore(move), weight) : 0;
+    }
+
+    int TransitionBias(const FighterMove& from, const FighterMove& to) const {
+        return profile ? GhostScoreBias(profile->TransitionScore(from, to), weight) : 0;
+    }
+};
 
 inline const char* GhostButtonName(int button) {
     switch (button) {
@@ -180,7 +194,7 @@ inline size_t ReadGhostProfiles(std::istream& input,
         } catch (...) {
             continue;
         }
-        if (score <= 0 || score > 1000 || count <= 0 || count > 1000000000) continue;
+        if (score <= 0 || count <= 0 || count > 1000000000) continue;
 
         GhostProfile& profile = profiles[fields[1]];
         if (fields[0] == "M" && !fields[2].empty() && fields[2].size() <= 24 &&
@@ -538,8 +552,7 @@ struct FighterPlan {
     const FighterMove* Starter(int distance, int availableFrames, bool crouching, int heat, bool neutral,
                                int retreatPerFrame = 0, int* maxReach = nullptr,
                                bool preferLow = false, uint32_t varietySalt = 0,
-                               bool cornerNear = false, const GhostProfile* ghost = nullptr,
-                               int ghostWeight = 0) const {
+                               bool cornerNear = false, const GhostStyle* ghost = nullptr) const {
         const FighterMove* best = nullptr;
         int bestScore = -100000;
         if (maxReach) *maxReach = 0;
@@ -561,8 +574,8 @@ struct FighterPlan {
                 (std::min)(m.damage, 1800) / 4 - m.startup * (neutral ? 24 : 8);
             if (preferLow && m.isLow) score += 230;
             if (neutral && m.preferredPoke) score += atTip ? 240 : (atMid ? 50 : 0);
-            if (neutral && !preferLow && ghost && ghostWeight > 0) {
-                score += GhostScoreBias(ghost->MoveScore(m), ghostWeight);
+            if (neutral && !preferLow && ghost) {
+                score += ghost->MoveBias(m);
             }
             if (!neutral && c) score += c->damage; // A guaranteed opening buys the whole conversion.
             if (neutral && varietySalt != 0 && m.onBlock >= -5) {
@@ -659,8 +672,7 @@ struct FighterPlan {
     // SkillEstRange is relative to the attacker, including vertical dead zones.
     // Check both the current position and the projected position at startup.
     const FighterMove* RangedMove(RangeUse use, int dx, int relY, int closingSpeed,
-                                  bool inAir, int preferredDir = 0, const GhostProfile* ghost = nullptr,
-                                  int ghostWeight = 0) const {
+                                  bool inAir, int preferredDir = 0, const GhostStyle* ghost = nullptr) const {
         const FighterMove* best = nullptr;
         int bestScore = -100000;
         const int speed = (std::max)(-18000, (std::min)(18000, closingSpeed));
@@ -669,7 +681,7 @@ struct FighterPlan {
             if (m.rangeUse != use || m.isAir != inAir || m.isFollowup || m.requiredSlot != 0 || !m.button || m.heat || !m.InRange(dx, relY)) continue;
             if (!m.InRange(dx - speed * m.startup, relY)) continue;
             int score = -m.startup * 20;
-            if (ghost && ghostWeight > 0) score += GhostScoreBias(ghost->MoveScore(m), ghostWeight);
+            if (ghost) score += ghost->MoveBias(m);
             const bool preferred = m.dir == preferredDir;
             const bool bestPreferred = best && best->dir == preferredDir;
             if (!best || (preferred != bestPreferred ? preferred : score > bestScore)) {

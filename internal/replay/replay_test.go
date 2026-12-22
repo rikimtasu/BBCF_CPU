@@ -287,6 +287,19 @@ func TestDownloadReplayValidatesAndCaches(t *testing.T) {
 	}
 }
 
+func TestPlainReplayFilenameRejectsWindowsDevices(t *testing.T) {
+	for _, name := range []string{"NUL.dat", "con.DAT", "CON.extra.dat", "PRN.dat", "AUX.dat", "COM1.dat", "com9.dat", "LPT1.dat", "lpt9.extra.dat", "../escape.dat", "C:sample.dat"} {
+		if plainReplayFilename(name) {
+			t.Errorf("unsafe Windows replay filename accepted: %q", name)
+		}
+	}
+	for _, name := range []string{"sample.dat", "replay-01.DAT", "COM0.dat", "COM10.dat", "LPT10.dat", "NUL-replay.dat"} {
+		if !plainReplayFilename(name) {
+			t.Errorf("ordinary replay filename rejected: %q", name)
+		}
+	}
+}
+
 func containsLine(text, want string) bool {
 	for _, line := range strings.Split(text, "\n") {
 		if line == want {

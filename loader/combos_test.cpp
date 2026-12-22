@@ -3805,13 +3805,14 @@ bool TestEngineDataAndBBScriptClosures() {
 bool TestGhostScoreBias() {
     if (GhostScoreBias(120, 100) != 60 || GhostScoreBias(486, 100) != 96 ||
         GhostScoreBias(1000, 100) != 107 || GhostScoreBias(486, 35) != 33 ||
+        GhostScoreBias(1099, 100) != 108 || GhostScoreBias(2147483647, 100) != 119 ||
         GhostScoreBias(486, 0) != 0 || GhostScoreBias(-1, 100) != 0 ||
         GhostScoreBias(0, 100) != 0 || GhostScoreBias(486, -1) != 0 ||
-        GhostScoreBias(1000, 200) != 107 || GhostScoreBias(2147483647, 100) != 107) return false;
+        GhostScoreBias(1000, 200) != 107) return false;
 
     for (int weight : {0, 1, 35, 100, 200}) {
         int previous = 0;
-        for (int score = 0; score <= 1000; ++score) {
+        for (int score = 0; score <= 2000; ++score) {
             const int bias = GhostScoreBias(score, weight);
             if (bias < previous || bias > 120 * (std::min)(100, weight) / 100) return false;
             previous = bias;
@@ -3862,8 +3863,10 @@ bool TestGhostEvidenceRanking() {
             plan.moves.emplace(preferred.state, preferred);
             GhostProfile ghost;
             ghost.moveScores = {{"5B", low}, {"6C", high}};
+            const GhostStyle style{&ghost, weight};
             const auto starter = [&](bool neutral, int biasWeight) {
-                return plan.Starter(100000, 18, false, 0, neutral, 0, nullptr, false, 0, false, &ghost, biasWeight);
+                const GhostStyle starterStyle{&ghost, biasWeight};
+                return plan.Starter(100000, 18, false, 0, neutral, 0, nullptr, false, 0, false, &starterStyle);
             };
             const auto* pick = starter(true, weight);
             neutralOK &= pick && pick->state == preferred.state;
@@ -3887,12 +3890,12 @@ bool TestGhostEvidenceRanking() {
                 move.second.minY = -50000;
                 move.second.maxY = 50000;
             }
-            pick = plan.RangedMove(RangeUse::Zoning, 100000, 0, 0, false, 0, &ghost, weight);
+            pick = plan.RangedMove(RangeUse::Zoning, 100000, 0, 0, false, 0, &style);
             rangedOK &= pick && pick->state == preferred.state;
-            pick = plan.RangedMove(RangeUse::Zoning, 100000, 0, 0, false, 5, &ghost, weight);
+            pick = plan.RangedMove(RangeUse::Zoning, 100000, 0, 0, false, 5, &style);
             ok &= pick && pick->state == normal.state; // Explicit matchup direction stays first.
             plan.moves[preferred.state].maxX = 50000;
-            pick = plan.RangedMove(RangeUse::Zoning, 100000, 0, 0, false, 0, &ghost, weight);
+            pick = plan.RangedMove(RangeUse::Zoning, 100000, 0, 0, false, 0, &style);
             ok &= pick && pick->state == normal.state;
             transitionOK &= GhostScoreBias(highTransition, weight) > GhostScoreBias(lowTransition, weight);
         }
@@ -3903,6 +3906,29 @@ bool TestGhostEvidenceRanking() {
     printf("Ghost evidence ranking (35%% and 100%% weights): neutral %d/36, zoning %d/36, transitions %d/36\n",
            neutralPicks, rangedPicks, transitionRanks);
     return ok && neutralPicks == 36 && rangedPicks == 36 && transitionRanks == 36;
+}
+
+bool TestGhostHighEvidenceProfileParsing() {
+    // The miner's log-frequency score can exceed 1000 (e.g. 2048 winning
+    // observations). These rows must not disappear when the dataset grows.
+    std::istringstream input(
+        "M\trg\t5B\t1099\t0.9995\t2048\tnormal\n"
+        "T\trg\t5B\t6C\t1099\t0.9995\t2048\n"
+        "M\trg\t6C\t2147483648\t0.9995\t2048\tnormal\n");
+    std::unordered_map<std::string, GhostProfile> profiles;
+    const size_t rows = ReadGhostProfiles(input, profiles);
+    const auto profile = profiles.find("rg");
+    if (rows != 2 || profile == profiles.end()) return false;
+    FighterMove from;
+    from.dir = 5;
+    from.button = kBtnB;
+    FighterMove to;
+    to.dir = 6;
+    to.button = kBtnC;
+    return profile->second.MoveScore(from) == 1099 &&
+           profile->second.TransitionScore(from, to) == 1099 &&
+           GhostScoreBias(profile->second.MoveScore(from), 100) == 108 &&
+           profile->second.MoveScore(to) == 0;
 }
 
 bool TestGhostProfileParsing() {
@@ -3946,12 +3972,14 @@ bool TestGhostProfileParsing() {
     outOfRange.button = kBtnC;
     outOfRange.reach = 50000;
     plan.moves.emplace("NmlAtk5C", outOfRange);
+    const GhostStyle disabledStyle{&it->second, 0};
+    const GhostStyle enabledStyle{&it->second, 100};
     const FighterMove* baseline = plan.Starter(100000, 18, false, 0, true);
     const FighterMove* zeroWeight = plan.Starter(100000, 18, false, 0, true, 0, nullptr, false, 0, false,
-                                                 &it->second, 0);
+                                                 &disabledStyle);
     if (!baseline || !zeroWeight || baseline->state != zeroWeight->state) return false;
     const FighterMove* pick = plan.Starter(100000, 18, false, 0, true, 0, nullptr, false, 0, false,
-                                           &it->second, 100);
+                                           &enabledStyle);
     if (!pick || pick->state != "NmlAtk6C") return false;
     FighterMove low = normal;
     low.state = "NmlAtk2B";
@@ -3959,7 +3987,7 @@ bool TestGhostProfileParsing() {
     low.isLow = true;
     plan.moves.emplace("NmlAtk2B", low);
     const FighterMove* lowPick = plan.Starter(100000, 18, false, 0, true, 0, nullptr, true, 0, false,
-                                              &it->second, 100);
+                                              &enabledStyle);
     if (!lowPick || lowPick->state != "NmlAtk2B") return false;
 
     FighterMove air = preferred;
@@ -4077,6 +4105,7 @@ int wmain(int argc, wchar_t** argv) {
     check("TestEngineDataAndBBScriptClosures", TestEngineDataAndBBScriptClosures());
     check("TestGhostScoreBias", TestGhostScoreBias());
     check("TestGhostEvidenceRanking", TestGhostEvidenceRanking());
+    check("TestGhostHighEvidenceProfileParsing", TestGhostHighEvidenceProfileParsing());
     check("TestGhostProfileParsing", TestGhostProfileParsing());
     check("TestRelativeDisplacementLargeAddress", TestRelativeDisplacementLargeAddress());
 
