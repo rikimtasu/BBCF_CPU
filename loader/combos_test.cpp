@@ -3802,6 +3802,109 @@ bool TestEngineDataAndBBScriptClosures() {
     return true;
 }
 
+bool TestGhostScoreBias() {
+    if (GhostScoreBias(120, 100) != 60 || GhostScoreBias(486, 100) != 96 ||
+        GhostScoreBias(1000, 100) != 107 || GhostScoreBias(486, 35) != 33 ||
+        GhostScoreBias(486, 0) != 0 || GhostScoreBias(-1, 100) != 0 ||
+        GhostScoreBias(0, 100) != 0 || GhostScoreBias(486, -1) != 0 ||
+        GhostScoreBias(1000, 200) != 107 || GhostScoreBias(2147483647, 100) != 107) return false;
+
+    for (int weight : {0, 1, 35, 100, 200}) {
+        int previous = 0;
+        for (int score = 0; score <= 1000; ++score) {
+            const int bias = GhostScoreBias(score, weight);
+            if (bias < previous || bias > 120 * (std::min)(100, weight) / 100) return false;
+            previous = bias;
+        }
+    }
+    return true;
+}
+
+// Use actual shipped score ranges in controlled, equally legal situations:
+// stronger evidence must win rather than collapse into a map-order tie.
+bool TestGhostEvidenceRanking() {
+    std::ifstream file("dist/ghost_profiles.tsv");
+    if (!file) return false;
+    std::unordered_map<std::string, GhostProfile> profiles;
+    ReadGhostProfiles(file, profiles);
+    if (profiles.size() != 36) return false;
+    int neutralPicks = 0, rangedPicks = 0, transitionRanks = 0;
+    bool ok = true;
+    for (const auto& entry : profiles) {
+        int low = 1000, high = 0, lowTransition = 1000, highTransition = 0;
+        for (const auto& row : entry.second.moveScores) {
+            if (row.second <= 120) continue;
+            low = (std::min)(low, row.second);
+            high = (std::max)(high, row.second);
+        }
+        for (const auto& row : entry.second.transitionScores) {
+            if (row.second <= 120) continue;
+            lowTransition = (std::min)(lowTransition, row.second);
+            highTransition = (std::max)(highTransition, row.second);
+        }
+        if (high <= low || highTransition <= lowTransition) return false;
+        bool neutralOK = true, rangedOK = true, transitionOK = true;
+        for (int weight : {35, 100}) {
+            FighterPlan plan;
+            FighterMove normal;
+            normal.state = "A_LowerEvidence";
+            normal.dir = 5;
+            normal.button = kBtnB;
+            normal.startup = 6;
+            normal.damage = 500;
+            normal.reach = 300000;
+            normal.onBlock = 0;
+            FighterMove preferred = normal;
+            preferred.state = "Z_HigherEvidence";
+            preferred.dir = 6;
+            preferred.button = kBtnC;
+            plan.moves.emplace(normal.state, normal);
+            plan.moves.emplace(preferred.state, preferred);
+            GhostProfile ghost;
+            ghost.moveScores = {{"5B", low}, {"6C", high}};
+            const auto starter = [&](bool neutral, int biasWeight) {
+                return plan.Starter(100000, 18, false, 0, neutral, 0, nullptr, false, 0, false, &ghost, biasWeight);
+            };
+            const auto* pick = starter(true, weight);
+            neutralOK &= pick && pick->state == preferred.state;
+            // Disabled style and guaranteed punishes keep the unbiased choice.
+            const auto* disabled = starter(true, 0);
+            const auto* punish = starter(false, weight);
+            ok &= disabled && disabled->state == normal.state && punish && punish->state == normal.state;
+            plan.moves[preferred.state].reach = 50000;
+            pick = starter(true, weight);
+            ok &= pick && pick->state == normal.state;
+            plan.moves[preferred.state].reach = 300000;
+            plan.moves[preferred.state].onBlock = -20;
+            pick = starter(true, weight);
+            ok &= pick && pick->state == normal.state;
+            plan.moves[preferred.state].onBlock = 0;
+
+            for (auto& move : plan.moves) {
+                move.second.rangeUse = RangeUse::Zoning;
+                move.second.minX = 50000;
+                move.second.maxX = 300000;
+                move.second.minY = -50000;
+                move.second.maxY = 50000;
+            }
+            pick = plan.RangedMove(RangeUse::Zoning, 100000, 0, 0, false, 0, &ghost, weight);
+            rangedOK &= pick && pick->state == preferred.state;
+            pick = plan.RangedMove(RangeUse::Zoning, 100000, 0, 0, false, 5, &ghost, weight);
+            ok &= pick && pick->state == normal.state; // Explicit matchup direction stays first.
+            plan.moves[preferred.state].maxX = 50000;
+            pick = plan.RangedMove(RangeUse::Zoning, 100000, 0, 0, false, 0, &ghost, weight);
+            ok &= pick && pick->state == normal.state;
+            transitionOK &= GhostScoreBias(highTransition, weight) > GhostScoreBias(lowTransition, weight);
+        }
+        neutralPicks += neutralOK;
+        rangedPicks += rangedOK;
+        transitionRanks += transitionOK;
+    }
+    printf("Ghost evidence ranking (35%% and 100%% weights): neutral %d/36, zoning %d/36, transitions %d/36\n",
+           neutralPicks, rangedPicks, transitionRanks);
+    return ok && neutralPicks == 36 && rangedPicks == 36 && transitionRanks == 36;
+}
+
 bool TestGhostProfileParsing() {
     std::istringstream input(
         "# replay-derived preference rows\n"
@@ -3972,6 +4075,8 @@ int wmain(int argc, wchar_t** argv) {
     check("TestSmartCpuUpgrades", TestSmartCpuUpgrades());
     check("TestEsAndRosterStrengthUpgrades", TestEsAndRosterStrengthUpgrades());
     check("TestEngineDataAndBBScriptClosures", TestEngineDataAndBBScriptClosures());
+    check("TestGhostScoreBias", TestGhostScoreBias());
+    check("TestGhostEvidenceRanking", TestGhostEvidenceRanking());
     check("TestGhostProfileParsing", TestGhostProfileParsing());
     check("TestRelativeDisplacementLargeAddress", TestRelativeDisplacementLargeAddress());
 

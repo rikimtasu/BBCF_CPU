@@ -91,14 +91,17 @@ struct GhostProfile {
     int TransitionScore(const FighterMove& from, const FighterMove& to) const;
 };
 
-// Replay scores are empirical preferences, not tactical objectives. Keep their
-// maximum contribution bounded so they cannot overwhelm safety or matchup
-// bonuses even when a profile has a very large win count.
+// Replay scores are empirical preferences, not tactical objectives. The mined
+// score's scale grows with replay count, and most shipped values exceed 120;
+// a hard cap flattened those high-confidence preferences into the same bonus.
+// Compress scores on a smooth 120-point scale, retaining distinctions above
+// the old cap without increasing the maximum influence on tactical scoring.
 inline int GhostScoreBias(int score, int weight) {
     if (score <= 0 || weight <= 0) return 0;
-    const int cappedScore = (std::min)(120, score);
+    const int cappedScore = (std::min)(1000, score);
     const int cappedWeight = (std::min)(100, weight);
-    return cappedScore * cappedWeight / 100;
+    const int shrunkScore = 120 * cappedScore / (cappedScore + 120);
+    return shrunkScore * cappedWeight / 100;
 }
 
 inline const char* GhostButtonName(int button) {
