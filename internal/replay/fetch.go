@@ -54,7 +54,8 @@ func QueryCharacterReplays(baseURL string, charID int, page int) ([]ReplayMeta, 
 	client := &http.Client{Timeout: 25 * time.Second}
 	const pageSize = 100
 	v2URL := fmt.Sprintf("%s/api/v2/replays?limit=%d&character=%d&count=1&offset=%d", baseURL, pageSize, charID, page*pageSize)
-	if rows, _, _, ok := queryReplayAPI(client, v2URL); ok {
+	downloadBaseURL := replayDownloadBaseURL(baseURL)
+	if rows, _, _, ok := queryReplayAPI(client, v2URL, downloadBaseURL); ok {
 		return rows, nil
 	}
 
@@ -63,7 +64,7 @@ func QueryCharacterReplays(baseURL string, charID int, page int) ([]ReplayMeta, 
 	// versions of this tool.
 	legacyBaseURL := legacyReplayListingBaseURL(baseURL)
 	v1URL := fmt.Sprintf("%s/api/replays?page=%d&per_page=%d&p1_character_id=%d", legacyBaseURL, page+1, pageSize, charID)
-	if rows, _, _, ok := queryReplayAPI(client, v1URL); ok {
+	if rows, _, _, ok := queryReplayAPI(client, v1URL, downloadBaseURL); ok {
 		return rows, nil
 	}
 
@@ -146,24 +147,23 @@ type replayAPIResponse struct {
 }
 
 // Improvement Mod v9 lists replay metadata on the website, but replay files
-// are served by the upload host configured in settings.ini. This is that
-// setting's public default; deployments with another host can override it.
-func replayDownloadBaseURL() string {
+// are served by the upload host configured in settings.ini. Prefer an explicit
+// override, otherwise use the upload host supplied by the caller.
+func replayDownloadBaseURL(baseURL string) string {
 	if configured := strings.TrimRight(strings.TrimSpace(os.Getenv("BBCF_REPLAY_DOWNLOAD_URL")), "/"); configured != "" {
 		return configured
 	}
-	return "http://89.167.76.6:5000"
+	return strings.TrimRight(strings.TrimSpace(baseURL), "/")
 }
 
 func legacyReplayListingBaseURL(baseURL string) string {
-	parsed, err := url.Parse(baseURL)
-	if err == nil && strings.EqualFold(parsed.Host, "89.167.76.6:5000") {
-		return "https://bbreplay.ovh"
+	if configured := strings.TrimRight(strings.TrimSpace(os.Getenv("BBCF_REPLAY_LISTING_URL")), "/"); configured != "" {
+		return configured
 	}
-	return baseURL
+	return strings.TrimRight(strings.TrimSpace(baseURL), "/")
 }
 
-func queryReplayAPI(client *http.Client, requestURL string) ([]ReplayMeta, string, int, bool) {
+func queryReplayAPI(client *http.Client, requestURL, downloadBaseURL string) ([]ReplayMeta, string, int, bool) {
 	req, err := http.NewRequest(http.MethodGet, requestURL, nil)
 	if err != nil {
 		return nil, "", 0, false
@@ -197,8 +197,8 @@ func queryReplayAPI(client *http.Client, requestURL string) ([]ReplayMeta, strin
 		p2Name, _ := jsonText(row.P2)
 		winner := replayWinnerFromAPI(row.Winner)
 		downloadURL := row.DownloadURL
-		if downloadURL == "" && row.Filename != "" {
-			downloadURL = replayDownloadBaseURL() + "/download/" + url.PathEscape(row.Filename)
+		if downloadURL == "" && row.Filename != "" && downloadBaseURL != "" {
+			downloadURL = strings.TrimRight(downloadBaseURL, "/") + "/download/" + url.PathEscape(row.Filename)
 		}
 		rows = append(rows, ReplayMeta{
 			UploadDatetime: row.UploadDatetime,

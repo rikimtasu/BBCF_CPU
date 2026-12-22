@@ -64,7 +64,7 @@ func TestQueryReplayAPIV2(t *testing.T) {
 	}))
 	defer server.Close()
 
-	rows, cursor, count, ok := queryReplayAPI(server.Client(), server.URL+"/api/v2/replays?limit=100")
+	rows, cursor, count, ok := queryReplayAPI(server.Client(), server.URL+"/api/v2/replays?limit=100", replayDownloadBaseURL(server.URL))
 	if !ok || count != 1 || cursor != "next" || len(rows) != 1 {
 		t.Fatalf("queryReplayAPI = rows:%d cursor:%q count:%d ok:%v", len(rows), cursor, count, ok)
 	}
@@ -91,11 +91,13 @@ func TestReplayWinnerFromAPI(t *testing.T) {
 }
 
 func TestLegacyReplayListingBaseURL(t *testing.T) {
-	if got := legacyReplayListingBaseURL("http://89.167.76.6:5000"); got != "https://bbreplay.ovh" {
-		t.Fatalf("upload host fallback = %q", got)
+	baseURL := "https://replay-upload.test:5000"
+	if got := legacyReplayListingBaseURL(baseURL); got != baseURL {
+		t.Fatalf("default listing host = %q", got)
 	}
-	if got := legacyReplayListingBaseURL("http://127.0.0.1:5055"); got != "http://127.0.0.1:5055" {
-		t.Fatalf("custom test host fallback = %q", got)
+	t.Setenv("BBCF_REPLAY_LISTING_URL", "https://bbreplay.ovh/")
+	if got := legacyReplayListingBaseURL(baseURL); got != "https://bbreplay.ovh" {
+		t.Fatalf("configured listing host = %q", got)
 	}
 }
 

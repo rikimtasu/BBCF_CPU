@@ -18,11 +18,12 @@ Edit [`dist/bbcf_cpu_ai.ini`](dist/bbcf_cpu_ai.ini) next to `BBCF.exe`, or press
 `bbcf-ai replays --url <replay-database>` can mine the replay database for per-character move and transition preferences. For example:
 
 ```powershell
-go run ./cmd/bbcf-ai replays --url http://89.167.76.6:5000 --per-char 6 all
+$env:BBCF_REPLAY_URL = 'https://your-replay-upload-host.example'
+go run ./cmd/bbcf-ai replays --url $env:BBCF_REPLAY_URL --per-char 6 all
 go run ./cmd/bbcf-ai build --plans-only all
 ```
 
-The v9 API is served from the replay upload host (the public default above); if that host has not enabled API v2, the fetcher falls back to the v1 JSON listing at `bbreplay.ovh`, then the older Dash endpoint. Replay files use the v9 upload host's `/download/<filename>` route; set `BBCF_REPLAY_DOWNLOAD_URL` only when that host differs. `replays` exports all available mined profiles to `dist/ghost_profiles.tsv` (and `build` refreshes the sidecar from the cache); deploy/package copies it next to the fighter plans. The loader uses these scores to bias eligible, already-legal neutral, pressure, zoning, and hit-confirm choices. It cannot add an illegal move or unverified route; defensive reactions and route validation keep priority.
+The v9 API is served from the replay upload host. If API v2 is unavailable, the fetcher tries the v1 JSON listing on that host, then the older Dash endpoint; set `BBCF_REPLAY_LISTING_URL` when the metadata listing is served from a separate host (for example, `https://bbreplay.ovh`). Replay files use the upload host's `/download/<filename>` route by default; set `BBCF_REPLAY_DOWNLOAD_URL` when downloads are hosted elsewhere. `replays` exports all available mined profiles to `dist/ghost_profiles.tsv` (and `build` refreshes the sidecar from the cache); deploy/package copies it next to the fighter plans. The loader uses these scores to bias eligible, already-legal neutral, pressure, zoning, and hit-confirm choices. It cannot add an illegal move or unverified route; defensive reactions and route validation keep priority.
 
 This is deliberately a lightweight approximation of a v9 Ghost Bot, not a player clone: `.dat` replays expose input streams here, not the per-frame world-state recordings needed to find and follow the closest recorded situation. Set `EnableGhostStyle = 0` or `GhostStyleWeight = 0` to turn off the bias.
 
