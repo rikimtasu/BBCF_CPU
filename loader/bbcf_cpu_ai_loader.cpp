@@ -575,6 +575,9 @@ LoaderConfig LoadConfigLocked() {
     cfg.enableOverlayUI = GetPrivateProfileIntW(L"CPU_AI", L"EnableOverlayUI", 1, p) != 0;
     cfg.showHudToast = GetPrivateProfileIntW(L"CPU_AI", L"ShowHudToast", 1, p) != 0;
     cfg.menuHotkey = GetPrivateProfileIntW(L"CPU_AI", L"MenuHotkey", VK_F9, p);
+    cfg.enableGhostStyle = GetPrivateProfileIntW(L"CPU_AI", L"EnableGhostStyle", 1, p) != 0;
+    cfg.ghostStyleWeight = GetPrivateProfileIntW(L"CPU_AI", L"GhostStyleWeight", 35, p);
+    cfg.ghostStyleWeight = (std::max)(0, (std::min)(100, cfg.ghostStyleWeight));
     if (cfg.menuHotkey != VK_F8 && cfg.menuHotkey != VK_F9 && cfg.menuHotkey != VK_F10 &&
         cfg.menuHotkey != VK_INSERT && cfg.menuHotkey != VK_HOME) {
         cfg.menuHotkey = VK_F9;
@@ -607,6 +610,8 @@ void SaveConfigLocked(const LoaderConfig& cfg) {
     WriteIntIni(L"EnableOverlayUI", cfg.enableOverlayUI ? 1 : 0);
     WriteIntIni(L"ShowHudToast", cfg.showHudToast ? 1 : 0);
     WriteIntIni(L"MenuHotkey", cfg.menuHotkey);
+    WriteIntIni(L"EnableGhostStyle", cfg.enableGhostStyle ? 1 : 0);
+    WriteIntIni(L"GhostStyleWeight", (std::max)(0, (std::min)(100, cfg.ghostStyleWeight)));
     WriteIntIni(L"EnableCpuVsCpu", cfg.enableCpuVsCpu ? 1 : 0);
     WriteIntIni(L"CpuVsCpuP1Role", cfg.cpuVsCpuP1Role);
     WriteIntIni(L"CpuVsCpuP2Role", cfg.cpuVsCpuP2Role);
@@ -831,7 +836,11 @@ void LoadFighterPlans() {
     }
     g_fighterPlans.clear();
     const auto cfg = GetConfigCopy();
-    const auto dir = (IsAbsolutePathW(cfg.modDir) ? cfg.modDir : g_exeDir + L"\\" + cfg.modDir) + L"\\fighters\\";
+    const auto modRoot = IsAbsolutePathW(cfg.modDir) ? cfg.modDir : g_exeDir + L"\\" + cfg.modDir;
+    std::unordered_map<std::string, GhostProfile> ghostProfiles;
+    std::ifstream ghostFile((modRoot + L"\\ghost_profiles.tsv").c_str());
+    if (ghostFile) ReadGhostProfiles(ghostFile, ghostProfiles);
+    const auto dir = modRoot + L"\\fighters\\";
     WIN32_FIND_DATAW entry{};
     HANDLE h = FindFirstFileW((dir + L"??.tsv").c_str(), &entry);
     if (h == INVALID_HANDLE_VALUE) return;
@@ -841,7 +850,11 @@ void LoadFighterPlans() {
         const char code[] = {static_cast<char>(name[0]), static_cast<char>(name[1]), '\0'};
         std::ifstream file((dir + name).c_str());
         FighterPlan plan;
-        if (file && plan.Read(file)) g_fighterPlans.emplace(code, std::move(plan));
+        if (file && plan.Read(file)) {
+            const auto ghost = ghostProfiles.find(code);
+            if (ghost != ghostProfiles.end()) plan.ghostProfile = ghost->second;
+            g_fighterPlans.emplace(code, std::move(plan));
+        }
     } while (FindNextFileW(h, &entry));
     FindClose(h);
 }
@@ -1221,6 +1234,7 @@ uint16_t EnhanceCpuInput(
 
     const FighterPlan* selfPlan = FindFighterPlan(selfAbbr);
     const FighterPlan* enemyPlan = FindFighterPlan(enemyAbbr);
+    const GhostProfile* ghostProfile = cfg.enableGhostStyle && selfPlan ? &selfPlan->ghostProfile : nullptr;
     // The training replay driver owns this slot's inputs (Training, modded
     // role; P2 dummy slot, or any slot when not in CPU-vs-CPU). Sections
     // that would otherwise spend OD/Flow or hijack confirm follow-ups are
@@ -2753,7 +2767,8 @@ uint16_t EnhanceCpuInput(
                 if (!next || !next->isAir || !next->button || next->motion != "N" ||
                     HasComboAction(st, name.c_str()) || dx > next->reach + 45000) continue;
                 if (enemyY == 0 && next->startup > enemyHitstun + 2) continue;
-                const int score = (std::min)(next->damage, 1800) - next->startup * 12;
+                int score = (std::min)(next->damage, 1800) - next->startup * 12;
+                if (ghostProfile) score += GhostScoreBias(ghostProfile->TransitionScore(*selfMove, *next), cfg.ghostStyleWeight);
                 if (score > bestAirScore) {
                     bestAirScore = score;
                     airLink = next;
@@ -2771,7 +2786,8 @@ uint16_t EnhanceCpuInput(
                     const auto* next = selfPlan->Move(name.c_str());
                     if (!next || !next->isAir || !next->button || next->motion == "N" || next->heat > 0 ||
                         next->damage <= 0 || HasComboAction(st, name.c_str()) || dx > next->reach + 45000) continue;
-                    const int score = next->damage + (next->isHKD ? 300 : 0) - next->startup * 10;
+                    int score = next->damage + (next->isHKD ? 300 : 0) - next->startup * 10;
+                    if (ghostProfile) score += GhostScoreBias(ghostProfile->TransitionScore(*selfMove, *next), cfg.ghostStyleWeight);
                     if (score > bestSpecScore) {
                         bestSpecScore = score;
                         airSpec = next;
@@ -2794,7 +2810,8 @@ uint16_t EnhanceCpuInput(
                 const auto* route = selfPlan->Combo(name, st.startedVsCrouch, selfHeat, false, opponentCornered);
                 if (st.startedVsCrouch && next->whiffsCrouching && !route) continue;
                 if (next->startup > enemyHitstun + 2) continue;
-                const int score = (route ? 1000 + route->damage / 4 : 0) + (std::min)(next->damage, 1800) / 8 - next->startup * 5;
+                int score = (route ? 1000 + route->damage / 4 : 0) + (std::min)(next->damage, 1800) / 8 - next->startup * 5;
+                if (ghostProfile) score += GhostScoreBias(ghostProfile->TransitionScore(*selfMove, *next), cfg.ghostStyleWeight);
                 if (score > bestScore) {
                     bestScore = score;
                     link = next;
@@ -2947,7 +2964,8 @@ uint16_t EnhanceCpuInput(
         const int counterBudget = enemyAttackAction ? (std::min)(15, (std::max)(10, window + 8)) : 12;
         int outerReach = 0;
         if (const auto* m = selfPlan->Starter(dx, counterBudget, IsEnemyCrouching(enemyAct),
-                                              selfHeat, true, retreatPerFrame, &outerReach)) {
+                                              selfHeat, true, retreatPerFrame, &outerReach, false, 0,
+                                              opponentCornered, ghostProfile, cfg.ghostStyleWeight)) {
             return poke(RelDir(m->dir, facingRight), m->button, 3, "RETAKE TURN");
         }
         if (dx > outerReach && !running && !EqualsA(selfAbbr, "tg") && st.neutralDashCooldown == 0 && dx > 220000) {
@@ -3372,7 +3390,8 @@ uint16_t EnhanceCpuInput(
                 }
                 const int meatyMaxStartup = (oppWakeupMashHeavy || oppWakeupJumpHeavy) ? 10 : 14;
                 if (const auto* m = selfPlan->Starter(dx, meatyMaxStartup, IsEnemyCrouching(enemyAct), selfHeat, true,
-                                                      0, nullptr, oppPrefersStandGuard, 0, opponentCornered)) {
+                                                      0, nullptr, oppPrefersStandGuard, 0, opponentCornered,
+                                                      ghostProfile, cfg.ghostStyleWeight)) {
                     return poke(RelDir(m->dir, facingRight), m->button, 3,
                                 oppWakeupMashHeavy ? "OKI: ANTI-MASH MEATY"
                                                    : (oppWakeupJumpHeavy ? "OKI: CATCH JUMP MEATY"
@@ -3394,7 +3413,8 @@ uint16_t EnhanceCpuInput(
                         }
                     }
                     if (const auto* m = selfPlan->Starter(pokeDistance, 12, IsEnemyCrouching(enemyAct), selfHeat, true,
-                                                          0, nullptr, oppPrefersStandGuard || !enemyCrouchBlock)) {
+                                                          0, nullptr, oppPrefersStandGuard || !enemyCrouchBlock,
+                                                          0, opponentCornered, ghostProfile, cfg.ghostStyleWeight)) {
                         return poke(RelDir(m->dir, facingRight), m->button, 3, "PRESSURE: CONTINUE");
                     }
                 }
@@ -3467,6 +3487,11 @@ uint16_t EnhanceCpuInput(
                     if (oppMashesPostBlock && next->startup >= enemyBlockstun + 2 && next->startup <= enemyBlockstun + 4) {
                         score += 160; // Natural frame-trap gap
                     }
+                    // Replay style may shape safe gatlings, but cannot weaken
+                    // the explicit crouch-block overhead mixup bonus.
+                    if (ghostProfile && !isOverheadMix) {
+                        score += GhostScoreBias(ghostProfile->TransitionScore(*selfMove, *next), cfg.ghostStyleWeight);
+                    }
                     if (score > bestScore) {
                         bestScore = score;
                         best = next;
@@ -3505,7 +3530,7 @@ uint16_t EnhanceCpuInput(
         const bool targetStandGuard = !crouching && (IsSelfGuardingAction(enemyAct) || oppPrefersStandGuard);
         const auto* move = selfPlan->Starter(
             dx, 18, IsEnemyCrouching(enemyAct), selfHeat, true, retreatPerFrame, &outerReach,
-            targetStandGuard, pokeSalt, opponentCornered);
+            targetStandGuard, pokeSalt, opponentCornered, ghostProfile, cfg.ghostStyleWeight);
 
         // Safe full-screen install/buff (e.g. Es 214D Type: Enhancer when SLOT_31 == 0)
         // takes priority over long-range fireball zoning so subsequent projectiles are enhanced!
@@ -3521,7 +3546,8 @@ uint16_t EnhanceCpuInput(
 
         if (!lateWhiffTail && (dx >= 350000 || !move) && (!enemyAttacking || beyondNormal)) {
             const bool mixHigh = crouching && st.flowMixupCooldown == 0 && !enemyAttacking;
-            if (const auto* shot = selfPlan->RangedMove(RangeUse::Zoning, dx, 0, closingSpeed, false, mixHigh ? 4 : 5)) {
+            if (const auto* shot = selfPlan->RangedMove(RangeUse::Zoning, dx, 0, closingSpeed, false,
+                                                       mixHigh ? 4 : 5, ghostProfile, cfg.ghostStyleWeight)) {
                 // A slow projectile never preempts an in-range poke starter.
                 if (!move || shot->startup < 22) {
                     if (st.neutralPokeCooldown == 0) {
@@ -3785,6 +3811,16 @@ int __fastcall HookedGetTrainingCpuInput(void* thisPtr, void*, int playerIndex, 
     return res;
 }
 
+// x86 relative branches are modulo 2^32. Computing them through signed
+// intptr_t can overflow when the v9 4 GB patch lets either module load above
+// 2 GB, even though the encoded branch is still valid.
+int32_t RelativeDisplacement(uintptr_t nextInstruction, uintptr_t target) {
+    const uint32_t bits = static_cast<uint32_t>(target) - static_cast<uint32_t>(nextInstruction);
+    int32_t result = 0;
+    memcpy(&result, &bits, sizeof(result));
+    return result;
+}
+
 bool InstallConsumeInputHook() {
     uintptr_t base = 0;
     DWORD imgSize = 0;
@@ -3800,16 +3836,17 @@ bool InstallConsumeInputHook() {
 
     memcpy(g_trampolineMem, kExpected, kConsumeInputStolenBytes);
     g_trampolineMem[kConsumeInputStolenBytes] = 0xE9;
-    intptr_t jmpBackRel = reinterpret_cast<intptr_t>(target + kConsumeInputStolenBytes) -
-                          reinterpret_cast<intptr_t>(g_trampolineMem + kConsumeInputStolenBytes + 5);
-    *reinterpret_cast<int32_t*>(g_trampolineMem + kConsumeInputStolenBytes + 1) = static_cast<int32_t>(jmpBackRel);
+    const int32_t jmpBackRel = RelativeDisplacement(
+        reinterpret_cast<uintptr_t>(g_trampolineMem + kConsumeInputStolenBytes + 5),
+        reinterpret_cast<uintptr_t>(target + kConsumeInputStolenBytes));
+    *reinterpret_cast<int32_t*>(g_trampolineMem + kConsumeInputStolenBytes + 1) = jmpBackRel;
     g_origConsumeInput = reinterpret_cast<ConsumeInput_t>(g_trampolineMem);
 
     DWORD oldProt = 0;
     if (!VirtualProtect(target, kConsumeInputStolenBytes, PAGE_EXECUTE_READWRITE, &oldProt)) return false;
     target[0] = 0xE9;
-    intptr_t hookRel = reinterpret_cast<intptr_t>(&HookedConsumeInput) - reinterpret_cast<intptr_t>(target + 5);
-    *reinterpret_cast<int32_t*>(target + 1) = static_cast<int32_t>(hookRel);
+    *reinterpret_cast<int32_t*>(target + 1) = RelativeDisplacement(
+        reinterpret_cast<uintptr_t>(target + 5), reinterpret_cast<uintptr_t>(&HookedConsumeInput));
     target[5] = 0x90;
     VirtualProtect(target, kConsumeInputStolenBytes, oldProt, &oldProt);
     FlushInstructionCache(GetCurrentProcess(), target, kConsumeInputStolenBytes);
@@ -3825,15 +3862,15 @@ bool InstallTrainingCpuFlagHook() {
     auto* callSite = reinterpret_cast<uint8_t*>(base + kTrainingCpuCallSiteRva);
     if (callSite[0] != 0xE8) return false;
     int32_t origRel = *reinterpret_cast<const int32_t*>(callSite + 1);
-    uintptr_t origTarget = (base + kTrainingCpuCallSiteRva + 5) + static_cast<intptr_t>(origRel);
+    const uintptr_t callNext = base + kTrainingCpuCallSiteRva + 5;
+    const uintptr_t origTarget = callNext + static_cast<uint32_t>(origRel);
     if (origTarget != base + kTrainingCpuTargetRva) return false;
 
     g_origGetTrainingCpuInput = reinterpret_cast<GetTrainingCpuInput_t>(origTarget);
     DWORD oldProt = 0;
     if (!VirtualProtect(callSite, 5, PAGE_EXECUTE_READWRITE, &oldProt)) return false;
-    intptr_t newRel = reinterpret_cast<intptr_t>(&HookedGetTrainingCpuInput) -
-                      static_cast<intptr_t>(base + kTrainingCpuCallSiteRva + 5);
-    *reinterpret_cast<int32_t*>(callSite + 1) = static_cast<int32_t>(newRel);
+    *reinterpret_cast<int32_t*>(callSite + 1) = RelativeDisplacement(
+        callNext, reinterpret_cast<uintptr_t>(&HookedGetTrainingCpuInput));
     VirtualProtect(callSite, 5, oldProt, &oldProt);
     FlushInstructionCache(GetCurrentProcess(), callSite, 5);
     return true;
@@ -4033,8 +4070,10 @@ bool IsHostBbcfExe(uintptr_t& outBase, DWORD& outImageSize) {
 
     const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(outBase);
     if (dos->e_magic != IMAGE_DOS_SIGNATURE) return false;
+    if (dos->e_lfanew <= 0 || dos->e_lfanew > 0x100000) return false;
     const auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS*>(outBase + dos->e_lfanew);
-    if (nt->Signature != IMAGE_NT_SIGNATURE) return false;
+    if (nt->Signature != IMAGE_NT_SIGNATURE || nt->FileHeader.Machine != IMAGE_FILE_MACHINE_I386 ||
+        nt->OptionalHeader.Magic != IMAGE_NT_OPTIONAL_HDR32_MAGIC) return false;
     outImageSize = nt->OptionalHeader.SizeOfImage;
     return true;
 }

@@ -1,6 +1,6 @@
 # BBCF CPU AI
 
-A single-profile offline CPU AI mod for the Steam version of **BlazBlue: Centralfiction** covering all 36 characters.
+A single-profile offline CPU AI mod for the Steam version of **BlazBlue: Centralfiction** covering all 36 characters. The native loader remains 32-bit and validates the Steam executable's x86 layout before installing hooks; its relative hook branches also work with the large-address-aware executable used by BBCF Improvement Mod v9.0's 4 GB mode.
 
 Every runtime decision is driven strictly by extracted BBCF game data:
 - **Per-character move tables & verified original combos** ([`dist/fighters`](dist/fighters)): `.jonbin` hitboxes, Dustloop/BBScript frame and cancel tables, and original combos generated from game data and strictly verified against BBScript cancel legality, hitstun/untechable decay, pushback, and vertical launch/jump `.jonbin` overlap.
@@ -11,7 +11,22 @@ The AI always prefers attacking first over defending (frame-1 startup interrupts
 
 ## Configuration
 
-Edit [`dist/bbcf_cpu_ai.ini`](dist/bbcf_cpu_ai.ini) next to `BBCF.exe`, or press **F9** in-game to open the minimal overlay (enable/disable, CPU vs CPU Modded vs Vanilla, safety bypasses, and hotkey). Online and Replay Theater modes automatically bypass the mod and load vanilla files.
+Edit [`dist/bbcf_cpu_ai.ini`](dist/bbcf_cpu_ai.ini) next to `BBCF.exe`, or press **F9** in-game to open the overlay (enable/disable, CPU vs CPU Modded vs Vanilla, replay-inspired style, safety bypasses, and hotkey). Online and Replay Theater modes automatically bypass the mod and load vanilla files.
+
+### Replay-inspired style
+
+`bbcf-ai replays --url <replay-database>` can mine the replay database for per-character move and transition preferences. For example:
+
+```powershell
+go run ./cmd/bbcf-ai replays --url http://89.167.76.6:5000 --per-char 6 all
+go run ./cmd/bbcf-ai build --plans-only all
+```
+
+The v9 API is served from the replay upload host (the public default above); if that host has not enabled API v2, the fetcher falls back to the v1 JSON listing at `bbreplay.ovh`, then the older Dash endpoint. Replay files use the v9 upload host's `/download/<filename>` route; set `BBCF_REPLAY_DOWNLOAD_URL` only when that host differs. `replays` exports all available mined profiles to `dist/ghost_profiles.tsv` (and `build` refreshes the sidecar from the cache); deploy/package copies it next to the fighter plans. The loader uses these scores to bias eligible, already-legal neutral, pressure, zoning, and hit-confirm choices. It cannot add an illegal move or unverified route; defensive reactions and route validation keep priority.
+
+This is deliberately a lightweight approximation of a v9 Ghost Bot, not a player clone: `.dat` replays expose input streams here, not the per-frame world-state recordings needed to find and follow the closest recorded situation. Set `EnableGhostStyle = 0` or `GhostStyleWeight = 0` to turn off the bias.
+
+v9.0's 4 GB mode does not make the game's x86 process 64-bit. The loader checks the PE architecture and the instruction bytes/call target it hooks; if a future executable changes those sites, the hooks fail closed rather than patching guessed code.
 
 ## Build from source
 

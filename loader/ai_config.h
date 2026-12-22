@@ -20,6 +20,12 @@ struct LoaderConfig {
     bool showHudToast = true;
     int menuHotkey = VK_F9;
 
+    // Optional replay-conditioned choice style. The profile is an offline
+    // aggregate of recorded human choices and never replaces verified routes
+    // or defensive reactions.
+    bool enableGhostStyle = true;
+    int ghostStyleWeight = 35; // 0..100, influence on eligible action scoring
+
     // CPU vs CPU mode (Versus / Training): 0 = Modded AI, 1 = Vanilla CPU.
     bool enableCpuVsCpu = false;
     int cpuVsCpuP1Role = kRoleModded;

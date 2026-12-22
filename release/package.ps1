@@ -26,6 +26,10 @@ try {
         Copy-Item -LiteralPath (Join-Path $dist "data\Char\$pac") -Destination $dest.FullName
     }
     Copy-Item -LiteralPath (Join-Path $dist 'char_tactics.tsv') -Destination $data
+    $ghostProfiles = Join-Path $dist 'ghost_profiles.tsv'
+    if (Test-Path -LiteralPath $ghostProfiles) {
+        Copy-Item -LiteralPath $ghostProfiles -Destination $data
+    }
     foreach ($file in @('README.txt','install.bat','uninstall.bat','setup.ps1')) {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot "windows\$file") -Destination $package
     }

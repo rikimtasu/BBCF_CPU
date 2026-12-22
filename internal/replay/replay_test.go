@@ -1,10 +1,298 @@
 package replay
 
 import (
+	"encoding/binary"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
+
+func TestWriteGhostProfiles(t *testing.T) {
+	dir := t.TempDir()
+	mined := filepath.Join(dir, "mined")
+	ins := &CharReplayInsights{
+		Code:            "rg",
+		Metrics:         PlaystyleMetrics{ReplaysAnalyzed: 4},
+		BestNeutral:     []ScoredOption{{Token: "5B", Category: "normal", WinCount: 3, WinRate: .75, Score: 42.5}},
+		BestSpecials:    []ScoredOption{{Token: "236A", Category: "special", WinCount: 2, WinRate: .6, Score: 31}},
+		BestTransitions: []ScoredTransition{{FromToken: "5B", ToToken: "2C", WinCount: 2, WinRate: .8, Score: 22}},
+	}
+	b, err := json.Marshal(ins)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(mined, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(mined, "rg.json"), b, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	out := filepath.Join(dir, "ghost_profiles.tsv")
+	count, err := WriteGhostProfiles(mined, out, []string{"rg", "jn"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if count != 1 {
+		t.Fatalf("profiles written = %d, want 1", count)
+	}
+	raw, err := os.ReadFile(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	text := string(raw)
+	for _, want := range []string{"M\trg\t5B\t43\t0.7500\t3\tnormal", "T\trg\t5B\t2C\t22\t0.8000\t2"} {
+		if !containsLine(text, want) {
+			t.Fatalf("ghost profile missing %q in %s", want, text)
+		}
+	}
+}
+
+func TestQueryReplayAPIV2(t *testing.T) {
+	t.Setenv("BBCF_REPLAY_DOWNLOAD_URL", "http://replay-download.test")
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/api/v2/replays" {
+			t.Errorf("request path = %q", r.URL.Path)
+		}
+		if got := r.URL.Query().Get("limit"); got != "100" {
+			t.Errorf("API v2 GET limit = %q, want 100", got)
+		}
+		_, _ = w.Write([]byte(`{"count":1,"next_cursor":"next","replays":[{"filename":"sample.dat","datetime_":"2026-12-21 12:30:00","upload_datetime_":"2026-12-21 12:31:00","p1":"Player A","p2":"Player B","p1_steamid64":76561198000000001,"p2_steamid64":"76561198000000002","p1_toon":0,"p2_toon":"3","winner":"1"}]}`))
+	}))
+	defer server.Close()
+
+	rows, cursor, count, ok := queryReplayAPI(server.Client(), server.URL+"/api/v2/replays?limit=100")
+	if !ok || count != 1 || cursor != "next" || len(rows) != 1 {
+		t.Fatalf("queryReplayAPI = rows:%d cursor:%q count:%d ok:%v", len(rows), cursor, count, ok)
+	}
+	row := rows[0]
+	if row.P1CharID != 0 || row.P2CharID != 3 || row.P1Toon != "Ragna" || row.P2Toon != "Rachel" ||
+		row.P1Name != "Player A" || row.P2Name != "Player B" || row.Winner != 2 {
+		t.Fatalf("replay metadata not decoded: %+v", row)
+	}
+	if row.P1SteamID != "76561198000000001" || row.P2SteamID != "76561198000000002" ||
+		row.DownloadURL != "http://replay-download.test/download/sample.dat" {
+		t.Fatalf("replay IDs or download URL not decoded: %+v", row)
+	}
+}
+
+func TestReplayWinnerFromAPI(t *testing.T) {
+	for _, test := range []struct {
+		value string
+		want  int
+	}{{`0`, 1}, {`"1"`, 2}, {`2`, 0}, {`null`, 0}} {
+		if got := replayWinnerFromAPI(json.RawMessage(test.value)); got != test.want {
+			t.Errorf("replayWinnerFromAPI(%s) = %d, want %d", test.value, got, test.want)
+		}
+	}
+}
+
+func TestLegacyReplayListingBaseURL(t *testing.T) {
+	if got := legacyReplayListingBaseURL("http://89.167.76.6:5000"); got != "https://bbreplay.ovh" {
+		t.Fatalf("upload host fallback = %q", got)
+	}
+	if got := legacyReplayListingBaseURL("http://127.0.0.1:5055"); got != "http://127.0.0.1:5055" {
+		t.Fatalf("custom test host fallback = %q", got)
+	}
+}
+
+func TestQueryCharacterReplaysFallsBackToV1JSON(t *testing.T) {
+	sawV1 := false
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/api/v2/replays":
+			http.NotFound(w, r)
+		case "/api/replays":
+			sawV1 = true
+			if r.URL.Query().Get("page") != "1" || r.URL.Query().Get("per_page") != "100" ||
+				r.URL.Query().Get("p1_character_id") != "0" {
+				t.Errorf("unexpected v1 query: %s", r.URL.RawQuery)
+			}
+			_, _ = w.Write([]byte(`{"max_page":1,"replays":[{"filename":"v1.dat","datetime_":"2026-12-21 12:30:00","upload_datetime_":"2026-12-21 12:31:00","p1":"Player A","p2":"Player B","p1_steamid64":76561198000000001,"p2_steamid64":76561198000000002,"p1_toon":0,"p2_toon":1,"winner":1}]}`))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer server.Close()
+
+	rows, err := QueryCharacterReplays(server.URL, 0, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !sawV1 || len(rows) != 1 || rows[0].Filename != "v1.dat" || rows[0].P1CharID != 0 || rows[0].P2CharID != 1 {
+		t.Fatalf("v1 fallback rows = %+v (requested v1=%v)", rows, sawV1)
+	}
+}
+
+func TestQueryCharacterReplaysFallsBackToLegacyDash(t *testing.T) {
+	sawDash := false
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/api/v2/replays" || r.URL.Path == "/api/replays" {
+			http.NotFound(w, r)
+			return
+		}
+		if r.URL.Path != "/_dash-update-component" || r.Method != http.MethodPost {
+			http.NotFound(w, r)
+			return
+		}
+		sawDash = true
+		var cells []any
+		for i := 0; i < 13; i++ {
+			text := ""
+			switch i {
+			case 0:
+				text = "uploaded"
+			case 1:
+				text = "Player A"
+			case 2:
+				text = "Ragna"
+			case 3:
+				text = "Player B"
+			case 4:
+				text = "Jin"
+			case 6:
+				text = "1"
+			case 8:
+				text = "legacy.dat"
+			case 9:
+				text = "76561198000000001"
+			case 10:
+				text = "76561198000000002"
+			case 12:
+				text = "played"
+			}
+			child := any(text)
+			if i == 8 {
+				child = map[string]any{"props": map[string]any{
+					"href": "https://replay.test/download/legacy.dat", "children": "legacy.dat",
+				}}
+			}
+			cells = append(cells, map[string]any{"props": map[string]any{"children": child}})
+		}
+		payload := map[string]any{"response": map[string]any{"query-results": map[string]any{"children": map[string]any{
+			"type": "Tbody", "props": map[string]any{"children": []any{map[string]any{"props": map[string]any{"children": cells}}}},
+		}}}}
+		if err := json.NewEncoder(w).Encode(payload); err != nil {
+			t.Errorf("encode Dash fixture: %v", err)
+		}
+	}))
+	defer server.Close()
+
+	rows, err := QueryCharacterReplays(server.URL, 0, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !sawDash || len(rows) != 1 || rows[0].Filename != "legacy.dat" || rows[0].Winner != 1 || rows[0].P1CharID != 0 {
+		t.Fatalf("Dash fallback rows = %+v (requested Dash=%v)", rows, sawDash)
+	}
+}
+
+func TestParseReplayRoundRLELayout(t *testing.T) {
+	raw := make([]byte, 65536)
+	put32 := func(at int, value uint32) { binary.LittleEndian.PutUint32(raw[at:at+4], value) }
+	put16 := func(at int, value uint16) { binary.LittleEndian.PutUint16(raw[at:at+2], value) }
+	put32(0x0010, 1)
+	put32(0x0230, 32)
+	put32(0x0234, 10)
+	put32(0x0840, 2)
+	put32(0x0488, 3)
+	put32(0x048C, 1)
+	put32(0x0528, 2)
+	put32(0x052C, 0)
+
+	off := 0x08CC
+	write := func(word, count uint16) {
+		put16(off, word)
+		put16(off+2, count)
+		off += 4
+	}
+	write(0x10, 2)
+	write(0x20, 1)
+	write(0x30, 3)
+	write(0x40, 2)
+	write(0x50, 2)
+	for i := 0; i < 8; i++ { // remaining four rounds still consume one pair per side
+		write(0, 0)
+	}
+
+	rep, err := ParseReplayBytes(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rep.P1Code != "su" || rep.P2Code != "ha" || rep.RoundCount != 2 || len(rep.Rounds) != 2 {
+		t.Fatalf("unexpected replay header: %+v", rep)
+	}
+	if got := rep.Rounds[0].P1Inputs; len(got) != 3 || got[0] != 0x10 || got[1] != 0x10 || got[2] != 0x20 {
+		t.Fatalf("round 0 P1 RLE = %v", got)
+	}
+	if got := rep.Rounds[0].P2Inputs; len(got) != 3 || got[0] != 0x30 || got[2] != 0x30 {
+		t.Fatalf("round 0 P2 RLE = %v", got)
+	}
+	if rep.Rounds[0].Winner != 1 || rep.Rounds[1].Winner != 2 || rep.Rounds[1].P1Inputs[1] != 0x40 {
+		t.Fatalf("round 1 header/input mismatch: %+v", rep.Rounds[1])
+	}
+	if _, err := ParseReplayBytes(raw[:off-1]); err == nil {
+		t.Fatal("truncated final empty-side pair was accepted")
+	}
+}
+
+func TestDownloadReplayValidatesAndCaches(t *testing.T) {
+	raw := make([]byte, 65536)
+	binary.LittleEndian.PutUint32(raw[0x0010:0x0014], 1)
+	binary.LittleEndian.PutUint32(raw[0x0230:0x0234], 0)
+	binary.LittleEndian.PutUint32(raw[0x0234:0x0238], 1)
+	binary.LittleEndian.PutUint32(raw[0x0840:0x0844], 1)
+	binary.LittleEndian.PutUint32(raw[0x0488:0x048C], 1)
+	for off := 0x08CC; off < 0x08CC+12*4; off += 4 {
+		binary.LittleEndian.PutUint16(raw[off+2:off+4], 1)
+	}
+	requests := 0
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		requests++
+		_, _ = w.Write(raw)
+	}))
+	defer server.Close()
+	cache := t.TempDir()
+	meta := ReplayMeta{Filename: "sample.dat", DownloadURL: server.URL + "/download/sample.dat"}
+	path, err := DownloadReplay(meta, cache)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, []byte("stale cache"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := DownloadReplay(meta, cache); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := DownloadReplay(ReplayMeta{Filename: meta.Filename}, cache); err != nil {
+		t.Fatal(err)
+	}
+	if requests != 2 {
+		t.Fatalf("download requests = %d, want corrupt cache repaired then reused", requests)
+	}
+	if _, err := DownloadReplay(ReplayMeta{Filename: "../escape.dat", DownloadURL: meta.DownloadURL}, cache); err == nil {
+		t.Fatal("path-traversing replay filename was accepted")
+	}
+	stored, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ParseReplayBytes(stored); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func containsLine(text, want string) bool {
+	for _, line := range strings.Split(text, "\n") {
+		if line == want {
+			return true
+		}
+	}
+	return false
+}
 
 func TestParseRealReplaySample(t *testing.T) {
 	p := filepath.Join("..", "..", "work", "replays", "sample1.dat")

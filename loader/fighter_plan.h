@@ -1,11 +1,13 @@
 #pragma once
 
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
 #include <fstream>
 #include <map>
 #include <sstream>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 enum class RangeUse { None, Zoning, Setup, Ender, AirMix };
@@ -77,6 +79,120 @@ struct FighterMove {
     }
 };
 
+// Compact replay-mined preferences exported by the Go build.  Scores are
+// evidence only.  The normal move/route safety checks still decide whether a
+// choice is executable, and the profile is never consulted for punish or
+// defensive decisions.
+struct GhostProfile {
+    std::unordered_map<std::string, int> moveScores;
+    std::unordered_map<std::string, int> transitionScores;
+
+    int MoveScore(const FighterMove& move) const;
+    int TransitionScore(const FighterMove& from, const FighterMove& to) const;
+};
+
+// Replay scores are empirical preferences, not tactical objectives. Keep their
+// maximum contribution bounded so they cannot overwhelm safety or matchup
+// bonuses even when a profile has a very large win count.
+inline int GhostScoreBias(int score, int weight) {
+    if (score <= 0 || weight <= 0) return 0;
+    const int cappedScore = (std::min)(120, score);
+    const int cappedWeight = (std::min)(100, weight);
+    return cappedScore * cappedWeight / 100;
+}
+
+inline const char* GhostButtonName(int button) {
+    switch (button) {
+        case 16: return "A";
+        case 32: return "B";
+        case 64: return "C";
+        case 128: return "D";
+        default: return "";
+    }
+}
+
+inline std::string GhostMoveToken(const FighterMove& move) {
+    const char* button = GhostButtonName(move.button);
+    if (!button || !button[0] || move.dir < 1 || move.dir > 9) return {};
+    std::string token;
+    if (move.isAir) token = "j.";
+    if (move.motion != "N") {
+        token += move.motion;
+    } else if (move.isAir) {
+        // Replay input mining uses j.B/j.C for neutral and up-direction
+        // air normals, and keeps only the meaningful 2/4/6 variants.
+        if (move.dir == 1 || move.dir == 2 || move.dir == 3) token += "2";
+        else if (move.dir == 4 || move.dir == 6) token += std::to_string(move.dir);
+    } else {
+        token += std::to_string(move.dir == 1 ? 2 : move.dir);
+    }
+    token += button;
+    return token;
+}
+
+inline int GhostProfile::MoveScore(const FighterMove& move) const {
+    const auto it = moveScores.find(GhostMoveToken(move));
+    return it == moveScores.end() ? 0 : it->second;
+}
+
+inline int GhostProfile::TransitionScore(const FighterMove& from, const FighterMove& to) const {
+    const std::string key = GhostMoveToken(from) + "\t" + GhostMoveToken(to);
+    const auto it = transitionScores.find(key);
+    return it == transitionScores.end() ? 0 : it->second;
+}
+
+inline size_t ReadGhostProfiles(std::istream& input,
+                                std::unordered_map<std::string, GhostProfile>& profiles) {
+    size_t rows = 0;
+    std::string line;
+    while (std::getline(input, line)) {
+        if (!line.empty() && line.back() == '\r') line.pop_back();
+        if (line.empty() || line[0] == '#') continue;
+        std::vector<std::string> fields;
+        std::istringstream row(line);
+        for (std::string field; std::getline(row, field, '\t');) fields.push_back(field);
+        if (fields.size() != 7 || fields[1].size() != 2 ||
+            (fields[0] != "M" && fields[0] != "T")) continue;
+        const bool validCode = fields[1][0] >= 'a' && fields[1][0] <= 'z' &&
+                               fields[1][1] >= 'a' && fields[1][1] <= 'z';
+        if (!validCode) continue;
+
+        int score = 0;
+        int count = 0;
+        double winRate = 0.0;
+        try {
+            const auto parseInt = [](const std::string& text, int& value) {
+                size_t used = 0;
+                value = std::stoi(text, &used);
+                return used == text.size();
+            };
+            const auto parseRate = [](const std::string& text, double& value) {
+                size_t used = 0;
+                value = std::stod(text, &used);
+                return used == text.size() && std::isfinite(value) && value >= 0.0 && value <= 1.0;
+            };
+            if (!parseInt(fields[fields[0] == "M" ? 3 : 4], score) ||
+                !parseRate(fields[fields[0] == "M" ? 4 : 5], winRate) ||
+                !parseInt(fields[fields[0] == "M" ? 5 : 6], count)) continue;
+        } catch (...) {
+            continue;
+        }
+        if (score <= 0 || score > 1000 || count <= 0 || count > 1000000000) continue;
+
+        GhostProfile& profile = profiles[fields[1]];
+        if (fields[0] == "M" && !fields[2].empty() && fields[2].size() <= 24 &&
+            (fields[6] == "normal" || fields[6] == "special" || fields[6] == "super")) {
+            profile.moveScores[fields[2]] = score;
+            ++rows;
+        } else if (fields[0] == "T" && !fields[2].empty() && fields[2].size() <= 24 &&
+                   !fields[3].empty() && fields[3].size() <= 24) {
+            profile.transitionScores[fields[2] + "\t" + fields[3]] = score;
+            ++rows;
+        }
+    }
+    return rows;
+}
+
 struct ComboStep {
     std::string state;
     std::string motion;
@@ -142,6 +258,7 @@ struct GeneratedCombo {
 struct FighterPlan {
     std::map<std::string, FighterMove> moves;
     std::vector<GeneratedCombo> combos;
+    GhostProfile ghostProfile;
 
     const FighterMove* Move(const char* state) const {
         auto it = moves.find(state);
@@ -418,7 +535,8 @@ struct FighterPlan {
     const FighterMove* Starter(int distance, int availableFrames, bool crouching, int heat, bool neutral,
                                int retreatPerFrame = 0, int* maxReach = nullptr,
                                bool preferLow = false, uint32_t varietySalt = 0,
-                               bool cornerNear = false) const {
+                               bool cornerNear = false, const GhostProfile* ghost = nullptr,
+                               int ghostWeight = 0) const {
         const FighterMove* best = nullptr;
         int bestScore = -100000;
         if (maxReach) *maxReach = 0;
@@ -440,6 +558,9 @@ struct FighterPlan {
                 (std::min)(m.damage, 1800) / 4 - m.startup * (neutral ? 24 : 8);
             if (preferLow && m.isLow) score += 230;
             if (neutral && m.preferredPoke) score += atTip ? 240 : (atMid ? 50 : 0);
+            if (neutral && !preferLow && ghost && ghostWeight > 0) {
+                score += GhostScoreBias(ghost->MoveScore(m), ghostWeight);
+            }
             if (!neutral && c) score += c->damage; // A guaranteed opening buys the whole conversion.
             if (neutral && varietySalt != 0 && m.onBlock >= -5) {
                 const uint32_t h = static_cast<uint32_t>(m.dir * 131 + m.button * 17) ^ (varietySalt * 2654435761u);
@@ -535,17 +656,22 @@ struct FighterPlan {
     // SkillEstRange is relative to the attacker, including vertical dead zones.
     // Check both the current position and the projected position at startup.
     const FighterMove* RangedMove(RangeUse use, int dx, int relY, int closingSpeed,
-                                  bool inAir, int preferredDir = 0) const {
+                                  bool inAir, int preferredDir = 0, const GhostProfile* ghost = nullptr,
+                                  int ghostWeight = 0) const {
         const FighterMove* best = nullptr;
+        int bestScore = -100000;
         const int speed = (std::max)(-18000, (std::min)(18000, closingSpeed));
         for (const auto& entry : moves) {
             const FighterMove& m = entry.second;
             if (m.rangeUse != use || m.isAir != inAir || m.isFollowup || m.requiredSlot != 0 || !m.button || m.heat || !m.InRange(dx, relY)) continue;
             if (!m.InRange(dx - speed * m.startup, relY)) continue;
-            if (best && (m.dir == preferredDir) != (best->dir == preferredDir)) {
-                if (m.dir == preferredDir) best = &m;
-            } else if (!best || m.startup < best->startup) {
+            int score = -m.startup * 20;
+            if (ghost && ghostWeight > 0) score += GhostScoreBias(ghost->MoveScore(m), ghostWeight);
+            const bool preferred = m.dir == preferredDir;
+            const bool bestPreferred = best && best->dir == preferredDir;
+            if (!best || (preferred != bestPreferred ? preferred : score > bestScore)) {
                 best = &m;
+                bestScore = score;
             }
         }
         return best;

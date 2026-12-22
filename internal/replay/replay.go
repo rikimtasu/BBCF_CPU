@@ -57,17 +57,16 @@ type Replay struct {
 	Rounds      []RoundData
 }
 
-// ParseReplayBytes decodes a standard 65,536-byte BBCF .dat replay binary.
-// Verified directly against live BBCF_IM replays from the replay database:
+// ParseReplayBytes decodes a BBCF .dat replay binary.
+// Its input RLE follows BBCF-IM's ReplayDb decoder:
 //   - 0x0010: uint32 matchWinner (1 = P1, 2 = P2)
 //   - 0x0230: uint32 p1CharID (0..35)
 //   - 0x0234: uint32 p2CharID (0..35)
-//   - 0x0480 + r*0xA0: round header (+0x08 uint32 frames, +0x0C uint32 p1WonFlag)
+//   - 0x0480 + r*0xA0: round header (+0x08 uint32 frames, +0x0C uint32 p1WonFlag), six slots
 //   - 0x0840: uint32 roundCount
-//   - 0x08D0+: sequential RLE (uint16 inputWord, uint16 frameCount) covering
-//              Round0_P1, Round0_P2, Round1_P1, Round1_P2, ...
+//   - 0x08CC+: aligned RLE pairs (uint16 inputWord, uint16 frameCount), one side at a time
 func ParseReplayBytes(data []byte) (*Replay, error) {
-	if len(data) < 0x0900 {
+	if len(data) < 0x08CC+12*4 {
 		return nil, fmt.Errorf("replay too small (%d bytes)", len(data))
 	}
 
@@ -77,68 +76,83 @@ func ParseReplayBytes(data []byte) (*Replay, error) {
 		P2CharID:    int(binary.LittleEndian.Uint32(data[0x0234:0x0238])),
 		RoundCount:  int(binary.LittleEndian.Uint32(data[0x0840:0x0844])),
 	}
+	if r.MatchWinner < 0 || r.MatchWinner > 2 {
+		return nil, fmt.Errorf("invalid match winner %d", r.MatchWinner)
+	}
 	if r.P1CharID < 0 || r.P1CharID >= len(CharIDToCode) || r.P2CharID < 0 || r.P2CharID >= len(CharIDToCode) {
 		return nil, fmt.Errorf("invalid char IDs p1=%d p2=%d", r.P1CharID, r.P2CharID)
 	}
 	r.P1Code = CharIDToCode[r.P1CharID]
 	r.P2Code = CharIDToCode[r.P2CharID]
 
-	if r.RoundCount <= 0 || r.RoundCount > 5 {
+	if r.RoundCount <= 0 || r.RoundCount > 6 {
 		return nil, fmt.Errorf("invalid roundCount %d", r.RoundCount)
 	}
 
-	// Read per-round frame counts and winners from 0x0480 (stride 0xA0)
-	totalExpected := 0
-	for i := 0; i < r.RoundCount; i++ {
+	// BBCF-IM always consumes a pair for each side in all six slots, including
+	// zero-length rounds. Do not flatten the stream: clipping an overlong final
+	// run in one side must not shift the next side's starting pair.
+	off := 0x08CC
+	readSide := func(frames int) ([]uint16, error) {
+		if frames == 0 {
+			if off+4 > len(data) {
+				return nil, fmt.Errorf("truncated empty-side RLE pair")
+			}
+			off += 4
+			return nil, nil
+		}
+		out := make([]uint16, 0, frames)
+		for len(out) < frames {
+			if off+4 > len(data) {
+				return nil, fmt.Errorf("truncated RLE stream at frame %d of %d", len(out), frames)
+			}
+			word := binary.LittleEndian.Uint16(data[off : off+2])
+			count := int(binary.LittleEndian.Uint16(data[off+2 : off+4]))
+			off += 4
+			if count == 0 {
+				return nil, fmt.Errorf("zero-length RLE run at frame %d", len(out))
+			}
+			if remaining := frames - len(out); count > remaining {
+				count = remaining
+			}
+			for i := 0; i < count; i++ {
+				out = append(out, word)
+			}
+		}
+		return out, nil
+	}
+
+	for i := 0; i < 6; i++ {
 		base := 0x0480 + i*0xA0
-		if base+0x10 > len(data) {
-			break
+		frameCount := binary.LittleEndian.Uint32(data[base+0x08 : base+0x0C])
+		frames := int(frameCount)
+		if frameCount > 0x3840 {
+			frames = 0x3840
 		}
-		frames := int(binary.LittleEndian.Uint32(data[base+0x08 : base+0x0C]))
-		wFlag := int(binary.LittleEndian.Uint32(data[base+0x0C : base+0x10]))
-		if frames <= 0 || frames > 36000 {
-			return nil, fmt.Errorf("invalid round %d frame count %d", i, frames)
+		wFlag := binary.LittleEndian.Uint32(data[base+0x0C : base+0x10])
+		if frames > 0 && wFlag > 1 {
+			return nil, fmt.Errorf("invalid round %d winner flag %d", i, wFlag)
 		}
-		rw := 2
-		if wFlag == 1 {
-			rw = 1
+		p1, err := readSide(frames)
+		if err != nil {
+			return nil, fmt.Errorf("round %d P1: %w", i, err)
 		}
-		r.Rounds = append(r.Rounds, RoundData{
-			Index:  i,
-			Frames: frames,
-			Winner: rw,
-		})
-		totalExpected += frames * 2
-	}
-
-	// Decode RLE (uint16 inputWord, uint16 count) stream starting at 0x08D0
-	flat := make([]uint16, 0, totalExpected+32)
-	for off := 0x08D0; off+4 <= len(data); off += 4 {
-		w := binary.LittleEndian.Uint16(data[off : off+2])
-		cnt := int(binary.LittleEndian.Uint16(data[off+2 : off+4]))
-		if cnt == 0 {
-			break
+		p2, err := readSide(frames)
+		if err != nil {
+			return nil, fmt.Errorf("round %d P2: %w", i, err)
 		}
-		if len(flat)+cnt > 250000 {
-			break
-		}
-		for k := 0; k < cnt; k++ {
-			flat = append(flat, w)
+		if frames > 0 {
+			winner := 2
+			if wFlag == 1 {
+				winner = 1
+			}
+			r.Rounds = append(r.Rounds, RoundData{
+				Index: i, Frames: frames, Winner: winner, P1Inputs: p1, P2Inputs: p2,
+			})
 		}
 	}
-
-	// Slice flat stream into Round[i].P1Inputs and Round[i].P2Inputs
-	cursor := 0
-	for i := range r.Rounds {
-		n := r.Rounds[i].Frames
-		if cursor+n <= len(flat) {
-			r.Rounds[i].P1Inputs = flat[cursor : cursor+n]
-			cursor += n
-		}
-		if cursor+n <= len(flat) {
-			r.Rounds[i].P2Inputs = flat[cursor : cursor+n]
-			cursor += n
-		}
+	if len(r.Rounds) == 0 {
+		return nil, fmt.Errorf("replay has no populated rounds")
 	}
 	return r, nil
 }
@@ -355,13 +369,13 @@ func ExtractEvents(frames []uint16, startFacingRight bool) []InputEvent {
 				events = append(events, InputEvent{Frame: f, Token: "OD", Category: "system"})
 			case (chord & (BtnA | BtnB | BtnC)) == (BtnA | BtnB | BtnC):
 				events = append(events, InputEvent{Frame: f, Token: "RC", Category: "system"})
-			case (chord & (BtnB | BtnC)) == (BtnB | BtnC) && (rising&(BtnB|BtnC)) != 0:
+			case (chord&(BtnB|BtnC)) == (BtnB|BtnC) && (rising&(BtnB|BtnC)) != 0:
 				tok := "B+C"
 				if isAir {
 					tok = "j.B+C"
 				}
 				events = append(events, InputEvent{Frame: f, Token: tok, Category: "throw"})
-			case (chord & (BtnA | BtnB)) == (BtnA | BtnB) && (rising&(BtnA|BtnB)) != 0 && (d == 4 || d == 1):
+			case (chord&(BtnA|BtnB)) == (BtnA|BtnB) && (rising&(BtnA|BtnB)) != 0 && (d == 4 || d == 1):
 				events = append(events, InputEvent{Frame: f, Token: "Barrier", Category: "system"})
 			default:
 				// Single primary attack button (prioritize D > C > B > A on rising edge)

@@ -280,6 +280,13 @@ void DrawConfigWindow(DWORD now) {
         ImGui::Separator();
         changed |= ImGui::Checkbox("Enable CPU AI Mod", &cfg.enabled);
 
+        if (ImGui::CollapsingHeader("Replay-Inspired Ghost Style", ImGuiTreeNodeFlags_DefaultOpen)) {
+            changed |= ImGui::Checkbox("Use replay-learned preferences", &cfg.enableGhostStyle);
+            ImGui::SetNextItemWidth(180.0f);
+            changed |= ImGui::SliderInt("Style influence", &cfg.ghostStyleWeight, 0, 100, "%d%%");
+            ImGui::TextWrapped("Replay data biases eligible legal moves and confirms. Defensive reactions and combo validation stay in control.");
+        }
+
         if (ImGui::CollapsingHeader("CPU vs CPU Mode (VS / Training)", ImGuiTreeNodeFlags_DefaultOpen)) {
             changed |= ImGui::Checkbox("Enable CPU vs CPU (P1 & P2 both AI)", &cfg.enableCpuVsCpu);
             static const char* kRoleLabels[] = {"Modded AI", "Vanilla CPU"};

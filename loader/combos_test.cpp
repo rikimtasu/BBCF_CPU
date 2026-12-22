@@ -3802,8 +3802,94 @@ bool TestEngineDataAndBBScriptClosures() {
     return true;
 }
 
+bool TestGhostProfileParsing() {
+    std::istringstream input(
+        "# replay-derived preference rows\n"
+        "M\trg\t6C\t123\t0.7500\t3\tnormal\n"
+        "M\trg\t5C\t900\t0.8000\t3\tnormal\n"
+        "T\trg\t6C\t5B\t210\t0.8000\t4\n"
+        "M\trg\tbad\t-1\t0.0000\t0\tnormal\n"
+        "M\trg\t6B\t42junk\t0.7500\t3\tnormal\r\n");
+    std::unordered_map<std::string, GhostProfile> profiles;
+    if (ReadGhostProfiles(input, profiles) != 3) return false;
+    const auto it = profiles.find("rg");
+    if (it == profiles.end()) return false;
+
+    FighterMove from;
+    from.dir = 6;
+    from.button = kBtnC;
+    FighterMove to;
+    to.dir = 5;
+    to.button = kBtnB;
+    if (it->second.MoveScore(from) != 123 || it->second.TransitionScore(from, to) != 210 ||
+        GhostMoveToken(from) != "6C") return false;
+
+    FighterPlan plan;
+    FighterMove normal;
+    normal.state = "NmlAtk5B";
+    normal.dir = 5;
+    normal.button = kBtnB;
+    normal.startup = 5;
+    normal.reach = 300000;
+    normal.onBlock = 0;
+    plan.moves.emplace("NmlAtk5B", normal);
+    FighterMove preferred = normal;
+    preferred.state = "NmlAtk6C";
+    preferred.dir = 6;
+    preferred.button = kBtnC;
+    plan.moves.emplace("NmlAtk6C", preferred);
+    FighterMove outOfRange = normal;
+    outOfRange.state = "NmlAtk5C";
+    outOfRange.button = kBtnC;
+    outOfRange.reach = 50000;
+    plan.moves.emplace("NmlAtk5C", outOfRange);
+    const FighterMove* baseline = plan.Starter(100000, 18, false, 0, true);
+    const FighterMove* zeroWeight = plan.Starter(100000, 18, false, 0, true, 0, nullptr, false, 0, false,
+                                                 &it->second, 0);
+    if (!baseline || !zeroWeight || baseline->state != zeroWeight->state) return false;
+    const FighterMove* pick = plan.Starter(100000, 18, false, 0, true, 0, nullptr, false, 0, false,
+                                           &it->second, 100);
+    if (!pick || pick->state != "NmlAtk6C") return false;
+    FighterMove low = normal;
+    low.state = "NmlAtk2B";
+    low.dir = 2;
+    low.isLow = true;
+    plan.moves.emplace("NmlAtk2B", low);
+    const FighterMove* lowPick = plan.Starter(100000, 18, false, 0, true, 0, nullptr, true, 0, false,
+                                              &it->second, 100);
+    if (!lowPick || lowPick->state != "NmlAtk2B") return false;
+
+    FighterMove air = preferred;
+    air.isAir = true;
+    air.dir = 5;
+    if (GhostMoveToken(air) != "j.C") return false;
+    air.dir = 2;
+    if (GhostMoveToken(air) != "j.2C") return false;
+    FighterMove crouch = normal;
+    crouch.dir = 1;
+    if (GhostMoveToken(crouch) != "2B") return false;
+
+    std::ifstream generated("dist/ghost_profiles.tsv");
+    if (!generated) return false;
+    std::unordered_map<std::string, GhostProfile> generatedProfiles;
+    const size_t generatedRows = ReadGhostProfiles(generated, generatedProfiles);
+    const FighterPlan* loadedRagna = FindFighterPlan("rg");
+    return generatedRows >= 100 && generatedProfiles.size() == 36 && generatedProfiles.count("rg") != 0 &&
+           loadedRagna && !loadedRagna->ghostProfile.moveScores.empty() &&
+           !loadedRagna->ghostProfile.transitionScores.empty();
+}
+
+bool TestRelativeDisplacementLargeAddress() {
+    const auto resolves = [](uint32_t nextInstruction, uint32_t target) {
+        const int32_t rel = RelativeDisplacement(nextInstruction, target);
+        return nextInstruction + static_cast<uint32_t>(rel) == target;
+    };
+    return resolves(0xF0000005u, 0x10000000u) && resolves(0x10000000u, 0xF0000005u);
+}
+
 int wmain(int argc, wchar_t** argv) {
     LoaderConfig config;
+    config.enableGhostStyle = true;
     SetConfigAndApply(config, false);
 
     bool ok = true;
@@ -3886,6 +3972,8 @@ int wmain(int argc, wchar_t** argv) {
     check("TestSmartCpuUpgrades", TestSmartCpuUpgrades());
     check("TestEsAndRosterStrengthUpgrades", TestEsAndRosterStrengthUpgrades());
     check("TestEngineDataAndBBScriptClosures", TestEngineDataAndBBScriptClosures());
+    check("TestGhostProfileParsing", TestGhostProfileParsing());
+    check("TestRelativeDisplacementLargeAddress", TestRelativeDisplacementLargeAddress());
 
     if (ok) puts("All game-data CPU AI tests passed");
     return ok ? 0 : 1;

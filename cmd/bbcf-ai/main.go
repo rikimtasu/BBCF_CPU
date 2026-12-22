@@ -101,6 +101,8 @@ Commands:
   map    [--game DIR] [chars...]                Unpack PAC, extract .jonbin hitboxes, map Dustloop inputs <-> BBScript skills
   build  [--game DIR] [--plans-only] [chars...]
                                                 Build single-profile MatchInit PACs, fighter plans, and char_tactics.tsv to dist/
+  replays [--url URL] [--per-char N] [--offline] [chars...]
+                                                 Fetch and mine replay inputs for replay-inspired character styles
   verify [--game DIR] [chars...]
                                                 Verify byte integrity, zero non-MatchInit diffs, and BBCF-IM ScrStateReader safety
   parse  <scr_XX.bin|char_XX_scr.pac> [out.py]  Pure-Go BBTools-py3 script decompiler (dumps readable BBCF script)
@@ -341,7 +343,13 @@ func cmdReplays(root string, args []string) {
 	reportPath := filepath.Join(root, "dist", "replay_options.txt")
 	_ = os.MkdirAll(filepath.Dir(reportPath), 0o755)
 	_ = os.WriteFile(reportPath, []byte(report.String()), 0o644)
+	ghostOut := filepath.Join(root, "dist", "ghost_profiles.tsv")
+	ghostCount, ghostErr := replay.WriteGhostProfiles(minedDir, ghostOut, replay.CharIDToCode[:])
+	if ghostErr != nil {
+		fatal(fmt.Errorf("ghost profiles: %w", ghostErr))
+	}
 	fmt.Printf("\n[REPLAYS] Mined & cherry-picked options for %d/%d characters -> %s\n", minedCount, len(chars), reportPath)
+	fmt.Printf("[GHOST] Exported replay profiles for %d characters -> %s\n", ghostCount, ghostOut)
 }
 
 func cmdParse(root string, args []string) {
@@ -538,6 +546,17 @@ func cmdBuild(root string, args []string) {
 		}
 		fmt.Printf("[TACTICS] Exported %d character entries -> %s\n", len(tacticsList), tacticsOut)
 	}
+	// Ghost style is intentionally a compact, optional sidecar.  It is built
+	// from the cached replay insights and consumed by the native loader only in
+	// offline matches.  Keep all available character profiles in the artifact,
+	// even when the caller asked for a one-character plan rebuild.
+	ghostOut := filepath.Join(root, "dist", "ghost_profiles.tsv")
+	ghostCount, ghostErr := replay.WriteGhostProfiles(
+		filepath.Join(root, "data", "replays", "mined"), ghostOut, replay.CharIDToCode[:])
+	if ghostErr != nil {
+		fatal(fmt.Errorf("ghost profiles: %w", ghostErr))
+	}
+	fmt.Printf("[GHOST] Exported replay profiles for %d characters -> %s\n", ghostCount, ghostOut)
 }
 
 func cmdVerify(root string, args []string) {
@@ -680,6 +699,14 @@ func cmdDeploy(root string, args []string) {
 			fatal(err)
 		}
 		fmt.Printf("[DEPLOY] Installed char_tactics.tsv -> %s\n", tacticsDst)
+	}
+	ghostSrc := filepath.Join(root, "dist", "ghost_profiles.tsv")
+	if _, err := os.Stat(ghostSrc); err == nil {
+		ghostDst := filepath.Join(*gameDir, "BBCF_CPU_AI", "ghost_profiles.tsv")
+		if err := copyFile(ghostSrc, ghostDst); err != nil {
+			fatal(err)
+		}
+		fmt.Printf("[DEPLOY] Installed ghost_profiles.tsv -> %s\n", ghostDst)
 	}
 	plans, err := filepath.Glob(filepath.Join(root, "dist", "fighters", "??.tsv"))
 	if err != nil {

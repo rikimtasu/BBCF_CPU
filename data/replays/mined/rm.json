@@ -1,37 +1,53 @@
 {
   "code": "rm",
   "metrics": {
-    "replays_analyzed": 7,
-    "win_rounds": 12,
-    "loss_rounds": 3,
-    "dash_per_round": 7.92,
-    "iad_per_round": 0.25,
-    "highjump_per_round": 0.83,
-    "throw_per_round": 1.58,
-    "barrier_per_round": 0.17,
-    "od_per_match": 2.29,
-    "rc_per_round": 1,
-    "aggression_pct": 91
+    "replays_analyzed": 21,
+    "win_rounds": 34,
+    "loss_rounds": 20,
+    "dash_per_round": 6.32,
+    "iad_per_round": 0.09,
+    "highjump_per_round": 0.74,
+    "throw_per_round": 1.38,
+    "barrier_per_round": 3.62,
+    "od_per_match": 12.52,
+    "rc_per_round": 1.47,
+    "aggression_pct": 92
   },
   "best_openers": [
     {
       "token": "5D",
       "category": "normal",
-      "win_count": 7,
-      "loss_count": 1,
-      "win_rate": 0.8,
-      "score": 192
+      "win_count": 17,
+      "loss_count": 5,
+      "win_rate": 0.75,
+      "score": 234.56
     },
     {
       "token": "22D",
       "category": "special",
+      "win_count": 3,
+      "loss_count": 1,
+      "win_rate": 0.67,
+      "score": 88.89
+    },
+    {
+      "token": "FDash",
+      "category": "movement",
+      "win_count": 2,
+      "loss_count": 1,
+      "win_rate": 0.6,
+      "score": 57.06
+    },
+    {
+      "token": "3C",
+      "category": "normal",
       "win_count": 1,
       "loss_count": 0,
       "win_rate": 0.67,
       "score": 44.44
     },
     {
-      "token": "236A",
+      "token": "41236B",
       "category": "special",
       "win_count": 1,
       "loss_count": 0,
@@ -45,114 +61,98 @@
       "loss_count": 0,
       "win_rate": 0.67,
       "score": 44.44
-    },
-    {
-      "token": "BDash",
-      "category": "movement",
-      "win_count": 1,
-      "loss_count": 0,
-      "win_rate": 0.67,
-      "score": 44.44
-    },
-    {
-      "token": "3C",
-      "category": "normal",
-      "win_count": 1,
-      "loss_count": 0,
-      "win_rate": 0.67,
-      "score": 44.44
     }
   ],
   "best_neutral": [
     {
       "token": "3A",
       "category": "normal",
-      "win_count": 13,
-      "loss_count": 0,
-      "win_rate": 0.93,
-      "score": 331.66
+      "win_count": 151,
+      "loss_count": 26,
+      "win_rate": 0.85,
+      "score": 522.63
     },
     {
-      "token": "3C",
+      "token": "2A",
       "category": "normal",
-      "win_count": 29,
-      "loss_count": 8,
-      "win_rate": 0.77,
-      "score": 290.35
-    },
-    {
-      "token": "4A",
-      "category": "normal",
-      "win_count": 36,
-      "loss_count": 12,
-      "win_rate": 0.74,
-      "score": 285.27
-    },
-    {
-      "token": "5B",
-      "category": "normal",
-      "win_count": 19,
-      "loss_count": 4,
+      "win_count": 111,
+      "loss_count": 27,
       "win_rate": 0.8,
-      "score": 276.6
-    },
-    {
-      "token": "6A",
-      "category": "normal",
-      "win_count": 29,
-      "loss_count": 12,
-      "win_rate": 0.7,
-      "score": 238.84
-    },
-    {
-      "token": "4D",
-      "category": "normal",
-      "win_count": 27,
-      "loss_count": 11,
-      "win_rate": 0.7,
-      "score": 235.56
+      "score": 435.67
     },
     {
       "token": "3B",
       "category": "normal",
-      "win_count": 9,
-      "loss_count": 1,
-      "win_rate": 0.83,
-      "score": 230.69
+      "win_count": 101,
+      "loss_count": 27,
+      "win_rate": 0.78,
+      "score": 410.77
     },
     {
-      "token": "4B",
+      "token": "6A",
       "category": "normal",
-      "win_count": 11,
-      "loss_count": 2,
-      "win_rate": 0.8,
-      "score": 229.44
+      "win_count": 133,
+      "loss_count": 48,
+      "win_rate": 0.73,
+      "score": 378.87
+    },
+    {
+      "token": "4A",
+      "category": "normal",
+      "win_count": 104,
+      "loss_count": 40,
+      "win_rate": 0.72,
+      "score": 347.27
+    },
+    {
+      "token": "2B",
+      "category": "normal",
+      "win_count": 58,
+      "loss_count": 20,
+      "win_rate": 0.74,
+      "score": 319.96
+    },
+    {
+      "token": "2C",
+      "category": "normal",
+      "win_count": 54,
+      "loss_count": 28,
+      "win_rate": 0.65,
+      "score": 247.85
+    },
+    {
+      "token": "5C",
+      "category": "normal",
+      "win_count": 181,
+      "loss_count": 152,
+      "win_rate": 0.54,
+      "score": 221.6
     }
   ],
   "best_specials": [
     {
+      "token": "214A",
+      "category": "special",
+      "win_count": 25,
+      "loss_count": 6,
+      "win_rate": 0.79,
+      "score": 291.78
+    },
+    {
+      "token": "236A",
+      "category": "special",
+      "win_count": 27,
+      "loss_count": 7,
+      "win_rate": 0.78,
+      "score": 290.82
+    },
+    {
       "token": "214B",
       "category": "special",
-      "win_count": 21,
-      "loss_count": 2,
-      "win_rate": 0.88,
-      "score": 345.34
-    },
-    {
-      "token": "236B",
-      "category": "special",
-      "win_count": 20,
-      "loss_count": 3,
-      "win_rate": 0.84,
-      "score": 309.92
-    },
-    {
-      "token": "236D",
-      "category": "special",
-      "win_count": 14,
-      "loss_count": 1,
-      "win_rate": 0.88,
-      "score": 304.17
+      "win_count": 39,
+      "loss_count": 14,
+      "win_rate": 0.73,
+      "score": 281.49
     },
     {
       "token": "j.22D",
@@ -163,166 +163,166 @@
       "score": 277.94
     },
     {
-      "token": "214D",
-      "category": "special",
-      "win_count": 9,
-      "loss_count": 0,
-      "win_rate": 0.91,
-      "score": 274.54
-    },
-    {
       "token": "22D",
       "category": "special",
-      "win_count": 18,
-      "loss_count": 8,
+      "win_count": 64,
+      "loss_count": 36,
+      "win_rate": 0.64,
+      "score": 244.56
+    },
+    {
+      "token": "236236A",
+      "category": "super",
+      "win_count": 13,
+      "loss_count": 3,
+      "win_rate": 0.78,
+      "score": 230.32
+    },
+    {
+      "token": "214D",
+      "category": "special",
+      "win_count": 29,
+      "loss_count": 13,
       "win_rate": 0.68,
-      "score": 195.6
+      "score": 228.11
     },
     {
-      "token": "236A",
+      "token": "236B",
       "category": "special",
-      "win_count": 5,
-      "loss_count": 0,
-      "win_rate": 0.86,
-      "score": 189.92
-    },
-    {
-      "token": "214A",
-      "category": "special",
-      "win_count": 4,
-      "loss_count": 0,
-      "win_rate": 0.83,
-      "score": 161.25
+      "win_count": 46,
+      "loss_count": 26,
+      "win_rate": 0.64,
+      "score": 224.07
     }
   ],
   "best_transitions": [
     {
-      "from_token": "236B",
-      "to_token": "6B",
+      "from_token": "3A",
+      "to_token": "3B",
+      "win_count": 22,
+      "loss_count": 3,
+      "win_rate": 0.85,
+      "score": 328.25
+    },
+    {
+      "from_token": "3B",
+      "to_token": "3A",
       "win_count": 11,
-      "loss_count": 2,
-      "win_rate": 0.8,
-      "score": 229.44
+      "loss_count": 1,
+      "win_rate": 0.86,
+      "score": 263.39
+    },
+    {
+      "from_token": "5A",
+      "to_token": "6A",
+      "win_count": 8,
+      "loss_count": 0,
+      "win_rate": 0.9,
+      "score": 256.76
+    },
+    {
+      "from_token": "623A",
+      "to_token": "236A",
+      "win_count": 7,
+      "loss_count": 0,
+      "win_rate": 0.89,
+      "score": 237.04
+    },
+    {
+      "from_token": "4A",
+      "to_token": "2A",
+      "win_count": 7,
+      "loss_count": 0,
+      "win_rate": 0.89,
+      "score": 237.04
+    },
+    {
+      "from_token": "2A",
+      "to_token": "2B",
+      "win_count": 12,
+      "loss_count": 3,
+      "win_rate": 0.76,
+      "score": 216.39
     },
     {
       "from_token": "214B",
-      "to_token": "4B",
+      "to_token": "4A",
       "win_count": 6,
       "loss_count": 0,
       "win_rate": 0.88,
       "score": 214.94
     },
     {
+      "from_token": "5C",
+      "to_token": "214B",
+      "win_count": 8,
+      "loss_count": 1,
+      "win_rate": 0.82,
+      "score": 212.2
+    },
+    {
+      "from_token": "236B",
+      "to_token": "6B",
+      "win_count": 13,
+      "loss_count": 4,
+      "win_rate": 0.74,
+      "score": 206.72
+    },
+    {
       "from_token": "214B",
-      "to_token": "4A",
+      "to_token": "4B",
+      "win_count": 7,
+      "loss_count": 1,
+      "win_rate": 0.8,
+      "score": 192
+    },
+    {
+      "from_token": "236B",
+      "to_token": "236A",
       "win_count": 5,
       "loss_count": 0,
       "win_rate": 0.86,
       "score": 189.92
     },
     {
-      "from_token": "4D",
-      "to_token": "2D",
-      "win_count": 4,
+      "from_token": "214B",
+      "to_token": "421B",
+      "win_count": 5,
       "loss_count": 0,
-      "win_rate": 0.83,
-      "score": 161.25
+      "win_rate": 0.86,
+      "score": 189.92
     },
     {
-      "from_token": "5D",
-      "to_token": "214B",
-      "win_count": 4,
-      "loss_count": 0,
-      "win_rate": 0.83,
-      "score": 161.25
-    },
-    {
-      "from_token": "4A",
-      "to_token": "5C",
-      "win_count": 4,
-      "loss_count": 0,
-      "win_rate": 0.83,
-      "score": 161.25
-    },
-    {
-      "from_token": "5B",
-      "to_token": "5C",
-      "win_count": 3,
-      "loss_count": 0,
-      "win_rate": 0.8,
-      "score": 128
-    },
-    {
-      "from_token": "3C",
-      "to_token": "214C",
-      "win_count": 3,
-      "loss_count": 0,
-      "win_rate": 0.8,
-      "score": 128
-    },
-    {
-      "from_token": "236B",
-      "to_token": "236A",
-      "win_count": 3,
-      "loss_count": 0,
-      "win_rate": 0.8,
-      "score": 128
-    },
-    {
-      "from_token": "22D",
+      "from_token": "3A",
       "to_token": "6A",
-      "win_count": 3,
+      "win_count": 5,
       "loss_count": 0,
-      "win_rate": 0.8,
-      "score": 128
+      "win_rate": 0.86,
+      "score": 189.92
     },
     {
-      "from_token": "j.22D",
-      "to_token": "6A",
-      "win_count": 3,
-      "loss_count": 0,
-      "win_rate": 0.8,
-      "score": 128
-    },
-    {
-      "from_token": "j.C",
-      "to_token": "2C",
-      "win_count": 3,
-      "loss_count": 0,
-      "win_rate": 0.8,
-      "score": 128
-    },
-    {
-      "from_token": "2D",
-      "to_token": "5D",
-      "win_count": 3,
-      "loss_count": 0,
-      "win_rate": 0.8,
-      "score": 128
+      "from_token": "3B",
+      "to_token": "5C",
+      "win_count": 6,
+      "loss_count": 1,
+      "win_rate": 0.78,
+      "score": 169.83
     },
     {
       "from_token": "2B",
       "to_token": "2C",
-      "win_count": 3,
-      "loss_count": 0,
-      "win_rate": 0.8,
-      "score": 128
+      "win_count": 9,
+      "loss_count": 3,
+      "win_rate": 0.71,
+      "score": 169.49
     },
     {
-      "from_token": "j.C",
-      "to_token": "4A",
-      "win_count": 3,
-      "loss_count": 0,
-      "win_rate": 0.8,
-      "score": 128
-    },
-    {
-      "from_token": "5D",
-      "to_token": "4D",
-      "win_count": 5,
-      "loss_count": 2,
+      "from_token": "6D",
+      "to_token": "5D",
+      "win_count": 13,
+      "loss_count": 6,
       "win_rate": 0.67,
-      "score": 114.89
+      "score": 169.22
     }
   ],
   "top_opener_token": "5D"
