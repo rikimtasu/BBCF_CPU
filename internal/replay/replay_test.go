@@ -16,7 +16,7 @@ func TestWriteGhostProfiles(t *testing.T) {
 	mined := filepath.Join(dir, "mined")
 	ins := &CharReplayInsights{
 		Code:            "rg",
-		Metrics:         PlaystyleMetrics{ReplaysAnalyzed: 4},
+		Metrics:         PlaystyleMetrics{ReplaysAnalyzed: 4, DatedReplays: 3, Matchups: map[string]int{"jn": 3, "rg": 1}},
 		BestNeutral:     []ScoredOption{{Token: "5B", Category: "normal", WinCount: 3, WinRate: .75, Score: 42.5}},
 		BestSpecials:    []ScoredOption{{Token: "236A", Category: "special", WinCount: 2, WinRate: .6, Score: 31}},
 		BestTransitions: []ScoredTransition{{FromToken: "5B", ToToken: "2C", WinCount: 2, WinRate: .8, Score: 22}},
@@ -44,10 +44,32 @@ func TestWriteGhostProfiles(t *testing.T) {
 		t.Fatal(err)
 	}
 	text := string(raw)
-	for _, want := range []string{"M\trg\t5B\t43\t0.7500\t3\tnormal", "T\trg\t5B\t2C\t22\t0.8000\t2"} {
+	for _, want := range []string{"H\trg\t4\t3\trg\t1\tjn\t3", "M\trg\t5B\t43\t0.7500\t3\tnormal", "T\trg\t5B\t2C\t22\t0.8000\t2"} {
 		if !containsLine(text, want) {
 			t.Fatalf("ghost profile missing %q in %s", want, text)
 		}
+	}
+}
+
+func TestMineCoverageAndRecentTieBreak(t *testing.T) {
+	win := func(button uint16, date int) *Replay {
+		return &Replay{P1Code: "rg", P2Code: "jn", Date: date, Rounds: []RoundData{
+			{Winner: 1, P1Inputs: []uint16{5, 5 | button}, P2Inputs: []uint16{5, 5}},
+		}}
+	}
+	replays := []*Replay{win(BtnC, 20261224), win(BtnB, 20261224), win(BtnA, 20261223),
+		{P1Code: "rg", P2Code: "rg"}, {P1Code: "jn", P2Code: "rg"}, {P1Code: "jn", P2Code: "no"}}
+	ins := MineCharacterReplays("rg", replays)
+	m := ins.Metrics
+	if m.ReplaysAnalyzed != 5 || m.DatedReplays != 3 || m.Matchups["rg"] != 1 || m.Matchups["jn"] != 4 {
+		t.Fatalf("incorrect replay coverage: %+v", m)
+	}
+	if len(ins.BestOpeners) != 3 || ins.TopOpenerToken != "5B" || ins.BestOpeners[2].Token != "5A" {
+		t.Fatalf("expected newest winner, then alphabetical order: %+v", ins.BestOpeners)
+	}
+	replays[2].P2Code = "no" // 5A is now the newest example against Noel
+	if have := MineCharacterReplays("rg", replays).TopOpenerToken; have != "5A" {
+		t.Fatalf("recency crossed matchups: got %s", have)
 	}
 }
 
@@ -197,6 +219,9 @@ func TestParseReplayRoundRLELayout(t *testing.T) {
 	put32 := func(at int, value uint32) { binary.LittleEndian.PutUint32(raw[at:at+4], value) }
 	put16 := func(at int, value uint16) { binary.LittleEndian.PutUint16(raw[at:at+2], value) }
 	put32(0x0010, 1)
+	put32(0x0020, 2026)
+	put32(0x0024, 12)
+	put32(0x0028, 25)
 	put32(0x0230, 32)
 	put32(0x0234, 10)
 	put32(0x0840, 2)
@@ -223,6 +248,13 @@ func TestParseReplayRoundRLELayout(t *testing.T) {
 	rep, err := ParseReplayBytes(raw)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if rep.Date != 20261225 {
+		t.Fatalf("decoded date = %d", rep.Date)
+	}
+	put32(0x0024, 13)
+	if undated, err := ParseReplayBytes(raw); err != nil || undated.Date != 0 {
+		t.Fatalf("bad header date should leave the replay undated: %v", err)
 	}
 	if rep.P1Code != "su" || rep.P2Code != "ha" || rep.RoundCount != 2 || len(rep.Rounds) != 2 {
 		t.Fatalf("unexpected replay header: %+v", rep)

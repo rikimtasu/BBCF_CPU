@@ -22,6 +22,13 @@ It biases eligible legal neutral, pressure, zoning, and hit-confirm choices;
 verified routes and defensive reactions remain authoritative. Disable it with
 EnableGhostStyle = 0 or GhostStyleWeight = 0 in bbcf_cpu_ai.ini.
 
+BBCF Improvement Mod v9.0.1
+4 GB mode can stay enabled. F9 shows how many replays contributed to each
+profile, how many have dates and how many cover the current matchup. The
+loader skips the Improvement Mod's separate Ghost recording and test helpers.
+To play against the Improvement Mod's own Ghost, turn off Enable CPU AI Mod
+in F9 before the match so only one bot controls the CPU slot.
+
 The same installer works with or without BBCF-Improvement-Mod. An upgrade
 keeps your bbcf_cpu_ai.ini. The default settings bypass the mod in Online and
 Replay Theater. Original data\Char packs stay in place. Older Boss/Human

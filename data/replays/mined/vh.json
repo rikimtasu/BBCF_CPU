@@ -1,6 +1,17 @@
 {
   "code": "vh",
   "metrics": {
+    "dated_replays": 38,
+    "matchups": {
+      "am": 6,
+      "hb": 2,
+      "hz": 5,
+      "kk": 1,
+      "lc": 9,
+      "nt": 7,
+      "rl": 5,
+      "tg": 3
+    },
     "replays_analyzed": 38,
     "win_rounds": 47,
     "loss_rounds": 53,
@@ -47,8 +58,8 @@
       "score": 71.66
     },
     {
-      "token": "FDash",
-      "category": "movement",
+      "token": "41236A",
+      "category": "special",
       "win_count": 1,
       "loss_count": 0,
       "win_rate": 0.67,

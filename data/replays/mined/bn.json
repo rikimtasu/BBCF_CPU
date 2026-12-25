@@ -1,6 +1,17 @@
 {
   "code": "bn",
   "metrics": {
+    "dated_replays": 22,
+    "matchups": {
+      "ar": 3,
+      "es": 1,
+      "jb": 1,
+      "jn": 5,
+      "lc": 1,
+      "ma": 6,
+      "ph": 2,
+      "pt": 3
+    },
     "replays_analyzed": 22,
     "win_rounds": 28,
     "loss_rounds": 27,
@@ -39,6 +50,14 @@
       "score": 57.06
     },
     {
+      "token": "214A",
+      "category": "special",
+      "win_count": 1,
+      "loss_count": 0,
+      "win_rate": 0.67,
+      "score": 44.44
+    },
+    {
       "token": "2C",
       "category": "normal",
       "win_count": 1,
@@ -47,16 +66,8 @@
       "score": 44.44
     },
     {
-      "token": "4A",
+      "token": "3C",
       "category": "normal",
-      "win_count": 1,
-      "loss_count": 0,
-      "win_rate": 0.67,
-      "score": 44.44
-    },
-    {
-      "token": "214A",
-      "category": "special",
       "win_count": 1,
       "loss_count": 0,
       "win_rate": 0.67,
@@ -245,7 +256,7 @@
       "score": 128
     },
     {
-      "from_token": "j.C",
+      "from_token": "6C",
       "to_token": "5D",
       "win_count": 3,
       "loss_count": 0,
@@ -261,7 +272,7 @@
       "score": 128
     },
     {
-      "from_token": "6C",
+      "from_token": "j.C",
       "to_token": "5D",
       "win_count": 3,
       "loss_count": 0,
@@ -309,16 +320,16 @@
       "score": 93.06
     },
     {
-      "from_token": "5B",
-      "to_token": "j.A",
+      "from_token": "2C",
+      "to_token": "5A",
       "win_count": 4,
       "loss_count": 2,
       "win_rate": 0.63,
       "score": 90.7
     },
     {
-      "from_token": "2C",
-      "to_token": "5A",
+      "from_token": "5B",
+      "to_token": "j.A",
       "win_count": 4,
       "loss_count": 2,
       "win_rate": 0.63,

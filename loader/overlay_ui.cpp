@@ -227,6 +227,19 @@ void DrawStartupToast(DWORD now, int menuHotkey) {
     ImGui::End();
 }
 
+void DrawGhostCoverage(const char* code, const char* opponent, const GhostCoverage& coverage) {
+    if (!coverage.loaded) {
+        ImGui::Text("%s: no preferences loaded", code);
+    } else if (!coverage.replays) {
+        ImGui::Text("%s: preferences loaded; coverage unknown", code);
+    } else {
+        ImGui::Text("%s: %d replays, %d dated, %d vs %s", code, coverage.replays,
+                    coverage.dated, coverage.vsOpponent, opponent);
+        if (coverage.vsOpponent < 20) ImGui::TextDisabled("Limited matchup data (under 20 replays)");
+        if (coverage.dated * 10LL < coverage.replays * 9LL) ImGui::TextDisabled("Under 90%% of replays dated");
+    }
+}
+
 void DrawConfigWindow(DWORD now) {
     if (!g_uiOpen) return;
 
@@ -284,6 +297,12 @@ void DrawConfigWindow(DWORD now) {
             changed |= ImGui::Checkbox("Use replay-learned preferences", &cfg.enableGhostStyle);
             ImGui::SetNextItemWidth(180.0f);
             changed |= ImGui::SliderInt("Style influence", &cfg.ghostStyleWeight, 0, 100, "%d%%");
+            if (tel.activeOnCpu && !tel.onlineBypass && cfg.enabled && cfg.enableGhostStyle && cfg.ghostStyleWeight) {
+                if (!tel.cpuVsCpuActive || cfg.cpuVsCpuP1Role == kRoleModded)
+                    DrawGhostCoverage(tel.selfAbbr, tel.enemyAbbr, tel.selfGhost);
+                if (tel.cpuVsCpuActive && cfg.cpuVsCpuP2Role == kRoleModded)
+                    DrawGhostCoverage(tel.enemyAbbr, tel.selfAbbr, tel.enemyGhost);
+            }
             ImGui::TextWrapped("Replay data biases eligible legal moves and confirms. Defensive reactions and combo validation stay in control.");
         }
 

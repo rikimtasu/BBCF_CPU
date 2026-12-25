@@ -1,6 +1,6 @@
 # BBCF CPU AI
 
-A single-profile offline CPU AI mod for the Steam version of **BlazBlue: Centralfiction** covering all 36 characters. The native loader remains 32-bit and validates the Steam executable's x86 layout before installing hooks; its relative hook branches also work with the large-address-aware executable used by BBCF Improvement Mod v9.0's 4 GB mode.
+A single-profile offline CPU AI mod for the Steam version of **BlazBlue: Centralfiction** covering all 36 characters. CPU AI v7.4.1 targets [BBCF Improvement Mod v9.0.1](https://github.com/HaiKamDesu/BBCF-Improvement-Mod/releases/tag/v9.0.1), including its default 4 GB mode. The loader remains 32-bit and checks the Steam executable's x86 layout and hook sites.
 
 Every runtime decision is driven strictly by extracted BBCF game data:
 - **Per-character move tables & verified original combos** ([`dist/fighters`](dist/fighters)): `.jonbin` hitboxes, Dustloop/BBScript frame and cancel tables, and original combos generated from game data and strictly verified against BBScript cancel legality, hitstun/untechable decay, pushback, and vertical launch/jump `.jonbin` overlap.
@@ -25,9 +25,9 @@ go run ./cmd/bbcf-ai build --plans-only all
 
 The v9 API is served from the replay upload host. If API v2 is unavailable, the fetcher tries the v1 JSON listing on that host, then the older Dash endpoint; set `BBCF_REPLAY_LISTING_URL` when the metadata listing is served from a separate host (for example, `https://bbreplay.ovh`). Replay files use the upload host's `/download/<filename>` route by default; set `BBCF_REPLAY_DOWNLOAD_URL` when downloads are hosted elsewhere. `replays` exports all available mined profiles to `dist/ghost_profiles.tsv` (and `build` refreshes the sidecar from the cache); deploy/package copies it next to the fighter plans. The loader uses these scores to bias eligible, already-legal neutral, pressure, zoning, and hit-confirm choices. It cannot add an illegal move or unverified route; defensive reactions and route validation keep priority.
 
-This is deliberately a lightweight approximation of a v9 Ghost Bot, not a player clone: `.dat` replays expose input streams here, not the per-frame world-state recordings needed to find and follow the closest recorded situation. Set `EnableGhostStyle = 0` or `GhostStyleWeight = 0` to turn off the bias.
+**F9 → Replay-Inspired Ghost Style** shows the active character's replay count, known dates and matches against the current opponent. It flags fewer than 20 matches or less than 90% date coverage, following v9.0.1. These are sample sizes for the aggregate profile. Older profiles still work; `bbcf-ai replays --offline all` adds coverage from cached `.dat` files. When scores tie, the miner prefers more recent wins relative to the latest replay of that matchup, then sorts by token. Undated replays have no age penalty.
 
-v9.0's 4 GB mode does not make the game's x86 process 64-bit. The loader checks the PE architecture and the instruction bytes/call target it hooks; if a future executable changes those sites, the hooks fail closed rather than patching guessed code.
+The CPU uses aggregate `.dat` preferences. It does not play a `.bbcfbot` or run the Improvement Mod's per-frame search. Set `EnableGhostStyle = 0` or `GhostStyleWeight = 0` to disable just the preferences. **To play against the Improvement Mod's own Ghost Bot, turn off Enable CPU AI Mod in F9 before starting the match.** Both can control the CPU slot. Separate Ghost recording and test processes (`BBCF_IM_WORKER > 0`) automatically skip this loader's hooks.
 
 ## Build from source
 
@@ -71,6 +71,14 @@ Each step is `state:motion:dir:btn:minFrame`, where `minFrame` is the earliest f
 - `OD`: Overdrive activation (A+B+C+D) before a boosted Distortion Drive.
 - `66`: micro-dash out of a dash cancel, or from neutral after `LK`. The loader keeps forward held until the attack-cancel frame.
 - `LK`: wait for the previous move to recover before pressing the next step, on the ground or in the air. The verifier charges the remaining recovery and a 4-frame margin against the opponent's hitstun or untechable time.
+
+## Headless Ghost Bot checks
+
+`python tools/ghostbot_headless.py "path\to\bot.bbcfbot"` validates every recorded
+frame, reports date and colour coverage, and smoke-tests the original v9.0.1 neural component without starting BBCF.
+It is **not** a head-to-head match simulation. See
+[`tools/ghostbot_headless.md`](tools/ghostbot_headless.md) for requirements, results,
+and the distinction between component tests and gameplay benchmarks.
 
 ## Credits
 

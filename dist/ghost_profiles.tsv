@@ -1,6 +1,8 @@
 # Replay-conditioned Ghost style profile
+# H char replays dated [opponent count]...
 # M char token score winRate winCount category
 # T char fromToken toToken score winRate winCount
+H	am	33	33	rg	1	ar	2	ha	5	hz	5	vh	6	rl	2	bl	3	kg	2	kk	3	tm	1	rm	1	ma	2
 M	am	214A	136	0.4700	70	special
 M	am	22A	114	0.6400	6	special
 M	am	236A	130	0.4400	110	special
@@ -33,6 +35,7 @@ T	am	4A	5B	170	0.7800	6
 T	am	6A	3A	197	0.7700	9
 T	am	j.214D	j.214214D	190	0.8600	5
 T	am	j.C	236A	170	0.7800	6
+H	ar	30	30	bn	3	ny	4	mu	1	mk	2	iz	2	am	2	bl	4	az	7	kk	2	hb	1	mi	1	ma	1
 M	ar	214A	169	0.6700	13	special
 M	ar	214C	213	0.6500	31	special
 M	ar	22A	237	0.8900	7	special
@@ -50,13 +53,13 @@ M	ar	63214A	161	0.8300	4	special
 M	ar	6C	279	0.6400	115	normal
 M	ar	j.214A	145	0.7500	5	special
 T	ar	214C	4C	197	0.7700	9
+T	ar	214C	4D	190	0.8600	5
 T	ar	236D	6D	214	0.7900	10
 T	ar	2C	214C	235	0.7500	17
 T	ar	2C	236C	227	0.7300	18
 T	ar	2C	3C	244	0.8100	12
 T	ar	3B	FHighJump	190	0.8600	5
 T	ar	4C	2C	212	0.8200	8
-T	ar	5A	j.6B	190	0.8600	5
 T	ar	5B	5C	229	0.8000	11
 T	ar	5D	5A	291	0.9200	10
 T	ar	j.2B	2B	231	0.8300	9
@@ -65,6 +68,7 @@ T	ar	j.6B	j.B	192	0.8000	7
 T	ar	j.6D	j.D	215	0.8800	6
 T	ar	j.B	j.6D	215	0.8800	6
 T	ar	j.B	j.D	214	0.7900	10
+H	az	42	42	rg	10	jn	8	rc	1	ar	7	bl	2	rm	4	mi	6	es	4
 M	az	214214B	189	0.6600	20	super
 M	az	214A	116	0.4800	30	special
 M	az	236236B	245	0.6900	36	super
@@ -94,9 +98,10 @@ T	az	5B	623B	257	0.9000	8
 T	az	5C	214A	305	0.9200	11
 T	az	5C	6C	247	0.7500	20
 T	az	623B	236236B	170	0.7800	6
+T	az	623B	2B	161	0.8300	4
 T	az	6B	4A	161	0.8300	4
 T	az	j.B	2B	231	0.8300	9
-T	az	j.B	6B	161	0.8300	4
+H	bl	38	38	rg	9	tk	2	tg	1	ar	4	ny	7	rl	2	am	3	az	2	kg	1	kk	1	tm	3	nt	1	mi	1	es	1
 M	bl	214214B	129	0.4800	50	super
 M	bl	236236B	121	0.4700	47	super
 M	bl	236A	114	0.4800	31	special
@@ -114,6 +119,7 @@ M	bl	j.214B	128	0.8000	3	special
 M	bl	j.214C	161	0.8300	4	special
 M	bl	j.63214C	192	0.8000	7	special
 T	bl	236B	5B	170	0.7800	6
+T	bl	236C	623C	161	0.8300	4
 T	bl	3A	3B	170	0.5900	29
 T	bl	3B	2C	190	0.8600	5
 T	bl	3B	3A	215	0.8800	6
@@ -126,9 +132,9 @@ T	bl	5B	5A	214	0.7900	10
 T	bl	5B	6B	164	0.5900	25
 T	bl	5B	j.B	178	0.7500	8
 T	bl	6A	6B	170	0.7800	6
-T	bl	6B	3A	161	0.8300	4
 T	bl	6B	5B	263	0.8600	11
 T	bl	j.A	j.B	212	0.8200	8
+H	bn	22	22	jn	5	lc	1	ar	3	pt	3	ph	2	es	1	ma	6	jb	1
 M	bn	214214D	195	0.6600	22	super
 M	bn	236236A	275	0.7900	21	super
 M	bn	2C	99	0.4100	61	normal
@@ -161,6 +167,7 @@ T	bn	j.A	j.236A	128	0.8000	3
 T	bn	j.A	j.C	116	0.5800	10
 T	bn	j.B	5B	161	0.8300	4
 T	bn	j.C	5D	128	0.8000	3
+H	ca	25	25	rg	8	jn	7	rc	1	tk	1	ha	1	mk	5	tm	1	hb	1
 M	ca	22A	161	0.8300	4	special
 M	ca	22B	128	0.8000	3	special
 M	ca	236236B	190	0.8600	5	super
@@ -186,13 +193,14 @@ T	ca	5A	6A	190	0.8600	5
 T	ca	5B	5A	215	0.8800	6
 T	ca	5C	236C	128	0.8000	3
 T	ca	5C	6C	131	0.6400	8
+T	ca	5D	5A	128	0.8000	3
 T	ca	623C	6D	152	0.6900	8
 T	ca	6A	5A	161	0.8300	4
 T	ca	6A	5B	192	0.8000	7
-T	ca	6B	5D	128	0.8000	3
 T	ca	6B	623C	161	0.8300	4
 T	ca	6B	6A	131	0.6400	8
 T	ca	j.2C	214C	145	0.7500	5
+H	ce	21	21	tk	3	tg	5	tb	1	mu	2	mk	1	rl	1	ph	7	su	1
 M	ce	22B	192	0.8000	7	special
 M	ce	236B	192	0.5600	67	special
 M	ce	2A	235	0.6100	75	normal
@@ -212,6 +220,7 @@ M	ce	j.623A	133	0.6700	7	special
 T	ce	2A	2D	161	0.8300	4
 T	ce	2B	3A	161	0.8300	4
 T	ce	2C	2A	291	0.9200	10
+T	ce	2D	2C	161	0.8300	4
 T	ce	3A	3B	237	0.8900	7
 T	ce	3B	5B	190	0.8600	5
 T	ce	3C	3A	215	0.8800	6
@@ -223,8 +232,8 @@ T	ce	5C	5A	161	0.8300	4
 T	ce	6D	214C	161	0.8300	4
 T	ce	j.4C	j.D	161	0.8300	4
 T	ce	j.4D	j.C	190	0.8600	5
-T	ce	j.C	j.4D	161	0.8300	4
 T	ce	j.D	5D	192	0.8000	7
+H	es	39	39	jn	5	no	1	rc	7	tg	2	bn	1	tb	4	iz	2	bl	1	az	4	kk	2	ph	4	jb	6
 M	es	214B	125	0.4500	67	special
 M	es	22B	114	0.6400	6	special
 M	es	236B	105	0.4200	64	special
@@ -257,6 +266,7 @@ T	es	j.B	j.A	161	0.8300	4
 T	es	j.C	3B	138	0.7000	6
 T	es	j.C	5C	128	0.8000	3
 T	es	j.C	j.2B	118	0.7100	4
+H	ha	46	46	rg	1	no	13	lc	1	ca	1	ny	2	tb	1	pt	3	rl	2	am	5	rm	6	nt	2	su	7	jb	2
 M	ha	214D	95	0.5200	10	special
 M	ha	236236D	96	0.4800	18	super
 M	ha	2A	89	0.3300	256	normal
@@ -289,6 +299,7 @@ T	ha	j.A	j.2C	190	0.8600	5
 T	ha	j.B	5C	115	0.6700	5
 T	ha	j.B	FHighJump	91	0.6300	4
 T	ha	j.B	j.D	237	0.8900	7
+H	hb	26	26	rg	1	jn	2	ar	1	ca	1	ny	1	tb	2	mk	2	vh	2	pt	2	kg	2	tm	2	rm	1	nt	6	jb	1
 M	hb	214D	151	0.6100	16	special
 M	hb	22C	89	0.7500	2	special
 M	hb	236A	158	0.5600	32	special
@@ -321,6 +332,7 @@ T	hb	6B	5B	142	0.6200	12
 T	hb	j.B	j.C	180	0.6500	19
 T	hb	j.C	5A	145	0.7500	5
 T	hb	j.C	j.B	145	0.6500	10
+H	hz	56	56	rg	2	jn	9	rc	6	tk	2	lc	1	ny	1	hz	1	mk	4	vh	5	iz	2	am	5	kg	10	rm	2	su	6
 M	hz	214A	169	0.5800	30	special
 M	hz	236236A	212	0.8200	8	super
 M	hz	236A	110	0.5000	20	special
@@ -353,6 +365,7 @@ T	hz	623C	j.214B	128	0.8000	3
 T	hz	6A	2B	128	0.8000	3
 T	hz	6C	5C	152	0.6900	8
 T	hz	j.214D	5B	190	0.8600	5
+H	iz	37	37	rg	1	jn	3	rc	1	tk	3	ar	2	hz	2	mu	1	kg	2	tm	4	nt	1	su	1	es	2	ma	9	jb	5
 M	iz	214A	136	0.4700	75	special
 M	iz	214B	119	0.4300	92	special
 M	iz	236A	120	0.4500	61	special
@@ -385,6 +398,7 @@ T	iz	5A	5B	235	0.7500	17
 T	iz	5B	2A	182	0.6800	14
 T	iz	5B	5C	209	0.5800	68
 T	iz	623B	236B	197	0.7700	9
+H	jb	35	35	rg	5	bn	1	ha	2	mu	1	iz	5	tm	8	rm	2	hb	1	es	6	ma	4
 M	jb	22A	161	0.8300	4	special
 M	jb	236236B	161	0.8300	4	super
 M	jb	2A	293	0.6200	208	normal
@@ -407,7 +421,8 @@ T	jb	2B	2A	215	0.8800	6
 T	jb	2C	FHighJump	257	0.9000	8
 T	jb	3A	3B	266	0.7100	38
 T	jb	3B	5C	204	0.6200	37
-T	jb	4A	5B	161	0.8300	4
+T	jb	41236C	236C	161	0.8300	4
+T	jb	421A	214A	161	0.8300	4
 T	jb	4A	6A	257	0.9000	8
 T	jb	5A	4A	170	0.7800	6
 T	jb	5A	6A	215	0.8800	6
@@ -416,7 +431,7 @@ T	jb	5D	5C	454	0.9700	28
 T	jb	6A	5A	257	0.9000	8
 T	jb	6A	6B	178	0.7500	8
 T	jb	6B	6A	190	0.8600	5
-T	jb	j.2A	3A	161	0.8300	4
+H	jn	53	53	rc	6	bn	5	ca	7	hz	9	iz	3	az	8	tm	2	hb	2	nt	6	es	5
 M	jn	214C	180	0.5900	36	special
 M	jn	236236C	235	0.7500	17	super
 M	jn	236A	222	0.6100	64	special
@@ -433,22 +448,23 @@ M	jn	623C	180	0.6200	25	special
 M	jn	63214A	257	0.7600	21	special
 M	jn	6A	217	0.5800	85	normal
 M	jn	j.214C	170	0.6300	18	special
+T	jn	236C	236236C	161	0.8300	4
 T	jn	2A	2B	349	0.8000	43
 T	jn	2A	5B	178	0.6400	20
 T	jn	2A	j.B	161	0.8300	4
+T	jn	2B	2A	161	0.8300	4
 T	jn	4A	2A	170	0.7800	6
 T	jn	5B	4A	215	0.8800	6
 T	jn	5C	4A	212	0.8200	8
 T	jn	623C	236C	190	0.8600	5
-T	jn	6B	236A	161	0.8300	4
 T	jn	j.2C	2A	257	0.9000	8
 T	jn	j.2C	5D	232	0.7600	15
-T	jn	j.4A	j.4B	161	0.8300	4
 T	jn	j.A	j.2C	169	0.7100	9
 T	jn	j.B	2A	237	0.8900	7
 T	jn	j.B	5B	170	0.7800	6
 T	jn	j.B	j.4C	305	0.9200	11
 T	jn	j.B	j.6B	192	0.8000	7
+H	kg	32	32	rg	3	ny	1	hz	10	iz	2	am	2	bl	1	tm	1	hb	2	nt	7	su	1	ma	2
 M	kg	214A	215	0.7000	20	special
 M	kg	214C	178	0.7500	8	special
 M	kg	236B	130	0.6300	9	special
@@ -481,6 +497,7 @@ T	kg	6C	5C	170	0.7800	6
 T	kg	j.4A	4A	170	0.7800	6
 T	kg	j.A	j.6A	190	0.8600	5
 T	kg	j.C	j.4C	190	0.8600	5
+H	kk	24	24	rc	3	lc	4	ar	2	mk	2	vh	1	am	3	bl	1	mi	6	es	2
 M	kk	214214B	190	0.8600	5	super
 M	kk	22C	165	0.5500	44	special
 M	kk	236236A	308	0.8000	27	super
@@ -513,6 +530,7 @@ T	kk	6A	6B	291	0.9200	10
 T	kk	6B	5B	248	0.8500	10
 T	kk	6B	6A	327	0.8900	16
 T	kk	6B	6D	291	0.9200	10
+H	lc	27	27	rg	4	bn	1	ha	1	hz	1	vh	9	kk	4	nt	3	mi	4
 M	lc	214214D	176	0.6300	21	super
 M	lc	236D	131	0.5700	16	special
 M	lc	2A	255	0.6000	146	normal
@@ -545,6 +563,7 @@ T	lc	j.6D	3B	161	0.8300	4
 T	lc	j.A	j.B	178	0.7500	8
 T	lc	j.B	j.A	365	0.9400	16
 T	lc	j.D	5D	202	0.7500	11
+H	ma	32	32	tk	4	ar	1	bn	6	iz	9	am	2	kg	2	ph	4	jb	4
 M	ma	214D	32	0.4000	3	special
 M	ma	22C	40	0.5000	2	special
 M	ma	236236B	89	0.7500	2	super
@@ -566,7 +585,9 @@ T	ma	2B	2A	170	0.7800	6
 T	ma	3A	3C	190	0.8600	5
 T	ma	3B	FHighJump	89	0.7500	2
 T	ma	3C	3A	115	0.6700	5
+T	ma	4A	4B	89	0.7500	2
 T	ma	4A	4C	212	0.8200	8
+T	ma	4B	4A	89	0.7500	2
 T	ma	4C	4A	231	0.8300	9
 T	ma	4C	6A	89	0.7500	2
 T	ma	5C	4C	214	0.7900	10
@@ -575,8 +596,7 @@ T	ma	6C	3C	89	0.7500	2
 T	ma	j.4C	4C	91	0.6300	4
 T	ma	j.6C	6C	89	0.7500	2
 T	ma	j.6C	j.C	89	0.7500	2
-T	ma	j.C	j.4C	89	0.7500	2
-T	ma	j.C	j.6C	89	0.7500	2
+H	mi	30	30	rc	2	tk	4	tg	1	lc	4	ar	1	tb	2	bl	1	az	6	kk	6	ph	2	su	1
 M	mi	214214B	98	0.5000	14	super
 M	mi	214B	72	0.4100	18	special
 M	mi	214D	65	0.5700	3	special
@@ -596,19 +616,20 @@ M	mi	6B	132	0.4800	54	normal
 T	mi	214B	421B	161	0.8300	4
 T	mi	2B	421B	128	0.8000	3
 T	mi	2C	5B	186	0.7300	10
+T	mi	2D	2B	89	0.7500	2
 T	mi	3B	3A	161	0.8300	4
+T	mi	3D	5B	89	0.7500	2
 T	mi	421B	214214B	170	0.7800	6
 T	mi	421B	214B	115	0.6700	5
+T	mi	421B	2B	89	0.7500	2
 T	mi	4D	2D	89	0.7500	2
-T	mi	4D	41236D	89	0.7500	2
 T	mi	5A	2A	231	0.8300	9
 T	mi	5B	5A	96	0.5800	6
-T	mi	5C	41236D	89	0.7500	2
 T	mi	63214B	5B	128	0.8000	3
 T	mi	6B	3B	190	0.8600	5
-T	mi	j.236C	j.C	89	0.7500	2
 T	mi	j.2C	FHighJump	114	0.5300	15
 T	mi	j.C	j.2C	122	0.5100	25
+H	mk	22	22	tk	2	ar	2	ca	5	hz	4	kk	2	ce	1	rm	2	hb	2	ph	1	su	1
 M	mk	22C	89	0.6700	3	special
 M	mk	2A	196	0.5300	118	normal
 M	mk	3A	206	0.5500	120	normal
@@ -641,6 +662,7 @@ T	mk	63214A	214C	161	0.8300	4
 T	mk	6B	3A	190	0.8600	5
 T	mk	6C	2A	159	0.7300	7
 T	mk	j.C	5C	192	0.8000	7
+H	mu	18	18	rg	5	ar	1	iz	1	ce	2	su	8	jb	1
 M	mu	214C	148	0.6700	9	special
 M	mu	214D	150	0.5900	18	special
 M	mu	236B	179	0.7100	11	special
@@ -661,6 +683,7 @@ T	mu	236B	5B	257	0.9000	8
 T	mu	2B	4A	170	0.7800	6
 T	mu	2B	5C	233	0.6400	48
 T	mu	2B	j.63214B	161	0.8300	4
+T	mu	2C	6D	161	0.8300	4
 T	mu	2C	FHighJump	190	0.8600	5
 T	mu	3A	3B	178	0.7500	8
 T	mu	3B	41236B	237	0.8900	7
@@ -671,8 +694,8 @@ T	mu	4C	3B	237	0.8900	7
 T	mu	4C	5D	310	0.8400	20
 T	mu	5C	4C	352	0.8100	41
 T	mu	5C	6B	166	0.6500	14
-T	mu	5D	5C	161	0.8300	4
 T	mu	j.C	5C	202	0.7500	11
+H	no	18	18	ha	13	rl	1	ph	3	es	1
 M	no	214A	107	0.5500	11	special
 M	no	214D	141	0.6100	13	special
 M	no	22B	61	0.3800	18	special
@@ -705,6 +728,7 @@ T	no	j.4C	j.D	128	0.8000	3
 T	no	j.B	j.4C	128	0.8000	3
 T	no	j.C	2A	128	0.8000	3
 T	no	j.D	4D	161	0.8300	4
+H	nt	45	45	rg	4	jn	6	lc	3	ha	2	tb	6	vh	7	iz	1	bl	1	kg	7	tm	2	hb	6
 M	nt	214214B	190	0.6200	30	super
 M	nt	214214D	293	0.7100	57	super
 M	nt	22B	93	0.6000	5	special
@@ -737,6 +761,7 @@ T	nt	j.41236A	j.A	161	0.8300	4
 T	nt	j.A	5A	121	0.5600	14
 T	nt	j.A	5B	118	0.7100	4
 T	nt	j.B	j.A	148	0.6700	9
+H	ny	24	24	rg	3	rc	2	ar	4	ha	2	hz	1	rl	2	bl	7	kg	1	hb	1	su	1
 M	ny	22D	118	0.7100	4	special
 M	ny	2A	368	0.7100	156	normal
 M	ny	3A	382	0.7500	116	normal
@@ -769,6 +794,7 @@ T	ny	5B	3C	216	0.7600	12
 T	ny	5B	5A	302	0.8100	24
 T	ny	5D	6D	166	0.5500	45
 T	ny	63214B	214D	161	0.8300	4
+H	ph	26	26	no	3	rc	1	bn	2	mk	1	pt	2	ce	7	mi	2	es	4	ma	4
 M	ph	214A	120	0.5300	19	special
 M	ph	214C	224	0.6900	24	special
 M	ph	236236D	128	0.8000	3	super
@@ -786,6 +812,7 @@ M	ph	6D	278	0.8700	12	normal
 M	ph	j.214A	105	0.5500	10	special
 M	ph	j.236A	187	0.7000	13	special
 T	ph	2A	5A	214	0.6700	27
+T	ph	2A	5D	161	0.8300	4
 T	ph	2A	FHighJump	212	0.8200	8
 T	ph	3A	2A	170	0.7800	6
 T	ph	3A	6A	237	0.8900	7
@@ -797,10 +824,10 @@ T	ph	6A	3A	178	0.7500	8
 T	ph	6A	5A	197	0.7700	9
 T	ph	6A	j.A	178	0.7500	8
 T	ph	j.6A	6A	170	0.7800	6
-T	ph	j.A	6D	161	0.8300	4
 T	ph	j.A	j.2A	192	0.8000	7
 T	ph	j.A	j.4A	190	0.8600	5
 T	ph	j.D	5D	186	0.7300	10
+H	pt	11	11	bn	3	ha	3	hb	2	ph	2	su	1
 M	pt	214B	129	0.5900	12	special
 M	pt	214D	143	0.6300	11	special
 M	pt	236D	156	0.6500	12	special
@@ -817,6 +844,7 @@ M	pt	5D	282	0.6000	223	normal
 M	pt	63214D	170	0.7800	6	special
 M	pt	6B	334	0.7300	77	normal
 M	pt	j.236A	145	0.7500	5	special
+T	pt	214B	4B	89	0.7500	2
 T	pt	236B	5A	128	0.8000	3
 T	pt	2A	5B	145	0.7500	5
 T	pt	4D	5D	91	0.6300	4
@@ -829,10 +857,10 @@ T	pt	5C	5D	118	0.7100	4
 T	pt	5D	236D	91	0.6300	4
 T	pt	5D	6B	128	0.8000	3
 T	pt	623A	5B	128	0.8000	3
-T	pt	623D	6D	89	0.7500	2
 T	pt	6B	6D	161	0.8300	4
 T	pt	6D	5D	170	0.7800	6
 T	pt	j.D	5D	114	0.6000	8
+H	rc	33	33	jn	6	tk	2	ca	1	ny	2	hz	6	rl	1	iz	1	az	1	kk	3	ph	1	mi	2	es	7
 M	rc	214A	121	0.4500	68	special
 M	rc	214B	100	0.4500	30	special
 M	rc	214C	96	0.4000	60	special
@@ -850,6 +878,7 @@ M	rc	6D	242	0.6900	34	normal
 M	rc	j.22A	184	0.6100	29	special
 M	rc	j.41236B	133	0.6700	7	special
 T	rc	2A	4A	128	0.8000	3
+T	rc	2B	2A	128	0.8000	3
 T	rc	2D	j.A	161	0.8300	4
 T	rc	3A	3B	215	0.8800	6
 T	rc	3D	FHighJump	128	0.8000	3
@@ -857,14 +886,14 @@ T	rc	5A	2A	128	0.8000	3
 T	rc	5A	5D	494	0.9700	36
 T	rc	5B	236A	128	0.8000	3
 T	rc	5B	2A	161	0.8300	4
-T	rc	5C	6B	128	0.8000	3
 T	rc	5D	5A	494	0.9700	36
 T	rc	6A	5A	128	0.8000	3
+T	rc	6D	214C	128	0.8000	3
 T	rc	6D	3C	145	0.7500	5
 T	rc	6D	6B	128	0.8000	3
 T	rc	j.22A	6D	170	0.7800	6
-T	rc	j.B	5A	128	0.8000	3
 T	rc	j.D	j.6B	161	0.8300	4
+H	rg	70	70	tk	1	tg	6	lc	4	ca	8	ha	1	ny	3	tb	2	hz	2	mu	5	rl	1	iz	1	am	1	bl	9	az	10	kg	3	tm	3	hb	1	nt	4	jb	5
 M	rg	214214A	248	0.8500	10	super
 M	rg	236236A	291	0.9200	10	super
 M	rg	236236C	196	0.5700	63	super
@@ -882,21 +911,22 @@ M	rg	j.41236D	220	0.7500	14	special
 M	rg	j.623C	295	0.8500	16	special
 M	rg	j.623D	214	0.7900	10	special
 T	rg	236D	5A	164	0.6900	10
+T	rg	2C	236236C	161	0.8300	4
 T	rg	3B	3A	169	0.7100	9
+T	rg	3C	FHighJump	161	0.8300	4
 T	rg	4C	5C	186	0.7300	10
 T	rg	4C	j.C	304	0.8800	14
 T	rg	5A	5B	184	0.5900	39
 T	rg	5A	5C	398	0.9300	24
+T	rg	5A	6B	161	0.8300	4
 T	rg	5B	5A	206	0.6600	26
 T	rg	5C	5A	194	0.7000	15
 T	rg	5D	5C	175	0.6500	16
-T	rg	6B	2A	161	0.8300	4
 T	rg	6B	6A	310	0.8400	20
 T	rg	6C	5C	210	0.7000	18
-T	rg	j.41236D	FHighJump	161	0.8300	4
-T	rg	j.4C	4C	161	0.8300	4
 T	rg	j.C	4C	190	0.8600	5
 T	rg	j.C	j.4C	178	0.7500	8
+H	rl	17	17	rg	1	no	1	rc	1	ha	2	ny	2	vh	5	am	2	bl	2	ce	1
 M	rl	214214D	138	0.7000	6	super
 M	rl	214A	153	0.6300	14	special
 M	rl	214D	214	0.7900	10	special
@@ -913,8 +943,10 @@ M	rl	623C	89	0.7500	2	special
 M	rl	6A	236	0.6500	50	normal
 M	rl	6B	234	0.6300	56	normal
 M	rl	j.63214A	103	0.5600	9	special
+T	rl	2B	2A	128	0.8000	3
 T	rl	2C	4D	161	0.8300	4
 T	rl	3A	3B	129	0.5900	12
+T	rl	3A	5A	128	0.8000	3
 T	rl	3A	5B	215	0.8800	6
 T	rl	4B	5B	161	0.8300	4
 T	rl	4D	5B	128	0.8000	3
@@ -923,12 +955,11 @@ T	rl	5A	5C	161	0.8300	4
 T	rl	5A	6A	128	0.8000	3
 T	rl	5B	4B	178	0.7500	8
 T	rl	5B	6B	170	0.7800	6
-T	rl	5C	214D	128	0.8000	3
 T	rl	5C	5A	192	0.8000	7
 T	rl	5C	5D	161	0.8300	4
 T	rl	6A	6B	133	0.6700	7
 T	rl	6A	6D	161	0.8300	4
-T	rl	j.B	5A	128	0.8000	3
+H	rm	21	21	ha	6	hz	2	mk	2	am	1	az	4	rm	3	hb	1	jb	2
 M	rm	214A	292	0.7900	25	special
 M	rm	214B	281	0.7300	39	special
 M	rm	214D	228	0.6800	29	special
@@ -961,12 +992,14 @@ T	rm	5A	6A	257	0.9000	8
 T	rm	5C	214B	212	0.8200	8
 T	rm	623A	236A	237	0.8900	7
 T	rm	6D	5D	169	0.6700	13
+H	su	28	28	ha	7	ny	1	hz	6	mu	8	mk	1	pt	1	iz	1	kg	1	ce	1	mi	1
 M	su	214214C	128	0.8000	3	super
 M	su	236236C	148	0.6700	9	super
 M	su	236A	157	0.5700	26	special
 M	su	2B	251	0.6700	49	normal
 M	su	3A	237	0.6100	82	normal
 M	su	3B	369	0.7600	86	normal
+M	su	41236C	91	0.6300	4	special
 M	su	4B	176	0.5400	62	normal
 M	su	5A	407	0.6600	635	normal
 M	su	5B	201	0.5100	230	normal
@@ -975,11 +1008,12 @@ M	su	6A	191	0.5200	129	normal
 M	su	6B	174	0.5000	122	normal
 M	su	j.214B	118	0.7100	4	special
 M	su	j.236A	115	0.6700	5	special
-M	su	j.236B	91	0.6300	4	special
 M	su	j.632146D	190	0.8600	5	super
 T	su	2A	236A	128	0.8000	3
+T	su	2A	6A	128	0.8000	3
 T	su	2B	5A	128	0.8000	3
 T	su	2B	5B	141	0.6000	14
+T	su	3B	3A	128	0.8000	3
 T	su	3B	5B	256	0.8000	15
 T	su	4A	j.4A	128	0.8000	3
 T	su	4B	2C	128	0.8000	3
@@ -988,11 +1022,10 @@ T	su	5A	5D	170	0.7800	6
 T	su	5A	j.A	231	0.8300	9
 T	su	5B	4B	131	0.5700	16
 T	su	623C	236236C	161	0.8300	4
-T	su	6A	3A	128	0.8000	3
 T	su	6A	5A	161	0.8300	4
 T	su	6B	5D	145	0.7500	5
 T	su	j.2B	5A	192	0.8000	7
-T	su	j.A	5C	128	0.8000	3
+H	tb	18	18	rg	2	ha	1	ce	1	hb	2	nt	6	mi	2	es	4
 M	tb	214C	114	0.6200	7	special
 M	tb	22A	161	0.8300	4	special
 M	tb	22D	222	0.6700	31	special
@@ -1025,6 +1058,7 @@ T	tb	6B	6A	190	0.8600	5
 T	tb	j.22D	22D	161	0.8300	4
 T	tb	j.A	5B	161	0.8300	4
 T	tb	j.C	5A	170	0.7800	6
+H	tg	18	18	rg	6	vh	3	bl	1	ce	5	mi	1	es	2
 M	tg	236236A	400	0.9500	20	super
 M	tg	236236B	480	0.9700	33	super
 M	tg	236236C	212	0.8200	8	super
@@ -1051,12 +1085,13 @@ T	tg	3B	3C	190	0.8600	5
 T	tg	3C	3B	275	0.9100	9
 T	tg	4A	4B	374	0.8400	37
 T	tg	4B	4A	480	0.9700	33
+T	tg	4B	4C	161	0.8300	4
 T	tg	5A	5B	250	0.6700	46
-T	tg	5A	FHighJump	161	0.8300	4
 T	tg	5B	5A	315	0.7400	55
 T	tg	6A	6B	321	0.7300	62
 T	tg	6B	5A	170	0.7800	6
 T	tg	6B	6A	247	0.6800	41
+H	tk	24	24	rg	1	rc	2	ca	1	hz	2	mk	2	iz	3	bl	2	ce	3	mi	4	ma	4
 M	tk	236236A	263	0.8600	11	super
 M	tk	236236C	357	0.9100	19	super
 M	tk	236C	531	0.9300	73	special
@@ -1089,6 +1124,7 @@ T	tk	6A	6D	257	0.9000	8
 T	tk	6C	3C	231	0.8300	9
 T	tk	6D	6A	237	0.8900	7
 T	tk	j.A	j.D	245	0.7600	18
+H	tm	27	27	rg	3	jn	2	ca	1	iz	4	am	1	bl	3	kg	1	hb	2	nt	2	jb	8
 M	tm	214214A	275	0.9100	9	super
 M	tm	214A	231	0.8300	9	special
 M	tm	236236B	244	0.8100	12	super
@@ -1121,6 +1157,7 @@ T	tm	j.6C	j.C	460	0.9700	29
 T	tm	j.C	5C	248	0.8500	10
 T	tm	j.C	j.4C	237	0.8900	7
 T	tm	j.C	j.6C	480	0.9700	33
+H	vh	38	38	tg	3	lc	9	hz	5	rl	5	am	6	kk	1	hb	2	nt	7
 M	vh	214C	115	0.4800	32	special
 M	vh	3A	180	0.5400	68	normal
 M	vh	3B	221	0.5700	106	normal

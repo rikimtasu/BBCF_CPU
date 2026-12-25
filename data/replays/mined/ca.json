@@ -1,6 +1,17 @@
 {
   "code": "ca",
   "metrics": {
+    "dated_replays": 25,
+    "matchups": {
+      "ha": 1,
+      "hb": 1,
+      "jn": 7,
+      "mk": 5,
+      "rc": 1,
+      "rg": 8,
+      "tk": 1,
+      "tm": 1
+    },
     "replays_analyzed": 25,
     "win_rounds": 36,
     "loss_rounds": 21,
@@ -39,14 +50,6 @@
       "score": 97.67
     },
     {
-      "token": "FDash",
-      "category": "movement",
-      "win_count": 2,
-      "loss_count": 0,
-      "win_rate": 0.75,
-      "score": 89.15
-    },
-    {
       "token": "4D",
       "category": "normal",
       "win_count": 2,
@@ -55,8 +58,16 @@
       "score": 89.15
     },
     {
-      "token": "j.6D",
-      "category": "air_normal",
+      "token": "FDash",
+      "category": "movement",
+      "win_count": 2,
+      "loss_count": 0,
+      "win_rate": 0.75,
+      "score": 89.15
+    },
+    {
+      "token": "2D",
+      "category": "normal",
       "win_count": 1,
       "loss_count": 0,
       "win_rate": 0.67,
@@ -229,16 +240,16 @@
       "score": 189.92
     },
     {
-      "from_token": "6A",
-      "to_token": "5A",
+      "from_token": "4A",
+      "to_token": "2A",
       "win_count": 4,
       "loss_count": 0,
       "win_rate": 0.83,
       "score": 161.25
     },
     {
-      "from_token": "4A",
-      "to_token": "2A",
+      "from_token": "6A",
+      "to_token": "5A",
       "win_count": 4,
       "loss_count": 0,
       "win_rate": 0.83,
@@ -285,16 +296,16 @@
       "score": 131.39
     },
     {
-      "from_token": "6B",
-      "to_token": "6A",
+      "from_token": "5C",
+      "to_token": "6C",
       "win_count": 8,
       "loss_count": 4,
       "win_rate": 0.64,
       "score": 131
     },
     {
-      "from_token": "5C",
-      "to_token": "6C",
+      "from_token": "6B",
+      "to_token": "6A",
       "win_count": 8,
       "loss_count": 4,
       "win_rate": 0.64,
@@ -317,8 +328,8 @@
       "score": 128
     },
     {
-      "from_token": "6B",
-      "to_token": "5D",
+      "from_token": "5D",
+      "to_token": "5A",
       "win_count": 3,
       "loss_count": 0,
       "win_rate": 0.8,

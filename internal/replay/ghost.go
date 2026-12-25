@@ -26,6 +26,7 @@ func WriteGhostProfiles(minedDir, outPath string, codes []string) (int, error) {
 	sort.Strings(sortedCodes)
 	var out []byte
 	out = append(out, []byte("# Replay-conditioned Ghost style profile\n")...)
+	out = append(out, []byte("# H char replays dated [opponent count]...\n")...)
 	out = append(out, []byte("# M char token score winRate winCount category\n")...)
 	out = append(out, []byte("# T char fromToken toToken score winRate winCount\n")...)
 	written := 0
@@ -39,6 +40,17 @@ func WriteGhostProfiles(minedDir, outPath string, codes []string) (int, error) {
 			continue
 		}
 		written++
+		// Older cached insights have no coverage data. Keep them usable without
+		// misrepresenting missing metadata as zero dated replays.
+		if len(ins.Metrics.Matchups) > 0 {
+			out = fmt.Appendf(out, "H\t%s\t%d\t%d", code, ins.Metrics.ReplaysAnalyzed, ins.Metrics.DatedReplays)
+			for _, opponent := range CharIDToCode {
+				if n := ins.Metrics.Matchups[opponent]; n > 0 {
+					out = fmt.Appendf(out, "\t%s\t%d", opponent, n)
+				}
+			}
+			out = append(out, '\n')
+		}
 		moveRows := make(map[string]ScoredOption)
 		addMove := func(row ScoredOption) {
 			if row.Token == "" || row.Score <= 0 || row.WinCount <= 0 {

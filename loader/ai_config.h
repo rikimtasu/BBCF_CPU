@@ -34,6 +34,13 @@ struct LoaderConfig {
     std::wstring modDir = L"BBCF_CPU_AI";
 };
 
+struct GhostCoverage {
+    bool loaded = false;
+    int replays = 0;
+    int dated = 0;
+    int vsOpponent = 0;
+};
+
 struct LiveMatchTelemetry {
     bool inMatch = false;
     bool activeOnCpu = false;
@@ -44,6 +51,7 @@ struct LiveMatchTelemetry {
 
     char selfAbbr[8] = {};
     char enemyAbbr[8] = {};
+    GhostCoverage selfGhost, enemyGhost;
     int32_t selfHP = 0;
     int32_t selfMaxHP = 10000;
     int32_t selfHeat = 0;      // 0..10000

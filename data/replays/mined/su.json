@@ -1,6 +1,19 @@
 {
   "code": "su",
   "metrics": {
+    "dated_replays": 28,
+    "matchups": {
+      "ce": 1,
+      "ha": 7,
+      "hz": 6,
+      "iz": 1,
+      "kg": 1,
+      "mi": 1,
+      "mk": 1,
+      "mu": 8,
+      "ny": 1,
+      "pt": 1
+    },
     "replays_analyzed": 28,
     "win_rounds": 34,
     "loss_rounds": 34,
@@ -187,7 +200,7 @@
       "score": 114.89
     },
     {
-      "token": "j.236B",
+      "token": "41236C",
       "category": "special",
       "win_count": 4,
       "loss_count": 2,
@@ -213,16 +226,16 @@
       "score": 230.69
     },
     {
-      "from_token": "j.2B",
-      "to_token": "5A",
+      "from_token": "5A",
+      "to_token": "3B",
       "win_count": 7,
       "loss_count": 1,
       "win_rate": 0.8,
       "score": 192
     },
     {
-      "from_token": "5A",
-      "to_token": "3B",
+      "from_token": "j.2B",
+      "to_token": "5A",
       "win_count": 7,
       "loss_count": 1,
       "win_rate": 0.8,
@@ -277,6 +290,22 @@
       "score": 131.25
     },
     {
+      "from_token": "2A",
+      "to_token": "236A",
+      "win_count": 3,
+      "loss_count": 0,
+      "win_rate": 0.8,
+      "score": 128
+    },
+    {
+      "from_token": "2A",
+      "to_token": "6A",
+      "win_count": 3,
+      "loss_count": 0,
+      "win_rate": 0.8,
+      "score": 128
+    },
+    {
       "from_token": "2B",
       "to_token": "5A",
       "win_count": 3,
@@ -285,24 +314,8 @@
       "score": 128
     },
     {
-      "from_token": "j.A",
-      "to_token": "5C",
-      "win_count": 3,
-      "loss_count": 0,
-      "win_rate": 0.8,
-      "score": 128
-    },
-    {
-      "from_token": "6A",
+      "from_token": "3B",
       "to_token": "3A",
-      "win_count": 3,
-      "loss_count": 0,
-      "win_rate": 0.8,
-      "score": 128
-    },
-    {
-      "from_token": "2A",
-      "to_token": "236A",
       "win_count": 3,
       "loss_count": 0,
       "win_rate": 0.8,

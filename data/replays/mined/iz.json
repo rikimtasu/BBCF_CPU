@@ -1,6 +1,23 @@
 {
   "code": "iz",
   "metrics": {
+    "dated_replays": 37,
+    "matchups": {
+      "ar": 2,
+      "es": 2,
+      "hz": 2,
+      "jb": 5,
+      "jn": 3,
+      "kg": 2,
+      "ma": 9,
+      "mu": 1,
+      "nt": 1,
+      "rc": 1,
+      "rg": 1,
+      "su": 1,
+      "tk": 3,
+      "tm": 4
+    },
     "replays_analyzed": 37,
     "win_rounds": 44,
     "loss_rounds": 41,
@@ -269,16 +286,16 @@
       "score": 196.56
     },
     {
-      "from_token": "236D",
-      "to_token": "5C",
+      "from_token": "4D",
+      "to_token": "5D",
       "win_count": 5,
       "loss_count": 0,
       "win_rate": 0.86,
       "score": 189.92
     },
     {
-      "from_token": "4D",
-      "to_token": "5D",
+      "from_token": "236D",
+      "to_token": "5C",
       "win_count": 5,
       "loss_count": 0,
       "win_rate": 0.86,

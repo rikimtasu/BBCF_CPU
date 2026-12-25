@@ -309,18 +309,23 @@ func cmdReplays(root string, args []string) {
 		}
 	}
 	fmt.Printf("[REPLAYS] Decoded %d binary BBCF_IM replays from %s\n", len(allReplays), rawDir)
+	if len(allReplays) == 0 {
+		fatal(fmt.Errorf("no usable replays in %s; existing profiles left unchanged", rawDir))
+	}
 
 	var report strings.Builder
 	fmt.Fprintf(&report, "# Cherry-Picked BBCF_IM Replay Options (%d decoded matches)\n", len(allReplays))
 	minedCount := 0
 	for _, code := range chars {
 		ins := replay.MineCharacterReplays(code, allReplays)
+		if ins.Metrics.ReplaysAnalyzed == 0 {
+			fmt.Printf("[REPLAY:WARN] %s: no usable replays; keeping cached profile\n", code)
+			continue
+		}
 		if err := replay.SaveInsights(ins, filepath.Join(minedDir, code+".json")); err != nil {
 			fatal(err)
 		}
-		if ins.Metrics.ReplaysAnalyzed > 0 {
-			minedCount++
-		}
+		minedCount++
 		topNeu := make([]string, 0, 4)
 		for i := 0; i < len(ins.BestNeutral) && i < 4; i++ {
 			topNeu = append(topNeu, fmt.Sprintf("%s(%.0f%%/%dW)", ins.BestNeutral[i].Token, ins.BestNeutral[i].WinRate*100, ins.BestNeutral[i].WinCount))

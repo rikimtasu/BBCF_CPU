@@ -1,6 +1,17 @@
 {
   "code": "lc",
   "metrics": {
+    "dated_replays": 27,
+    "matchups": {
+      "bn": 1,
+      "ha": 1,
+      "hz": 1,
+      "kk": 4,
+      "mi": 4,
+      "nt": 3,
+      "rg": 4,
+      "vh": 9
+    },
     "replays_analyzed": 27,
     "win_rounds": 36,
     "loss_rounds": 34,
@@ -253,14 +264,6 @@
       "score": 178.63
     },
     {
-      "from_token": "j.A",
-      "to_token": "j.B",
-      "win_count": 8,
-      "loss_count": 2,
-      "win_rate": 0.75,
-      "score": 178.31
-    },
-    {
       "from_token": "623D",
       "to_token": "236D",
       "win_count": 8,
@@ -269,7 +272,15 @@
       "score": 178.31
     },
     {
-      "from_token": "4A",
+      "from_token": "j.A",
+      "to_token": "j.B",
+      "win_count": 8,
+      "loss_count": 2,
+      "win_rate": 0.75,
+      "score": 178.31
+    },
+    {
+      "from_token": "3A",
       "to_token": "2A",
       "win_count": 4,
       "loss_count": 0,
@@ -277,7 +288,7 @@
       "score": 161.25
     },
     {
-      "from_token": "3A",
+      "from_token": "4A",
       "to_token": "2A",
       "win_count": 4,
       "loss_count": 0,

@@ -468,7 +468,7 @@ func plainReplayFilename(name string) bool {
 	}
 	stem := strings.ToUpper(strings.SplitN(name, ".", 2)[0])
 	switch stem {
-	case "CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$", "CLOCK$":
+	case "", "CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$", "CLOCK$":
 		return false
 	}
 	if len(stem) == 4 && (strings.HasPrefix(stem, "COM") || strings.HasPrefix(stem, "LPT")) && stem[3] >= '1' && stem[3] <= '9' {

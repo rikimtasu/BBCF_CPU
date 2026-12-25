@@ -1,6 +1,21 @@
 {
   "code": "ar",
   "metrics": {
+    "dated_replays": 30,
+    "matchups": {
+      "am": 2,
+      "az": 7,
+      "bl": 4,
+      "bn": 3,
+      "hb": 1,
+      "iz": 2,
+      "kk": 2,
+      "ma": 1,
+      "mi": 1,
+      "mk": 2,
+      "mu": 1,
+      "ny": 4
+    },
     "replays_analyzed": 30,
     "win_rounds": 41,
     "loss_rounds": 32,
@@ -253,14 +268,6 @@
       "score": 226.85
     },
     {
-      "from_token": "j.B",
-      "to_token": "j.6D",
-      "win_count": 6,
-      "loss_count": 0,
-      "win_rate": 0.88,
-      "score": 214.94
-    },
-    {
       "from_token": "j.6D",
       "to_token": "j.D",
       "win_count": 6,
@@ -270,15 +277,23 @@
     },
     {
       "from_token": "j.B",
-      "to_token": "j.D",
+      "to_token": "j.6D",
+      "win_count": 6,
+      "loss_count": 0,
+      "win_rate": 0.88,
+      "score": 214.94
+    },
+    {
+      "from_token": "236D",
+      "to_token": "6D",
       "win_count": 10,
       "loss_count": 2,
       "win_rate": 0.79,
       "score": 213.57
     },
     {
-      "from_token": "236D",
-      "to_token": "6D",
+      "from_token": "j.B",
+      "to_token": "j.D",
       "win_count": 10,
       "loss_count": 2,
       "win_rate": 0.79,
@@ -309,16 +324,16 @@
       "score": 192
     },
     {
-      "from_token": "3B",
-      "to_token": "FHighJump",
+      "from_token": "214C",
+      "to_token": "4D",
       "win_count": 5,
       "loss_count": 0,
       "win_rate": 0.86,
       "score": 189.92
     },
     {
-      "from_token": "5A",
-      "to_token": "j.6B",
+      "from_token": "3B",
+      "to_token": "FHighJump",
       "win_count": 5,
       "loss_count": 0,
       "win_rate": 0.86,

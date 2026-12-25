@@ -1,6 +1,19 @@
 {
   "code": "jn",
   "metrics": {
+    "dated_replays": 53,
+    "matchups": {
+      "az": 8,
+      "bn": 5,
+      "ca": 7,
+      "es": 5,
+      "hb": 2,
+      "hz": 9,
+      "iz": 3,
+      "nt": 6,
+      "rc": 6,
+      "tm": 2
+    },
     "replays_analyzed": 53,
     "win_rounds": 77,
     "loss_rounds": 51,
@@ -55,8 +68,8 @@
       "score": 128
     },
     {
-      "token": "BDash",
-      "category": "movement",
+      "token": "623B",
+      "category": "special",
       "win_count": 4,
       "loss_count": 2,
       "win_rate": 0.63,
@@ -301,8 +314,8 @@
       "score": 169.49
     },
     {
-      "from_token": "j.4A",
-      "to_token": "j.4B",
+      "from_token": "236C",
+      "to_token": "236236C",
       "win_count": 4,
       "loss_count": 0,
       "win_rate": 0.83,
@@ -317,8 +330,8 @@
       "score": 161.25
     },
     {
-      "from_token": "6B",
-      "to_token": "236A",
+      "from_token": "2B",
+      "to_token": "2A",
       "win_count": 4,
       "loss_count": 0,
       "win_rate": 0.83,

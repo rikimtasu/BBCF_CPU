@@ -1,6 +1,21 @@
 {
   "code": "am",
   "metrics": {
+    "dated_replays": 33,
+    "matchups": {
+      "ar": 2,
+      "bl": 3,
+      "ha": 5,
+      "hz": 5,
+      "kg": 2,
+      "kk": 3,
+      "ma": 2,
+      "rg": 1,
+      "rl": 2,
+      "rm": 1,
+      "tm": 1,
+      "vh": 6
+    },
     "replays_analyzed": 33,
     "win_rounds": 46,
     "loss_rounds": 40,
@@ -229,14 +244,6 @@
       "score": 212.2
     },
     {
-      "from_token": "6A",
-      "to_token": "3A",
-      "win_count": 9,
-      "loss_count": 2,
-      "win_rate": 0.77,
-      "score": 196.56
-    },
-    {
       "from_token": "2A",
       "to_token": "5A",
       "win_count": 9,
@@ -245,12 +252,12 @@
       "score": 196.56
     },
     {
-      "from_token": "j.214D",
-      "to_token": "j.214214D",
-      "win_count": 5,
-      "loss_count": 0,
-      "win_rate": 0.86,
-      "score": 189.92
+      "from_token": "6A",
+      "to_token": "3A",
+      "win_count": 9,
+      "loss_count": 2,
+      "win_rate": 0.77,
+      "score": 196.56
     },
     {
       "from_token": "3A",
@@ -261,16 +268,24 @@
       "score": 189.92
     },
     {
-      "from_token": "j.C",
-      "to_token": "236A",
+      "from_token": "j.214D",
+      "to_token": "j.214214D",
+      "win_count": 5,
+      "loss_count": 0,
+      "win_rate": 0.86,
+      "score": 189.92
+    },
+    {
+      "from_token": "4A",
+      "to_token": "5B",
       "win_count": 6,
       "loss_count": 1,
       "win_rate": 0.78,
       "score": 169.83
     },
     {
-      "from_token": "4A",
-      "to_token": "5B",
+      "from_token": "j.C",
+      "to_token": "236A",
       "win_count": 6,
       "loss_count": 1,
       "win_rate": 0.78,

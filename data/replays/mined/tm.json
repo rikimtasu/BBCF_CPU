@@ -1,6 +1,19 @@
 {
   "code": "tm",
   "metrics": {
+    "dated_replays": 27,
+    "matchups": {
+      "am": 1,
+      "bl": 3,
+      "ca": 1,
+      "hb": 2,
+      "iz": 4,
+      "jb": 8,
+      "jn": 2,
+      "kg": 1,
+      "nt": 2,
+      "rg": 3
+    },
     "replays_analyzed": 27,
     "win_rounds": 37,
     "loss_rounds": 23,
@@ -23,16 +36,16 @@
       "score": 283.66
     },
     {
-      "token": "FHighJump",
-      "category": "movement",
+      "token": "5B",
+      "category": "normal",
       "win_count": 4,
       "loss_count": 1,
       "win_rate": 0.71,
       "score": 118.47
     },
     {
-      "token": "5B",
-      "category": "normal",
+      "token": "FHighJump",
+      "category": "movement",
       "win_count": 4,
       "loss_count": 1,
       "win_rate": 0.71,
@@ -47,7 +60,7 @@
       "score": 89.15
     },
     {
-      "token": "6B",
+      "token": "4C",
       "category": "normal",
       "win_count": 1,
       "loss_count": 0,
@@ -55,8 +68,8 @@
       "score": 44.44
     },
     {
-      "token": "B+C",
-      "category": "throw",
+      "token": "6A",
+      "category": "normal",
       "win_count": 1,
       "loss_count": 0,
       "win_rate": 0.67,
@@ -269,14 +282,6 @@
       "score": 247.69
     },
     {
-      "from_token": "j.C",
-      "to_token": "j.4C",
-      "win_count": 7,
-      "loss_count": 0,
-      "win_rate": 0.89,
-      "score": 237.04
-    },
-    {
       "from_token": "4C",
       "to_token": "j.C",
       "win_count": 7,
@@ -285,12 +290,12 @@
       "score": 237.04
     },
     {
-      "from_token": "4C",
-      "to_token": "6C",
-      "win_count": 6,
+      "from_token": "j.C",
+      "to_token": "j.4C",
+      "win_count": 7,
       "loss_count": 0,
-      "win_rate": 0.88,
-      "score": 214.94
+      "win_rate": 0.89,
+      "score": 237.04
     },
     {
       "from_token": "2B",
@@ -301,7 +306,7 @@
       "score": 214.94
     },
     {
-      "from_token": "j.6C",
+      "from_token": "4C",
       "to_token": "6C",
       "win_count": 6,
       "loss_count": 0,
@@ -311,6 +316,14 @@
     {
       "from_token": "6C",
       "to_token": "j.C",
+      "win_count": 6,
+      "loss_count": 0,
+      "win_rate": 0.88,
+      "score": 214.94
+    },
+    {
+      "from_token": "j.6C",
+      "to_token": "6C",
       "win_count": 6,
       "loss_count": 0,
       "win_rate": 0.88,

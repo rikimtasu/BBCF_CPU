@@ -3931,6 +3931,32 @@ bool TestGhostHighEvidenceProfileParsing() {
            profile->second.MoveScore(to) == 0;
 }
 
+bool TestGhostWorker() {
+    SetEnvironmentVariableW(L"BBCF_IM_WORKER", L"1");
+    const bool worker = IsGhostWorker();
+    SetEnvironmentVariableW(L"BBCF_IM_WORKER", L"0");
+    const bool main = !IsGhostWorker();
+    SetEnvironmentVariableW(L"BBCF_IM_WORKER", nullptr);
+    return worker && main && !IsGhostWorker();
+}
+
+bool TestGhostCoverage() {
+    std::istringstream input(
+        "H\trg\t22\t20\tjn\t20\trg\t2\r\n"
+        "H\trg\t1\t2\tjn\t1\n" // too many dated
+        "H\trg\t2\t1\tjn\t1\tjn\t1\n" // duplicate matchup
+        "H\trg\t2\t1\tjn\t1\n" // incomplete total
+        "H\trg\t2\t1\tjn\t2x\n"
+        "M\trg\t6C\t123\t0.7500\t3\tnormal\n");
+    std::unordered_map<std::string, GhostProfile> profiles;
+    if (ReadGhostProfiles(input, profiles) != 1 || profiles.size() != 1) return false;
+    FighterPlan plan;
+    plan.ghostProfile = profiles.at("rg");
+    const auto coverage = ProfileCoverage(&plan, "jn");
+    return coverage.loaded && coverage.replays == 22 && coverage.dated == 20 && coverage.vsOpponent == 20 &&
+           ProfileCoverage(&plan, "no").vsOpponent == 0 && !ProfileCoverage(nullptr, "jn").loaded;
+}
+
 bool TestGhostProfileParsing() {
     std::istringstream input(
         "# replay-derived preference rows\n"
@@ -4107,6 +4133,8 @@ int wmain(int argc, wchar_t** argv) {
     check("TestGhostEvidenceRanking", TestGhostEvidenceRanking());
     check("TestGhostHighEvidenceProfileParsing", TestGhostHighEvidenceProfileParsing());
     check("TestGhostProfileParsing", TestGhostProfileParsing());
+    check("TestGhostCoverage", TestGhostCoverage());
+    check("TestGhostWorker", TestGhostWorker());
     check("TestRelativeDisplacementLargeAddress", TestRelativeDisplacementLargeAddress());
 
     if (ok) puts("All game-data CPU AI tests passed");

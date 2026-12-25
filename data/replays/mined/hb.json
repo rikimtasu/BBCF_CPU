@@ -1,6 +1,23 @@
 {
   "code": "hb",
   "metrics": {
+    "dated_replays": 26,
+    "matchups": {
+      "ar": 1,
+      "ca": 1,
+      "jb": 1,
+      "jn": 2,
+      "kg": 2,
+      "mk": 2,
+      "nt": 6,
+      "ny": 1,
+      "pt": 2,
+      "rg": 1,
+      "rm": 1,
+      "tb": 2,
+      "tm": 2,
+      "vh": 2
+    },
     "replays_analyzed": 26,
     "win_rounds": 33,
     "loss_rounds": 30,
@@ -47,16 +64,16 @@
       "score": 65.31
     },
     {
-      "token": "2C",
-      "category": "normal",
+      "token": "236D",
+      "category": "special",
       "win_count": 1,
       "loss_count": 0,
       "win_rate": 0.67,
       "score": 44.44
     },
     {
-      "token": "j.C",
-      "category": "air_normal",
+      "token": "2B",
+      "category": "normal",
       "win_count": 1,
       "loss_count": 0,
       "win_rate": 0.67,
@@ -171,7 +188,7 @@
       "score": 100.6
     },
     {
-      "token": "j.63214B",
+      "token": "22C",
       "category": "special",
       "win_count": 2,
       "loss_count": 0,
@@ -187,7 +204,7 @@
       "score": 89.15
     },
     {
-      "token": "22C",
+      "token": "j.63214B",
       "category": "special",
       "win_count": 2,
       "loss_count": 0,

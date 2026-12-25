@@ -1,6 +1,17 @@
 {
   "code": "rm",
   "metrics": {
+    "dated_replays": 21,
+    "matchups": {
+      "am": 1,
+      "az": 4,
+      "ha": 6,
+      "hb": 1,
+      "hz": 2,
+      "jb": 2,
+      "mk": 2,
+      "rm": 3
+    },
     "replays_analyzed": 21,
     "win_rounds": 34,
     "loss_rounds": 20,
@@ -55,8 +66,8 @@
       "score": 44.44
     },
     {
-      "token": "IAD",
-      "category": "movement",
+      "token": "4D",
+      "category": "normal",
       "win_count": 1,
       "loss_count": 0,
       "win_rate": 0.67,
@@ -221,16 +232,16 @@
       "score": 256.76
     },
     {
-      "from_token": "623A",
-      "to_token": "236A",
+      "from_token": "4A",
+      "to_token": "2A",
       "win_count": 7,
       "loss_count": 0,
       "win_rate": 0.89,
       "score": 237.04
     },
     {
-      "from_token": "4A",
-      "to_token": "2A",
+      "from_token": "623A",
+      "to_token": "236A",
       "win_count": 7,
       "loss_count": 0,
       "win_rate": 0.89,
@@ -277,16 +288,16 @@
       "score": 192
     },
     {
-      "from_token": "236B",
-      "to_token": "236A",
+      "from_token": "214B",
+      "to_token": "421B",
       "win_count": 5,
       "loss_count": 0,
       "win_rate": 0.86,
       "score": 189.92
     },
     {
-      "from_token": "214B",
-      "to_token": "421B",
+      "from_token": "236B",
+      "to_token": "236A",
       "win_count": 5,
       "loss_count": 0,
       "win_rate": 0.86,

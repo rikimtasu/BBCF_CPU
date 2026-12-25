@@ -1,6 +1,20 @@
 {
   "code": "nt",
   "metrics": {
+    "dated_replays": 45,
+    "matchups": {
+      "bl": 1,
+      "ha": 2,
+      "hb": 6,
+      "iz": 1,
+      "jn": 6,
+      "kg": 7,
+      "lc": 3,
+      "rg": 4,
+      "tb": 6,
+      "tm": 2,
+      "vh": 7
+    },
     "replays_analyzed": 45,
     "win_rounds": 51,
     "loss_rounds": 58,
@@ -55,8 +69,8 @@
       "score": 49.77
     },
     {
-      "token": "6D",
-      "category": "normal",
+      "token": "63214D",
+      "category": "special",
       "win_count": 1,
       "loss_count": 0,
       "win_rate": 0.67,

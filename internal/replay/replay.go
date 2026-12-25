@@ -48,6 +48,7 @@ type RoundData struct {
 
 // Replay represents a decoded 65,536-byte BBCF_IM .dat replay file.
 type Replay struct {
+	Date        int // YYYYMMDD, zero when the replay header has no usable date
 	MatchWinner int // 1 = P1, 2 = P2
 	P1CharID    int
 	P2CharID    int
@@ -60,6 +61,7 @@ type Replay struct {
 // ParseReplayBytes decodes a BBCF .dat replay binary.
 // Its input RLE follows BBCF-IM's ReplayDb decoder:
 //   - 0x0010: uint32 matchWinner (1 = P1, 2 = P2)
+//   - 0x0020: three uint32 values: year, month, day (BotData::ReplayDate)
 //   - 0x0230: uint32 p1CharID (0..35)
 //   - 0x0234: uint32 p2CharID (0..35)
 //   - 0x0480 + r*0xA0: round header (+0x08 uint32 frames, +0x0C uint32 p1WonFlag), six slots
@@ -75,6 +77,12 @@ func ParseReplayBytes(data []byte) (*Replay, error) {
 		P1CharID:    int(binary.LittleEndian.Uint32(data[0x0230:0x0234])),
 		P2CharID:    int(binary.LittleEndian.Uint32(data[0x0234:0x0238])),
 		RoundCount:  int(binary.LittleEndian.Uint32(data[0x0840:0x0844])),
+	}
+	year := binary.LittleEndian.Uint32(data[0x20:])
+	month := binary.LittleEndian.Uint32(data[0x24:])
+	day := binary.LittleEndian.Uint32(data[0x28:])
+	if year >= 2015 && year < 2100 && month >= 1 && month <= 12 && day >= 1 && day <= 31 {
+		r.Date = int(year*10000 + month*100 + day)
 	}
 	if r.MatchWinner < 0 || r.MatchWinner > 2 {
 		return nil, fmt.Errorf("invalid match winner %d", r.MatchWinner)

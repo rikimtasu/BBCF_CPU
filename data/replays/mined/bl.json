@@ -1,6 +1,23 @@
 {
   "code": "bl",
   "metrics": {
+    "dated_replays": 38,
+    "matchups": {
+      "am": 3,
+      "ar": 4,
+      "az": 2,
+      "es": 1,
+      "kg": 1,
+      "kk": 1,
+      "mi": 1,
+      "nt": 1,
+      "ny": 7,
+      "rg": 9,
+      "rl": 2,
+      "tg": 1,
+      "tk": 2,
+      "tm": 3
+    },
     "replays_analyzed": 38,
     "win_rounds": 38,
     "loss_rounds": 46,
@@ -47,15 +64,15 @@
       "score": 58.05
     },
     {
-      "token": "2B",
-      "category": "normal",
+      "token": "214D",
+      "category": "special",
       "win_count": 1,
       "loss_count": 0,
       "win_rate": 0.67,
       "score": 44.44
     },
     {
-      "token": "3C",
+      "token": "2B",
       "category": "normal",
       "win_count": 1,
       "loss_count": 0,
@@ -238,7 +255,7 @@
     },
     {
       "from_token": "3B",
-      "to_token": "FHighJump",
+      "to_token": "2C",
       "win_count": 5,
       "loss_count": 0,
       "win_rate": 0.86,
@@ -246,7 +263,7 @@
     },
     {
       "from_token": "3B",
-      "to_token": "2C",
+      "to_token": "FHighJump",
       "win_count": 5,
       "loss_count": 0,
       "win_rate": 0.86,
@@ -261,8 +278,8 @@
       "score": 178.31
     },
     {
-      "from_token": "6A",
-      "to_token": "6B",
+      "from_token": "236B",
+      "to_token": "5B",
       "win_count": 6,
       "loss_count": 1,
       "win_rate": 0.78,
@@ -277,8 +294,8 @@
       "score": 169.83
     },
     {
-      "from_token": "236B",
-      "to_token": "5B",
+      "from_token": "6A",
+      "to_token": "6B",
       "win_count": 6,
       "loss_count": 1,
       "win_rate": 0.78,
@@ -309,16 +326,16 @@
       "score": 164.13
     },
     {
-      "from_token": "3B",
-      "to_token": "3C",
+      "from_token": "236C",
+      "to_token": "623C",
       "win_count": 4,
       "loss_count": 0,
       "win_rate": 0.83,
       "score": 161.25
     },
     {
-      "from_token": "6B",
-      "to_token": "3A",
+      "from_token": "3B",
+      "to_token": "3C",
       "win_count": 4,
       "loss_count": 0,
       "win_rate": 0.83,

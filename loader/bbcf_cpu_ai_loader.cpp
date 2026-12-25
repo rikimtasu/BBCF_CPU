@@ -829,6 +829,14 @@ const FighterPlan* FindFighterPlan(const char* abbr) {
     return it == g_fighterPlans.end() ? nullptr : &it->second;
 }
 
+GhostCoverage ProfileCoverage(const FighterPlan* plan, const char* opponent) {
+    if (!plan) return {};
+    const auto& profile = plan->ghostProfile;
+    const auto match = profile.matchups.find(opponent);
+    return {!profile.moveScores.empty() || !profile.transitionScores.empty(), profile.replays,
+            profile.dated, match == profile.matchups.end() ? 0 : match->second};
+}
+
 void LoadFighterPlans() {
     for (auto& st : g_cpuState) {
         ClearActiveCombo(st);
@@ -1403,6 +1411,8 @@ uint16_t EnhanceCpuInput(
         g_liveTel.gameMode = gameMode;
         strncpy_s(g_liveTel.selfAbbr, selfAbbr, 4);
         strncpy_s(g_liveTel.enemyAbbr, enemyAbbr, 4);
+        g_liveTel.selfGhost = ProfileCoverage(selfPlan, enemyAbbr);
+        if (cpuVsCpuActive) g_liveTel.enemyGhost = ProfileCoverage(enemyPlan, selfAbbr);
         g_liveTel.selfHP = selfHP;
         g_liveTel.selfMaxHP = (selfMaxHP > 0) ? selfMaxHP : 10000;
         g_liveTel.selfHeat = selfHeat;
@@ -3780,6 +3790,7 @@ void __fastcall HookedConsumeInput(void* inputSlot, void*) {
                                 g_liveTel.gameMode = gameMode;
                                 strncpy_s(g_liveTel.selfAbbr, ReadCharAbbr(p1), 4);
                                 strncpy_s(g_liveTel.enemyAbbr, ReadCharAbbr(p2), 4);
+                                g_liveTel.enemyGhost = ProfileCoverage(FindFighterPlan(g_liveTel.enemyAbbr), g_liveTel.selfAbbr);
                                 g_liveTel.selfHP = ReadI32(p1, kOffCurrentHP);
                                 g_liveTel.selfMaxHP = ReadI32(p1, kOffMaxHP);
                                 g_liveTel.selfHeat = ReadI32(p1, kOffHeatMeter);
@@ -4018,7 +4029,17 @@ bool EnsureRealDinputLoaded() {
     return g_origDirectInput8Create != nullptr;
 }
 
+bool IsGhostWorker() {
+    wchar_t worker[8] = {};
+    const DWORD len = GetEnvironmentVariableW(L"BBCF_IM_WORKER", worker, 8);
+    return len > 0 && len < 8 && _wtoi(worker) > 0;
+}
+
 void InitLoader() {
+    // Leave Improvement Mod's Ghost recording and test helpers alone.
+    // DirectInput still forwards to the system DLL.
+    if (IsGhostWorker()) return;
+
     g_exeDir = GetModuleDirW(GetModuleHandleW(nullptr));
     g_iniPath = g_exeDir + L"\\bbcf_cpu_ai.ini";
     g_logPath = g_exeDir + L"\\BBCF_CPU_AI\\loader.log";

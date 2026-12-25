@@ -1,6 +1,15 @@
 {
   "code": "tg",
   "metrics": {
+    "dated_replays": 18,
+    "matchups": {
+      "bl": 1,
+      "ce": 5,
+      "es": 2,
+      "mi": 1,
+      "rg": 6,
+      "vh": 3
+    },
     "replays_analyzed": 18,
     "win_rounds": 19,
     "loss_rounds": 21,
@@ -31,16 +40,16 @@
       "score": 89.15
     },
     {
-      "token": "j.4D",
-      "category": "air_normal",
+      "token": "B+C",
+      "category": "throw",
       "win_count": 1,
       "loss_count": 0,
       "win_rate": 0.67,
       "score": 44.44
     },
     {
-      "token": "B+C",
-      "category": "throw",
+      "token": "j.4D",
+      "category": "air_normal",
       "win_count": 1,
       "loss_count": 0,
       "win_rate": 0.67,
@@ -317,8 +326,8 @@
       "score": 169.83
     },
     {
-      "from_token": "5A",
-      "to_token": "FHighJump",
+      "from_token": "4B",
+      "to_token": "4C",
       "win_count": 4,
       "loss_count": 0,
       "win_rate": 0.83,

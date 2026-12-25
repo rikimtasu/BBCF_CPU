@@ -1,6 +1,19 @@
 {
   "code": "ny",
   "metrics": {
+    "dated_replays": 24,
+    "matchups": {
+      "ar": 4,
+      "bl": 7,
+      "ha": 2,
+      "hb": 1,
+      "hz": 1,
+      "kg": 1,
+      "rc": 2,
+      "rg": 3,
+      "rl": 2,
+      "su": 1
+    },
     "replays_analyzed": 24,
     "win_rounds": 36,
     "loss_rounds": 29,
@@ -39,14 +52,6 @@
       "score": 75
     },
     {
-      "token": "j.214D",
-      "category": "special",
-      "win_count": 1,
-      "loss_count": 0,
-      "win_rate": 0.67,
-      "score": 44.44
-    },
-    {
       "token": "2A",
       "category": "normal",
       "win_count": 1,
@@ -56,6 +61,14 @@
     },
     {
       "token": "3C",
+      "category": "normal",
+      "win_count": 1,
+      "loss_count": 0,
+      "win_rate": 0.67,
+      "score": 44.44
+    },
+    {
+      "token": "4D",
       "category": "normal",
       "win_count": 1,
       "loss_count": 0,
@@ -213,16 +226,16 @@
       "score": 276.6
     },
     {
-      "from_token": "3C",
-      "to_token": "41236D",
+      "from_token": "2C",
+      "to_token": "63214D",
       "win_count": 7,
       "loss_count": 0,
       "win_rate": 0.89,
       "score": 237.04
     },
     {
-      "from_token": "2C",
-      "to_token": "63214D",
+      "from_token": "3C",
+      "to_token": "41236D",
       "win_count": 7,
       "loss_count": 0,
       "win_rate": 0.89,
@@ -301,14 +314,6 @@
       "score": 165.64
     },
     {
-      "from_token": "63214B",
-      "to_token": "214D",
-      "win_count": 4,
-      "loss_count": 0,
-      "win_rate": 0.83,
-      "score": 161.25
-    },
-    {
       "from_token": "3A",
       "to_token": "2A",
       "win_count": 4,
@@ -319,6 +324,14 @@
     {
       "from_token": "421A",
       "to_token": "2A",
+      "win_count": 4,
+      "loss_count": 0,
+      "win_rate": 0.83,
+      "score": 161.25
+    },
+    {
+      "from_token": "63214B",
+      "to_token": "214D",
       "win_count": 4,
       "loss_count": 0,
       "win_rate": 0.83,

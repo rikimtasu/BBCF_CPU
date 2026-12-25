@@ -1,6 +1,22 @@
 {
   "code": "ha",
   "metrics": {
+    "dated_replays": 46,
+    "matchups": {
+      "am": 5,
+      "ca": 1,
+      "jb": 2,
+      "lc": 1,
+      "no": 13,
+      "nt": 2,
+      "ny": 2,
+      "pt": 3,
+      "rg": 1,
+      "rl": 2,
+      "rm": 6,
+      "su": 7,
+      "tb": 1
+    },
     "replays_analyzed": 46,
     "win_rounds": 38,
     "loss_rounds": 75,

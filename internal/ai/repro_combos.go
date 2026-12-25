@@ -967,15 +967,19 @@ func applyCounterOverrides(mv *GameMove) *GameMove {
 // lenient late in long combos than the real engine (e.g. 20f stun at 500F
 // of combo time keeps 14f under the old curve, 10f under the real one).
 func decayStun(base int, comboFrames int) int {
+	// Decay keeps one frame of existing stun, but cannot create stun.
+	if base <= 0 {
+		return 0
+	}
 	switch {
 	case comboFrames >= 660:
 		return 1
 	case comboFrames >= 480:
-		return max(0, base-10)
+		return max(1, base-10)
 	case comboFrames >= 300:
-		return max(0, base-5)
+		return max(1, base-5)
 	case comboFrames >= 120:
-		return max(0, base-2)
+		return max(1, base-2)
 	}
 	return base
 }

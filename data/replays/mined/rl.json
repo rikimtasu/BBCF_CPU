@@ -1,6 +1,18 @@
 {
   "code": "rl",
   "metrics": {
+    "dated_replays": 17,
+    "matchups": {
+      "am": 2,
+      "bl": 2,
+      "ce": 1,
+      "ha": 2,
+      "no": 1,
+      "ny": 2,
+      "rc": 1,
+      "rg": 1,
+      "vh": 5
+    },
     "replays_analyzed": 17,
     "win_rounds": 26,
     "loss_rounds": 17,
@@ -55,8 +67,8 @@
       "score": 76.91
     },
     {
-      "token": "j.6B",
-      "category": "air_normal",
+      "token": "5B",
+      "category": "normal",
       "win_count": 1,
       "loss_count": 0,
       "win_rate": 0.67,
@@ -237,14 +249,6 @@
       "score": 169.83
     },
     {
-      "from_token": "4B",
-      "to_token": "5B",
-      "win_count": 4,
-      "loss_count": 0,
-      "win_rate": 0.83,
-      "score": 161.25
-    },
-    {
       "from_token": "2C",
       "to_token": "4D",
       "win_count": 4,
@@ -253,8 +257,8 @@
       "score": 161.25
     },
     {
-      "from_token": "6A",
-      "to_token": "6D",
+      "from_token": "4B",
+      "to_token": "5B",
       "win_count": 4,
       "loss_count": 0,
       "win_rate": 0.83,
@@ -278,6 +282,14 @@
     },
     {
       "from_token": "6A",
+      "to_token": "6D",
+      "win_count": 4,
+      "loss_count": 0,
+      "win_rate": 0.83,
+      "score": 161.25
+    },
+    {
+      "from_token": "6A",
       "to_token": "6B",
       "win_count": 7,
       "loss_count": 3,
@@ -293,23 +305,15 @@
       "score": 129.21
     },
     {
-      "from_token": "5C",
-      "to_token": "214D",
+      "from_token": "2B",
+      "to_token": "2A",
       "win_count": 3,
       "loss_count": 0,
       "win_rate": 0.8,
       "score": 128
     },
     {
-      "from_token": "5A",
-      "to_token": "6A",
-      "win_count": 3,
-      "loss_count": 0,
-      "win_rate": 0.8,
-      "score": 128
-    },
-    {
-      "from_token": "j.B",
+      "from_token": "3A",
       "to_token": "5A",
       "win_count": 3,
       "loss_count": 0,
@@ -319,6 +323,14 @@
     {
       "from_token": "4D",
       "to_token": "5B",
+      "win_count": 3,
+      "loss_count": 0,
+      "win_rate": 0.8,
+      "score": 128
+    },
+    {
+      "from_token": "5A",
+      "to_token": "6A",
       "win_count": 3,
       "loss_count": 0,
       "win_rate": 0.8,

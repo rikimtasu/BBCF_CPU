@@ -34,17 +34,19 @@ type ScoredTransition struct {
 
 // PlaystyleMetrics captures winning human tendencies for one character from BBCF_IM replays.
 type PlaystyleMetrics struct {
-	ReplaysAnalyzed int     `json:"replays_analyzed"`
-	WinRounds       int     `json:"win_rounds"`
-	LossRounds      int     `json:"loss_rounds"`
-	DashPerRound    float64 `json:"dash_per_round"`
-	IADPerRound     float64 `json:"iad_per_round"`
-	HighJumpPerRnd  float64 `json:"highjump_per_round"`
-	ThrowPerRound   float64 `json:"throw_per_round"`
-	BarrierPerRound float64 `json:"barrier_per_round"`
-	ODPerMatch      float64 `json:"od_per_match"`
-	RCPerRound      float64 `json:"rc_per_round"`
-	AggressionPct   int     `json:"aggression_pct"` // 0..100
+	DatedReplays    int            `json:"dated_replays"`
+	Matchups        map[string]int `json:"matchups,omitempty"`
+	ReplaysAnalyzed int            `json:"replays_analyzed"`
+	WinRounds       int            `json:"win_rounds"`
+	LossRounds      int            `json:"loss_rounds"`
+	DashPerRound    float64        `json:"dash_per_round"`
+	IADPerRound     float64        `json:"iad_per_round"`
+	HighJumpPerRnd  float64        `json:"highjump_per_round"`
+	ThrowPerRound   float64        `json:"throw_per_round"`
+	BarrierPerRound float64        `json:"barrier_per_round"`
+	ODPerMatch      float64        `json:"od_per_match"`
+	RCPerRound      float64        `json:"rc_per_round"`
+	AggressionPct   int            `json:"aggression_pct"` // 0..100
 }
 
 // CharReplayInsights holds the cherry-picked best options for one character from the replay database.
@@ -62,23 +64,28 @@ type CharReplayInsights struct {
 // vs losing rounds, and cherry-picks the highest win-rate & highest-impact options!
 func MineCharacterReplays(code string, replays []*Replay) *CharReplayInsights {
 	ins := &CharReplayInsights{Code: code}
+	ins.Metrics.Matchups = make(map[string]int)
 
 	type wlCount struct {
-		win  int
-		loss int
-		cat  string
+		winAge float64
+		win    int
+		loss   int
+		cat    string
 	}
 	openerCounts := make(map[string]*wlCount)
 	moveCounts := make(map[string]*wlCount)
 	transCounts := make(map[string]*wlCount)
 
-	addWL := func(m map[string]*wlCount, key, cat string, won bool) {
+	addWL := func(m map[string]*wlCount, key, cat string, won bool, age float64) {
 		c, ok := m[key]
 		if !ok {
 			c = &wlCount{cat: cat}
 			m[key] = c
 		}
 		if won {
+			if c.win == 0 || age < c.winAge {
+				c.winAge = age
+			}
 			c.win++
 		} else {
 			c.loss++
@@ -87,6 +94,23 @@ func MineCharacterReplays(code string, replays []*Replay) *CharReplayInsights {
 
 	var winDashes, winIADs, winHJs, winThrows, winBarriers, winODs, winRCs, winAttacks int
 	replaysUsed := 0
+
+	// BotRuntime measures age relative to the latest recording of the same
+	// matchup. Undated replays get no penalty; age is capped at three years.
+	newest := make(map[string]int)
+	for _, rep := range replays {
+		if rep == nil || rep.Date == 0 {
+			continue
+		}
+		if rep.P1Code == code {
+			newest[rep.P2Code] = max(newest[rep.P2Code], rep.Date)
+		} else if rep.P2Code == code {
+			newest[rep.P1Code] = max(newest[rep.P1Code], rep.Date)
+		}
+	}
+	days := func(ymd int) float64 {
+		return float64(ymd/10000)*365.25 + float64(ymd/100%100)*30.44 + float64(ymd%100)
+	}
 
 	for _, rep := range replays {
 		if rep == nil {
@@ -103,6 +127,17 @@ func MineCharacterReplays(code string, replays []*Replay) *CharReplayInsights {
 			continue
 		}
 		replaysUsed++
+		// Count a mirror once even though we learn from both players.
+		opponent := rep.P2Code
+		if rep.P1Code != code {
+			opponent = rep.P1Code
+		}
+		ins.Metrics.Matchups[opponent]++
+		age := 0.0
+		if rep.Date != 0 {
+			ins.Metrics.DatedReplays++
+			age = min(3.0, max(0.0, (days(newest[opponent])-days(rep.Date))/365.25))
+		}
 
 		for _, side := range sides {
 			for _, rd := range rep.Rounds {
@@ -143,7 +178,7 @@ func MineCharacterReplays(code string, replays []*Replay) *CharReplayInsights {
 					if ev.Frame > firstEvFrame+18 {
 						break
 					}
-					addWL(openerCounts, ev.Token, ev.Category, won)
+					addWL(openerCounts, ev.Token, ev.Category, won, age)
 					break
 				}
 
@@ -153,7 +188,7 @@ func MineCharacterReplays(code string, replays []*Replay) *CharReplayInsights {
 						continue
 					}
 					if ev.Category == "normal" || ev.Category == "air_normal" || ev.Category == "special" || ev.Category == "super" {
-						addWL(moveCounts, ev.Token, ev.Category, won)
+						addWL(moveCounts, ev.Token, ev.Category, won, age)
 						if won {
 							winAttacks++
 						}
@@ -186,7 +221,7 @@ func MineCharacterReplays(code string, replays []*Replay) *CharReplayInsights {
 							nxOk := next.Category == "normal" || next.Category == "air_normal" || next.Category == "special" || next.Category == "super" || next.Token == "FHighJump"
 							if evOk && nxOk {
 								key := ev.Token + "->" + next.Token
-								addWL(transCounts, key, ev.Category+">"+next.Category, won)
+								addWL(transCounts, key, ev.Category+">"+next.Category, won, age)
 							}
 						}
 					}
@@ -228,6 +263,24 @@ func MineCharacterReplays(code string, replays []*Replay) *CharReplayInsights {
 		return wr, score
 	}
 
+	// Equal scores at a shortlist cutoff used to depend on Go map iteration.
+	// Prefer the most recent winning example, then use a stable token order.
+	rank := func(counts map[string]*wlCount, a, b string, scoreA, scoreB float64) bool {
+		if scoreA != scoreB {
+			return scoreA > scoreB
+		}
+		if counts[a].winAge != counts[b].winAge {
+			return counts[a].winAge < counts[b].winAge
+		}
+		return a < b
+	}
+	sortOptions := func(rows []ScoredOption, counts map[string]*wlCount) {
+		sort.Slice(rows, func(i, j int) bool {
+			a, b := rows[i], rows[j]
+			return rank(counts, a.Token, b.Token, a.Score, b.Score)
+		})
+	}
+
 	// Build ranked openers
 	for tok, c := range openerCounts {
 		if c.win == 0 {
@@ -239,7 +292,7 @@ func MineCharacterReplays(code string, replays []*Replay) *CharReplayInsights {
 			WinRate: round2(wr), Score: round2(sc),
 		})
 	}
-	sort.Slice(ins.BestOpeners, func(i, j int) bool { return ins.BestOpeners[i].Score > ins.BestOpeners[j].Score })
+	sortOptions(ins.BestOpeners, openerCounts)
 	if len(ins.BestOpeners) > 6 {
 		ins.BestOpeners = ins.BestOpeners[:6]
 	}
@@ -263,11 +316,11 @@ func MineCharacterReplays(code string, replays []*Replay) *CharReplayInsights {
 			ins.BestSpecials = append(ins.BestSpecials, opt)
 		}
 	}
-	sort.Slice(ins.BestNeutral, func(i, j int) bool { return ins.BestNeutral[i].Score > ins.BestNeutral[j].Score })
+	sortOptions(ins.BestNeutral, moveCounts)
 	if len(ins.BestNeutral) > 8 {
 		ins.BestNeutral = ins.BestNeutral[:8]
 	}
-	sort.Slice(ins.BestSpecials, func(i, j int) bool { return ins.BestSpecials[i].Score > ins.BestSpecials[j].Score })
+	sortOptions(ins.BestSpecials, moveCounts)
 	if len(ins.BestSpecials) > 8 {
 		ins.BestSpecials = ins.BestSpecials[:8]
 	}
@@ -288,7 +341,10 @@ func MineCharacterReplays(code string, replays []*Replay) *CharReplayInsights {
 			WinRate: round2(wr), Score: round2(sc),
 		})
 	}
-	sort.Slice(ins.BestTransitions, func(i, j int) bool { return ins.BestTransitions[i].Score > ins.BestTransitions[j].Score })
+	sort.Slice(ins.BestTransitions, func(i, j int) bool {
+		a, b := ins.BestTransitions[i], ins.BestTransitions[j]
+		return rank(transCounts, a.FromToken+"->"+a.ToToken, b.FromToken+"->"+b.ToToken, a.Score, b.Score)
+	})
 	if len(ins.BestTransitions) > 16 {
 		ins.BestTransitions = ins.BestTransitions[:16]
 	}

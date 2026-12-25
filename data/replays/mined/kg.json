@@ -1,6 +1,20 @@
 {
   "code": "kg",
   "metrics": {
+    "dated_replays": 32,
+    "matchups": {
+      "am": 2,
+      "bl": 1,
+      "hb": 2,
+      "hz": 10,
+      "iz": 2,
+      "ma": 2,
+      "nt": 7,
+      "ny": 1,
+      "rg": 3,
+      "su": 1,
+      "tm": 1
+    },
     "replays_analyzed": 32,
     "win_rounds": 40,
     "loss_rounds": 47,
@@ -55,7 +69,7 @@
       "score": 65.31
     },
     {
-      "token": "2A",
+      "token": "4C",
       "category": "normal",
       "win_count": 1,
       "loss_count": 0,
@@ -147,7 +161,7 @@
       "score": 178.31
     },
     {
-      "token": "421D",
+      "token": "421C",
       "category": "special",
       "win_count": 6,
       "loss_count": 1,
@@ -155,7 +169,7 @@
       "score": 169.83
     },
     {
-      "token": "421C",
+      "token": "421D",
       "category": "special",
       "win_count": 6,
       "loss_count": 1,
@@ -302,7 +316,7 @@
     },
     {
       "from_token": "4A",
-      "to_token": "5B",
+      "to_token": "4C",
       "win_count": 4,
       "loss_count": 0,
       "win_rate": 0.83,
@@ -310,7 +324,7 @@
     },
     {
       "from_token": "4A",
-      "to_token": "4C",
+      "to_token": "5B",
       "win_count": 4,
       "loss_count": 0,
       "win_rate": 0.83,

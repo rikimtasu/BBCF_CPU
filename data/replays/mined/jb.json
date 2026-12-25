@@ -1,6 +1,19 @@
 {
   "code": "jb",
   "metrics": {
+    "dated_replays": 35,
+    "matchups": {
+      "bn": 1,
+      "es": 6,
+      "ha": 2,
+      "hb": 1,
+      "iz": 5,
+      "ma": 4,
+      "mu": 1,
+      "rg": 5,
+      "rm": 2,
+      "tm": 8
+    },
     "replays_analyzed": 35,
     "win_rounds": 41,
     "loss_rounds": 37,
@@ -171,16 +184,16 @@
       "score": 169.49
     },
     {
-      "token": "236236B",
-      "category": "super",
+      "token": "22A",
+      "category": "special",
       "win_count": 4,
       "loss_count": 0,
       "win_rate": 0.83,
       "score": 161.25
     },
     {
-      "token": "22A",
-      "category": "special",
+      "token": "236236B",
+      "category": "super",
       "win_count": 4,
       "loss_count": 0,
       "win_rate": 0.83,
@@ -221,16 +234,16 @@
       "score": 265.76
     },
     {
-      "from_token": "4A",
-      "to_token": "6A",
+      "from_token": "2C",
+      "to_token": "FHighJump",
       "win_count": 8,
       "loss_count": 0,
       "win_rate": 0.9,
       "score": 256.76
     },
     {
-      "from_token": "2C",
-      "to_token": "FHighJump",
+      "from_token": "4A",
+      "to_token": "6A",
       "win_count": 8,
       "loss_count": 0,
       "win_rate": 0.9,
@@ -245,6 +258,14 @@
       "score": 256.76
     },
     {
+      "from_token": "236A",
+      "to_token": "623A",
+      "win_count": 6,
+      "loss_count": 0,
+      "win_rate": 0.88,
+      "score": 214.94
+    },
+    {
       "from_token": "2B",
       "to_token": "2A",
       "win_count": 6,
@@ -255,14 +276,6 @@
     {
       "from_token": "5A",
       "to_token": "6A",
-      "win_count": 6,
-      "loss_count": 0,
-      "win_rate": 0.88,
-      "score": 214.94
-    },
-    {
-      "from_token": "236A",
-      "to_token": "623A",
       "win_count": 6,
       "loss_count": 0,
       "win_rate": 0.88,
@@ -301,23 +314,23 @@
       "score": 169.83
     },
     {
-      "from_token": "j.2A",
-      "to_token": "3A",
-      "win_count": 4,
-      "loss_count": 0,
-      "win_rate": 0.83,
-      "score": 161.25
-    },
-    {
-      "from_token": "4A",
-      "to_token": "5B",
-      "win_count": 4,
-      "loss_count": 0,
-      "win_rate": 0.83,
-      "score": 161.25
-    },
-    {
       "from_token": "2B",
+      "to_token": "214A",
+      "win_count": 4,
+      "loss_count": 0,
+      "win_rate": 0.83,
+      "score": 161.25
+    },
+    {
+      "from_token": "41236C",
+      "to_token": "236C",
+      "win_count": 4,
+      "loss_count": 0,
+      "win_rate": 0.83,
+      "score": 161.25
+    },
+    {
+      "from_token": "421A",
       "to_token": "214A",
       "win_count": 4,
       "loss_count": 0,

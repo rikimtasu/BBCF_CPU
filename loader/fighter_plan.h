@@ -86,6 +86,9 @@ struct FighterMove {
 struct GhostProfile {
     std::unordered_map<std::string, int> moveScores;
     std::unordered_map<std::string, int> transitionScores;
+    int replays = 0; // zero when the profile predates coverage rows
+    int dated = 0;
+    std::unordered_map<std::string, int> matchups;
 
     int MoveScore(const FighterMove& move) const;
     int TransitionScore(const FighterMove& from, const FighterMove& to) const;
@@ -168,11 +171,11 @@ inline size_t ReadGhostProfiles(std::istream& input,
         std::vector<std::string> fields;
         std::istringstream row(line);
         for (std::string field; std::getline(row, field, '\t');) fields.push_back(field);
-        if (fields.size() != 7 || fields[1].size() != 2 ||
-            (fields[0] != "M" && fields[0] != "T")) continue;
-        const bool validCode = fields[1][0] >= 'a' && fields[1][0] <= 'z' &&
-                               fields[1][1] >= 'a' && fields[1][1] <= 'z';
-        if (!validCode) continue;
+        const auto validCode = [](const std::string& code) {
+            return code.size() == 2 && code[0] >= 'a' && code[0] <= 'z' &&
+                   code[1] >= 'a' && code[1] <= 'z';
+        };
+        if (fields.size() < 2 || !validCode(fields[1])) continue;
 
         int score = 0;
         int count = 0;
@@ -183,6 +186,29 @@ inline size_t ReadGhostProfiles(std::istream& input,
                 value = std::stoi(text, &used);
                 return used == text.size();
             };
+            if (fields[0] == "H") {
+                int total, dated;
+                if (fields.size() < 6 || fields.size() > 4 + 2 * 36 || fields.size() % 2 ||
+                    !parseInt(fields[2], total) || total <= 0 ||
+                    !parseInt(fields[3], dated) || dated < 0 || dated > total) continue;
+                std::unordered_map<std::string, int> matchups;
+                int remaining = total;
+                for (size_t i = 4; i < fields.size(); i += 2) {
+                    if (!validCode(fields[i]) || !parseInt(fields[i + 1], count) ||
+                        count <= 0 || count > remaining || !matchups.emplace(fields[i], count).second) {
+                        remaining = -1;
+                        break;
+                    }
+                    remaining -= count;
+                }
+                if (remaining != 0) continue;
+                auto& profile = profiles[fields[1]];
+                profile.replays = total;
+                profile.dated = dated;
+                profile.matchups.swap(matchups);
+                continue; // only M/T rows count as preferences
+            }
+            if (fields.size() != 7 || (fields[0] != "M" && fields[0] != "T")) continue;
             const auto parseRate = [](const std::string& text, double& value) {
                 size_t used = 0;
                 value = std::stod(text, &used);

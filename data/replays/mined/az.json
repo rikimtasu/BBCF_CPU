@@ -1,6 +1,17 @@
 {
   "code": "az",
   "metrics": {
+    "dated_replays": 42,
+    "matchups": {
+      "ar": 7,
+      "bl": 2,
+      "es": 4,
+      "jn": 8,
+      "mi": 6,
+      "rc": 1,
+      "rg": 10,
+      "rm": 4
+    },
     "replays_analyzed": 42,
     "win_rounds": 60,
     "loss_rounds": 48,
@@ -285,22 +296,6 @@
       "score": 169.83
     },
     {
-      "from_token": "4C",
-      "to_token": "4A",
-      "win_count": 4,
-      "loss_count": 0,
-      "win_rate": 0.83,
-      "score": 161.25
-    },
-    {
-      "from_token": "j.B",
-      "to_token": "6B",
-      "win_count": 4,
-      "loss_count": 0,
-      "win_rate": 0.83,
-      "score": 161.25
-    },
-    {
       "from_token": "4A",
       "to_token": "5C",
       "win_count": 4,
@@ -309,8 +304,24 @@
       "score": 161.25
     },
     {
+      "from_token": "4C",
+      "to_token": "4A",
+      "win_count": 4,
+      "loss_count": 0,
+      "win_rate": 0.83,
+      "score": 161.25
+    },
+    {
       "from_token": "5A",
       "to_token": "3A",
+      "win_count": 4,
+      "loss_count": 0,
+      "win_rate": 0.83,
+      "score": 161.25
+    },
+    {
+      "from_token": "623B",
+      "to_token": "2B",
       "win_count": 4,
       "loss_count": 0,
       "win_rate": 0.83,
